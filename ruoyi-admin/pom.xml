@@ -81,10 +81,10 @@
         </dependency>
 
         <!--  工作流模块  -->
-        <dependency>
+        <!--<dependency>
             <groupId>org.dromara</groupId>
             <artifactId>ruoyi-workflow</artifactId>
-        </dependency>
+        </dependency>-->
 
         <dependency>
             <groupId>de.codecentric</groupId>
