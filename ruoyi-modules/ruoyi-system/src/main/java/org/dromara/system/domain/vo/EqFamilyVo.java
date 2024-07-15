@@ -15,7 +15,7 @@ import java.util.Date;
 
 
 /**
- * 【请填写功能名称】视图对象 eq_family
+ * 【家庭管理】视图对象 eq_family
  *
  * @author Lion Li
  * @date 2024-07-14

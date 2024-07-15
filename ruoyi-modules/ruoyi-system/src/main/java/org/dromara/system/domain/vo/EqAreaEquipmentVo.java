@@ -46,5 +46,9 @@ public class EqAreaEquipmentVo implements Serializable {
     @ExcelProperty(value = "设备ID")
     private Long equipmentId;
 
+    /**
+     * 排序
+     */
+    private Integer sort;
 
 }

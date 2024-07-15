@@ -38,5 +38,8 @@ public class EqAreaEquipmentBo extends BaseEntity {
     @NotNull(message = "设备ID不能为空", groups = { AddGroup.class, EditGroup.class })
     private Long equipmentId;
 
-
+    /**
+     * 排序
+     */
+    private Integer sort;
 }

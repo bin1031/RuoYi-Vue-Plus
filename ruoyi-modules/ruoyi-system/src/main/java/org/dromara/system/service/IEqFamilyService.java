@@ -9,7 +9,7 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * 【请填写功能名称】Service接口
+ * 【家庭管理】Service接口
  *
  * @author Lion Li
  * @date 2024-07-14
@@ -17,48 +17,48 @@ import java.util.List;
 public interface IEqFamilyService {
 
     /**
-     * 查询【请填写功能名称】
+     * 查询【家庭管理】
      *
      * @param familyId 主键
-     * @return 【请填写功能名称】
+     * @return 【家庭管理】
      */
     EqFamilyVo queryById(Long familyId);
 
     /**
-     * 分页查询【请填写功能名称】列表
+     * 分页查询【家庭管理】列表
      *
      * @param bo        查询条件
      * @param pageQuery 分页参数
-     * @return 【请填写功能名称】分页列表
+     * @return 【家庭管理】分页列表
      */
     TableDataInfo<EqFamilyVo> queryPageList(EqFamilyBo bo, PageQuery pageQuery);
 
     /**
-     * 查询符合条件的【请填写功能名称】列表
+     * 查询符合条件的【家庭管理】列表
      *
      * @param bo 查询条件
-     * @return 【请填写功能名称】列表
+     * @return 【家庭管理】列表
      */
     List<EqFamilyVo> queryList(EqFamilyBo bo);
 
     /**
-     * 新增【请填写功能名称】
+     * 新增【家庭管理】
      *
-     * @param bo 【请填写功能名称】
+     * @param bo 【家庭管理】
      * @return 是否新增成功
      */
     Boolean insertByBo(EqFamilyBo bo);
 
     /**
-     * 修改【请填写功能名称】
+     * 修改【家庭管理】
      *
-     * @param bo 【请填写功能名称】
+     * @param bo 【家庭管理】
      * @return 是否修改成功
      */
     Boolean updateByBo(EqFamilyBo bo);
 
     /**
-     * 校验并批量删除【请填写功能名称】信息
+     * 校验并批量删除【家庭管理】信息
      *
      * @param ids     待删除的主键集合
      * @param isValid 是否进行有效性校验

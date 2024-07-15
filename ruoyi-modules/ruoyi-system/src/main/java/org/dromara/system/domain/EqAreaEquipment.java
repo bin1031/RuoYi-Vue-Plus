@@ -37,5 +37,10 @@ public class EqAreaEquipment extends BaseEntity {
      */
     private Long equipmentId;
 
+    /**
+     * 排序
+     */
+    private Integer sort;
+
 
 }
