@@ -1,5 +1,7 @@
 package org.dromara.system.service.impl;
 
+import cn.hutool.core.util.ObjectUtil;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -8,6 +10,9 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
+import org.dromara.system.domain.EqEquipment;
+import org.dromara.system.domain.bo.EqAppHomeBo;
+import org.dromara.system.domain.vo.EqEquipmentVo;
 import org.springframework.stereotype.Service;
 import org.dromara.system.domain.bo.EqAreaEquipmentBo;
 import org.dromara.system.domain.vo.EqAreaEquipmentVo;
@@ -56,6 +61,13 @@ public class EqAreaEquipmentServiceImpl implements IEqAreaEquipmentService {
         return TableDataInfo.build(result);
     }
 
+    @Override
+    public TableDataInfo<EqEquipmentVo> selectPageEquipmentList(EqAppHomeBo bo, PageQuery pageQuery) {
+        QueryWrapper<EqEquipment> lqw = buildQueryEquipmentWrapper(bo);
+        Page<EqEquipmentVo> result = baseMapper.selectPageEquipmentList(pageQuery.build(), lqw);
+        return TableDataInfo.build(result);
+    }
+
     /**
      * 查询符合条件的用户分布设备关联列表
      *
@@ -74,6 +86,12 @@ public class EqAreaEquipmentServiceImpl implements IEqAreaEquipmentService {
         lqw.eq(bo.getAreaId() != null, EqAreaEquipment::getAreaId, bo.getAreaId());
         lqw.eq(bo.getEquipmentId() != null, EqAreaEquipment::getEquipmentId, bo.getEquipmentId());
         return lqw;
+    }
+
+    private QueryWrapper<EqEquipment> buildQueryEquipmentWrapper(EqAppHomeBo bo) {
+        QueryWrapper<EqEquipment> queryWrapper = Wrappers.query();
+        queryWrapper.eq(ObjectUtil.isNotNull(bo.getAreaId()), "ae.area_id", bo.getAreaId());
+        return queryWrapper;
     }
 
     /**

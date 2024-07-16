@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.Collection;
 
 /**
- * 【家庭管理】Service业务层处理
+ * 家庭管理Service业务层处理
  *
  * @author Lion Li
  * @date 2024-07-14
@@ -32,10 +32,10 @@ public class EqFamilyServiceImpl implements IEqFamilyService {
     private final EqFamilyMapper baseMapper;
 
     /**
-     * 查询【家庭管理】
+     * 查询家庭管理
      *
      * @param familyId 主键
-     * @return 【家庭管理】
+     * @return 家庭管理
      */
     @Override
     public EqFamilyVo queryById(Long familyId){
@@ -43,11 +43,11 @@ public class EqFamilyServiceImpl implements IEqFamilyService {
     }
 
     /**
-     * 分页查询【家庭管理】列表
+     * 分页查询家庭管理列表
      *
      * @param bo        查询条件
      * @param pageQuery 分页参数
-     * @return 【家庭管理】分页列表
+     * @return 家庭管理分页列表
      */
     @Override
     public TableDataInfo<EqFamilyVo> queryPageList(EqFamilyBo bo, PageQuery pageQuery) {
@@ -57,10 +57,10 @@ public class EqFamilyServiceImpl implements IEqFamilyService {
     }
 
     /**
-     * 查询符合条件的【家庭管理】列表
+     * 查询符合条件的家庭管理列表
      *
      * @param bo 查询条件
-     * @return 【家庭管理】列表
+     * @return 家庭管理列表
      */
     @Override
     public List<EqFamilyVo> queryList(EqFamilyBo bo) {
@@ -77,9 +77,9 @@ public class EqFamilyServiceImpl implements IEqFamilyService {
     }
 
     /**
-     * 新增【家庭管理】
+     * 新增家庭管理
      *
-     * @param bo 【家庭管理】
+     * @param bo 家庭管理
      * @return 是否新增成功
      */
     @Override
@@ -94,9 +94,9 @@ public class EqFamilyServiceImpl implements IEqFamilyService {
     }
 
     /**
-     * 修改【家庭管理】
+     * 修改家庭管理
      *
-     * @param bo 【家庭管理】
+     * @param bo 家庭管理
      * @return 是否修改成功
      */
     @Override
@@ -114,7 +114,7 @@ public class EqFamilyServiceImpl implements IEqFamilyService {
     }
 
     /**
-     * 校验并批量删除【家庭管理】信息
+     * 校验并批量删除家庭管理信息
      *
      * @param ids     待删除的主键集合
      * @param isValid 是否进行有效性校验

@@ -8,7 +8,7 @@ import lombok.EqualsAndHashCode;
 import java.io.Serial;
 
 /**
- * 【家庭管理】对象 eq_family
+ * 家庭管理对象 eq_family
  *
  * @author Lion Li
  * @date 2024-07-14

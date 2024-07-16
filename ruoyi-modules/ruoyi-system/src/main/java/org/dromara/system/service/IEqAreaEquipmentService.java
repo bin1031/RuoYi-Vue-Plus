@@ -1,9 +1,11 @@
 package org.dromara.system.service;
 
+import org.dromara.system.domain.bo.EqAppHomeBo;
 import org.dromara.system.domain.vo.EqAreaEquipmentVo;
 import org.dromara.system.domain.bo.EqAreaEquipmentBo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
+import org.dromara.system.domain.vo.EqEquipmentVo;
 
 import java.util.Collection;
 import java.util.List;
@@ -32,6 +34,14 @@ public interface IEqAreaEquipmentService {
      * @return 用户分布设备关联分页列表
      */
     TableDataInfo<EqAreaEquipmentVo> queryPageList(EqAreaEquipmentBo bo, PageQuery pageQuery);
+
+    /**
+     * 查询用户分布设备关联列表详情
+     * @param bo
+     * @param pageQuery
+     * @return
+     */
+    TableDataInfo<EqEquipmentVo> selectPageEquipmentList(EqAppHomeBo bo, PageQuery pageQuery);
 
     /**
      * 查询符合条件的用户分布设备关联列表

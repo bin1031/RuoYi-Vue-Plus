@@ -77,6 +77,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         lqw.like(StringUtils.isNotBlank(bo.getEquipmentCode()), EqEquipment::getEquipmentCode, bo.getEquipmentCode());
         lqw.eq(bo.getStatus() != null, EqEquipment::getStatus, bo.getStatus());
         lqw.eq(bo.getLineStatus() != null, EqEquipment::getLineStatus, bo.getLineStatus());
+        lqw.eq(bo.getCreateBy() != null, EqEquipment::getCreateBy, bo.getCreateBy());
         return lqw;
     }
 

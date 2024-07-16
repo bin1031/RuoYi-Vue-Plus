@@ -23,7 +23,7 @@ import org.dromara.system.service.IEqFamilyService;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 /**
- * 【家庭管理】
+ * 家庭管理
  *
  * @author Lion Li
  * @date 2024-07-14
@@ -37,7 +37,7 @@ public class EqFamilyController extends BaseController {
     private final IEqFamilyService eqFamilyService;
 
     /**
-     * 查询【家庭管理】列表
+     * 查询家庭管理列表
      */
     @SaCheckPermission("system:family:list")
     @GetMapping("/list")
@@ -46,18 +46,18 @@ public class EqFamilyController extends BaseController {
     }
 
     /**
-     * 导出【家庭管理】列表
+     * 导出家庭管理列表
      */
     @SaCheckPermission("system:family:export")
-    @Log(title = "【家庭管理】", businessType = BusinessType.EXPORT)
+    @Log(title = "家庭管理", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(EqFamilyBo bo, HttpServletResponse response) {
         List<EqFamilyVo> list = eqFamilyService.queryList(bo);
-        ExcelUtil.exportExcel(list, "【家庭管理】", EqFamilyVo.class, response);
+        ExcelUtil.exportExcel(list, "家庭管理", EqFamilyVo.class, response);
     }
 
     /**
-     * 获取【家庭管理】详细信息
+     * 获取家庭管理详细信息
      *
      * @param familyId 主键
      */
@@ -69,10 +69,10 @@ public class EqFamilyController extends BaseController {
     }
 
     /**
-     * 新增【家庭管理】
+     * 新增家庭管理
      */
     @SaCheckPermission("system:family:add")
-    @Log(title = "【家庭管理】", businessType = BusinessType.INSERT)
+    @Log(title = "家庭管理", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
     public R<Void> add(@Validated(AddGroup.class) @RequestBody EqFamilyBo bo) {
@@ -80,10 +80,10 @@ public class EqFamilyController extends BaseController {
     }
 
     /**
-     * 修改【家庭管理】
+     * 修改家庭管理
      */
     @SaCheckPermission("system:family:edit")
-    @Log(title = "【家庭管理】", businessType = BusinessType.UPDATE)
+    @Log(title = "家庭管理", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
     public R<Void> edit(@Validated(EditGroup.class) @RequestBody EqFamilyBo bo) {
@@ -91,12 +91,12 @@ public class EqFamilyController extends BaseController {
     }
 
     /**
-     * 删除【家庭管理】
+     * 删除家庭管理
      *
      * @param familyIds 主键串
      */
     @SaCheckPermission("system:family:remove")
-    @Log(title = "【家庭管理】", businessType = BusinessType.DELETE)
+    @Log(title = "家庭管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/{familyIds}")
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable Long[] familyIds) {

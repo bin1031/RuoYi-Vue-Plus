@@ -10,7 +10,7 @@ import lombok.EqualsAndHashCode;
 import jakarta.validation.constraints.*;
 
 /**
- * 【家庭管理】业务对象 eq_family
+ * 家庭管理业务对象 eq_family
  *
  * @author Lion Li
  * @date 2024-07-14
