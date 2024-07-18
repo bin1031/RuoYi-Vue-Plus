@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
+import org.dromara.system.domain.bo.EqAppHomeBo;
 import org.springframework.stereotype.Service;
 import org.dromara.system.domain.bo.EqEquipmentBo;
 import org.dromara.system.domain.vo.EqEquipmentVo;
@@ -74,6 +75,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         lqw.eq(bo.getType() != null, EqEquipment::getType, bo.getType());
         lqw.like(StringUtils.isNotBlank(bo.getUserName()), EqEquipment::getUserName, bo.getUserName());
         lqw.like(StringUtils.isNotBlank(bo.getNickName()), EqEquipment::getNickName, bo.getNickName());
+        lqw.like(StringUtils.isNotBlank(bo.getSearchValue()), EqEquipment::getEquipmentCode, bo.getSearchValue());
         lqw.like(StringUtils.isNotBlank(bo.getEquipmentCode()), EqEquipment::getEquipmentCode, bo.getEquipmentCode());
         lqw.eq(bo.getStatus() != null, EqEquipment::getStatus, bo.getStatus());
         lqw.eq(bo.getLineStatus() != null, EqEquipment::getLineStatus, bo.getLineStatus());
@@ -131,5 +133,26 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
             //TODO 做一些业务上的校验,判断是否需要校验
         }
         return baseMapper.deleteByIds(ids) > 0;
+    }
+
+    @Override
+    public String operate(EqAppHomeBo bo) {
+        //todo 调用iot平台 进行指令发送
+        int operateType = bo.getOperateType();
+        switch (operateType){
+            case 1:
+                // todo 调用iot平台进行控制
+                break;
+            case 2:
+
+                break;
+            case 3:
+
+                break;
+            default:
+                return "指令类型错误";
+        }
+        //增加操作次数 更新到设备表中
+        return null;
     }
 }
