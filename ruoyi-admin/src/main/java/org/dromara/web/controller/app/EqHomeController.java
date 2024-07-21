@@ -3,6 +3,7 @@ package org.dromara.web.controller.app;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.exception.ServiceException;
+import org.dromara.common.core.utils.MessageUtils;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.satoken.utils.LoginHelper;
@@ -100,7 +101,7 @@ public class EqHomeController extends BaseController {
         return R.ok(eqEquipmentService.queryById(bo.getEquipmentId()));
     }
 
-    /**
+    /** todo
      * 添加设备
      * @param bo 传参用户id 分布id 设备编码
      * @return
@@ -152,25 +153,25 @@ public class EqHomeController extends BaseController {
     @GetMapping("/noInitDevicePage")
     public R<List<String>> noInitDevicePage(){
         List<String> list = Arrays.asList(
-            "详情",
-            "行程未校准",
-            "设备未校准行程，将不能进行设备控制",
-            "行程校准教程",
-            "请在设备上操作",
-            "设置开门位置:",
-            "1.请长按“SET”键",
-            "观察:显示器显示”1”闪烁",
-            "2.再次按下\"SET\"键",
-            "观察:显示器显示为”1”常亮",
-            "3.长按\"UP\"键,使门至最大开门位置后松手停止",
-            "观察:门向开门方向运行,当门达到最大开门位置后",
-            "设置关门位置:",
-            "4.再次按下\"SET\"键",
-            "观察:显示器显示为”2”常亮",
-            "5.长按“向下”键至关闭位置后松手",
-            "观察:门向关门方向运行,当门达到关闭位置后停止",
-            "自动校验:",
-            "6.再次按下\"SET\"键"
+            MessageUtils.message("route.detail1"),
+            MessageUtils.message("route.detail2"),
+            MessageUtils.message("route.detail3"),
+            MessageUtils.message("route.detail4"),
+            MessageUtils.message("route.detail5"),
+            MessageUtils.message("route.detail6"),
+            MessageUtils.message("route.detail7"),
+            MessageUtils.message("route.detail8"),
+            MessageUtils.message("route.detail9"),
+            MessageUtils.message("route.detail10"),
+            MessageUtils.message("route.detail11"),
+            MessageUtils.message("route.detail12"),
+            MessageUtils.message("route.detail13"),
+            MessageUtils.message("route.detail14"),
+            MessageUtils.message("route.detail15"),
+            MessageUtils.message("route.detail16"),
+            MessageUtils.message("route.detail17"),
+            MessageUtils.message("route.detail18"),
+            MessageUtils.message("route.detail19")
         );
         return R.ok(list);
     }
