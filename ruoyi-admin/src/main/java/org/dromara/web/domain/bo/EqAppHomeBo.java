@@ -39,5 +39,10 @@ public class EqAppHomeBo  extends BaseEntity{
      * 半开门百分比 插入int类型值
      */
     private int openPercent;
+
+    /**
+     * 密码（密码校验时使用）
+     */
+    private String password;
 }
 

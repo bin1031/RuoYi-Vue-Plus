@@ -1,5 +1,6 @@
 package org.dromara.web.controller.app;
 
+import cn.dev33.satoken.secure.BCrypt;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.exception.ServiceException;
@@ -68,7 +69,7 @@ public class EqHomeController extends BaseController {
         return R.ok(eqAreaService.queryList(bo));
     }
 
-    /**
+    /** todo
      * 首页查看设备列表
      */
     @GetMapping("/list")
@@ -80,14 +81,15 @@ public class EqHomeController extends BaseController {
         return eqEquipmentService.queryPageList(eqEquipmentBo, pageQuery); //在设备表中增加了分布id
     }
 
-    /**
+    /** todo
      * 控制设备 0关 1停 2开
      * 传参设备编码
      */
     @GetMapping("/operate")
     public R<String> operate(EqAppHomeBo bo){
-//        if (bo.getEquipmentId() == null) throw new ServiceException("设备ID不能为空");
         if (bo.getEquipmentCode() == null) throw new ServiceException("设备编码不能为空");
+        if (bo.getOperateType() == 0) throw new ServiceException("操作类型不能为0");
+        if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");
         return R.ok(eqEquipmentService.operate(bo));
     }
 
@@ -138,13 +140,17 @@ public class EqHomeController extends BaseController {
 
     /**
      * 密码已验证
-     * @param password
+     * @param bo
      * @return
      */
     @GetMapping("/checkPassword")
-    public R<Boolean> checkPassword(String password){
+    public R<Boolean> checkPassword(EqAppHomeBo bo){
         //密码验证
-        return R.ok(true);
+        if (bo.getUserId()==null||bo.getPassword()== null) throw new ServiceException("用户ID或密码不能为空");
+        SysUserVo sysUserVo = userService.selectUserById(bo.getUserId());
+        if (sysUserVo == null) throw new ServiceException("用户不存在");
+        return R.ok(BCrypt.checkpw(bo.getPassword(), sysUserVo.getPassword()));
+//        return R.ok(BCrypt.hashpw(bo.getPassword()).equals(sysUserVo.getPassword()));
     }
 
     /**
@@ -175,6 +181,25 @@ public class EqHomeController extends BaseController {
         );
         return R.ok(list);
     }
+
+    /** todo
+     * 设备状态实时获取
+     * @param bo
+     * @return
+     */
+    @GetMapping("/getDeviceStatus")
+    public R<EqEquipmentStatusVo> getDeviceStatus(EqAppHomeBo bo){
+        EqEquipmentStatusVo result = new EqEquipmentStatusVo();
+
+
+        return R.ok(result);
+    }
+
+
+
+
+
+
 
 }
 
