@@ -34,31 +34,6 @@ public class EqEquipmentStatusVo implements Serializable {
     private Long equipmentId;
 
     /**
-     * 分布id
-     */
-    @ExcelProperty(value = "分布id")
-    private Long areaId;
-
-    /**
-     * 设备类型
-     */
-    @ExcelProperty(value = "设备类型", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "eq_equipment_type")
-    private Integer type;
-
-    /**
-     * 登录账号
-     */
-    @ExcelProperty(value = "登录账号")
-    private String userName;
-
-    /**
-     * 账号昵称
-     */
-    @ExcelProperty(value = "账号昵称")
-    private String nickName;
-
-    /**
      * 设备编码
      */
     @ExcelProperty(value = "设备编码")
