@@ -38,6 +38,8 @@ public class EqHomeController extends BaseController {
 
     private final IEqEquipmentService eqEquipmentService;
 
+    private final IEqEquipmentLogService logService;
+
     private final IEqShareService shareService;
     private final ISysUserService userService;
 
@@ -196,10 +198,27 @@ public class EqHomeController extends BaseController {
     }
 
 
+    /**
+     * 获取日志
+     * @param bo
+     * @param pageQuery
+     * @return
+     */
+    @GetMapping("/getDeviceLogs")
+    public TableDataInfo<EqEquipmentLogVo> getDeviceLogs(EqAppHomeBo bo,PageQuery pageQuery){
+        EqEquipmentLogBo eqEquipmentLogBo = new EqEquipmentLogBo();
+        eqEquipmentLogBo.setEquipmentId(bo.getEquipmentId());
+        return logService.queryPageList(eqEquipmentLogBo, pageQuery);
+    }
 
-
-
-
+    /**
+     * 保存日志
+     * @param eqEquipmentLogBo
+     */
+    @GetMapping("/saveDeviceLogs")
+    public void saveDeviceLogs(EqEquipmentLogBo eqEquipmentLogBo){
+        logService.insertByBo(eqEquipmentLogBo);
+    }
 
 }
 
