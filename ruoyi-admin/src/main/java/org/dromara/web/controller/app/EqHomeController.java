@@ -23,7 +23,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * app首页
+ * app通用业务
  *
  * @author Lion Li
  * @date 2024-07-14

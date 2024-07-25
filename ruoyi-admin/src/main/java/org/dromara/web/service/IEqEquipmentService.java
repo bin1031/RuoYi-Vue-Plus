@@ -3,6 +3,7 @@ package org.dromara.web.service;
 import org.dromara.web.domain.bo.EqAppHomeBo;
 import org.dromara.web.domain.bo.EqDeviceCmdBo;
 import org.dromara.web.domain.bo.EqDeviceSetBo;
+import org.dromara.web.domain.vo.EqEquipmentStatusVo;
 import org.dromara.web.domain.vo.EqEquipmentVo;
 import org.dromara.web.domain.bo.EqEquipmentBo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -73,4 +74,10 @@ public interface IEqEquipmentService {
 
     String setting(EqDeviceSetBo bo);
 
+    /**
+     * 获取设备信息
+     * @param bo
+     * @return
+     */
+    EqEquipmentStatusVo getDeviceMsg(EqAppHomeBo bo);
 }

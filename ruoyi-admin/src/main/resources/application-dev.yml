@@ -258,7 +258,8 @@ justauth:
       redirect-uri: ${justauth.address}/social-callback?source=gitlab
 
 iot:
+  baseurl: http://127.0.0.1:4523/m1/4875377-0-default
   url:
-    serverAttribute: https://www.baidu.com
-    telemetry: https://www.baidu.com
-    operate: https://www.baidu.com
+    serverAttribute: /api/plugins/telemetry/{entityType}/{entityId}/values/attributes
+    telemetry: /api/plugins/telemetry/{entityType}/{entityId}/values/timeseries
+    operate: /api/plugins/rpc/oneway/{deviceId}

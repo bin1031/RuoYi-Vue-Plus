@@ -62,12 +62,12 @@ public class EqEquipmentLog extends BaseEntity {
     /**
      * 年月日
      */
-    private Date createdYearDay;
+    private String createdYearDay;
 
     /**
      * 时分秒
      */
-    private Date createdHourSecond;
+    private String createdHourSecond;
 
     /**
      * 星期几

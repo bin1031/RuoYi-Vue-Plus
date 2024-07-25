@@ -27,7 +27,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * 固定文本获取
+ * app 固定文本获取
  *
  * @author zzc
  * @date 2024-07-14

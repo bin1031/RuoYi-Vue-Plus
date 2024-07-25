@@ -79,13 +79,13 @@ public class EqEquipmentLogVo implements Serializable {
      * 年月日
      */
     @ExcelProperty(value = "年月日")
-    private Date createdYearDay;
+    private String createdYearDay;
 
     /**
      * 时分秒
      */
     @ExcelProperty(value = "时分秒")
-    private Date createdHourSecond;
+    private String createdHourSecond;
 
     /**
      * 星期几

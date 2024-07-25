@@ -1,7 +1,9 @@
 package org.dromara.web.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.http.HttpUtil;
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -11,11 +13,11 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
 import org.dromara.web.config.CommonYmlConfig;
-import org.dromara.web.device.DeviceCtlCmd;
-import org.dromara.web.device.DeviceCtlDto;
-import org.dromara.web.device.DeviceSetCmd;
+import org.dromara.web.device.*;
+import org.dromara.web.domain.bo.EqAppHomeBo;
 import org.dromara.web.domain.bo.EqDeviceCmdBo;
 import org.dromara.web.domain.bo.EqDeviceSetBo;
+import org.dromara.web.domain.vo.EqEquipmentStatusVo;
 import org.springframework.stereotype.Service;
 import org.dromara.web.domain.bo.EqEquipmentBo;
 import org.dromara.web.domain.vo.EqEquipmentVo;
@@ -160,7 +162,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
                 return "指令类型错误";
         }
         //增加操作次数 更新到设备表中
-        return httpCtlPostSend(cmd);
+        return httpCtlPostSend(bo.getEquipmentCode(),cmd);
     }
 
     @Override
@@ -190,18 +192,72 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
             cmd = cmd.replace(DeviceSetCmd.MODEL,bo.getOperateValue()+"");
         }
         //增加操作次数 更新到设备表中
-        return httpCtlPostSend(cmd);
+        return httpCtlPostSend(bo.getEquipmentCode(),cmd);
+    }
+
+    @Override
+    public EqEquipmentStatusVo getDeviceMsg(EqAppHomeBo bo) {
+        EqEquipmentStatusVo result = new EqEquipmentStatusVo();
+        result.setEquipmentId(bo.getEquipmentId());
+        result.setEquipmentCode(bo.getEquipmentCode());
+
+        //获取服务属性状态
+        String serverMsg = httpServerGetSend(bo.getEquipmentCode());
+        DeviceServerMsgDto serverMsgDto = JSONObject.parseObject(serverMsg, DeviceServerMsgDto.class);
+        if (!serverMsgDto.getLineStatus()){
+            result.setLineStatus(0);//离线
+            return result;
+        }
+        //获取遥测数据
+        String telemetryMsg = httpTelemetryGetSend(bo.getEquipmentCode());
+        DeviceMsgDto deviceMsgDto = JSONObject.parseObject(telemetryMsg, DeviceMsgDto.class);
+        BeanUtil.copyProperties(deviceMsgDto,result,true);
+        return result;
     }
 
 
-    private String httpCtlPostSend(String cmd){
+    /**
+     * 设备控制指令
+     * @param deviceCode
+     * @param cmd
+     * @return
+     */
+    private String httpCtlPostSend(String deviceCode,String cmd){
         DeviceCtlDto dto = new DeviceCtlDto();
 //        dto.setMethod();//todo 方法
         DeviceCtlDto.Params params = dto.getParams();
         params.setCommand(cmd);
         dto.setParams(params);
         // todo 登录相关 token
-        return HttpUtil.post(CommonYmlConfig.URL_IOT_OPERATE, JSON.toJSONString(dto));
+        String url = CommonYmlConfig.URL_IOT_BASEURL+CommonYmlConfig.URL_IOT_OPERATE;
+        url = url.replace("{deviceId}",deviceCode) ;
+        return HttpUtil.post(url, JSON.toJSONString(dto));
+    }
+
+    /**
+     * 获取设备信息
+     * @param deviceCode
+     * @return
+     */
+    private String httpTelemetryGetSend(String deviceCode){
+        String url = CommonYmlConfig.URL_IOT_BASEURL+CommonYmlConfig.URL_IOT_TELEMETRY;
+        url = url.replace("{entityType}","DEVICE") ;
+        url = url.replace("{entityId}",deviceCode) ;
+        // todo 登录相关 token
+        return HttpUtil.get(url);
+    }
+
+    /**
+     * 获取服务端属性信息
+     * @param deviceCode
+     * @return
+     */
+    private String httpServerGetSend(String deviceCode){
+        String url = CommonYmlConfig.URL_IOT_BASEURL+CommonYmlConfig.URL_IOT_SERVER_ATTRIBUTE;
+        url = url.replace("{entityType}","DEVICE") ;
+        url = url.replace("{entityId}",deviceCode) ;
+        // todo 登录相关 token
+        return HttpUtil.get(url);
     }
 
 }

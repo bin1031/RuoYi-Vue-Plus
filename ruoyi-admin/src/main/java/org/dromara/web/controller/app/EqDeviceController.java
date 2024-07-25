@@ -18,8 +18,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+
 /**
- * app首页
+ * app 设备业务
  *
  * @author Lion Li
  * @date 2024-07-14
@@ -70,12 +74,10 @@ public class EqDeviceController extends BaseController {
      * @param bo
      * @return
      */
-    @GetMapping("/getDeviceStatus")
-    public R<EqEquipmentStatusVo> getDeviceStatus(EqAppHomeBo bo){
-        EqEquipmentStatusVo result = new EqEquipmentStatusVo();
-
-
-        return R.ok(result);
+    @GetMapping("/getDeviceMsg")
+    public R<EqEquipmentStatusVo> getDeviceMsg(EqAppHomeBo bo){
+        if (bo.getEquipmentCode() == null) throw new ServiceException("设备编码不能为空");
+        return R.ok(eqEquipmentService.getDeviceMsg(bo));
     }
 
 
@@ -98,6 +100,23 @@ public class EqDeviceController extends BaseController {
      */
     @GetMapping("/saveDeviceLogs")
     public void saveDeviceLogs(EqEquipmentLogBo eqEquipmentLogBo){
+        Date createTime = eqEquipmentLogBo.getCreateTime();
+        if (createTime == null) {
+            createTime = new Date();
+            eqEquipmentLogBo.setCreateTime(createTime);
+        }
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        // 格式化当前时间
+        String formattedDate = dateFormat.format(createTime);
+        String[] timeStr = formattedDate.split(" ");
+        eqEquipmentLogBo.setCreatedYearDay(timeStr[0]);//年月日
+        eqEquipmentLogBo.setCreatedHourSecond(timeStr[1]);//时分秒
+        //星期
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(createTime);
+        int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK);
+        eqEquipmentLogBo.setDayOfWeek(dayOfWeek - 1);// Calendar类中星期日为1，星期一为2，依此类推
+
         logService.insertByBo(eqEquipmentLogBo);
     }
 
