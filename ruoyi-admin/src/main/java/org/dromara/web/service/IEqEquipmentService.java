@@ -1,6 +1,8 @@
 package org.dromara.web.service;
 
 import org.dromara.web.domain.bo.EqAppHomeBo;
+import org.dromara.web.domain.bo.EqDeviceCmdBo;
+import org.dromara.web.domain.bo.EqDeviceSetBo;
 import org.dromara.web.domain.vo.EqEquipmentVo;
 import org.dromara.web.domain.bo.EqEquipmentBo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -67,5 +69,8 @@ public interface IEqEquipmentService {
      */
     Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid);
 
-    String operate(EqAppHomeBo bo);
+    String operate(EqDeviceCmdBo bo);
+
+    String setting(EqDeviceSetBo bo);
+
 }

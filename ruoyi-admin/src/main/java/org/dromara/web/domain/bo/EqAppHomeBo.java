@@ -31,14 +31,6 @@ public class EqAppHomeBo  extends BaseEntity{
      * 设备名称
      */
     private String equipmentName;
-    /**
-     * 1.关门 2.停止 3.开门 4.半开门 5.灯光倒计时设置 6.开灯 7 关灯 8.灯光倒计时重置 9对码 10.清码
-     */
-    private int operateType;
-    /**
-     * 半开门百分比 插入int类型值
-     */
-    private int openPercent;
 
     /**
      * 密码（密码校验时使用）

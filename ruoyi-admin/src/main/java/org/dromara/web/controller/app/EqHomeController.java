@@ -83,18 +83,6 @@ public class EqHomeController extends BaseController {
         return eqEquipmentService.queryPageList(eqEquipmentBo, pageQuery); //在设备表中增加了分布id
     }
 
-    /** todo
-     * 控制设备 0关 1停 2开
-     * 传参设备编码
-     */
-    @GetMapping("/operate")
-    public R<String> operate(EqAppHomeBo bo){
-        if (bo.getEquipmentCode() == null) throw new ServiceException("设备编码不能为空");
-        if (bo.getOperateType() == 0) throw new ServiceException("操作类型不能为0");
-        if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");
-        return R.ok(eqEquipmentService.operate(bo));
-    }
-
     /**
      * 设备详情
      * 传参 设备id
@@ -152,43 +140,17 @@ public class EqHomeController extends BaseController {
         SysUserVo sysUserVo = userService.selectUserById(bo.getUserId());
         if (sysUserVo == null) throw new ServiceException("用户不存在");
         return R.ok(BCrypt.checkpw(bo.getPassword(), sysUserVo.getPassword()));
-//        return R.ok(BCrypt.hashpw(bo.getPassword()).equals(sysUserVo.getPassword()));
     }
 
-    /**
-     * 未设置设备详情页
-     */
-    @GetMapping("/noInitDevicePage")
-    public R<List<String>> noInitDevicePage(){
-        List<String> list = Arrays.asList(
-            MessageUtils.message("route.detail1"),
-            MessageUtils.message("route.detail2"),
-            MessageUtils.message("route.detail3"),
-            MessageUtils.message("route.detail4"),
-            MessageUtils.message("route.detail5"),
-            MessageUtils.message("route.detail6"),
-            MessageUtils.message("route.detail7"),
-            MessageUtils.message("route.detail8"),
-            MessageUtils.message("route.detail9"),
-            MessageUtils.message("route.detail10"),
-            MessageUtils.message("route.detail11"),
-            MessageUtils.message("route.detail12"),
-            MessageUtils.message("route.detail13"),
-            MessageUtils.message("route.detail14"),
-            MessageUtils.message("route.detail15"),
-            MessageUtils.message("route.detail16"),
-            MessageUtils.message("route.detail17"),
-            MessageUtils.message("route.detail18"),
-            MessageUtils.message("route.detail19")
-        );
-        return R.ok(list);
-    }
+/*
 
-    /** todo
+    */
+/** todo
      * 设备状态实时获取
      * @param bo
      * @return
-     */
+     *//*
+
     @GetMapping("/getDeviceStatus")
     public R<EqEquipmentStatusVo> getDeviceStatus(EqAppHomeBo bo){
         EqEquipmentStatusVo result = new EqEquipmentStatusVo();
@@ -198,12 +160,14 @@ public class EqHomeController extends BaseController {
     }
 
 
-    /**
+    */
+/**
      * 获取日志
      * @param bo
      * @param pageQuery
      * @return
-     */
+     *//*
+
     @GetMapping("/getDeviceLogs")
     public TableDataInfo<EqEquipmentLogVo> getDeviceLogs(EqAppHomeBo bo,PageQuery pageQuery){
         EqEquipmentLogBo eqEquipmentLogBo = new EqEquipmentLogBo();
@@ -211,14 +175,17 @@ public class EqHomeController extends BaseController {
         return logService.queryPageList(eqEquipmentLogBo, pageQuery);
     }
 
-    /**
+    */
+/**
      * 保存日志
      * @param eqEquipmentLogBo
-     */
+     *//*
+
     @GetMapping("/saveDeviceLogs")
     public void saveDeviceLogs(EqEquipmentLogBo eqEquipmentLogBo){
         logService.insertByBo(eqEquipmentLogBo);
     }
+*/
 
 }
 

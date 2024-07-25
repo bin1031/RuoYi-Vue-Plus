@@ -1,5 +1,7 @@
 package org.dromara.web.service.impl;
 
+import cn.hutool.http.HttpUtil;
+import com.alibaba.fastjson.JSON;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -8,7 +10,12 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
-import org.dromara.web.domain.bo.EqAppHomeBo;
+import org.dromara.web.config.CommonYmlConfig;
+import org.dromara.web.device.DeviceCtlCmd;
+import org.dromara.web.device.DeviceCtlDto;
+import org.dromara.web.device.DeviceSetCmd;
+import org.dromara.web.domain.bo.EqDeviceCmdBo;
+import org.dromara.web.domain.bo.EqDeviceSetBo;
 import org.springframework.stereotype.Service;
 import org.dromara.web.domain.bo.EqEquipmentBo;
 import org.dromara.web.domain.vo.EqEquipmentVo;
@@ -137,24 +144,64 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
     }
 
     @Override
-    public String operate(EqAppHomeBo bo) {
-        //todo 调用iot平台 进行指令发送
+    public String operate(EqDeviceCmdBo bo) {
+        String cmd = "";
         int operateType = bo.getOperateType();
         switch (operateType){
-            case 1:
-                // todo 调用iot平台进行控制
-                break;
-            case 2:
-
-                break;
-            case 3:
-
-                break;
+            case 1: cmd = DeviceCtlCmd.OPT_OPEN_GARAGE; break;//开门
+            case 2: cmd = DeviceCtlCmd.OPT_PART_OPEN_GARAGE; break;//半开门
+            case 3: cmd = DeviceCtlCmd.OPT_STOP_GARAGE; break;//门体停止
+            case 4: cmd = DeviceCtlCmd.OPT_CLOSE_GARAGE; break;//关门
+            case 5: cmd = DeviceCtlCmd.OPT_TOGGLE_GARAGE; break;//门体运行状态循环切换
+            case 6: cmd = DeviceCtlCmd.OPT_RESUME_COUNTDOWN; break;//复位照明时长
+            case 7: cmd = DeviceCtlCmd.LightSwitch_false; break;//照明灯开关 关
+            case 8: cmd = DeviceCtlCmd.LightSwitch_true; break;//照明灯开关 开
             default:
                 return "指令类型错误";
         }
         //增加操作次数 更新到设备表中
-        return null;
+        return httpCtlPostSend(cmd);
+    }
+
+    @Override
+    public String setting(EqDeviceSetBo bo) {
+        String cmd = "";
+        int operateType = bo.getOperateType();
+        switch (operateType){
+            case  1: cmd = DeviceSetCmd.AutomaticDoorClosingSwitch_false; break;//自动关门功能开关 关
+            case  2: cmd = DeviceSetCmd.AutomaticDoorClosingSwitch_true; break;//自动关门功能开关 开
+            case  3: cmd = DeviceSetCmd.AutomaticDoorClosingTime; break;//延时自动关门的延时时长
+            case  4: cmd = DeviceSetCmd.DoorRunningTimesSwitch_true; break;//运行次数开关
+            case  5: cmd = DeviceSetCmd.DoorRunningTimesSwitch_false; break;//运行次数开关
+            case  6: cmd = DeviceSetCmd.CountDownConfig; break;//倒计时设置时间
+            case  7: cmd = DeviceSetCmd.RemindCloseDoorConfig; break;//提醒关门时间设置
+            case  8: cmd = DeviceSetCmd.RemindCloseDoorSwitch_true; break;//提醒关门功能开关
+            case  9: cmd = DeviceSetCmd.RemindCloseDoorSwitch_false; break;//提醒关门功能开关
+            case 10: cmd = DeviceSetCmd.PartOpenConfig; break;//半开门高度设置
+            case 11: cmd = DeviceSetCmd.PartOpenSwitch_false; break;//半开门功能开关：关
+            case 12: cmd = DeviceSetCmd.PartOpenSwitch_true; break;//半开门功能开关：开
+            case 13: cmd = DeviceSetCmd.BounceSensitivity; break;//遇阻回弹的阻力设置
+            case 14: cmd = DeviceSetCmd.IRSwitch_true; break;//红外感应开关开启
+            case 15: cmd = DeviceSetCmd.IRSwitch_false; break;//红外感应开关关闭
+            default:
+                return "指令类型错误";
+        }
+        if (operateType == 3 || operateType == 6 || operateType == 7 || operateType == 10 || operateType == 13){
+            cmd = cmd.replace(DeviceSetCmd.MODEL,bo.getOperateValue()+"");
+        }
+        //增加操作次数 更新到设备表中
+        return httpCtlPostSend(cmd);
+    }
+
+
+    private String httpCtlPostSend(String cmd){
+        DeviceCtlDto dto = new DeviceCtlDto();
+//        dto.setMethod();//todo 方法
+        DeviceCtlDto.Params params = dto.getParams();
+        params.setCommand(cmd);
+        dto.setParams(params);
+        // todo 登录相关 token
+        return HttpUtil.post(CommonYmlConfig.URL_IOT_OPERATE, JSON.toJSONString(dto));
     }
 
 }
