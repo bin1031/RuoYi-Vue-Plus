@@ -38,7 +38,7 @@ public class IotService {
      */
     public String httpCtlPostSend(String deviceCode,String cmd){
         DeviceCtlDto dto = new DeviceCtlDto();
-        DeviceCtlDto.Params params = dto.getParams();
+        DeviceCtlDto.Params params = new DeviceCtlDto.Params();
         params.setCommand(cmd);
         dto.setParams(params);
         Map<String, String> paramMap = new HashMap<>();
