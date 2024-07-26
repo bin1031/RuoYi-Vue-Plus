@@ -258,7 +258,7 @@ justauth:
       redirect-uri: ${justauth.address}/social-callback?source=gitlab
 
 iot:
-  baseurl: http://127.0.0.1:4523/m1/4875377-0-default
+  baseurl: http://118.89.86.111:8080
   url:
     serverAttribute: /api/plugins/telemetry/{entityType}/{entityId}/values/attributes
     telemetry: /api/plugins/telemetry/{entityType}/{entityId}/values/timeseries

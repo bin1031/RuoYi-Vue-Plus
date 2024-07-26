@@ -18,6 +18,7 @@ import org.dromara.web.domain.bo.EqAppHomeBo;
 import org.dromara.web.domain.bo.EqDeviceCmdBo;
 import org.dromara.web.domain.bo.EqDeviceSetBo;
 import org.dromara.web.domain.vo.EqEquipmentStatusVo;
+import org.dromara.web.service.IotService;
 import org.springframework.stereotype.Service;
 import org.dromara.web.domain.bo.EqEquipmentBo;
 import org.dromara.web.domain.vo.EqEquipmentVo;
@@ -40,6 +41,8 @@ import java.util.Collection;
 public class EqEquipmentServiceImpl implements IEqEquipmentService {
 
     private final EqEquipmentMapper baseMapper;
+
+    private final IotService iotService;
 
     /**
      * 查询设备信息
@@ -162,7 +165,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
                 return "指令类型错误";
         }
         //增加操作次数 更新到设备表中
-        return httpCtlPostSend(bo.getEquipmentCode(),cmd);
+        return iotService.httpCtlPostSend(bo.getEquipmentCode(),cmd);
     }
 
     @Override
@@ -192,7 +195,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
             cmd = cmd.replace(DeviceSetCmd.MODEL,bo.getOperateValue()+"");
         }
         //增加操作次数 更新到设备表中
-        return httpCtlPostSend(bo.getEquipmentCode(),cmd);
+        return iotService.httpCtlPostSend(bo.getEquipmentCode(),cmd);
     }
 
     @Override
@@ -202,14 +205,14 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         result.setEquipmentCode(bo.getEquipmentCode());
 
         //获取服务属性状态
-        String serverMsg = httpServerGetSend(bo.getEquipmentCode());
+        String serverMsg = iotService.httpServerGetSend(bo.getEquipmentCode());
         DeviceServerMsgDto serverMsgDto = JSONObject.parseObject(serverMsg, DeviceServerMsgDto.class);
         if (!serverMsgDto.getLineStatus()){
             result.setLineStatus(0);//离线
             return result;
         }
         //获取遥测数据
-        String telemetryMsg = httpTelemetryGetSend(bo.getEquipmentCode());
+        String telemetryMsg = iotService.httpTelemetryGetSend(bo.getEquipmentCode());
         DeviceMsgDto deviceMsgDto = JSONObject.parseObject(telemetryMsg, DeviceMsgDto.class);
         BeanUtil.copyProperties(deviceMsgDto,result,true);
         return result;
@@ -218,66 +221,14 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
     @Override
     public Boolean bindDevice(EqEquipmentBo eqEquipmentBo) {
         String equipmentCode = eqEquipmentBo.getEquipmentCode();
+        String result = iotService.httpDeviceGetSend(equipmentCode);
+        //判断是否获取到信息
+        //获取到信息之后 获取设备状态类信息
 
+        //封装 调用设备数据进行保存
         return null;
     }
 
 
-    /**
-     * 设备控制指令
-     * @param deviceCode
-     * @param cmd
-     * @return
-     */
-    private String httpCtlPostSend(String deviceCode,String cmd){
-        DeviceCtlDto dto = new DeviceCtlDto();
-//        dto.setMethod();//todo 方法
-        DeviceCtlDto.Params params = dto.getParams();
-        params.setCommand(cmd);
-        dto.setParams(params);
-        // todo 登录相关 token
-        String url = CommonYmlConfig.URL_IOT_BASEURL+CommonYmlConfig.URL_IOT_OPERATE;
-        url = url.replace("{deviceId}",deviceCode) ;
-        return HttpUtil.post(url, JSON.toJSONString(dto));
-    }
-
-    /**
-     * 获取设备信息
-     * @param deviceCode
-     * @return
-     */
-    private String httpTelemetryGetSend(String deviceCode){
-        String url = CommonYmlConfig.URL_IOT_BASEURL+CommonYmlConfig.URL_IOT_TELEMETRY;
-        url = url.replace("{entityType}","DEVICE") ;
-        url = url.replace("{entityId}",deviceCode) ;
-        // todo 登录相关 token
-        return HttpUtil.get(url);
-    }
-
-    /**
-     * 获取服务端属性信息
-     * @param deviceCode
-     * @return
-     */
-    private String httpServerGetSend(String deviceCode){
-        String url = CommonYmlConfig.URL_IOT_BASEURL+CommonYmlConfig.URL_IOT_SERVER_ATTRIBUTE;
-        url = url.replace("{entityType}","DEVICE") ;
-        url = url.replace("{entityId}",deviceCode) ;
-        // todo 登录相关 token
-        return HttpUtil.get(url);
-    }
-
-
-    /**
-     * 获取设备信息
-     * @param deviceCode
-     * @return
-     */
-    private String httpDeviceGetSend(String deviceCode){
-        String url = CommonYmlConfig.URL_IOT_BASEURL+CommonYmlConfig.URL_IOT_DEVICE;
-        url = url.replace("{deviceId}",deviceCode) ;
-        // todo 登录相关 token
-        return HttpUtil.get(url);
-    }
 
 }
