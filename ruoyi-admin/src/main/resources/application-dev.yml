@@ -263,3 +263,4 @@ iot:
     serverAttribute: /api/plugins/telemetry/{entityType}/{entityId}/values/attributes
     telemetry: /api/plugins/telemetry/{entityType}/{entityId}/values/timeseries
     operate: /api/plugins/rpc/oneway/{deviceId}
+    device: /api/device/{deviceId}

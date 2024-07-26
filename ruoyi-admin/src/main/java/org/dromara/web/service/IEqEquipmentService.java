@@ -80,4 +80,6 @@ public interface IEqEquipmentService {
      * @return
      */
     EqEquipmentStatusVo getDeviceMsg(EqAppHomeBo bo);
+
+    Boolean bindDevice(EqEquipmentBo eqEquipmentBo);
 }

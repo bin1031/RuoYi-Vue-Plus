@@ -11,6 +11,7 @@ import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.common.web.core.BaseController;
 import org.dromara.system.domain.vo.SysUserVo;
 import org.dromara.system.service.ISysUserService;
+import org.dromara.web.config.CommonYmlConfig;
 import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.*;
 import org.dromara.web.service.*;
@@ -84,7 +85,7 @@ public class EqHomeController extends BaseController {
     }
 
     /**
-     * 设备详情
+     * 设备详情 (暂时无用)
      * 传参 设备id
      */
     @GetMapping("/info")
@@ -93,24 +94,7 @@ public class EqHomeController extends BaseController {
         return R.ok(eqEquipmentService.queryById(bo.getEquipmentId()));
     }
 
-    /** todo
-     * 添加设备
-     * @param bo 传参用户id 分布id 设备编码
-     * @return
-     */
-    @GetMapping("/add")
-    public R<Boolean> add(EqAppHomeBo bo){
-        if (bo.getEquipmentCode() == null) throw new ServiceException("设备编码不能为空");
-        if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");
-        if (bo.getAreaId() == null) throw new ServiceException("分布ID不能为空");
-        //从iot平台设置用户绑定 并获取设备信息
-        EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
-        eqEquipmentBo.setEquipmentCode(bo.getEquipmentCode());
-//        eqEquipmentBo.setUserId(bo.getUserId());
-//        eqEquipmentBo.setAreaId(bo.getAreaId());
-        //TODO 未完
-        return R.ok(eqEquipmentService.insertByBo(eqEquipmentBo));
-    }
+
 
     /**
      *
@@ -129,7 +113,7 @@ public class EqHomeController extends BaseController {
 
 
     /**
-     * 密码已验证
+     * 密码验证
      * @param bo
      * @return
      */

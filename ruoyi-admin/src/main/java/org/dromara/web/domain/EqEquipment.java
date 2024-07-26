@@ -1,5 +1,8 @@
 package org.dromara.web.domain;
 
+import jakarta.validation.constraints.NotNull;
+import org.dromara.common.core.validate.AddGroup;
+import org.dromara.common.core.validate.EditGroup;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
@@ -38,6 +41,11 @@ public class EqEquipment extends BaseEntity {
      * 设备类型
      */
     private Integer type;
+
+    /**
+     * 设备所属用户id
+     */
+    private Long userId;
 
     /**
      * 登录账号

@@ -40,6 +40,9 @@ public class EqEquipmentBo extends BaseEntity {
     @NotNull(message = "设备类型不能为空", groups = { AddGroup.class, EditGroup.class })
     private Integer type;
 
+    @NotNull(message = "设备所属用户id", groups = { AddGroup.class, EditGroup.class })
+    private Long userId;
+
     /**
      * 登录账号
      */

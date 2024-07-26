@@ -52,6 +52,12 @@ public class EqEquipmentVo implements Serializable {
     /**
      * 登录账号
      */
+    @ExcelProperty(value = "登录账号ID")
+    private String userId;
+
+    /**
+     * 登录账号
+     */
     @ExcelProperty(value = "登录账号")
     private String userName;
 

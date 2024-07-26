@@ -215,6 +215,13 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         return result;
     }
 
+    @Override
+    public Boolean bindDevice(EqEquipmentBo eqEquipmentBo) {
+        String equipmentCode = eqEquipmentBo.getEquipmentCode();
+
+        return null;
+    }
+
 
     /**
      * 设备控制指令
@@ -256,6 +263,19 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         String url = CommonYmlConfig.URL_IOT_BASEURL+CommonYmlConfig.URL_IOT_SERVER_ATTRIBUTE;
         url = url.replace("{entityType}","DEVICE") ;
         url = url.replace("{entityId}",deviceCode) ;
+        // todo 登录相关 token
+        return HttpUtil.get(url);
+    }
+
+
+    /**
+     * 获取设备信息
+     * @param deviceCode
+     * @return
+     */
+    private String httpDeviceGetSend(String deviceCode){
+        String url = CommonYmlConfig.URL_IOT_BASEURL+CommonYmlConfig.URL_IOT_DEVICE;
+        url = url.replace("{deviceId}",deviceCode) ;
         // todo 登录相关 token
         return HttpUtil.get(url);
     }

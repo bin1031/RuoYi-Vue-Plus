@@ -44,9 +44,26 @@ public class EqDeviceController extends BaseController {
     private final ISysUserService userService;
 
 
-
     /** todo
-     * 控制设备 0关 1停 2开
+     * 添加设备
+     * @param bo 传参用户id 分布id 设备编码
+     * @return
+     */
+    @GetMapping("/bindDevice")
+    public R<Boolean> bindDevice(EqAppHomeBo bo){
+        if (bo.getEquipmentCode() == null) throw new ServiceException("设备编码不能为空");
+        if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");
+        if (bo.getAreaId() == null) throw new ServiceException("分布ID不能为空");
+        //从iot平台设置用户绑定 并获取设备信息
+        EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
+        eqEquipmentBo.setEquipmentCode(bo.getEquipmentCode());
+        eqEquipmentBo.setUserId(bo.getUserId());
+        eqEquipmentBo.setAreaId(bo.getAreaId());
+        return R.ok(eqEquipmentService.bindDevice(eqEquipmentBo));
+    }
+
+    /**
+     * 控制设备 门 灯光 控制
      * 传参设备编码
      */
     @GetMapping("/operate")
@@ -57,6 +74,11 @@ public class EqDeviceController extends BaseController {
         return R.ok(eqEquipmentService.operate(bo));
     }
 
+    /**
+     * 设备设置 门 灯光 红外 弹力 提醒等设置
+     * @param bo
+     * @return
+     */
     @GetMapping("/setting")
     public R<String> setting(EqDeviceSetBo bo){
         if (bo.getEquipmentCode() == null) throw new ServiceException("设备编码不能为空");
