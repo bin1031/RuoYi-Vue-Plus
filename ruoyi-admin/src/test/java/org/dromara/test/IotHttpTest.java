@@ -6,18 +6,15 @@ import cn.hutool.http.HttpUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import org.dromara.web.config.CommonYmlConfig;
-import org.dromara.web.device.DeviceCtlDto;
+import org.dromara.web.device.iot.DeviceMsgDto;
 import org.dromara.web.service.IotService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.thingsboard.rest.client.RestClient;
 
 import javax.annotation.Resource;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
 
 /**
  * 断言单元测试案例
@@ -68,73 +65,21 @@ public class IotHttpTest {
 
     @Test
     public void testMethod(){
+//        String deviceCode = "4cd72020-2b11-11ef-890f-e7ba493dc999";
         String deviceCode = "4cd72020-2b11-11ef-890f-e7ba493dc999";
         String cmd = "{\"method\":\"zzctest\",\"params\":{\"switch\":\"on\"}}";
 
-        String result = httpCtlPostSend(deviceCode,cmd);
-        System.out.println(result);
-
-        String result2 = httpTelemetryGetSend(deviceCode);
+//        String result = iotService.httpCtlPostSend(deviceCode,cmd);
+//        System.out.println(result);
+//
+        DeviceMsgDto result2 = iotService.httpTelemetryGetSend(deviceCode);
         System.out.println(result2);
 
-        String result3 = httpDeviceGetSend(deviceCode);
-        System.out.println(result3);
+//        DeviceDto result3 = iotService.httpDeviceGetSend(deviceCode);
+//        System.out.println(result3);
 
-        String result4 = httpServerGetSend(deviceCode);
-        System.out.println(result4);
-    }
-
-
-    /**
-     * 设备控制指令
-     * @param deviceCode
-     * @param cmd
-     * @return
-     */
-    public String httpCtlPostSend(String deviceCode,String cmd){
-        DeviceCtlDto dto = new DeviceCtlDto();
-        DeviceCtlDto.Params params = new DeviceCtlDto.Params();
-        params.setCommand(cmd);
-        dto.setParams(params);
-        Map<String, String> paramMap = new HashMap<>();
-        paramMap.put("deviceId",deviceCode);
-        return iotService.postSendWithParam(CommonYmlConfig.URL_IOT_OPERATE, paramMap, JSON.toJSONString(dto));
-    }
-
-    /**
-     * 获取设备信息
-     * @param deviceCode
-     * @return
-     */
-    public String httpTelemetryGetSend(String deviceCode){
-        Map<String, String> map = new HashMap<>();
-        map.put("entityType","DEVICE");
-        map.put("entityId",deviceCode);
-        return iotService.getSend(CommonYmlConfig.URL_IOT_TELEMETRY, map);
-    }
-
-    /**
-     * 获取服务端属性信息
-     * @param deviceCode
-     * @return
-     */
-    public String httpServerGetSend(String deviceCode){
-        Map<String, String> map = new HashMap<>();
-        map.put("entityType","DEVICE");
-        map.put("entityId",deviceCode);
-        return iotService.getSend(CommonYmlConfig.URL_IOT_SERVER_ATTRIBUTE, map);
-    }
-
-
-    /**
-     * 获取设备信息
-     * @param deviceCode
-     * @return
-     */
-    public String httpDeviceGetSend(String deviceCode){
-        Map<String, String> map = new HashMap<>();
-        map.put("deviceId",deviceCode);
-        return iotService.getSend(CommonYmlConfig.URL_IOT_DEVICE, map);
+//        String result4 = iotService.httpServerGetSend(deviceCode);
+//        System.out.println(result4);
     }
 
 

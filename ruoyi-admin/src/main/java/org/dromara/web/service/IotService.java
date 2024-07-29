@@ -4,16 +4,19 @@ import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
 import cn.hutool.http.HttpUtil;
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.github.benmanes.caffeine.cache.Cache;
+import org.dromara.common.core.utils.MessageUtils;
 import org.dromara.web.config.CommonYmlConfig;
-import org.dromara.web.device.DeviceCtlDto;
-import org.javatuples.Pair;
+import org.dromara.web.device.iot.DeviceCtlDto;
+import org.dromara.web.device.iot.DeviceMsgDto;
+import org.dromara.web.device.iot.DeviceServerMsgDto;
+import org.dromara.web.device.iot.DeviceDto;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -51,11 +54,41 @@ public class IotService {
      * @param deviceCode
      * @return
      */
-    public String httpTelemetryGetSend(String deviceCode){
+    public DeviceMsgDto httpTelemetryGetSend(String deviceCode){
         Map<String, String> map = new HashMap<>();
         map.put("entityType","DEVICE");
         map.put("entityId",deviceCode);
-        return getSend(CommonYmlConfig.URL_IOT_TELEMETRY, map);
+        String send = getSend(CommonYmlConfig.URL_IOT_TELEMETRY, map);
+        JSONObject jsonObject = JSON.parseObject(send);
+        //转换
+        Map<String, String> resultMap = new HashMap<>();
+        for (String key : jsonObject.keySet()) {
+            JSONObject valueObj = jsonObject.getJSONArray(key).getJSONObject(0);
+            String value = valueObj.getString("value");
+            resultMap.put(key, value);
+        }
+
+        DeviceMsgDto result = new DeviceMsgDto();
+
+        result.setAutomaticDoorClosingSwitch(Boolean.valueOf(resultMap.get("AutomaticDoorClosingSwitch")));
+        result.setAutomaticDoorClosingTime(jsonObject.getInteger("AutomaticDoorClosingTime"));
+        result.setDoorRunningTimesSwitch(jsonObject.getInteger("DoorRunningTimesSwitch"));
+        result.setResidualCountDown(jsonObject.getInteger("ResidualCountDown"));
+        result.setDoorRunningTimes(jsonObject.getInteger("DoorRunningTimes"));
+        result.setGarageException(jsonObject.getInteger("GarageException"));
+        result.setCountDownConfig(jsonObject.getInteger("CountDownConfig"));
+        result.setLightSwitch(jsonObject.getBoolean("LightSwitch"));
+        result.setRemindCloseDoorConfig(jsonObject.getInteger("RemindCloseDoorConfig"));
+        result.setRemindCloseDoorSwitch(jsonObject.getBoolean("RemindCloseDoorSwitch"));
+        result.setPartOpenConfig(jsonObject.getInteger("PartOpenConfig"));
+        result.setPartOpenSwitch(jsonObject.getBoolean("PartOpenSwitch"));
+        result.setOpenPercentage(jsonObject.getInteger("OpenPercentage"));
+        result.setWorkState(jsonObject.getInteger("WorkState"));
+        result.setRouteCorrectStatus(jsonObject.getBoolean("RouteCorrectStatus"));
+        result.setBounceSensitivity(jsonObject.getInteger("BounceSensitivity"));
+        result.setIRSwitch(jsonObject.getBoolean("IRSwitch"));
+        result.setWarningStatus(jsonObject.getInteger("warningStatus"));
+        return result;
     }
 
     /**
@@ -63,11 +96,19 @@ public class IotService {
      * @param deviceCode
      * @return
      */
-    public String httpServerGetSend(String deviceCode){
+    public DeviceServerMsgDto httpServerGetSend(String deviceCode){
         Map<String, String> map = new HashMap<>();
         map.put("entityType","DEVICE");
         map.put("entityId",deviceCode);
-        return getSend(CommonYmlConfig.URL_IOT_SERVER_ATTRIBUTE, map);
+        map.put("scope","SERVER_SCOPE");
+        String send = getSend(CommonYmlConfig.URL_IOT_SCOPE_ATTRIBUTE + "?keys=active", map);
+        if (send.startsWith("{")) throw new RuntimeException("获取服务端属性信息失败");
+        JSONArray jsonObject = JSON.parseArray(send);
+        String resultString = JSON.toJSONString(jsonObject.get(0));
+        Object value = JSON.parseObject(resultString).get("value");
+        DeviceServerMsgDto result = new DeviceServerMsgDto();
+        result.setLineStatus(Boolean.valueOf(value.toString()));
+        return result;
     }
 
 
@@ -76,10 +117,14 @@ public class IotService {
      * @param deviceCode
      * @return
      */
-    public String httpDeviceGetSend(String deviceCode){
+    public DeviceDto httpDeviceGetSend(String deviceCode){
         Map<String, String> map = new HashMap<>();
         map.put("deviceId",deviceCode);
-        return getSend(CommonYmlConfig.URL_IOT_DEVICE, map);
+        String send = getSend(CommonYmlConfig.URL_IOT_DEVICE, map);
+        JSONObject jsonObject = JSON.parseObject(send);
+        DeviceDto deviceDto = jsonObject.toJavaObject(DeviceDto.class);
+        if (deviceDto.getId()==null) throw new RuntimeException(MessageUtils.message("message.fault.device.notfound"));
+        return deviceDto;
     }
 
 

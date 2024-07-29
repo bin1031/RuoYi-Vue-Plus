@@ -5,14 +5,14 @@ import org.dromara.common.core.domain.R;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.common.web.core.BaseController;
+import org.dromara.system.domain.vo.SysUserVo;
 import org.dromara.system.service.ISysUserService;
+import org.dromara.web.device.iot.DeviceDto;
 import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.*;
-import org.dromara.web.service.IEqAreaService;
-import org.dromara.web.service.IEqEquipmentLogService;
-import org.dromara.web.service.IEqEquipmentService;
-import org.dromara.web.service.IEqShareService;
+import org.dromara.web.service.*;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -39,9 +39,10 @@ public class EqDeviceController extends BaseController {
     private final IEqEquipmentService eqEquipmentService;
 
     private final IEqEquipmentLogService logService;
+    private final IotService iotService;
 
     private final IEqShareService shareService;
-    private final ISysUserService userService;
+
 
 
     /** todo
@@ -51,15 +52,12 @@ public class EqDeviceController extends BaseController {
      */
     @GetMapping("/bindDevice")
     public R<Boolean> bindDevice(EqAppHomeBo bo){
-        if (bo.getEquipmentCode() == null) throw new ServiceException("设备编码不能为空");
+        String equipmentCode = bo.getEquipmentCode();
+        if (equipmentCode == null) throw new ServiceException("设备编码不能为空");
         if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");
         if (bo.getAreaId() == null) throw new ServiceException("分布ID不能为空");
-        //从iot平台设置用户绑定 并获取设备信息
-        EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
-        eqEquipmentBo.setEquipmentCode(bo.getEquipmentCode());
-        eqEquipmentBo.setUserId(bo.getUserId());
-        eqEquipmentBo.setAreaId(bo.getAreaId());
-        return R.ok(eqEquipmentService.bindDevice(eqEquipmentBo));
+
+        return R.ok(eqEquipmentService.bindDevice(bo));
     }
 
     /**
@@ -88,17 +86,13 @@ public class EqDeviceController extends BaseController {
     }
 
     /**
-     * 设备详情
-     * 传参 设备id
-     */
-    /** todo
      * 设备状态实时获取
-     * @param bo
-     * @return
+     * 传参 设备编码
      */
     @GetMapping("/getDeviceMsg")
-    public R<EqEquipmentStatusVo> getDeviceMsg(EqAppHomeBo bo){
+    public R<EqEquipmentDetailVo> getDeviceMsg(EqAppHomeBo bo){
         if (bo.getEquipmentCode() == null) throw new ServiceException("设备编码不能为空");
+        if (bo.getEquipmentId() == null) throw new ServiceException("设备ID不能为空");
         return R.ok(eqEquipmentService.getDeviceMsg(bo));
     }
 

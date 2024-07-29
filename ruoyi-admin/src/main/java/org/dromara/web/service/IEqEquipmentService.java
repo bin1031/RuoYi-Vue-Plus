@@ -3,6 +3,7 @@ package org.dromara.web.service;
 import org.dromara.web.domain.bo.EqAppHomeBo;
 import org.dromara.web.domain.bo.EqDeviceCmdBo;
 import org.dromara.web.domain.bo.EqDeviceSetBo;
+import org.dromara.web.domain.vo.EqEquipmentDetailVo;
 import org.dromara.web.domain.vo.EqEquipmentStatusVo;
 import org.dromara.web.domain.vo.EqEquipmentVo;
 import org.dromara.web.domain.bo.EqEquipmentBo;
@@ -79,7 +80,7 @@ public interface IEqEquipmentService {
      * @param bo
      * @return
      */
-    EqEquipmentStatusVo getDeviceMsg(EqAppHomeBo bo);
+    EqEquipmentDetailVo getDeviceMsg(EqAppHomeBo bo);
 
-    Boolean bindDevice(EqEquipmentBo eqEquipmentBo);
+    Boolean bindDevice(EqAppHomeBo bo);
 }

@@ -14,20 +14,20 @@ import org.springframework.stereotype.Component;
 public class CommonYmlConfig {
 
     public static String URL_IOT_BASEURL = "ip端口";
-    public static String URL_IOT_SERVER_ATTRIBUTE = "服务器属性";
+    public static String URL_IOT_SCOPE_ATTRIBUTE = "作用域属性";
     public static String URL_IOT_TELEMETRY = "遥测";
     public static String URL_IOT_OPERATE = "操作控制";
     public static String URL_IOT_DEVICE = "设备信息";
 
     public String baseurl = "";
-    public String serverAttribute = "";
+    public String scopeAttribute = "";
     public String telemetry = "";
     public String operate = "";
     public String device = "";
 
-    @Value("${iot.url.serverAttribute}")
-    public String setServerAttribute(String serverAttribute) {
-        return URL_IOT_SERVER_ATTRIBUTE = serverAttribute;
+    @Value("${iot.url.scopeAttribute}")
+    public String setScopeAttribute(String scopeAttribute) {
+        return URL_IOT_SCOPE_ATTRIBUTE = scopeAttribute;
     }
 
     @Value("${iot.url.telemetry}")

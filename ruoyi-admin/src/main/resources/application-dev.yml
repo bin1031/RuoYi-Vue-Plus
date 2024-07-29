@@ -260,7 +260,7 @@ justauth:
 iot:
   baseurl: http://118.89.86.111:8080
   url:
-    serverAttribute: /api/plugins/telemetry/{entityType}/{entityId}/values/attributes
+    scopeAttribute: /api/plugins/telemetry/{entityType}/{entityId}/values/attributes/{scope}
     telemetry: /api/plugins/telemetry/{entityType}/{entityId}/values/timeseries
     operate: /api/plugins/rpc/oneway/{deviceId}
     device: /api/device/{deviceId}

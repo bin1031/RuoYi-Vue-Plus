@@ -1,4 +1,4 @@
-package org.dromara.web.device;
+package org.dromara.web.device.iot;
 
 import lombok.Data;
 
@@ -106,7 +106,7 @@ public class DeviceMsgDto {
      13.电机维护故障 motorMaintainException
      14.设备故障 deviceException
     */
-    private String GarageException;
+    private Integer GarageException;
 
     /**
      * //倒计时设置时间
@@ -152,7 +152,7 @@ public class DeviceMsgDto {
      * 1.关闭中 closing
      * 2.开启中 openning
      */
-    private String WorkState;
+    private Integer WorkState;
 
     /**
      * //是否已经校准行程

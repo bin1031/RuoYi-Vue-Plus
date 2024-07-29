@@ -1,4 +1,4 @@
-package org.dromara.web.device;
+package org.dromara.web.device.iot;
 
 import lombok.Data;
 

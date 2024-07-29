@@ -1,9 +1,6 @@
 package org.dromara.web.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.http.HttpUtil;
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -12,11 +9,16 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
-import org.dromara.web.config.CommonYmlConfig;
+import org.dromara.system.domain.vo.SysUserVo;
+import org.dromara.system.service.ISysUserService;
 import org.dromara.web.device.*;
+import org.dromara.web.device.iot.DeviceDto;
+import org.dromara.web.device.iot.DeviceMsgDto;
+import org.dromara.web.device.iot.DeviceServerMsgDto;
 import org.dromara.web.domain.bo.EqAppHomeBo;
 import org.dromara.web.domain.bo.EqDeviceCmdBo;
 import org.dromara.web.domain.bo.EqDeviceSetBo;
+import org.dromara.web.domain.vo.EqEquipmentDetailVo;
 import org.dromara.web.domain.vo.EqEquipmentStatusVo;
 import org.dromara.web.service.IotService;
 import org.springframework.stereotype.Service;
@@ -26,6 +28,7 @@ import org.dromara.web.domain.EqEquipment;
 import org.dromara.web.mapper.EqEquipmentMapper;
 import org.dromara.web.service.IEqEquipmentService;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Collection;
@@ -43,6 +46,8 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
     private final EqEquipmentMapper baseMapper;
 
     private final IotService iotService;
+
+    private final ISysUserService userService;
 
     /**
      * 查询设备信息
@@ -199,34 +204,59 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
     }
 
     @Override
-    public EqEquipmentStatusVo getDeviceMsg(EqAppHomeBo bo) {
-        EqEquipmentStatusVo result = new EqEquipmentStatusVo();
+    public EqEquipmentDetailVo getDeviceMsg(EqAppHomeBo bo) {
+        EqEquipmentDetailVo result = new EqEquipmentDetailVo();
         result.setEquipmentId(bo.getEquipmentId());
         result.setEquipmentCode(bo.getEquipmentCode());
-
+        EqEquipmentVo eqEquipmentVo = baseMapper.selectVoById(bo.getEquipmentId());
         //获取服务属性状态
-        String serverMsg = iotService.httpServerGetSend(bo.getEquipmentCode());
-        DeviceServerMsgDto serverMsgDto = JSONObject.parseObject(serverMsg, DeviceServerMsgDto.class);
-        if (!serverMsgDto.getLineStatus()){
-            result.setLineStatus(0);//离线
-            return result;
-        }
+        DeviceServerMsgDto serverMsg = iotService.httpServerGetSend(bo.getEquipmentCode());
+        result.setLineStatus(serverMsg.getLineStatus()?1:0);
         //获取遥测数据
-        String telemetryMsg = iotService.httpTelemetryGetSend(bo.getEquipmentCode());
-        DeviceMsgDto deviceMsgDto = JSONObject.parseObject(telemetryMsg, DeviceMsgDto.class);
-        BeanUtil.copyProperties(deviceMsgDto,result,true);
+        DeviceMsgDto telemetryMsg = iotService.httpTelemetryGetSend(bo.getEquipmentCode());
+        result.setStatus(telemetryMsg.getOpenPercentage());
+        result.setRunStatus(telemetryMsg.getGarageException()==10?telemetryMsg.getWorkState():telemetryMsg.getGarageException());
+        result.setEquipmentName(eqEquipmentVo.getEquipmentName());
+        result.setBindTime(eqEquipmentVo.getBindTime());
+        result.setDeviceMsgDto(telemetryMsg);
         return result;
     }
 
     @Override
-    public Boolean bindDevice(EqEquipmentBo eqEquipmentBo) {
-        String equipmentCode = eqEquipmentBo.getEquipmentCode();
-        String result = iotService.httpDeviceGetSend(equipmentCode);
-        //判断是否获取到信息
-        //获取到信息之后 获取设备状态类信息
+    public Boolean bindDevice(EqAppHomeBo bo) {
 
-        //封装 调用设备数据进行保存
-        return null;
+        String equipmentCode = bo.getEquipmentCode();
+
+        LambdaQueryWrapper<EqEquipment> lqw = Wrappers.lambdaQuery();
+        lqw.eq( EqEquipment::getEquipmentCode,equipmentCode);
+        EqEquipmentVo eqEquipmentVo = baseMapper.selectVoOne(lqw);
+        if (eqEquipmentVo!=null) throw new RuntimeException("设备已绑定");
+
+        DeviceServerMsgDto deviceServerMsgDto = iotService.httpServerGetSend(equipmentCode);
+        if (!deviceServerMsgDto.getLineStatus()) throw new RuntimeException("设备未连接 无法绑定");
+
+        //从iot平台设置用户绑定 并获取设备信息
+        DeviceDto deviceDto = iotService.httpDeviceGetSend(equipmentCode);//无信息会抛异常 无需判断
+        EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
+        eqEquipmentBo.setEquipmentCode(equipmentCode);
+        eqEquipmentBo.setUserId(bo.getUserId());
+        eqEquipmentBo.setAreaId(bo.getAreaId());
+        eqEquipmentBo.setEquipmentName(deviceDto.getName());//默认使用iot的设备名称
+        eqEquipmentBo.setType(0);
+        eqEquipmentBo.setBindTime(new Date());
+        SysUserVo sysUserVo = userService.selectUserById(bo.getUserId());
+        eqEquipmentBo.setUserName(sysUserVo.getUserName());
+        eqEquipmentBo.setNickName(sysUserVo.getNickName());
+        DeviceMsgDto deviceMsgDto = iotService.httpTelemetryGetSend(equipmentCode);
+
+        eqEquipmentBo.setStatus(deviceMsgDto.getOpenPercentage());//使用半开作为状态值
+        eqEquipmentBo.setFaultStatus(Integer.valueOf(deviceMsgDto.getGarageException()));
+
+        //判断是否获取到信息 无信息会抛异常 无需判断
+        EqEquipment add = MapstructUtils.convert(eqEquipmentBo, EqEquipment.class);
+        validEntityBeforeSave(add);
+        baseMapper.insert(add);
+        return true;
     }
 
 
