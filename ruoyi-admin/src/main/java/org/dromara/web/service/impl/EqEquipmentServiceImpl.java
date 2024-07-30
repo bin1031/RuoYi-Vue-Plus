@@ -1,6 +1,5 @@
 package org.dromara.web.service.impl;
 
-import cn.hutool.core.bean.BeanUtil;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -19,7 +18,6 @@ import org.dromara.web.domain.bo.EqAppHomeBo;
 import org.dromara.web.domain.bo.EqDeviceCmdBo;
 import org.dromara.web.domain.bo.EqDeviceSetBo;
 import org.dromara.web.domain.vo.EqEquipmentDetailVo;
-import org.dromara.web.domain.vo.EqEquipmentStatusVo;
 import org.dromara.web.service.IotService;
 import org.springframework.stereotype.Service;
 import org.dromara.web.domain.bo.EqEquipmentBo;
@@ -214,7 +212,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         result.setLineStatus(serverMsg.getLineStatus()?1:0);
         //获取遥测数据
         DeviceMsgDto telemetryMsg = iotService.httpTelemetryGetSend(bo.getEquipmentCode());
-        result.setStatus(telemetryMsg.getOpenPercentage());
+        result.setOpenStatus(telemetryMsg.getOpenPercentage());
         result.setRunStatus(telemetryMsg.getGarageException()==10?telemetryMsg.getWorkState():telemetryMsg.getGarageException());
         result.setEquipmentName(eqEquipmentVo.getEquipmentName());
         result.setBindTime(eqEquipmentVo.getBindTime());

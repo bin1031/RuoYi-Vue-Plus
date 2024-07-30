@@ -90,7 +90,8 @@ public class EqTextController extends BaseController {
         result.put("warningClose",Arrays.asList(
             MessageUtils.message("warningClose.name0"),
             MessageUtils.message("warningClose.name1"),
-            MessageUtils.message("warningClose.name2")
+            MessageUtils.message("warningClose.name2"),
+            MessageUtils.message("warningClose.name3")
         ));
         result.put("add",Arrays.asList(
             MessageUtils.message("add.name0"),
@@ -249,6 +250,14 @@ public class EqTextController extends BaseController {
             MessageUtils.message("setRebound.name1"),
             MessageUtils.message("setRebound.name2"),
             MessageUtils.message("setRebound.name3")
+        ));
+
+        result.put("setDelete",Arrays.asList(
+            MessageUtils.message("setDelete.name0"),
+            MessageUtils.message("setDelete.name1"),
+            MessageUtils.message("setDelete.name2"),
+            MessageUtils.message("setDelete.name3"),
+            MessageUtils.message("setDelete.name4")
         ));
 
         result.put("setZone",Arrays.asList(
