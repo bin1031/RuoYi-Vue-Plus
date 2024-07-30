@@ -73,7 +73,7 @@ public class EqEquipmentDetailVo implements Serializable {
      * 90.打开90%
      * 100.打开100%
      */
-    private Integer openStatusText;
+    private String openStatusText;
 
     /**
      * 设备运行状态
@@ -99,7 +99,7 @@ public class EqEquipmentDetailVo implements Serializable {
      * 13.电机维护故障 motorMaintainException
      * 14.设备故障 deviceException
      */
-    private Integer runStatusText;
+    private String runStatusText;
 
     /**
      * 故障状态
