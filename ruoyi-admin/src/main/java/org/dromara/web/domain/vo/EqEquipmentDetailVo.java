@@ -1,13 +1,10 @@
 package org.dromara.web.domain.vo;
 
-import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
-import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 import org.dromara.common.excel.annotation.ExcelDictFormat;
 import org.dromara.common.excel.convert.ExcelDictConvert;
 import org.dromara.web.device.iot.DeviceMsgDto;
-import org.dromara.web.domain.EqEquipment;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -45,18 +42,64 @@ public class EqEquipmentDetailVo implements Serializable {
     private String equipmentName;
 
     /**
-     * 设备状态
+     * 设备状态(开合度)
+     * 0.已关闭
+     * 10.打开10%
+     * 20.打开20%
+     * 30.打开30%
+     * 40.打开40%
+     * 50.打开50%
+     * 60.打开60%
+     * 70.打开70%
+     * 80.打开80%
+     * 90.打开90%
+     * 100.打开100%
      */
     @ExcelProperty(value = "设备状态 设备的打开状态", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "eq_status_type")
-    private Integer status;
+    private Integer openStatus;
 
     /**
-     * 设备状态
+     * 设备状态(开合度)
+     * 0.已关闭
+     * 10.打开10%
+     * 20.打开20%
+     * 30.打开30%
+     * 40.打开40%
+     * 50.打开50%
+     * 60.打开60%
+     * 70.打开70%
+     * 80.打开80%
+     * 90.打开90%
+     * 100.打开100%
+     */
+    private String openStatusText;
+
+    /**
+     * 设备运行状态
+     * 0.停止中 stop
+     * 1.关闭中 closing
+     * 2.开启中 opening
+     * 11.红外故障 irException
+     * 12.电机运转故障 motorRunException
+     * 13.电机维护故障 motorMaintainException
+     * 14.设备故障 deviceException
      */
     @ExcelProperty(value = "设备状态 设备的打开状态", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "eq_run_status_type")
     private Integer runStatus;
+
+    /**
+     * 设备运行状态文本
+     * 0.停止中 stop
+     * 1.关闭中 closing
+     * 2.开启中 openning
+     * 11.红外故障 irException
+     * 12.电机运转故障 motorRunException
+     * 13.电机维护故障 motorMaintainException
+     * 14.设备故障 deviceException
+     */
+    private String runStatusText;
 
     /**
      * 故障状态
