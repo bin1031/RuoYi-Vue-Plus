@@ -15,7 +15,7 @@ import java.io.Serializable;
 @Data
 public class DeviceCtlDto implements Serializable {
 
-    private String method;
+    private String method = "method";
     private Params params;
     private Boolean persistent = false;
     private Integer timeout = 5000;
