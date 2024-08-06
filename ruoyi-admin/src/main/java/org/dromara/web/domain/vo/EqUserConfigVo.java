@@ -45,21 +45,21 @@ public class EqUserConfigVo implements Serializable {
      */
     @ExcelProperty(value = "时区类型", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "eq_timezone_type")
-    private Integer timezoneType;
+    private String timezoneType;
 
     /**
      * 时间格式
      */
     @ExcelProperty(value = "时间格式", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "eq_time_format_type")
-    private Integer timeFormat;
+    private String timeFormat;
 
     /**
      * 语言种类
      */
     @ExcelProperty(value = "语言种类", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "eq_language_type")
-    private Integer languageType;
+    private String languageType;
 
 
 }

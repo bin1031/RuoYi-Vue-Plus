@@ -35,17 +35,17 @@ public class EqUserConfig extends BaseEntity {
     /**
      * 时区类型
      */
-    private Integer timezoneType;
+    private String timezoneType;
 
     /**
      * 时间格式
      */
-    private Integer timeFormat;
+    private String timeFormat;
 
     /**
      * 语言种类
      */
-    private Integer languageType;
+    private String languageType;
 
 
 }

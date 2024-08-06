@@ -36,19 +36,19 @@ public class EqUserConfigBo extends BaseEntity {
      * 时区类型
      */
     @NotNull(message = "时区类型不能为空", groups = { AddGroup.class, EditGroup.class })
-    private Integer timezoneType;
+    private String timezoneType;
 
     /**
      * 时间格式
      */
     @NotNull(message = "时间格式不能为空", groups = { AddGroup.class, EditGroup.class })
-    private Integer timeFormat;
+    private String timeFormat;
 
     /**
      * 语言种类
      */
     @NotNull(message = "语言种类不能为空", groups = { AddGroup.class, EditGroup.class })
-    private Integer languageType;
+    private String languageType;
 
 
 }

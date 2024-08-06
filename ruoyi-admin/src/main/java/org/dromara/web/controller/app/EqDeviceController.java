@@ -101,7 +101,7 @@ public class EqDeviceController extends BaseController {
      * 获取日志
      * @param bo
      * @param pageQuery
-     * @return
+     * @return todo
      */
     @GetMapping("/getDeviceLogs")
     public TableDataInfo<EqEquipmentLogVo> getDeviceLogs(EqAppHomeBo bo,PageQuery pageQuery){
