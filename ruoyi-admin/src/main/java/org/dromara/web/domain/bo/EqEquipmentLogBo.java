@@ -119,6 +119,4 @@ public class EqEquipmentLogBo extends BaseEntity {
      */
     @NotNull(message = "星期几不能为空", groups = { AddGroup.class, EditGroup.class })
     private Integer dayOfWeek;
-
-
 }
