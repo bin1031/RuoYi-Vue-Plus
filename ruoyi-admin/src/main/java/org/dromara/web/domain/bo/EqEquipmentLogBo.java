@@ -47,7 +47,7 @@ public class EqEquipmentLogBo extends BaseEntity {
     private String equipmentCode;
 
     /**
-     * 状态
+     * 状态 eq_status_log_type
      * 0.停止中 stop
      * 1.关闭中 closing
      * 2.开启中 openning
@@ -75,6 +75,8 @@ public class EqEquipmentLogBo extends BaseEntity {
      */
     @NotNull(message = "状态不能为空", groups = { AddGroup.class, EditGroup.class })
     private Integer status;
+
+
 
     /**
      * 故障状态
@@ -119,6 +121,4 @@ public class EqEquipmentLogBo extends BaseEntity {
      */
     @NotNull(message = "星期几不能为空", groups = { AddGroup.class, EditGroup.class })
     private Integer dayOfWeek;
-
-
 }

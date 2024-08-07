@@ -30,14 +30,14 @@ import org.dromara.common.websocket.utils.WebSocketUtils;
 import org.dromara.system.domain.bo.SysTenantBo;
 import org.dromara.system.domain.vo.SysClientVo;
 import org.dromara.system.domain.vo.SysTenantVo;
-import org.dromara.system.service.ISysClientService;
-import org.dromara.system.service.ISysConfigService;
-import org.dromara.system.service.ISysSocialService;
-import org.dromara.system.service.ISysTenantService;
+import org.dromara.system.domain.vo.SysUserVo;
+import org.dromara.system.service.*;
+import org.dromara.web.domain.bo.EqUserConfigBo;
 import org.dromara.web.domain.vo.LoginTenantVo;
 import org.dromara.web.domain.vo.LoginVo;
 import org.dromara.web.domain.vo.TenantListVo;
 import org.dromara.web.service.IAuthStrategy;
+import org.dromara.web.service.IEqUserConfigService;
 import org.dromara.web.service.SysLoginService;
 import org.dromara.web.service.SysRegisterService;
 import org.springframework.validation.annotation.Validated;
@@ -63,6 +63,7 @@ import java.util.concurrent.TimeUnit;
 @RequestMapping("/auth")
 public class AuthController {
 
+    private final ISysUserService userService;
     private final SocialProperties socialProperties;
     private final SysLoginService loginService;
     private final SysRegisterService registerService;
@@ -71,6 +72,7 @@ public class AuthController {
     private final ISysSocialService socialUserService;
     private final ISysClientService clientService;
     private final ScheduledExecutorService scheduledExecutorService;
+    private final IEqUserConfigService iEqUserConfigService;
 
 
     /**
@@ -103,7 +105,7 @@ public class AuthController {
         Long userId = LoginHelper.getUserId();
         scheduledExecutorService.schedule(() -> {
             WebSocketMessageDto dto = new WebSocketMessageDto();
-            dto.setMessage("欢迎登录RuoYi-Vue-Plus后台管理系统");
+            dto.setMessage("欢迎登录莫克后台管理系统");
             dto.setSessionKeys(List.of(userId));
             WebSocketUtils.publishMessage(dto);
         }, 3, TimeUnit.SECONDS);
@@ -185,6 +187,15 @@ public class AuthController {
             return R.fail("当前系统没有开启注册功能！");
         }
         registerService.register(user);
+        SysUserVo sysUserVo = userService.selectUserByUserName(user.getUsername());
+        EqUserConfigBo bo = new EqUserConfigBo();
+        bo.setUserId(sysUserVo.getUserId());
+        bo.setLanguageType("zh-CN");
+        bo.setTimezoneType("1");//默认 UTC+08:00
+        bo.setTimeFormat("YYYY-MM-DD");
+        bo.setCreateBy(sysUserVo.getUserId());
+        bo.setUpdateBy(sysUserVo.getUserId());
+        iEqUserConfigService.insertByBo(bo);
         return R.ok();
     }
 

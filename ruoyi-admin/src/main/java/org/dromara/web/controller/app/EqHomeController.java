@@ -4,14 +4,12 @@ import cn.dev33.satoken.secure.BCrypt;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.exception.ServiceException;
-import org.dromara.common.core.utils.MessageUtils;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.common.web.core.BaseController;
 import org.dromara.system.domain.vo.SysUserVo;
 import org.dromara.system.service.ISysUserService;
-import org.dromara.web.config.CommonYmlConfig;
 import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.*;
 import org.dromara.web.service.*;
@@ -19,7 +17,6 @@ import org.dromara.web.domain.bo.EqAppHomeBo;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -39,10 +36,17 @@ public class EqHomeController extends BaseController {
 
     private final IEqEquipmentService eqEquipmentService;
 
-    private final IEqEquipmentLogService logService;
-
     private final IEqShareService shareService;
     private final ISysUserService userService;
+    private final IEqUserConfigService eqUserConfigService;
+
+    /**
+     * 获取用户配置
+     */
+    @GetMapping("/userConfig")
+    public R<EqUserConfigVo> userConfig() {
+        return R.ok(eqUserConfigService.userConfig());
+    }
 
     /**
      * 查询家庭主体
@@ -126,50 +130,7 @@ public class EqHomeController extends BaseController {
         return R.ok(BCrypt.checkpw(bo.getPassword(), sysUserVo.getPassword()));
     }
 
-/*
 
-    */
-/** todo
-     * 设备状态实时获取
-     * @param bo
-     * @return
-     *//*
-
-    @GetMapping("/getDeviceStatus")
-    public R<EqEquipmentStatusVo> getDeviceStatus(EqAppHomeBo bo){
-        EqEquipmentStatusVo result = new EqEquipmentStatusVo();
-
-
-        return R.ok(result);
-    }
-
-
-    */
-/**
-     * 获取日志
-     * @param bo
-     * @param pageQuery
-     * @return
-     *//*
-
-    @GetMapping("/getDeviceLogs")
-    public TableDataInfo<EqEquipmentLogVo> getDeviceLogs(EqAppHomeBo bo,PageQuery pageQuery){
-        EqEquipmentLogBo eqEquipmentLogBo = new EqEquipmentLogBo();
-        eqEquipmentLogBo.setEquipmentId(bo.getEquipmentId());
-        return logService.queryPageList(eqEquipmentLogBo, pageQuery);
-    }
-
-    */
-/**
-     * 保存日志
-     * @param eqEquipmentLogBo
-     *//*
-
-    @GetMapping("/saveDeviceLogs")
-    public void saveDeviceLogs(EqEquipmentLogBo eqEquipmentLogBo){
-        logService.insertByBo(eqEquipmentLogBo);
-    }
-*/
 
 }
 

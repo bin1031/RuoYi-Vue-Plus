@@ -72,6 +72,7 @@ public class EqEquipmentDetailVo implements Serializable {
      * 80.打开80%
      * 90.打开90%
      * 100.打开100%
+     * 故障状态
      */
     private String openStatusText;
 

@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
+import org.dromara.system.domain.SysOperLog;
 import org.springframework.stereotype.Service;
 import org.dromara.web.domain.bo.EqEquipmentLogBo;
 import org.dromara.web.domain.vo.EqEquipmentLogVo;
@@ -80,6 +81,9 @@ public class EqEquipmentLogServiceImpl implements IEqEquipmentLogService {
         lqw.eq(bo.getCreatedYearDay() != null, EqEquipmentLog::getCreatedYearDay, bo.getCreatedYearDay());
         lqw.eq(bo.getCreatedHourSecond() != null, EqEquipmentLog::getCreatedHourSecond, bo.getCreatedHourSecond());
         lqw.eq(bo.getDayOfWeek() != null, EqEquipmentLog::getDayOfWeek, bo.getDayOfWeek());
+        lqw.between(params.get("beginTime") != null && params.get("endTime") != null,
+            EqEquipmentLog::getCreateTime, params.get("beginTime"), params.get("endTime"));
+        lqw.orderByDesc(EqEquipmentLog::getCreateTime);
         return lqw;
     }
 

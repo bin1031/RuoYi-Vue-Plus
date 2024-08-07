@@ -36,5 +36,10 @@ public class EqAppHomeBo  extends BaseEntity{
      * 密码（密码校验时使用）
      */
     private String password;
+
+    /**
+     * 时区zoneId 用于日志 （传入字典eq_timezone_type 中的remark值 如：UTC+08:00）
+     */
+    private String zoneId;
 }
 
