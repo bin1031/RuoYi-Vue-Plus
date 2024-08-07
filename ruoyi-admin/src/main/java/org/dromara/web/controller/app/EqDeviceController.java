@@ -1,8 +1,12 @@
 package org.dromara.web.controller.app;
 
+import cn.hutool.core.collection.CollUtil;
+import jakarta.servlet.http.HttpServletRequest;
+
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.exception.ServiceException;
+import org.dromara.common.core.utils.MessageUtils;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.satoken.utils.LoginHelper;
@@ -19,8 +23,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * app 设备业务
@@ -33,6 +41,10 @@ import java.util.Date;
 @RestController
 @RequestMapping("/app/device")
 public class EqDeviceController extends BaseController {
+
+    private final HttpServletRequest request;
+
+
 
     private final IEqAreaService eqAreaService;
 
@@ -104,10 +116,35 @@ public class EqDeviceController extends BaseController {
      * @return todo
      */
     @GetMapping("/getDeviceLogs")
-    public TableDataInfo<EqEquipmentLogVo> getDeviceLogs(EqAppHomeBo bo,PageQuery pageQuery){
+    public Map<String, List<EqEquipmentLogVo>> getDeviceLogs(EqAppHomeBo bo,PageQuery pageQuery){
+        if (bo.getEquipmentId() == null) throw new ServiceException("设备ID不能为空");
+        if (bo.getZoneId() == null) throw new ServiceException("时区zoneId(如 UTC+08:00)不能为空");
         EqEquipmentLogBo eqEquipmentLogBo = new EqEquipmentLogBo();
         eqEquipmentLogBo.setEquipmentId(bo.getEquipmentId());
-        return logService.queryPageList(eqEquipmentLogBo, pageQuery);
+        TableDataInfo<EqEquipmentLogVo> data = logService.queryPageList(eqEquipmentLogBo, pageQuery);
+        List<EqEquipmentLogVo> rows = data.getRows();
+        if (CollUtil.isEmpty(rows)) return new HashMap<>();
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        String defaultZone = "UTC+08:00";
+        String targetZone = bo.getZoneId();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        List<EqEquipmentLogVo> rowsData = rows.stream().peek(x -> {
+            Integer status = x.getStatus();
+            x.setLogStatus(MessageUtils.message("logStatus.name" + status));
+            if(defaultZone.equals(targetZone)){
+                String dateTimeStr = simpleDateFormat.format(x.getCreateTime());
+                LocalDateTime localDateTime = LocalDateTime.parse(dateTimeStr, formatter);
+                ZoneId utc08 = ZoneId.of(defaultZone);// 默认指定原始时区UTC+08:00
+                ZonedDateTime zonedDateTime = ZonedDateTime.of(localDateTime, utc08);// 转换为ZonedDateTime对象
+                ZoneId utc = ZoneId.of(targetZone);
+                String targetUtc = formatter.format(zonedDateTime.withZoneSameInstant(utc));
+                x.setCreatedYearSecond(targetUtc);
+                x.setCreatedYearDay(targetUtc.split(" ")[0]);
+                x.setCreatedYearSecond(targetUtc.split(" ")[1]);
+                //zc 字典中数据多语言按照录入
+            }
+        }).toList();
+        return rowsData.stream().collect(Collectors.groupingBy(EqEquipmentLogVo::getCreatedYearDay));
     }
 
     /**

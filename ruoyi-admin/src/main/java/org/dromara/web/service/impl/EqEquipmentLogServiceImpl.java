@@ -83,6 +83,7 @@ public class EqEquipmentLogServiceImpl implements IEqEquipmentLogService {
         lqw.eq(bo.getDayOfWeek() != null, EqEquipmentLog::getDayOfWeek, bo.getDayOfWeek());
         lqw.between(params.get("beginTime") != null && params.get("endTime") != null,
             EqEquipmentLog::getCreateTime, params.get("beginTime"), params.get("endTime"));
+        lqw.orderByDesc(EqEquipmentLog::getCreateTime);
         return lqw;
     }
 

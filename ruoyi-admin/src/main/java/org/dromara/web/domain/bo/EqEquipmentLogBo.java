@@ -76,9 +76,7 @@ public class EqEquipmentLogBo extends BaseEntity {
     @NotNull(message = "状态不能为空", groups = { AddGroup.class, EditGroup.class })
     private Integer status;
 
-    private String logStatus;
 
-    //todo 返回状态文本
 
     /**
      * 故障状态

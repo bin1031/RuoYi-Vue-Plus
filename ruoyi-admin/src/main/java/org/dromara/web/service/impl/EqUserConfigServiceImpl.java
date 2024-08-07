@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.springframework.stereotype.Service;
 import org.dromara.web.domain.bo.EqUserConfigBo;
 import org.dromara.web.domain.vo.EqUserConfigVo;
@@ -128,5 +129,12 @@ public class EqUserConfigServiceImpl implements IEqUserConfigService {
             //TODO 做一些业务上的校验,判断是否需要校验
         }
         return baseMapper.deleteByIds(ids) > 0;
+    }
+
+    @Override
+    public EqUserConfigVo userConfig() {
+        Long userId = LoginHelper.getUserId();
+        LambdaQueryWrapper<EqUserConfig> wrapper = Wrappers.lambdaQuery();
+        return baseMapper.selectVoOne(wrapper.eq(EqUserConfig::getUserId, userId));
     }
 }

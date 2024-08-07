@@ -258,3 +258,11 @@ justauth:
       client-id: 10**********6
       client-secret: 1f7d08**********5b7**********29e
       redirect-uri: ${justauth.address}/social-callback?source=gitlab
+
+iot:
+  baseurl: http://8.219.157.97:8080
+  url:
+    scopeAttribute: /api/plugins/telemetry/{entityType}/{entityId}/values/attributes/{scope}
+    telemetry: /api/plugins/telemetry/{entityType}/{entityId}/values/timeseries
+    operate: /api/plugins/rpc/oneway/{deviceId}
+    device: /api/device/{deviceId}
