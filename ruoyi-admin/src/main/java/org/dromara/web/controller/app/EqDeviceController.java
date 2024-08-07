@@ -17,6 +17,7 @@ import org.dromara.web.device.iot.DeviceDto;
 import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.*;
 import org.dromara.web.service.*;
+import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -148,11 +149,19 @@ public class EqDeviceController extends BaseController {
     }
 
     /**
-     * 保存日志
+     * 保存日志(iot使用 设备状态变动时会触发该状态)
      * @param eqEquipmentLogBo
      */
     @GetMapping("/saveDeviceLogs")
     public void saveDeviceLogs(EqEquipmentLogBo eqEquipmentLogBo){
+
+        EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
+        eqEquipmentBo.setEquipmentCode(eqEquipmentLogBo.getEquipmentCode());
+        List<EqEquipmentVo> eqEquipmentVos = eqEquipmentService.queryList(eqEquipmentBo);
+        if (CollectionUtils.isEmpty(eqEquipmentVos)) return;
+        EqEquipmentVo eqEquipmentVo = eqEquipmentVos.get(0);
+        eqEquipmentBo.setEquipmentId(eqEquipmentVo.getEquipmentId());
+
         Date createTime = eqEquipmentLogBo.getCreateTime();
         if (createTime == null) {
             createTime = new Date();
@@ -170,7 +179,12 @@ public class EqDeviceController extends BaseController {
         int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK);
         eqEquipmentLogBo.setDayOfWeek(dayOfWeek - 1);// Calendar类中星期日为1，星期一为2，依此类推
 
+        //更新状态
         logService.insertByBo(eqEquipmentLogBo);
+
+        //更新开合度状态到设备
+        eqEquipmentBo.setStatus(eqEquipmentLogBo.getOpenStatus());
+        eqEquipmentService.updateByBo(eqEquipmentBo);
     }
 
 }

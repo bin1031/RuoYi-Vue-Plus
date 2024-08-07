@@ -49,7 +49,7 @@ public class EqHomeController extends BaseController {
     }
 
     /**
-     * 查询家庭主体
+     * 首页切换 查询家庭主体
      */
     @GetMapping("/familyList")
     public  R<List<EqShareVo>> familyList(){
@@ -68,11 +68,29 @@ public class EqHomeController extends BaseController {
     }
 
     /**
+     * 成员管理 查询家庭成员
+     */
+    @GetMapping("/familyMemberList")
+    public  R<List<EqShareVo>> familyMemberList(){
+        Long userId = LoginHelper.getUserId();
+        SysUserVo sysUserVo = userService.selectUserById(userId);
+        EqShareVo firstVo = new EqShareVo();
+        firstVo.setSharedUserId(sysUserVo.getUserId());//为了方便前端操作 统一放在被分享者字段中
+        firstVo.setSharedUserName(sysUserVo.getNickName());
+
+        EqShareBo bo = new EqShareBo();
+        bo.setShareUserId(userId);
+        List<EqShareVo> eqShareVos = shareService.queryList(bo);
+        eqShareVos.add(0,firstVo);
+
+        return R.ok(eqShareVos);
+    }
+    /**
      * 查询指定用户下分布列表
      */
     @GetMapping("/areaList")
     public  R<List<EqAreaVo>> areaList(EqAreaBo bo){
-        if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");
+        if (bo.getUserId() == null) bo.setUserId(LoginHelper.getUserId());
         return R.ok(eqAreaService.queryList(bo));
     }
 
@@ -81,8 +99,8 @@ public class EqHomeController extends BaseController {
      */
     @GetMapping("/list")
     public TableDataInfo<EqEquipmentVo> list(EqAppHomeBo bo, PageQuery pageQuery){
-        if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");
-        //TODO 下面返回的状态可能会修改成实时状态
+        if (bo.getUserId() == null) bo.setUserId(LoginHelper.getUserId());
+        //TODO 下面返回的状态 会在设备状态变化时更新设备状态
         EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
         eqEquipmentBo.setCreateBy(bo.getUserId());
         return eqEquipmentService.queryPageList(eqEquipmentBo, pageQuery); //在设备表中增加了分布id
