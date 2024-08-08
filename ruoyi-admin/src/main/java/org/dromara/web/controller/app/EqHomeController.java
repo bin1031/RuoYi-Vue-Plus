@@ -107,7 +107,7 @@ public class EqHomeController extends BaseController {
      * @param sharedId
      * @return
      */
-    @DeleteMapping("/{shareId}")
+    @DeleteMapping("/{sharedId}")
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable String sharedId) {
         return toAjax(eqShareService.deleteByShareId(sharedId));
