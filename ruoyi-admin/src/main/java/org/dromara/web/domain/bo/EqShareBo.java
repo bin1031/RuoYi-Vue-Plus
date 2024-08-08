@@ -29,13 +29,13 @@ public class EqShareBo extends BaseEntity {
     /**
      * 分享者ID
      */
-    @NotNull(message = "分享者ID不能为空", groups = { AddGroup.class, EditGroup.class })
+    @NotNull(message = "分享者ID不能为空", groups = { EditGroup.class })
     private Long shareUserId;
 
     /**
      * 分享者名称
      */
-    @NotBlank(message = "分享者名称不能为空", groups = { AddGroup.class, EditGroup.class })
+    @NotBlank(message = "分享者名称不能为空", groups = { EditGroup.class })
     private String shareUserName;
 
     /**

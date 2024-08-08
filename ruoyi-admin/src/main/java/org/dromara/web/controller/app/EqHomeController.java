@@ -1,9 +1,11 @@
 package org.dromara.web.controller.app;
 
 import cn.dev33.satoken.secure.BCrypt;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.exception.ServiceException;
+import org.dromara.common.core.validate.AddGroup;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.satoken.utils.LoginHelper;
@@ -85,6 +87,32 @@ public class EqHomeController extends BaseController {
 
         return R.ok(eqShareVos);
     }
+
+    /**
+     * 分享(添加家庭成员)
+     * @param bo
+     * @return
+     */
+    @PostMapping("/share")
+    public R<Void> share(@Validated(AddGroup.class) @RequestBody EqShareBo bo) {
+        if (bo.getShareUserId() == null){
+            bo.setShareUserId(LoginHelper.getUserId());
+            bo.setShareUserName(LoginHelper.getUsername());
+        }
+        return toAjax(eqShareService.insertByBo(bo));
+    }
+
+    /**
+     * 删除被分享的成员
+     * @param sharedId
+     * @return
+     */
+    @DeleteMapping("/{shareId}")
+    public R<Void> remove(@NotEmpty(message = "主键不能为空")
+                          @PathVariable String sharedId) {
+        return toAjax(eqShareService.deleteByShareId(sharedId));
+    }
+
     /**
      * 查询指定用户下分布列表
      */
@@ -148,6 +176,8 @@ public class EqHomeController extends BaseController {
         return R.ok(BCrypt.checkpw(bo.getPassword(), sysUserVo.getPassword()));
     }
 
+
+    private final IEqShareService eqShareService;
 
 
 }

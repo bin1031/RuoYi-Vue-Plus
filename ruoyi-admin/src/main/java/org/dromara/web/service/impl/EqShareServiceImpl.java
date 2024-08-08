@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.springframework.stereotype.Service;
 import org.dromara.web.domain.bo.EqShareBo;
 import org.dromara.web.domain.vo.EqShareVo;
@@ -128,5 +129,14 @@ public class EqShareServiceImpl implements IEqShareService {
             //TODO 做一些业务上的校验,判断是否需要校验
         }
         return baseMapper.deleteByIds(ids) > 0;
+    }
+
+    @Override
+    public Boolean deleteByShareId(String sharedId) {
+        Long userId = LoginHelper.getUserId();
+        LambdaQueryWrapper<EqShare> query = Wrappers.lambdaQuery();
+        query.eq(EqShare::getShareUserId, userId).eq(EqShare::getSharedUserId, sharedId);
+        int delete = baseMapper.delete(query);
+        return true;
     }
 }
