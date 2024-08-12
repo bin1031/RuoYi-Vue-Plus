@@ -29,13 +29,13 @@ public class EqDeviceSetBo implements Serializable {
      */
     private String equipmentCode;
     /**
-     * 1. 自动关门功能开关
-     * 2. 自动关门功能开关
-     * 3. 延时自动关门的延时时长   value
-     * 4. 运行次数开关
-     * 5. 运行次数开关
-     * 6. 倒计时设置时间	        value
-     * 7. 提醒关门时间设置        value
+     * 1.自动关门功能开关
+     * 2.自动关门功能开关
+     * 3.延时自动关门的延时时长   value
+     * 4.运行次数开关
+     * 5.运行次数开关
+     * 6.倒计时设置时间	        value
+     * 7.提醒关门时间设置        value
      * 8.提醒关门功能开关
      * 9.提醒关门功能开关
      * 10.半开门高度设置          value
@@ -44,7 +44,6 @@ public class EqDeviceSetBo implements Serializable {
      * 13.遇阻回弹的阻力设置       value
      * 14.红外感应开关开启
      * 15.红外感应开关关闭
-     *
      */
     private int operateType;
 

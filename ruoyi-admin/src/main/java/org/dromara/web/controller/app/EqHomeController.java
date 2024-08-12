@@ -94,17 +94,23 @@ public class EqHomeController extends BaseController {
      * @return
      */
     @PostMapping("/share")
-    public R<Void> share(@Validated(AddGroup.class) @RequestBody EqShareBo bo) {
+    public R<Void> share( @RequestBody EqShareBo bo) {
         if (bo.getSharedUserName() == null){
             return R.fail("被分享者用户名不能为空");
         }
         SysUserVo sysUserVo = userService.selectUserByUserName(bo.getSharedUserName());
+        if (sysUserVo==null) throw new RuntimeException("被分享者用户名不存在");
+
         if (bo.getShareUserId() == null){
             bo.setShareUserId(LoginHelper.getUserId());
-            bo.setShareUserName(LoginHelper.getUsername());
+            String currentUserName = LoginHelper.getUsername();
+            if (currentUserName.equals(bo.getSharedUserName())) throw new RuntimeException("不能分享给自己");
+            bo.setShareUserName(currentUserName);
         }
         bo.setSharedUserId(sysUserVo.getUserId());
         bo.setSharedUserName(sysUserVo.getUserName());
+        List<EqShareVo> eqShareVos = eqShareService.queryList(bo);
+        if (!eqShareVos.isEmpty()) throw new RuntimeException("该成员已被分享");
         return toAjax(eqShareService.insertByBo(bo));
     }
 
