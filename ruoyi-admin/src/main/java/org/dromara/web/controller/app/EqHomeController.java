@@ -95,16 +95,22 @@ public class EqHomeController extends BaseController {
      */
     @PostMapping("/share")
     public R<Void> share(@Validated(AddGroup.class) @RequestBody EqShareBo bo) {
+        if (bo.getSharedUserName() == null){
+            return R.fail("被分享者用户名不能为空");
+        }
+        SysUserVo sysUserVo = userService.selectUserByUserName(bo.getSharedUserName());
         if (bo.getShareUserId() == null){
             bo.setShareUserId(LoginHelper.getUserId());
             bo.setShareUserName(LoginHelper.getUsername());
         }
+        bo.setSharedUserId(sysUserVo.getUserId());
+        bo.setSharedUserName(sysUserVo.getUserName());
         return toAjax(eqShareService.insertByBo(bo));
     }
 
     /**
      * 删除被分享的成员
-     * @param sharedId
+     * @param sharedId 被分享者用户id
      * @return
      */
     @DeleteMapping("/{sharedId}")
@@ -122,15 +128,16 @@ public class EqHomeController extends BaseController {
         return R.ok(eqAreaService.queryList(bo));
     }
 
-    /** todo
+    /**
      * 首页查看设备列表
      */
     @GetMapping("/list")
     public TableDataInfo<EqEquipmentVo> list(EqAppHomeBo bo, PageQuery pageQuery){
+        //当前用户为家庭主体 切换用户后需要传输用户id
         if (bo.getUserId() == null) bo.setUserId(LoginHelper.getUserId());
         //TODO 下面返回的状态 会在设备状态变化时更新设备状态
         EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
-        eqEquipmentBo.setCreateBy(bo.getUserId());
+        eqEquipmentBo.setUserId(bo.getUserId());
         return eqEquipmentService.queryPageList(eqEquipmentBo, pageQuery); //在设备表中增加了分布id
     }
 
@@ -138,29 +145,11 @@ public class EqHomeController extends BaseController {
      * 设备详情 (暂时无用)
      * 传参 设备id
      */
-    @GetMapping("/info")
+    /*@GetMapping("/info")
     public R<EqEquipmentVo> info(EqAppHomeBo bo){
         if (bo.getEquipmentId() == null) throw new ServiceException("设备ID不能为空");
         return R.ok(eqEquipmentService.queryById(bo.getEquipmentId()));
-    }
-
-
-
-    /**
-     *
-     * 删除设备
-     * 传参设备id
-     */
-    @GetMapping("/delete")
-    public R<Boolean> delete(EqAppHomeBo bo){
-        if (bo.getEquipmentId() == null) throw new ServiceException("设备ID不能为空");
-        Long userId = LoginHelper.getUserId();
-        if (!userId.equals(bo.getUserId())){
-            return R.fail("删除失败，设备不属于当前用户");
-        }
-        return R.ok(eqEquipmentService.deleteWithValidByIds(Collections.singletonList(bo.getEquipmentId()),Boolean.FALSE));
-    }
-
+    }*/
 
     /**
      * 密码验证

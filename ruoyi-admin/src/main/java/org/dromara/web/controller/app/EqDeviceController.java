@@ -19,6 +19,7 @@ import org.dromara.web.domain.vo.*;
 import org.dromara.web.service.*;
 import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -67,10 +68,23 @@ public class EqDeviceController extends BaseController {
     public R<Boolean> bindDevice(EqAppHomeBo bo){
         String equipmentCode = bo.getEquipmentCode();
         if (equipmentCode == null) throw new ServiceException("设备编码不能为空");
-        if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");
-        if (bo.getAreaId() == null) throw new ServiceException("分布ID不能为空");
-
+        if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");//分享用户要使用家庭主体的用户id
         return R.ok(eqEquipmentService.bindDevice(bo));
+    }
+
+    /**
+     *
+     * 删除设备
+     * 传参设备id
+     */
+    @DeleteMapping("/delete")
+    public R<Boolean> delete(EqAppHomeBo bo){
+        if (bo.getEquipmentId() == null) throw new ServiceException("设备ID不能为空");
+        Long userId = LoginHelper.getUserId();
+        if (!userId.equals(bo.getUserId())){
+            return R.fail("删除失败，设备不属于当前用户");
+        }
+        return R.ok(eqEquipmentService.deleteWithValidByIds(Collections.singletonList(bo.getEquipmentId()),Boolean.FALSE));
     }
 
     /**

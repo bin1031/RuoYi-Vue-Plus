@@ -12,7 +12,7 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
 @Data
 public class EqAppHomeBo  extends BaseEntity{
     /**
-     * 选取用户ID（家庭主体ID）
+     * 选取用户ID（家庭主体ID） 当前登录用户非家庭主体用户时，该字段必传
      */
     private Long userId;
     /**
