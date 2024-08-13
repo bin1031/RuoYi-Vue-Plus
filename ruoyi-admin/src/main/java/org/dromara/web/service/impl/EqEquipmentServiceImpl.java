@@ -95,7 +95,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         lqw.eq(bo.getStatus() != null, EqEquipment::getStatus, bo.getStatus());
         lqw.eq(bo.getFaultStatus() != null, EqEquipment::getFaultStatus, bo.getFaultStatus());
         lqw.eq(bo.getLineStatus() != null, EqEquipment::getLineStatus, bo.getLineStatus());
-        lqw.orderBy(true, true,EqEquipment::getOrder);
+        lqw.orderBy(true, true,EqEquipment::getOrderNum);
         return lqw;
     }
 

@@ -59,7 +59,7 @@ public class EqDeviceController extends BaseController {
 
 
 
-    /** todo
+    /**
      * 添加设备
      * @param bo 传参用户id 分布id 设备编码
      * @return

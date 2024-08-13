@@ -116,7 +116,7 @@ public class EqEquipmentVo implements Serializable {
      * 排序
      */
     @ExcelProperty(value = "排序")
-    private Integer order;
+    private Integer orderNum;
 
 
 }

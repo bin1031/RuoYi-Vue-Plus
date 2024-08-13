@@ -95,6 +95,6 @@ public class EqEquipment extends BaseEntity {
     /**
      * 排序
      */
-    private Integer order;
+    private Integer orderNum;
 
 }

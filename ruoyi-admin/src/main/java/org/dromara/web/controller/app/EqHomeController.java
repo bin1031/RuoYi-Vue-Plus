@@ -148,6 +148,11 @@ public class EqHomeController extends BaseController {
     }
 
 
+    /**
+     * 设备重排
+     * @param bos
+     * @return
+     */
     @PutMapping("/orderList")
     public R<Void> list(@RequestBody List<EqAppHomeBo> bos){
         return toAjax(eqEquipmentService.updateByBos(bos));

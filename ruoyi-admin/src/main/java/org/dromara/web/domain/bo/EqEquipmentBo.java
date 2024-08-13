@@ -101,5 +101,5 @@ public class EqEquipmentBo extends BaseEntity {
      * 排序
      */
     @NotNull(message = "排序", groups = { AddGroup.class, EditGroup.class })
-    private Integer order;
+    private Integer orderNum;
 }
