@@ -1,14 +1,13 @@
 package org.dromara.web.service;
 
-import org.dromara.web.domain.bo.EqAppHomeBo;
-import org.dromara.web.domain.bo.EqDeviceCmdBo;
-import org.dromara.web.domain.bo.EqDeviceSetBo;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.EqEquipmentDetailVo;
 import org.dromara.web.domain.vo.EqEquipmentStatusVo;
 import org.dromara.web.domain.vo.EqEquipmentVo;
-import org.dromara.web.domain.bo.EqEquipmentBo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
+import org.dromara.web.domain.vo.EqUserEquipmentVo;
 
 import java.util.Collection;
 import java.util.List;
@@ -95,4 +94,6 @@ public interface IEqEquipmentService {
      * @return
      */
     boolean updateByBos(List<EqAppHomeBo> bos);
+
+    IPage<EqUserEquipmentVo> queryEqUserEquipment(EqUserEquipmentBo bo, PageQuery pageQuery);
 }

@@ -1,5 +1,7 @@
 package org.dromara.web.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.MessageUtils;
 import org.dromara.common.core.utils.StringUtils;
@@ -15,13 +17,11 @@ import org.dromara.web.device.*;
 import org.dromara.web.device.iot.DeviceDto;
 import org.dromara.web.device.iot.DeviceMsgDto;
 import org.dromara.web.device.iot.DeviceServerMsgDto;
-import org.dromara.web.domain.bo.EqAppHomeBo;
-import org.dromara.web.domain.bo.EqDeviceCmdBo;
-import org.dromara.web.domain.bo.EqDeviceSetBo;
+import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.EqEquipmentDetailVo;
+import org.dromara.web.domain.vo.EqUserEquipmentVo;
 import org.dromara.web.service.IotService;
 import org.springframework.stereotype.Service;
-import org.dromara.web.domain.bo.EqEquipmentBo;
 import org.dromara.web.domain.vo.EqEquipmentVo;
 import org.dromara.web.domain.EqEquipment;
 import org.dromara.web.mapper.EqEquipmentMapper;
@@ -276,6 +276,13 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
             eqEquipments.add(update);
         }
         return baseMapper.updateBatchById(eqEquipments);
+    }
+    @Override
+    public IPage<EqUserEquipmentVo> queryEqUserEquipment(EqUserEquipmentBo bo, PageQuery pageQuery) {
+        Page<EqEquipment> page = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
+        // 调用Mapper中的新方法
+        IPage<EqUserEquipmentVo> voPage = baseMapper.selectEquipmentVoPage(page, bo.getNickName());
+        return voPage;
     }
 
 
