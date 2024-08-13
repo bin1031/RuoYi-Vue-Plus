@@ -198,6 +198,8 @@ public class EqDeviceController extends BaseController {
 
         //更新开合度状态到设备
         eqEquipmentBo.setStatus(eqEquipmentLogBo.getOpenStatus());
+        eqEquipmentBo.setFaultStatus(eqEquipmentBo.getFaultStatus());
+        eqEquipmentBo.setLineStatus(eqEquipmentBo.getLineStatus());
         eqEquipmentService.updateByBo(eqEquipmentBo);
     }
 
