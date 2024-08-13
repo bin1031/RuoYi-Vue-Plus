@@ -137,7 +137,7 @@ public class EqHomeController extends BaseController {
     /**
      * 首页查看设备列表
      */
-    @GetMapping("/list")
+    @PostMapping("/list")
     public TableDataInfo<EqEquipmentVo> list(EqAppHomeBo bo, PageQuery pageQuery){
         //当前用户为家庭主体 切换用户后需要传输用户id
         if (bo.getUserId() == null) bo.setUserId(LoginHelper.getUserId());
@@ -145,6 +145,12 @@ public class EqHomeController extends BaseController {
         EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
         eqEquipmentBo.setUserId(bo.getUserId());
         return eqEquipmentService.queryPageList(eqEquipmentBo, pageQuery); //在设备表中增加了分布id
+    }
+
+
+    @PutMapping("/orderList")
+    public R<Void> list(@RequestBody List<EqAppHomeBo> bos){
+        return toAjax(eqEquipmentService.updateByBos(bos));
     }
 
     /**

@@ -82,5 +82,17 @@ public interface IEqEquipmentService {
      */
     EqEquipmentDetailVo getDeviceMsg(EqAppHomeBo bo);
 
+    /**
+     * 绑定设备
+     * @param bo
+     * @return
+     */
     Boolean bindDevice(EqAppHomeBo bo);
+
+    /**
+     * 批量更新
+     * @param bos
+     * @return
+     */
+    boolean updateByBos(List<EqAppHomeBo> bos);
 }

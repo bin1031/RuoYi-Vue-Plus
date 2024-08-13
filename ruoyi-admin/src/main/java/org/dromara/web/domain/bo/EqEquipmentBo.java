@@ -97,5 +97,9 @@ public class EqEquipmentBo extends BaseEntity {
     @NotNull(message = "操作次数不能为空", groups = { AddGroup.class, EditGroup.class })
     private Long operationCount;
 
-
+    /**
+     * 排序
+     */
+    @NotNull(message = "排序", groups = { AddGroup.class, EditGroup.class })
+    private Integer order;
 }

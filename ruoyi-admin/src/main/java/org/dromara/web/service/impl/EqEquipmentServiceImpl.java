@@ -27,10 +27,7 @@ import org.dromara.web.domain.EqEquipment;
 import org.dromara.web.mapper.EqEquipmentMapper;
 import org.dromara.web.service.IEqEquipmentService;
 
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import java.util.Collection;
+import java.util.*;
 
 /**
  * 设备信息Service业务层处理
@@ -98,6 +95,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         lqw.eq(bo.getStatus() != null, EqEquipment::getStatus, bo.getStatus());
         lqw.eq(bo.getFaultStatus() != null, EqEquipment::getFaultStatus, bo.getFaultStatus());
         lqw.eq(bo.getLineStatus() != null, EqEquipment::getLineStatus, bo.getLineStatus());
+        lqw.orderBy(true, true,EqEquipment::getOrder);
         return lqw;
     }
 
@@ -270,6 +268,15 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         return true;
     }
 
+    @Override
+    public boolean updateByBos(List<EqAppHomeBo> bos) {
+        List<EqEquipment> eqEquipments = new ArrayList<>();
+        for (EqAppHomeBo bo : bos) {
+            EqEquipment update = MapstructUtils.convert(bo, EqEquipment.class);
+            eqEquipments.add(update);
+        }
+        return baseMapper.updateBatchById(eqEquipments);
+    }
 
 
 }

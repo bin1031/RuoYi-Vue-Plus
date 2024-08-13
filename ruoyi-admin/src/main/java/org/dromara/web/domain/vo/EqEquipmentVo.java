@@ -80,7 +80,7 @@ public class EqEquipmentVo implements Serializable {
     private String equipmentName;
 
     /**
-     * 设备状态
+     * 开合度状态 0 10 20 30 40 50 60 70 80 90 100
      */
     @ExcelProperty(value = "设备状态", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "eq_status_type")
@@ -111,6 +111,12 @@ public class EqEquipmentVo implements Serializable {
      */
     @ExcelProperty(value = "操作次数")
     private Long operationCount;
+
+    /**
+     * 排序
+     */
+    @ExcelProperty(value = "排序")
+    private Integer order;
 
 
 }
