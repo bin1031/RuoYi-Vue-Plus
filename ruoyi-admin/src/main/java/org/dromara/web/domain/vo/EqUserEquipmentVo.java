@@ -22,6 +22,13 @@ public class EqUserEquipmentVo implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
+
+    /**
+     * 用户名称
+     */
+    @ExcelProperty(value = "用户名称")
+    private String userId;
+
     /**
      * 客户名称
      */
