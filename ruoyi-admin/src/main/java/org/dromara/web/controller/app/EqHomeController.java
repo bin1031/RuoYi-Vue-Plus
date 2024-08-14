@@ -6,6 +6,10 @@ import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.validate.AddGroup;
+import org.dromara.common.core.validate.EditGroup;
+import org.dromara.common.idempotent.annotation.RepeatSubmit;
+import org.dromara.common.log.annotation.Log;
+import org.dromara.common.log.enums.BusinessType;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.satoken.utils.LoginHelper;
@@ -50,6 +54,17 @@ public class EqHomeController extends BaseController {
         return R.ok(eqUserConfigService.userConfig());
     }
 
+    /**
+     * 修改用户配置
+     * @param bo
+     * @return
+     */
+    @Log(title = "用户配置", businessType = BusinessType.UPDATE)
+    @RepeatSubmit()
+    @PutMapping("/editUserConfig")
+    public R<Void> editUserConfig(@Validated(EditGroup.class) @RequestBody EqUserConfigBo bo) {
+        return toAjax(eqUserConfigService.updateByBo(bo));
+    }
     /**
      * 首页切换 查询家庭主体
      */
@@ -132,6 +147,18 @@ public class EqHomeController extends BaseController {
     public  R<List<EqAreaVo>> areaList(EqAreaBo bo){
         if (bo.getUserId() == null) bo.setUserId(LoginHelper.getUserId());
         return R.ok(eqAreaService.queryList(bo));
+    }
+
+    /**
+     * 新增分布
+     * @param bo
+     * @return
+     */
+    @Log(title = "分布管理", businessType = BusinessType.INSERT)
+    @RepeatSubmit()
+    @PostMapping("areaAdd")
+    public R<Void> areaAdd(@Validated(AddGroup.class) @RequestBody EqAreaBo bo) {
+        return toAjax(eqAreaService.insertByBo(bo));
     }
 
     /**
