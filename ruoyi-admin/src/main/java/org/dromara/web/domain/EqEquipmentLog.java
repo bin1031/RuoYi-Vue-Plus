@@ -35,6 +35,16 @@ public class EqEquipmentLog extends BaseEntity {
     private Long userId;
 
     /**
+     * 用户名称
+     */
+    private String userName;
+
+    /**
+     * 用户昵称
+     */
+    private String nickName;
+
+    /**
      * 设备ID
      */
     private Long equipmentId;

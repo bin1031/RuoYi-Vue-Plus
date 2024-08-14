@@ -2,7 +2,6 @@ package org.dromara.web.controller.show;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.RequiredArgsConstructor;
-import cn.dev33.satoken.annotation.SaCheckPermission;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.web.domain.bo.EqAppHomeBo;
@@ -25,7 +24,7 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/device/showUser")
-public class EqUserEquipmentController extends BaseController {
+public class EqShowUserEquipmentController extends BaseController {
 
     private final IEqEquipmentService eqEquipmentService;
 

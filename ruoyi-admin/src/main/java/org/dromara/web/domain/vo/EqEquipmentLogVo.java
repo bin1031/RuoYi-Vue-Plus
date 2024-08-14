@@ -43,6 +43,16 @@ public class EqEquipmentLogVo implements Serializable {
     private Long userId;
 
     /**
+     * 用户名称
+     */
+    private String userName;
+
+    /**
+     * 用户昵称
+     */
+    private String nickName;
+
+    /**
      * 设备ID
      */
     @ExcelProperty(value = "设备ID")

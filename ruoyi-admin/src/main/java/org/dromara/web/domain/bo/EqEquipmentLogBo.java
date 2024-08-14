@@ -35,6 +35,16 @@ public class EqEquipmentLogBo extends BaseEntity {
     private Long userId;
 
     /**
+     * 用户名称
+     */
+    private String userName;
+
+    /**
+     * 用户昵称
+     */
+    private String nickName;
+
+    /**
      * 设备ID
      */
     @NotNull(message = "设备ID不能为空", groups = { AddGroup.class, EditGroup.class })

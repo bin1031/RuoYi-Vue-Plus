@@ -175,7 +175,9 @@ public class EqDeviceController extends BaseController {
         if (CollectionUtils.isEmpty(eqEquipmentVos)) return;
         EqEquipmentVo eqEquipmentVo = eqEquipmentVos.get(0);
         eqEquipmentBo.setEquipmentId(eqEquipmentVo.getEquipmentId());
-
+        eqEquipmentLogBo.setUserId(eqEquipmentVo.getUserId());
+        eqEquipmentLogBo.setUserName(eqEquipmentVo.getUserName());
+        eqEquipmentLogBo.setNickName(eqEquipmentVo.getNickName());
         Date createTime = eqEquipmentLogBo.getCreateTime();
         if (createTime == null) {
             createTime = new Date();
