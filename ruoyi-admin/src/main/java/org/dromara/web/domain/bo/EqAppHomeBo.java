@@ -41,5 +41,10 @@ public class EqAppHomeBo  extends BaseEntity{
      * 时区zoneId 用于日志 （传入字典eq_timezone_type 中的remark值 如：UTC+08:00）
      */
     private String zoneId;
+
+    /**
+     * 排序
+     */
+    private Integer orderNum;
 }
 

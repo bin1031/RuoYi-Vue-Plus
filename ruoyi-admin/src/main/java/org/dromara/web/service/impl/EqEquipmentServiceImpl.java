@@ -272,8 +272,10 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
     public boolean updateByBos(List<EqAppHomeBo> bos) {
         List<EqEquipment> eqEquipments = new ArrayList<>();
         for (EqAppHomeBo bo : bos) {
-            EqEquipment update = MapstructUtils.convert(bo, EqEquipment.class);
-            eqEquipments.add(update);
+            EqEquipment eqEquipment = new EqEquipment();
+            eqEquipment.setEquipmentId(bo.getEquipmentId());
+            eqEquipment.setOrderNum(bo.getOrderNum());
+            eqEquipments.add(eqEquipment);
         }
         return baseMapper.updateBatchById(eqEquipments);
     }
