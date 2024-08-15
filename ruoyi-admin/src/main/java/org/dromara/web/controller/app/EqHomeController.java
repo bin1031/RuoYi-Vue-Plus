@@ -1,5 +1,6 @@
 package org.dromara.web.controller.app;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.dev33.satoken.secure.BCrypt;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.RequiredArgsConstructor;
@@ -68,7 +69,7 @@ public class EqHomeController extends BaseController {
         return toAjax(eqUserConfigService.updateByBo(bo));
     }
     /**
-     * 首页切换 查询家庭主体
+     * 首页切换 查询家庭主体（显示用户名称）
      */
     @GetMapping("/familyList")
     public  R<List<EqShareVo>> familyList(){
@@ -87,6 +88,52 @@ public class EqHomeController extends BaseController {
     }
 
     /**
+     * 首页切换 新版家庭主体（显示家庭账号）
+     * @return
+     */
+    @GetMapping("/homeFamilyList")
+    public  R<List<EqShareDetailVo>> homeFamilyList(){
+        List<EqShareDetailVo> result = new ArrayList<>();
+        LoginUser loginUser = LoginHelper.getLoginUser();
+        Long userId = loginUser.getUserId();
+        String username = loginUser.getUsername();
+
+        EqShareVo firstVo = new EqShareVo();
+        firstVo.setShareUserId(userId);
+        firstVo.setShareUserName(username);
+        firstVo.setSharedUserId(userId);//为了方便前端操作 统一放在被分享者字段中
+        firstVo.setSharedUserName(username);
+
+        EqShareBo bo = new EqShareBo();
+        bo.setSharedUserId(userId);
+        List<EqShareVo> eqShareVos = shareService.queryList(bo);
+        eqShareVos.add(0,firstVo);
+
+        for (EqShareVo eqShareVo : eqShareVos) {
+            Long shareUserId = eqShareVo.getShareUserId();
+            EqShareDetailVo eqShareDetailVo = new EqShareDetailVo();
+
+            eqShareDetailVo.setShareId(eqShareVo.getShareId());
+            eqShareDetailVo.setShareUserId(eqShareVo.getShareUserId());
+            eqShareDetailVo.setShareUserName(eqShareVo.getShareUserName());
+            eqShareDetailVo.setSharedUserId(eqShareVo.getSharedUserId());
+            eqShareDetailVo.setSharedUserName(eqShareVo.getSharedUserName());
+
+            List<EqFamilyVo> familyVos = eqFamilyService.queryList(new EqFamilyBo(shareUserId));
+            String familyName = "";
+            if (!familyVos.isEmpty()) {
+                familyName = familyVos.get(0).getFamilyName()+"的家";
+            }else{
+                familyName = userId.equals(shareUserId)?"我的家":eqShareVo.getShareUserName()+"的家";
+            }
+            eqShareDetailVo.setFamilyName(familyName);
+
+            result.add(eqShareDetailVo);
+        }
+        return R.ok(result);
+    }
+
+    /**
      * 我的家庭 查询家庭列表详细
      * @return
      */
@@ -96,8 +143,6 @@ public class EqHomeController extends BaseController {
         LoginUser loginUser = LoginHelper.getLoginUser();
         Long userId = loginUser.getUserId();
         String username = loginUser.getUsername();
-        List<EqFamilyVo> eqFamilyVos = eqFamilyService.queryList(new EqFamilyBo(userId));
-
 
         EqShareVo firstVo = new EqShareVo();
         firstVo.setShareUserId(userId);
@@ -263,6 +308,16 @@ public class EqHomeController extends BaseController {
     @PutMapping("/orderList")
     public R<Void> list(@RequestBody List<EqAppHomeBo> bos){
         return toAjax(eqEquipmentService.updateByBos(bos));
+    }
+
+    /**
+     * 修改设备信息
+     */
+    @Log(title = "设备信息", businessType = BusinessType.UPDATE)
+    @RepeatSubmit()
+    @PutMapping("/editEquipment")
+    public R<Void> editEquipment(@RequestBody EqEquipmentBo bo) {
+        return toAjax(eqEquipmentService.updateByBo(bo));
     }
 
     /**
