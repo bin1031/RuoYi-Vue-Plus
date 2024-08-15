@@ -1,5 +1,7 @@
 package org.dromara.web.domain.bo;
 
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import org.dromara.web.domain.EqFamily;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.common.core.validate.AddGroup;
@@ -16,6 +18,8 @@ import jakarta.validation.constraints.*;
  * @date 2024-07-19
  */
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @AutoMapper(target = EqFamily.class, reverseConvertGenerate = false)
 public class EqFamilyBo extends BaseEntity {
@@ -38,5 +42,7 @@ public class EqFamilyBo extends BaseEntity {
     @NotBlank(message = "家庭名称不能为空", groups = { AddGroup.class, EditGroup.class })
     private String familyName;
 
-
+    public EqFamilyBo(Long userId) {
+        this.userId = userId;
+    }
 }
