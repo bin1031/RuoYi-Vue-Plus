@@ -35,6 +35,16 @@ public class EqEquipmentLogBo extends BaseEntity {
     private Long userId;
 
     /**
+     * 用户名称
+     */
+    private String userName;
+
+    /**
+     * 用户昵称
+     */
+    private String nickName;
+
+    /**
      * 设备ID
      */
     @NotNull(message = "设备ID不能为空", groups = { AddGroup.class, EditGroup.class })
@@ -75,6 +85,11 @@ public class EqEquipmentLogBo extends BaseEntity {
      */
     @NotNull(message = "状态不能为空", groups = { AddGroup.class, EditGroup.class })
     private Integer status;
+
+    /**
+     * 开合度状态 0% 10% 。。。 100%
+     */
+    private Integer openStatus;
 
 
 

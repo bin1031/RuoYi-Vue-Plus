@@ -92,5 +92,9 @@ public class EqEquipment extends BaseEntity {
      */
     private Long operationCount;
 
+    /**
+     * 排序
+     */
+    private Integer orderNum;
 
 }

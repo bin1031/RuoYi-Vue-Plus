@@ -190,7 +190,7 @@ public class AuthController {
         SysUserVo sysUserVo = userService.selectUserByUserName(user.getUsername());
         EqUserConfigBo bo = new EqUserConfigBo();
         bo.setUserId(sysUserVo.getUserId());
-        bo.setLanguageType("zh-CN");
+        bo.setLanguageType("zh_CN");
         bo.setTimezoneType("1");//默认 UTC+08:00
         bo.setTimeFormat("YYYY-MM-DD");
         bo.setCreateBy(sysUserVo.getUserId());

@@ -17,7 +17,9 @@ import org.dromara.web.device.iot.DeviceDto;
 import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.*;
 import org.dromara.web.service.*;
+import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -57,7 +59,7 @@ public class EqDeviceController extends BaseController {
 
 
 
-    /** todo
+    /**
      * 添加设备
      * @param bo 传参用户id 分布id 设备编码
      * @return
@@ -66,10 +68,23 @@ public class EqDeviceController extends BaseController {
     public R<Boolean> bindDevice(EqAppHomeBo bo){
         String equipmentCode = bo.getEquipmentCode();
         if (equipmentCode == null) throw new ServiceException("设备编码不能为空");
-        if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");
-        if (bo.getAreaId() == null) throw new ServiceException("分布ID不能为空");
-
+        if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");//分享用户要使用家庭主体的用户id
         return R.ok(eqEquipmentService.bindDevice(bo));
+    }
+
+    /**
+     *
+     * 删除设备
+     * 传参设备id
+     */
+    @DeleteMapping("/delete")
+    public R<Boolean> delete(EqAppHomeBo bo){
+        if (bo.getEquipmentId() == null) throw new ServiceException("设备ID不能为空");
+        Long userId = LoginHelper.getUserId();
+        if (!userId.equals(bo.getUserId())){
+            return R.fail("删除失败，设备不属于当前用户");
+        }
+        return R.ok(eqEquipmentService.deleteWithValidByIds(Collections.singletonList(bo.getEquipmentId()),Boolean.FALSE));
     }
 
     /**
@@ -131,7 +146,7 @@ public class EqDeviceController extends BaseController {
         List<EqEquipmentLogVo> rowsData = rows.stream().peek(x -> {
             Integer status = x.getStatus();
             x.setLogStatus(MessageUtils.message("logStatus.name" + status));
-            if(defaultZone.equals(targetZone)){
+            if(!defaultZone.equals(targetZone)){
                 String dateTimeStr = simpleDateFormat.format(x.getCreateTime());
                 LocalDateTime localDateTime = LocalDateTime.parse(dateTimeStr, formatter);
                 ZoneId utc08 = ZoneId.of(defaultZone);// 默认指定原始时区UTC+08:00
@@ -148,11 +163,21 @@ public class EqDeviceController extends BaseController {
     }
 
     /**
-     * 保存日志
+     * 保存日志(iot使用 设备状态变动时会触发该状态)
      * @param eqEquipmentLogBo
      */
     @GetMapping("/saveDeviceLogs")
     public void saveDeviceLogs(EqEquipmentLogBo eqEquipmentLogBo){
+
+        EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
+        eqEquipmentBo.setEquipmentCode(eqEquipmentLogBo.getEquipmentCode());
+        List<EqEquipmentVo> eqEquipmentVos = eqEquipmentService.queryList(eqEquipmentBo);
+        if (CollectionUtils.isEmpty(eqEquipmentVos)) return;
+        EqEquipmentVo eqEquipmentVo = eqEquipmentVos.get(0);
+        eqEquipmentBo.setEquipmentId(eqEquipmentVo.getEquipmentId());
+        eqEquipmentLogBo.setUserId(eqEquipmentVo.getUserId());
+        eqEquipmentLogBo.setUserName(eqEquipmentVo.getUserName());
+        eqEquipmentLogBo.setNickName(eqEquipmentVo.getNickName());
         Date createTime = eqEquipmentLogBo.getCreateTime();
         if (createTime == null) {
             createTime = new Date();
@@ -170,7 +195,14 @@ public class EqDeviceController extends BaseController {
         int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK);
         eqEquipmentLogBo.setDayOfWeek(dayOfWeek - 1);// Calendar类中星期日为1，星期一为2，依此类推
 
+        //更新状态
         logService.insertByBo(eqEquipmentLogBo);
+
+        //更新开合度状态到设备
+        eqEquipmentBo.setStatus(eqEquipmentLogBo.getOpenStatus());
+        eqEquipmentBo.setFaultStatus(eqEquipmentBo.getFaultStatus());
+        eqEquipmentBo.setLineStatus(eqEquipmentBo.getLineStatus());
+        eqEquipmentService.updateByBo(eqEquipmentBo);
     }
 
 }

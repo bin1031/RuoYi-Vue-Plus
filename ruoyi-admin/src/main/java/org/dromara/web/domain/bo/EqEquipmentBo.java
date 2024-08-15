@@ -1,5 +1,7 @@
 package org.dromara.web.domain.bo;
 
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import org.dromara.web.domain.EqEquipment;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.common.core.validate.AddGroup;
@@ -18,6 +20,8 @@ import com.fasterxml.jackson.annotation.JsonFormat;
  * @date 2024-07-19
  */
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @AutoMapper(target = EqEquipment.class, reverseConvertGenerate = false)
 public class EqEquipmentBo extends BaseEntity {
@@ -97,5 +101,14 @@ public class EqEquipmentBo extends BaseEntity {
     @NotNull(message = "操作次数不能为空", groups = { AddGroup.class, EditGroup.class })
     private Long operationCount;
 
+    /**
+     * 排序
+     */
+    @NotNull(message = "排序", groups = { AddGroup.class, EditGroup.class })
+    private Integer orderNum;
 
+
+    public EqEquipmentBo(Long userId) {
+        this.userId = userId;
+    }
 }

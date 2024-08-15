@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -76,6 +77,10 @@ public class EqShareController extends BaseController {
     @RepeatSubmit()
     @PostMapping()
     public R<Void> add(@Validated(AddGroup.class) @RequestBody EqShareBo bo) {
+        if (bo.getShareUserId() == null){
+            bo.setShareUserId(LoginHelper.getUserId());
+            bo.setShareUserName(LoginHelper.getUsername());
+        }
         return toAjax(eqShareService.insertByBo(bo));
     }
 

@@ -4,4 +4,22 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="org.dromara.web.mapper.EqEquipmentMapper">
 
+
+    <select id="selectEquipmentVoPage" resultType="org.dromara.web.domain.vo.EqUserEquipmentVo">
+        SELECT
+            user_id,
+            nick_name,
+            user_name,
+            COUNT(*) AS bind_num,
+            SUM(line_status = 1) AS online_num,
+            SUM(line_status = 0) AS offline_num
+        FROM eq_equipment
+        <where>
+            <if test="nickName != null and nickName != ''">
+                AND nick_name like
+                CONCAT('%', #{nickName}, '%')
+            </if>
+        </where>
+        GROUP BY user_name, nick_name
+    </select>
 </mapper>

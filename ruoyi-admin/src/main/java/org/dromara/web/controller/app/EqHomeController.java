@@ -1,9 +1,16 @@
 package org.dromara.web.controller.app;
 
 import cn.dev33.satoken.secure.BCrypt;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.domain.R;
+import org.dromara.common.core.domain.model.LoginUser;
 import org.dromara.common.core.exception.ServiceException;
+import org.dromara.common.core.validate.AddGroup;
+import org.dromara.common.core.validate.EditGroup;
+import org.dromara.common.idempotent.annotation.RepeatSubmit;
+import org.dromara.common.log.annotation.Log;
+import org.dromara.common.log.enums.BusinessType;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.satoken.utils.LoginHelper;
@@ -17,6 +24,7 @@ import org.dromara.web.domain.bo.EqAppHomeBo;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -33,7 +41,7 @@ import java.util.List;
 public class EqHomeController extends BaseController {
 
     private final IEqAreaService eqAreaService;
-
+    private final IEqFamilyService eqFamilyService;
     private final IEqEquipmentService eqEquipmentService;
 
     private final IEqShareService shareService;
@@ -49,7 +57,18 @@ public class EqHomeController extends BaseController {
     }
 
     /**
-     * 查询家庭主体
+     * 修改用户配置
+     * @param bo
+     * @return
+     */
+    @Log(title = "用户配置", businessType = BusinessType.UPDATE)
+    @RepeatSubmit()
+    @PutMapping("/editUserConfig")
+    public R<Void> editUserConfig(@Validated(EditGroup.class) @RequestBody EqUserConfigBo bo) {
+        return toAjax(eqUserConfigService.updateByBo(bo));
+    }
+    /**
+     * 首页切换 查询家庭主体
      */
     @GetMapping("/familyList")
     public  R<List<EqShareVo>> familyList(){
@@ -68,53 +87,193 @@ public class EqHomeController extends BaseController {
     }
 
     /**
+     * 我的家庭 查询家庭列表详细
+     * @return
+     */
+    @GetMapping("/familyListDetail")
+    public  R<List<EqShareDetailVo>> familyListDetail(){
+        List<EqShareDetailVo> result = new ArrayList<>();
+        LoginUser loginUser = LoginHelper.getLoginUser();
+        Long userId = loginUser.getUserId();
+        String username = loginUser.getUsername();
+        List<EqFamilyVo> eqFamilyVos = eqFamilyService.queryList(new EqFamilyBo(userId));
+
+
+        EqShareVo firstVo = new EqShareVo();
+        firstVo.setShareUserId(userId);
+        firstVo.setShareUserName(username);
+        firstVo.setSharedUserId(userId);//为了方便前端操作 统一放在被分享者字段中
+        firstVo.setSharedUserName(username);
+
+        EqShareBo bo = new EqShareBo();
+        bo.setSharedUserId(userId);
+        List<EqShareVo> eqShareVos = shareService.queryList(bo);
+        eqShareVos.add(0,firstVo);
+
+        for (EqShareVo eqShareVo : eqShareVos) {
+            Long shareUserId = eqShareVo.getShareUserId();
+            EqShareDetailVo eqShareDetailVo = new EqShareDetailVo();
+
+            eqShareDetailVo.setShareId(eqShareVo.getShareId());
+            eqShareDetailVo.setShareUserId(eqShareVo.getShareUserId());
+            eqShareDetailVo.setShareUserName(eqShareVo.getShareUserName());
+            eqShareDetailVo.setSharedUserId(eqShareVo.getSharedUserId());
+            eqShareDetailVo.setSharedUserName(eqShareVo.getSharedUserName());
+
+            List<EqAreaVo> eqAreaVos = eqAreaService.queryList(new EqAreaBo(shareUserId));
+            List<EqEquipmentVo> eqEquipmentVos = eqEquipmentService.queryList(new EqEquipmentBo(shareUserId));
+            eqShareDetailVo.setEqAreaVos(eqAreaVos);
+            eqShareDetailVo.setEqEquipmentVos(eqEquipmentVos);
+            eqShareDetailVo.setAreaNum(eqAreaVos.size());
+            eqShareDetailVo.setEqNum(eqEquipmentVos.size());
+
+            List<EqFamilyVo> familyVos = eqFamilyService.queryList(new EqFamilyBo(shareUserId));
+            String familyName = "";
+            if (!familyVos.isEmpty()) {
+                familyName = familyVos.get(0).getFamilyName()+"的家";
+            }else{
+                familyName = userId.equals(shareUserId)?"我的家":eqShareVo.getShareUserName()+"的家";
+            }
+            eqShareDetailVo.setFamilyName(familyName);
+
+            result.add(eqShareDetailVo);
+        }
+        return R.ok(result);
+    }
+
+    /**
+     * 修改家庭名称
+     */
+    @PostMapping("/updateFamilyName")
+    public R<Void> updateFamilyName(@RequestBody EqFamilyBo bo) {
+        if (bo.getFamilyName() == null) return R.fail("家庭名称不能为空");
+        if (bo.getUserId() == null) return R.fail("用户id不能为空");
+        if (!LoginHelper.getUserId().equals(bo.getUserId())) throw new RuntimeException("不能操作其他家庭主体名称");
+        List<EqFamilyVo> eqFamilyVos = eqFamilyService.queryList(new EqFamilyBo(bo.getUserId()));
+        if (eqFamilyVos.isEmpty()) {
+            EqFamilyBo eqFamilyBo = new EqFamilyBo();
+            eqFamilyBo.setUserId(bo.getUserId());
+            eqFamilyBo.setFamilyName(bo.getFamilyName());
+            eqFamilyService.insertByBo(eqFamilyBo);
+        }else{
+            EqFamilyVo eqFamilyVo = eqFamilyVos.get(0);
+            eqFamilyVo.setFamilyName(bo.getFamilyName());
+            eqFamilyService.updateByBo(bo);
+        }
+        return R.ok();
+    }
+
+
+    /**
+     * 成员管理 查询家庭成员
+     */
+    @GetMapping("/familyMemberList")
+    public  R<List<EqShareVo>> familyMemberList(){
+        Long userId = LoginHelper.getUserId();
+        SysUserVo sysUserVo = userService.selectUserById(userId);
+        EqShareVo firstVo = new EqShareVo();
+        firstVo.setSharedUserId(sysUserVo.getUserId());//为了方便前端操作 统一放在被分享者字段中
+        firstVo.setSharedUserName(sysUserVo.getNickName());
+
+        EqShareBo bo = new EqShareBo();
+        bo.setShareUserId(userId);
+        List<EqShareVo> eqShareVos = shareService.queryList(bo);
+        eqShareVos.add(0,firstVo);
+
+        return R.ok(eqShareVos);
+    }
+
+    /**
+     * 分享(添加家庭成员)
+     * @param bo
+     * @return
+     */
+    @PostMapping("/share")
+    public R<Void> share( @RequestBody EqShareBo bo) {
+        if (bo.getSharedUserName() == null){
+            return R.fail("被分享者用户名不能为空");
+        }
+        SysUserVo sysUserVo = userService.selectUserByUserName(bo.getSharedUserName());
+        if (sysUserVo==null) throw new RuntimeException("被分享者用户名不存在");
+
+        if (bo.getShareUserId() == null){
+            bo.setShareUserId(LoginHelper.getUserId());
+            String currentUserName = LoginHelper.getUsername();
+            if (currentUserName.equals(bo.getSharedUserName())) throw new RuntimeException("不能分享给自己");
+            bo.setShareUserName(currentUserName);
+        }
+        bo.setSharedUserId(sysUserVo.getUserId());
+        bo.setSharedUserName(sysUserVo.getUserName());
+        List<EqShareVo> eqShareVos = eqShareService.queryList(bo);
+        if (!eqShareVos.isEmpty()) throw new RuntimeException("该成员已被分享");
+        return toAjax(eqShareService.insertByBo(bo));
+    }
+
+    /**
+     * 删除被分享的成员
+     * @param sharedId 被分享者用户id
+     * @return
+     */
+    @DeleteMapping("/{sharedId}")
+    public R<Void> remove(@NotEmpty(message = "主键不能为空")
+                          @PathVariable String sharedId) {
+        return toAjax(eqShareService.deleteByShareId(sharedId));
+    }
+
+    /**
      * 查询指定用户下分布列表
      */
     @GetMapping("/areaList")
     public  R<List<EqAreaVo>> areaList(EqAreaBo bo){
-        if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");
+        if (bo.getUserId() == null) bo.setUserId(LoginHelper.getUserId());
         return R.ok(eqAreaService.queryList(bo));
     }
 
-    /** todo
+    /**
+     * 新增分布
+     * @param bo
+     * @return
+     */
+    @Log(title = "分布管理", businessType = BusinessType.INSERT)
+    @RepeatSubmit()
+    @PostMapping("areaAdd")
+    public R<Void> areaAdd(@Validated(AddGroup.class) @RequestBody EqAreaBo bo) {
+        return toAjax(eqAreaService.insertByBo(bo));
+    }
+
+    /**
      * 首页查看设备列表
      */
-    @GetMapping("/list")
+    @PostMapping("/list")
     public TableDataInfo<EqEquipmentVo> list(EqAppHomeBo bo, PageQuery pageQuery){
-        if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");
-        //TODO 下面返回的状态可能会修改成实时状态
+        //当前用户为家庭主体 切换用户后需要传输用户id
+        if (bo.getUserId() == null) bo.setUserId(LoginHelper.getUserId());
+        // 下面返回的状态 会在设备状态变化时更新设备状态  状态更新由iot触发
         EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
-        eqEquipmentBo.setCreateBy(bo.getUserId());
+        eqEquipmentBo.setUserId(bo.getUserId());
         return eqEquipmentService.queryPageList(eqEquipmentBo, pageQuery); //在设备表中增加了分布id
+    }
+
+
+    /**
+     * 设备重排
+     * @param bos
+     * @return
+     */
+    @PutMapping("/orderList")
+    public R<Void> list(@RequestBody List<EqAppHomeBo> bos){
+        return toAjax(eqEquipmentService.updateByBos(bos));
     }
 
     /**
      * 设备详情 (暂时无用)
      * 传参 设备id
      */
-    @GetMapping("/info")
+    /*@GetMapping("/info")
     public R<EqEquipmentVo> info(EqAppHomeBo bo){
         if (bo.getEquipmentId() == null) throw new ServiceException("设备ID不能为空");
         return R.ok(eqEquipmentService.queryById(bo.getEquipmentId()));
-    }
-
-
-
-    /**
-     *
-     * 删除设备
-     * 传参设备id
-     */
-    @GetMapping("/delete")
-    public R<Boolean> delete(EqAppHomeBo bo){
-        if (bo.getEquipmentId() == null) throw new ServiceException("设备ID不能为空");
-        Long userId = LoginHelper.getUserId();
-        if (!userId.equals(bo.getUserId())){
-            return R.fail("删除失败，设备不属于当前用户");
-        }
-        return R.ok(eqEquipmentService.deleteWithValidByIds(Collections.singletonList(bo.getEquipmentId()),Boolean.FALSE));
-    }
-
+    }*/
 
     /**
      * 密码验证
@@ -130,6 +289,8 @@ public class EqHomeController extends BaseController {
         return R.ok(BCrypt.checkpw(bo.getPassword(), sysUserVo.getPassword()));
     }
 
+
+    private final IEqShareService eqShareService;
 
 
 }

@@ -1,5 +1,7 @@
 package org.dromara.web.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.MessageUtils;
 import org.dromara.common.core.utils.StringUtils;
@@ -15,22 +17,17 @@ import org.dromara.web.device.*;
 import org.dromara.web.device.iot.DeviceDto;
 import org.dromara.web.device.iot.DeviceMsgDto;
 import org.dromara.web.device.iot.DeviceServerMsgDto;
-import org.dromara.web.domain.bo.EqAppHomeBo;
-import org.dromara.web.domain.bo.EqDeviceCmdBo;
-import org.dromara.web.domain.bo.EqDeviceSetBo;
+import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.EqEquipmentDetailVo;
+import org.dromara.web.domain.vo.EqUserEquipmentVo;
 import org.dromara.web.service.IotService;
 import org.springframework.stereotype.Service;
-import org.dromara.web.domain.bo.EqEquipmentBo;
 import org.dromara.web.domain.vo.EqEquipmentVo;
 import org.dromara.web.domain.EqEquipment;
 import org.dromara.web.mapper.EqEquipmentMapper;
 import org.dromara.web.service.IEqEquipmentService;
 
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import java.util.Collection;
+import java.util.*;
 
 /**
  * 设备信息Service业务层处理
@@ -89,6 +86,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<EqEquipment> lqw = Wrappers.lambdaQuery();
         lqw.eq(bo.getAreaId() != null, EqEquipment::getAreaId, bo.getAreaId());
+        lqw.eq(bo.getUserId() != null, EqEquipment::getUserId, bo.getUserId());
         lqw.eq(bo.getType() != null, EqEquipment::getType, bo.getType());
         lqw.like(StringUtils.isNotBlank(bo.getUserName()), EqEquipment::getUserName, bo.getUserName());
         lqw.like(StringUtils.isNotBlank(bo.getNickName()), EqEquipment::getNickName, bo.getNickName());
@@ -97,6 +95,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         lqw.eq(bo.getStatus() != null, EqEquipment::getStatus, bo.getStatus());
         lqw.eq(bo.getFaultStatus() != null, EqEquipment::getFaultStatus, bo.getFaultStatus());
         lqw.eq(bo.getLineStatus() != null, EqEquipment::getLineStatus, bo.getLineStatus());
+        lqw.orderBy(true, true,EqEquipment::getOrderNum);
         return lqw;
     }
 
@@ -269,6 +268,24 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         return true;
     }
 
+    @Override
+    public boolean updateByBos(List<EqAppHomeBo> bos) {
+        List<EqEquipment> eqEquipments = new ArrayList<>();
+        for (EqAppHomeBo bo : bos) {
+            EqEquipment eqEquipment = new EqEquipment();
+            eqEquipment.setEquipmentId(bo.getEquipmentId());
+            eqEquipment.setOrderNum(bo.getOrderNum());
+            eqEquipments.add(eqEquipment);
+        }
+        return baseMapper.updateBatchById(eqEquipments);
+    }
+    @Override
+    public IPage<EqUserEquipmentVo> queryEqUserEquipment(EqUserEquipmentBo bo, PageQuery pageQuery) {
+        Page<EqEquipment> page = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
+        // 调用Mapper中的新方法
+        IPage<EqUserEquipmentVo> voPage = baseMapper.selectEquipmentVoPage(page, bo.getNickName());
+        return voPage;
+    }
 
 
 }

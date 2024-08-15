@@ -12,7 +12,7 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
 @Data
 public class EqAppHomeBo  extends BaseEntity{
     /**
-     * 选取用户ID（家庭主体ID）
+     * 选取用户ID（家庭主体ID） 当前登录用户非家庭主体用户时，该字段必传
      */
     private Long userId;
     /**
@@ -41,5 +41,10 @@ public class EqAppHomeBo  extends BaseEntity{
      * 时区zoneId 用于日志 （传入字典eq_timezone_type 中的remark值 如：UTC+08:00）
      */
     private String zoneId;
+
+    /**
+     * 排序
+     */
+    private Integer orderNum;
 }
 

@@ -41,7 +41,7 @@ public class EqUserConfigBo extends BaseEntity {
     /**
      * 时间格式
      */
-    @NotNull(message = "时间格式不能为空", groups = { AddGroup.class, EditGroup.class })
+//    @NotNull(message = "时间格式不能为空", groups = { AddGroup.class, EditGroup.class })
     private String timeFormat;
 
     /**

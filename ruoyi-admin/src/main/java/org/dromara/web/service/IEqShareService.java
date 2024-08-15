@@ -65,4 +65,11 @@ public interface IEqShareService {
      * @return 是否删除成功
      */
     Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid);
+
+    /**
+     * 删除家庭成员
+     * @param sharedId
+     * @return
+     */
+    Boolean deleteByShareId(String sharedId);
 }
