@@ -6,6 +6,8 @@ import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.web.domain.vo.EqEquipmentStatisticsVo;
+import org.dromara.web.service.IEqEquipmentService;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -23,7 +25,7 @@ import org.dromara.web.service.IEqEquipmentLogService;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 /**
- * 设备状态日志
+ * web端 统计分析
  *
  * @author zzc
  * @date 2024-08-14
@@ -35,6 +37,7 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 public class EqShowEquipmentLogController extends BaseController {
 
     private final IEqEquipmentLogService eqEquipmentLogService;
+    private final IEqEquipmentService eqEquipmentService;
 
     /**
      * 查询设备状态日志列表
@@ -45,7 +48,20 @@ public class EqShowEquipmentLogController extends BaseController {
         return eqEquipmentLogService.queryPageList(bo, pageQuery);
     }
 
-/*    *//**
+
+
+    /**
+     * 设备类型统计
+     */
+    @SaCheckPermission("device:showEquipmentLog:list")
+    @GetMapping("/statisticEquipmentList")
+    public R<EqEquipmentStatisticsVo> statisticEquipmentList(Integer type, String startTime, String endTime) {
+        return R.ok(eqEquipmentService.statisticEquipmentList(type,startTime,endTime));
+    }
+
+
+
+    /*    *//**
      * 导出设备状态日志列表
      *//*
     @SaCheckPermission("device:showEquipmentLog:export")

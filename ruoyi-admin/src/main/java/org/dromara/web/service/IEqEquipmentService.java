@@ -2,12 +2,9 @@ package org.dromara.web.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.dromara.web.domain.bo.*;
-import org.dromara.web.domain.vo.EqEquipmentDetailVo;
-import org.dromara.web.domain.vo.EqEquipmentStatusVo;
-import org.dromara.web.domain.vo.EqEquipmentVo;
+import org.dromara.web.domain.vo.*;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
-import org.dromara.web.domain.vo.EqUserEquipmentVo;
 
 import java.util.Collection;
 import java.util.List;
@@ -95,5 +92,18 @@ public interface IEqEquipmentService {
      */
     boolean updateByBos(List<EqAppHomeBo> bos);
 
+    /**
+     * 查询用户设备列表
+     * @param bo
+     * @param pageQuery
+     * @return
+     */
     IPage<EqUserEquipmentVo> queryEqUserEquipment(EqUserEquipmentBo bo, PageQuery pageQuery);
+
+    /**
+     * 设备统计
+     * @param type
+     * @return
+     */
+    EqEquipmentStatisticsVo statisticEquipmentList(Integer type, String startTime, String endTime);
 }
