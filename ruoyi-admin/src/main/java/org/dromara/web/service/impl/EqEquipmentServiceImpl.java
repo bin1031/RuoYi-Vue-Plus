@@ -19,6 +19,7 @@ import org.dromara.web.device.iot.DeviceMsgDto;
 import org.dromara.web.device.iot.DeviceServerMsgDto;
 import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.EqEquipmentDetailVo;
+import org.dromara.web.domain.vo.EqEquipmentStatisticsVo;
 import org.dromara.web.domain.vo.EqUserEquipmentVo;
 import org.dromara.web.service.IotService;
 import org.springframework.stereotype.Service;
@@ -283,8 +284,14 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
     public IPage<EqUserEquipmentVo> queryEqUserEquipment(EqUserEquipmentBo bo, PageQuery pageQuery) {
         Page<EqEquipment> page = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
         // 调用Mapper中的新方法
-        IPage<EqUserEquipmentVo> voPage = baseMapper.selectEquipmentVoPage(page, bo.getNickName());
-        return voPage;
+        return baseMapper.selectEquipmentVoPage(page, bo.getNickName());
+    }
+
+    @Override
+    public EqEquipmentStatisticsVo statisticEquipmentList(Integer type, String startTime, String endTime) {
+        EqEquipmentStatisticsVo result = baseMapper.selectStatisticEquipmentList(type, startTime, endTime);
+        result.setType(type);
+        return result;
     }
 
 

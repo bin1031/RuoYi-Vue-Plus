@@ -23,7 +23,7 @@ import org.dromara.web.service.IEqEquipmentService;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 /**
- * 设备信息
+ * web端设备信息
  *
  * @author zzc
  * @date 2024-08-08

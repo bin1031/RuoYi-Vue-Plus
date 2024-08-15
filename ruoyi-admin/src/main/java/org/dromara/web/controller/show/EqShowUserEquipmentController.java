@@ -15,7 +15,7 @@ import org.dromara.web.domain.bo.EqUserEquipmentBo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 /**
- * 设备信息
+ * web端 客户管理
  *
  * @author zzc
  * @date 2024-08-13
@@ -29,7 +29,7 @@ public class EqShowUserEquipmentController extends BaseController {
     private final IEqEquipmentService eqEquipmentService;
 
     /**
-     * 查询设备信息列表
+     * 用户统计 查询设备信息列表
      */
     @GetMapping("/list")
     public TableDataInfo<EqUserEquipmentVo> list(EqUserEquipmentBo bo, PageQuery pageQuery) {

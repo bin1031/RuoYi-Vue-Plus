@@ -10,9 +10,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             user_id,
             nick_name,
             user_name,
-            COUNT(*) AS bind_num,
-            SUM(line_status = 1) AS online_num,
-            SUM(line_status = 0) AS offline_num
+            COUNT(*) AS bind_num, -- 设备总数
+            SUM(CASE WHEN line_status = 0 THEN 1 ELSE 0 END) AS offline_num, -- 离线个数
+            SUM(CASE WHEN line_status = 1 THEN 1 ELSE 0 END) AS online_num, -- 在线个数
         FROM eq_equipment
         <where>
             <if test="nickName != null and nickName != ''">
@@ -22,4 +22,24 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
         GROUP BY user_name, nick_name
     </select>
+
+    <select id="selectStatisticEquipmentList" resultType="org.dromara.web.domain.vo.EqEquipmentStatisticsVo">
+        SELECT
+        COUNT(*) AS bind_num, -- 设备总数
+        SUM(CASE WHEN line_status = 0 THEN 1 ELSE 0 END) AS offline_num, -- 离线个数
+        SUM(CASE WHEN line_status = 1 THEN 1 ELSE 0 END) AS online_num, -- 在线个数
+        SUM(CASE WHEN fault_status > 0 THEN 1 ELSE 0 END) AS fault_num -- 故障个数
+        FROM eq_equipment
+        <where>
+            <if test="type != null and type != ''">
+                AND 'type' like
+                CONCAT('%', #{type}, '%')
+            </if>
+            <if test="startTime != null and startTime != '' and endTime != null and endTime != ''">
+                AND bind_time BETWEEN #{startTime} AND #{endTime}
+            </if>
+        </where>
+    </select>
+
+
 </mapper>
