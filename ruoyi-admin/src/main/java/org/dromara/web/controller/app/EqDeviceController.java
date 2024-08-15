@@ -146,7 +146,7 @@ public class EqDeviceController extends BaseController {
         List<EqEquipmentLogVo> rowsData = rows.stream().peek(x -> {
             Integer status = x.getStatus();
             x.setLogStatus(MessageUtils.message("logStatus.name" + status));
-            if(defaultZone.equals(targetZone)){
+            if(!defaultZone.equals(targetZone)){
                 String dateTimeStr = simpleDateFormat.format(x.getCreateTime());
                 LocalDateTime localDateTime = LocalDateTime.parse(dateTimeStr, formatter);
                 ZoneId utc08 = ZoneId.of(defaultZone);// 默认指定原始时区UTC+08:00
