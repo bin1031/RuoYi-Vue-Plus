@@ -72,10 +72,10 @@ public class IotService {
 
         result.setAutomaticDoorClosingSwitch(Boolean.valueOf(resultMap.get("AutomaticDoorClosingSwitch")));
         result.setAutomaticDoorClosingTime(Integer.valueOf(resultMap.get("AutomaticDoorClosingTime")));
-        result.setDoorRunningTimesSwitch(Integer.valueOf(resultMap.get("DoorRunningTimesSwitch")));
+        result.setDoorRunningTimesSwitch(Boolean.valueOf(resultMap.get("DoorRunningTimesSwitch")));
         result.setResidualCountDown(Integer.valueOf(resultMap.get("ResidualCountDown")));
         result.setDoorRunningTimes(Integer.valueOf(resultMap.get("DoorRunningTimes")));
-        result.setGarageException(Integer.valueOf(resultMap.get("GarageException")));
+        result.setGarageException(Integer.valueOf(resultMap.get("GarageException")==null?"-1":resultMap.get("GarageException")));
         result.setCountDownConfig(Integer.valueOf(resultMap.get("CountDownConfig")));
         result.setLightSwitch(Boolean.valueOf(resultMap.get("LightSwitch")));
         result.setRemindCloseDoorConfig(Integer.valueOf(resultMap.get("RemindCloseDoorConfig")));
@@ -83,11 +83,11 @@ public class IotService {
         result.setPartOpenConfig(Integer.valueOf(resultMap.get("PartOpenConfig")));
         result.setPartOpenSwitch(Boolean.valueOf(resultMap.get("PartOpenSwitch")));
         result.setOpenPercentage(Integer.valueOf(resultMap.get("OpenPercentage")));
-        result.setWorkState(Integer.valueOf(resultMap.get("WorkState")));
+        result.setWorkState(Integer.valueOf(resultMap.get("WorkState")==null?"-1":resultMap.get("WorkState")));
         result.setRouteCorrectStatus(Boolean.valueOf(resultMap.get("RouteCorrectStatus")));
         result.setBounceSensitivity(Integer.valueOf(resultMap.get("BounceSensitivity")));
         result.setIRSwitch(Boolean.valueOf(resultMap.get("IRSwitch")));
-        result.setWarningStatus(Integer.valueOf(resultMap.get("warningStatus")));
+        result.setWarningStatus(Integer.valueOf(resultMap.get("warningStatus")==null?"-1":resultMap.get("warningStatus")));
         return result;
     }
 

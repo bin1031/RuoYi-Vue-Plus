@@ -86,7 +86,7 @@ public class DeviceMsgDto {
      * //运行次数开关 关 false
      * //运行次数开关 开 true
      */
-    private Integer DoorRunningTimesSwitch;
+    private Boolean DoorRunningTimesSwitch;
 
     /**
      * //倒计时剩余时间

@@ -261,6 +261,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
 
         eqEquipmentBo.setStatus(deviceMsgDto.getOpenPercentage());//使用半开作为状态值
         eqEquipmentBo.setFaultStatus(deviceMsgDto.getGarageException());
+        eqEquipmentBo.setLineStatus(1);//在线
 
         //判断是否获取到信息 无信息会抛异常 无需判断
         EqEquipment add = MapstructUtils.convert(eqEquipmentBo, EqEquipment.class);
