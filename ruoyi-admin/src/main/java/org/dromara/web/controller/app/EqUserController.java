@@ -82,6 +82,7 @@ public class EqUserController extends BaseController {
             TenantHelper.clearDynamic();
         }
         SysUserVo user = userService.selectUserById(loginUser.getUserId());
+        if (user.getAvatar()==null) user.setAvatar(0L);
         if (ObjectUtil.isNull(user)) {
             return R.fail("没有权限访问用户数据!");
         }

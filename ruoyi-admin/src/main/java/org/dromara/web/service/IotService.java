@@ -71,23 +71,23 @@ public class IotService {
         DeviceMsgDto result = new DeviceMsgDto();
 
         result.setAutomaticDoorClosingSwitch(Boolean.valueOf(resultMap.get("AutomaticDoorClosingSwitch")));
-        result.setAutomaticDoorClosingTime(jsonObject.getInteger("AutomaticDoorClosingTime"));
-        result.setDoorRunningTimesSwitch(jsonObject.getInteger("DoorRunningTimesSwitch"));
-        result.setResidualCountDown(jsonObject.getInteger("ResidualCountDown"));
-        result.setDoorRunningTimes(jsonObject.getInteger("DoorRunningTimes"));
-        result.setGarageException(jsonObject.getInteger("GarageException"));
-        result.setCountDownConfig(jsonObject.getInteger("CountDownConfig"));
-        result.setLightSwitch(jsonObject.getBoolean("LightSwitch"));
-        result.setRemindCloseDoorConfig(jsonObject.getInteger("RemindCloseDoorConfig"));
-        result.setRemindCloseDoorSwitch(jsonObject.getBoolean("RemindCloseDoorSwitch"));
-        result.setPartOpenConfig(jsonObject.getInteger("PartOpenConfig"));
-        result.setPartOpenSwitch(jsonObject.getBoolean("PartOpenSwitch"));
-        result.setOpenPercentage(jsonObject.getInteger("OpenPercentage"));
-        result.setWorkState(jsonObject.getInteger("WorkState"));
-        result.setRouteCorrectStatus(jsonObject.getBoolean("RouteCorrectStatus"));
-        result.setBounceSensitivity(jsonObject.getInteger("BounceSensitivity"));
-        result.setIRSwitch(jsonObject.getBoolean("IRSwitch"));
-        result.setWarningStatus(jsonObject.getInteger("warningStatus"));
+        result.setAutomaticDoorClosingTime(Integer.valueOf(resultMap.get("AutomaticDoorClosingTime")));
+        result.setDoorRunningTimesSwitch(Integer.valueOf(resultMap.get("DoorRunningTimesSwitch")));
+        result.setResidualCountDown(Integer.valueOf(resultMap.get("ResidualCountDown")));
+        result.setDoorRunningTimes(Integer.valueOf(resultMap.get("DoorRunningTimes")));
+        result.setGarageException(Integer.valueOf(resultMap.get("GarageException")));
+        result.setCountDownConfig(Integer.valueOf(resultMap.get("CountDownConfig")));
+        result.setLightSwitch(Boolean.valueOf(resultMap.get("LightSwitch")));
+        result.setRemindCloseDoorConfig(Integer.valueOf(resultMap.get("RemindCloseDoorConfig")));
+        result.setRemindCloseDoorSwitch(Boolean.valueOf(resultMap.get("RemindCloseDoorSwitch")));
+        result.setPartOpenConfig(Integer.valueOf(resultMap.get("PartOpenConfig")));
+        result.setPartOpenSwitch(Boolean.valueOf(resultMap.get("PartOpenSwitch")));
+        result.setOpenPercentage(Integer.valueOf(resultMap.get("OpenPercentage")));
+        result.setWorkState(Integer.valueOf(resultMap.get("WorkState")));
+        result.setRouteCorrectStatus(Boolean.valueOf(resultMap.get("RouteCorrectStatus")));
+        result.setBounceSensitivity(Integer.valueOf(resultMap.get("BounceSensitivity")));
+        result.setIRSwitch(Boolean.valueOf(resultMap.get("IRSwitch")));
+        result.setWarningStatus(Integer.valueOf(resultMap.get("warningStatus")));
         return result;
     }
 

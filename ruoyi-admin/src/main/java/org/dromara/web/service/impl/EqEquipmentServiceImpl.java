@@ -163,8 +163,8 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
             case 4: cmd = DeviceCtlCmd.OPT_CLOSE_GARAGE; break;//关门
             case 5: cmd = DeviceCtlCmd.OPT_TOGGLE_GARAGE; break;//门体运行状态循环切换
             case 6: cmd = DeviceCtlCmd.OPT_RESUME_COUNTDOWN; break;//复位照明时长
-            case 7: cmd = DeviceCtlCmd.LightSwitch_false; break;//照明灯开关 关
-            case 8: cmd = DeviceCtlCmd.LightSwitch_true; break;//照明灯开关 开
+            case 7: cmd = DeviceCtlCmd.LightSwitch_true; break;//照明灯开关 开
+            case 8: cmd = DeviceCtlCmd.LightSwitch_false; break;//照明灯开关 关
             default:
                 return "指令类型错误";
         }
