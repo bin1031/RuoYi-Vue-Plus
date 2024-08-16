@@ -218,7 +218,7 @@ public class EqHomeController extends BaseController {
         SysUserVo sysUserVo = userService.selectUserById(userId);
         EqShareVo firstVo = new EqShareVo();
         firstVo.setSharedUserId(sysUserVo.getUserId());//为了方便前端操作 统一放在被分享者字段中
-        firstVo.setSharedUserName(sysUserVo.getNickName());
+        firstVo.setSharedUserName(sysUserVo.getUserName());
 
         EqShareBo bo = new EqShareBo();
         bo.setShareUserId(userId);
