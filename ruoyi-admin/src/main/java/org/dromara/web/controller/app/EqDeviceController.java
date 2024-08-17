@@ -12,7 +12,9 @@ import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.common.web.core.BaseController;
+import org.dromara.system.domain.vo.SysDictDataVo;
 import org.dromara.system.domain.vo.SysUserVo;
+import org.dromara.system.service.ISysDictTypeService;
 import org.dromara.system.service.ISysUserService;
 import org.dromara.web.device.iot.DeviceDto;
 import org.dromara.web.domain.bo.*;
@@ -54,6 +56,8 @@ public class EqDeviceController extends BaseController {
     private final IEqEquipmentService eqEquipmentService;
 
     private final IEqEquipmentLogService logService;
+
+    private final ISysDictTypeService dictTypeService;
     private final IotService iotService;
 
     private final IEqShareService shareService;
@@ -136,6 +140,12 @@ public class EqDeviceController extends BaseController {
         if (bo.getEquipmentId() == null) throw new ServiceException("设备ID不能为空");
         String zoneId = bo.getZoneId();
         if (StringUtils.isEmpty(zoneId)) throw new ServiceException("时区zoneId(如 UTC+08:00)不能为空");
+        /*if (StringUtils.isEmpty(zoneId)) throw new ServiceException("时区zoneId不能为空");
+        List<SysDictDataVo> eqTimezoneType = dictTypeService.selectDictDataByType("eq_timezone_type");
+        String finalZoneId = zoneId;
+        List<SysDictDataVo> collect = eqTimezoneType.stream().filter(dictDataVo -> dictDataVo.getDictValue().equals(finalZoneId)).collect(Collectors.toList());
+        if (CollUtil.isEmpty(collect)) throw new ServiceException("zoneId不正确："+zoneId);
+        zoneId = collect.get(0).getRemark();*/
         if (zoneId.contains(" ")) zoneId = zoneId.replace(" ", "+");
         EqEquipmentLogBo eqEquipmentLogBo = new EqEquipmentLogBo();
         eqEquipmentLogBo.setEquipmentId(bo.getEquipmentId());

@@ -9,16 +9,15 @@ import com.alibaba.fastjson.JSONObject;
 import com.github.benmanes.caffeine.cache.Cache;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.utils.MessageUtils;
+import org.dromara.common.core.utils.StringUtils;
 import org.dromara.web.config.CommonYmlConfig;
-import org.dromara.web.device.iot.DeviceCtlDto;
-import org.dromara.web.device.iot.DeviceMsgDto;
-import org.dromara.web.device.iot.DeviceServerMsgDto;
-import org.dromara.web.device.iot.DeviceDto;
+import org.dromara.web.device.iot.*;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * @ClassName : IotService
@@ -110,13 +109,54 @@ public class IotService {
         try {
             jsonObject = JSON.parseArray(send);
         } catch (Exception e) {
-            log.error("设备信息获取失败,请检查设备编号是否正确,设备编号：{}，IOT接口返回：{}", deviceCode, send);
+            log.error("服务端属性获取：设备信息获取失败,请检查设备编号是否正确,设备编号：{}，IOT接口返回：{}", deviceCode, send);
             throw new RuntimeException(MessageUtils.message("message.fault.device.notfound"));
         }
         String resultString = JSON.toJSONString(jsonObject.get(0));
         Object value = JSON.parseObject(resultString).get("value");
         DeviceServerMsgDto result = new DeviceServerMsgDto();
         result.setLineStatus(Boolean.valueOf(value.toString()));
+        return result;
+    }
+
+    /**
+     * 获取客户端属性信息
+     * @param deviceCode
+     * @return
+     */
+    public DeviceClientMsgDto httpClientGetSend(String deviceCode){
+        Map<String, String> map = new HashMap<>();
+        map.put("entityType","DEVICE");
+        map.put("entityId",deviceCode);
+        map.put("scope","CLIENT_SCOPE");
+        String send = getSend(CommonYmlConfig.URL_IOT_SCOPE_ATTRIBUTE + "?keys=equipmentType,serializableNum,modelVersion,mcuVersion", map);
+//        String send = getSend(CommonYmlConfig.URL_IOT_SCOPE_ATTRIBUTE + "?keys=", map);
+        log.info("客户端属性获取：设备信息获取成功,设备编号：{}，IOT接口返回：{}", deviceCode, send);
+        if (send.startsWith("{")) throw new RuntimeException(MessageUtils.message("message.fault.device.notfound"));
+        JSONArray jsonObject = null;
+        try {
+            jsonObject = JSON.parseArray(send);
+        } catch (Exception e) {
+            log.error("设备信息获取失败,请检查设备编号是否正确,设备编号：{}，IOT接口返回：{}", deviceCode, send);
+            throw new RuntimeException(MessageUtils.message("message.fault.device.notfound"));
+        }
+
+        DeviceClientMsgDto result = new DeviceClientMsgDto();
+        for (int i = 0; i < jsonObject.size(); i++) {
+            String resultString = JSON.toJSONString(jsonObject.get(i));
+            Object value = JSON.parseObject(resultString).get("key");
+            if (Objects.isNull(value)|| StringUtils.isBlank(value.toString())) continue;
+            String key = value.toString();
+            if (key.equals("equipmentType")){
+                result.setEquipmentType(JSON.parseObject(resultString).getString("value"));
+            }else if (key.equals("serializableNum")){
+                result.setSerializableNum(JSON.parseObject(resultString).getString("value"));
+            }else if (key.equals("modelVersion")){
+                result.setModelVersion(JSON.parseObject(resultString).getString("value"));
+            }else if (key.equals("mcuVersion")){
+                result.setMcuVersion(JSON.parseObject(resultString).getString("value"));
+            }
+        }
         return result;
     }
 
