@@ -256,13 +256,26 @@ public class EqHomeController extends BaseController {
 
     /**
      * 删除被分享的成员
+     * 用于删除家庭成员
      * @param sharedId 被分享者用户id
      * @return
      */
-    @DeleteMapping("/{sharedId}")
+    @DeleteMapping("/deleteFamily/{sharedId}")
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable String sharedId) {
-        return toAjax(eqShareService.deleteByShareId(sharedId));
+        return toAjax(eqShareService.deleteBySharedId(sharedId));
+    }
+
+    /**
+     * 删除家庭主体
+     * 用于删除家庭主体
+     * @param shareId 分享者id
+     * @return
+     */
+    @DeleteMapping("/deleteMember/{shareId}")
+    public R<Void> removeShare(@NotEmpty(message = "主键不能为空")
+                          @PathVariable String shareId) {
+        return toAjax(eqShareService.deleteByShareId(shareId));
     }
 
     /**
@@ -284,6 +297,27 @@ public class EqHomeController extends BaseController {
     @PostMapping("areaAdd")
     public R<Void> areaAdd(@Validated(AddGroup.class) @RequestBody EqAreaBo bo) {
         return toAjax(eqAreaService.insertByBo(bo));
+    }
+
+    /**
+     * 修改分布管理
+     */
+    @Log(title = "分布管理", businessType = BusinessType.UPDATE)
+    @RepeatSubmit()
+    @PutMapping("areaEdit")
+    public R<Void> areaEdit(@Validated(EditGroup.class) @RequestBody EqAreaBo bo) {
+        return toAjax(eqAreaService.updateByBo(bo));
+    }
+
+    /**
+     * 删除分布
+     * @param areaIds
+     * @return
+     */
+    @Log(title = "分布管理", businessType = BusinessType.DELETE)
+    @DeleteMapping("/areaIdsDelete/{areaIds}")
+    public R<Void> areaIdsDelete(@NotEmpty(message = "主键不能为空") @PathVariable Long[] areaIds) {
+        return toAjax(eqAreaService.deleteWithValidByIds(List.of(areaIds), true));
     }
 
     /**

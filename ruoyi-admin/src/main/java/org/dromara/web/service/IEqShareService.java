@@ -71,5 +71,12 @@ public interface IEqShareService {
      * @param sharedId
      * @return
      */
-    Boolean deleteByShareId(String sharedId);
+    Boolean deleteBySharedId(String sharedId);
+
+    /**
+     * 删除家庭主体
+     * @param shareId
+     * @return
+     */
+    Boolean deleteByShareId(String shareId);
 }

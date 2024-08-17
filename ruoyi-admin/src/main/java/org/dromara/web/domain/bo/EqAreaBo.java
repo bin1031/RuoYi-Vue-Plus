@@ -45,7 +45,7 @@ public class EqAreaBo extends BaseEntity {
     /**
      * 位置描述
      */
-    @NotBlank(message = "位置描述不能为空", groups = { AddGroup.class, EditGroup.class })
+//    @NotBlank(message = "位置描述不能为空", groups = { AddGroup.class, EditGroup.class })
     private String description;
 
     public EqAreaBo(Long userId) {

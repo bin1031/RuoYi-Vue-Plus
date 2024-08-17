@@ -132,10 +132,19 @@ public class EqShareServiceImpl implements IEqShareService {
     }
 
     @Override
-    public Boolean deleteByShareId(String sharedId) {
+    public Boolean deleteBySharedId(String sharedId) {
         Long userId = LoginHelper.getUserId();
         LambdaQueryWrapper<EqShare> query = Wrappers.lambdaQuery();
         query.eq(EqShare::getShareUserId, userId).eq(EqShare::getSharedUserId, sharedId);
+        int delete = baseMapper.delete(query);
+        return true;
+    }
+
+    @Override
+    public Boolean deleteByShareId(String shareId) {
+        Long userId = LoginHelper.getUserId();
+        LambdaQueryWrapper<EqShare> query = Wrappers.lambdaQuery();
+        query.eq(EqShare::getShareUserId, shareId).eq(EqShare::getSharedUserId, userId);
         int delete = baseMapper.delete(query);
         return true;
     }
