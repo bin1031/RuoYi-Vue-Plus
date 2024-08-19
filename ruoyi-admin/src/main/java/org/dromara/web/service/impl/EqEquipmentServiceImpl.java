@@ -254,7 +254,9 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
     @Override
     public Boolean bindDevice(EqAppHomeBo bo) {
 
-        String equipmentCode = bo.getEquipmentCode();
+        String equipmentCode = bo.getEquipmentCode(); //这里的设备编码改成了设备mac地址
+        //通过设备mac地址查询设备编码
+        final String macPrefix = "mock_";
 
         LambdaQueryWrapper<EqEquipment> lqw = Wrappers.lambdaQuery();
         lqw.eq( EqEquipment::getEquipmentCode,equipmentCode);
@@ -263,6 +265,8 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
 
         DeviceServerMsgDto deviceServerMsgDto = iotService.httpServerGetSend(equipmentCode);
         if (!deviceServerMsgDto.getLineStatus()) throw new RuntimeException("设备未连接 无法绑定");
+
+
 
         //从iot平台设置用户绑定 并获取设备信息
         DeviceDto deviceDto = iotService.httpDeviceGetSend(equipmentCode);//无信息会抛异常 无需判断

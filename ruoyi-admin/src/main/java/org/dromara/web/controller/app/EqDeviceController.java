@@ -22,10 +22,7 @@ import org.dromara.web.domain.vo.*;
 import org.dromara.web.service.*;
 import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
@@ -179,8 +176,8 @@ public class EqDeviceController extends BaseController {
      * 保存日志(iot使用 设备状态变动时会触发该状态)
      * @param eqEquipmentLogBo
      */
-    @GetMapping("/saveDeviceLogs")
-    public void saveDeviceLogs(EqEquipmentLogBo eqEquipmentLogBo){
+    @PostMapping("/saveDeviceLogs")
+    public void saveDeviceLogs(@RequestBody EqEquipmentLogBo eqEquipmentLogBo){
 
         EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
         eqEquipmentBo.setEquipmentCode(eqEquipmentLogBo.getEquipmentCode());
