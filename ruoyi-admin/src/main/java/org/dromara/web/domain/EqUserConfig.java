@@ -1,5 +1,8 @@
 package org.dromara.web.domain;
 
+import jakarta.validation.constraints.NotNull;
+import org.dromara.common.core.validate.AddGroup;
+import org.dromara.common.core.validate.EditGroup;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
@@ -36,6 +39,11 @@ public class EqUserConfig extends BaseEntity {
      * 时区类型
      */
     private String timezoneType;
+
+    /**
+     * 时区id(UTC+8:00)
+     */
+    private String zoneId;
 
     /**
      * 时间格式

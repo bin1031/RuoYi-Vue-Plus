@@ -30,6 +30,23 @@ public class EqEquipmentDetailVo implements Serializable {
     private Long equipmentId;
 
     /**
+     * 设备所属用户id
+     */
+    private Long ownerUserId;
+
+
+    /**
+     * 区域名称
+     */
+    @ExcelProperty(value = "区域id")
+    private Long areaId;
+
+    /**
+     * 区域名称
+     */
+    private String areaName;
+
+    /**
      * 设备编码
      */
     @ExcelProperty(value = "设备编码")
@@ -121,6 +138,27 @@ public class EqEquipmentDetailVo implements Serializable {
      */
     @ExcelProperty(value = "绑定时间")
     private Date bindTime;
+
+    /**
+     * 设备类型
+     */
+    private String equipmentType;
+
+    /**
+     * 序列号
+     */
+    private String serializableNum;
+
+    /**
+     * 模组版本
+     */
+    private String modelVersion;
+
+    /**
+     * MCU版本
+     */
+    private String mcuVersion;
+
 
     /**
      * 设备状态

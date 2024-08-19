@@ -48,6 +48,13 @@ public class EqUserConfigVo implements Serializable {
     private String timezoneType;
 
     /**
+     * 时区id(UTC+8:00)
+     */
+    @ExcelProperty(value = "时区id(UTC+8:00)", converter = ExcelDictConvert.class)
+    @ExcelDictFormat(dictType = "eq_timezone_type")
+    private String zoneId;
+
+    /**
      * 时间格式
      */
     @ExcelProperty(value = "时间格式", converter = ExcelDictConvert.class)

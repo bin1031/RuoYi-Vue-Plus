@@ -192,6 +192,7 @@ public class AuthController {
         bo.setUserId(sysUserVo.getUserId());
         bo.setLanguageType("zh_CN");
         bo.setTimezoneType("1");//默认 UTC+08:00
+        bo.setZoneId("UTC+08:00");
         bo.setTimeFormat("YYYY-MM-DD");
         bo.setCreateBy(sysUserVo.getUserId());
         bo.setUpdateBy(sysUserVo.getUserId());

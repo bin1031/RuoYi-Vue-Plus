@@ -14,13 +14,16 @@ import lombok.RequiredArgsConstructor;
 import org.dromara.system.domain.vo.SysUserVo;
 import org.dromara.system.service.ISysUserService;
 import org.dromara.web.device.*;
+import org.dromara.web.device.iot.DeviceClientMsgDto;
 import org.dromara.web.device.iot.DeviceDto;
 import org.dromara.web.device.iot.DeviceMsgDto;
 import org.dromara.web.device.iot.DeviceServerMsgDto;
+import org.dromara.web.domain.EqArea;
 import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.EqEquipmentDetailVo;
 import org.dromara.web.domain.vo.EqEquipmentStatisticsVo;
 import org.dromara.web.domain.vo.EqUserEquipmentVo;
+import org.dromara.web.mapper.EqAreaMapper;
 import org.dromara.web.service.IotService;
 import org.springframework.stereotype.Service;
 import org.dromara.web.domain.vo.EqEquipmentVo;
@@ -41,6 +44,8 @@ import java.util.*;
 public class EqEquipmentServiceImpl implements IEqEquipmentService {
 
     private final EqEquipmentMapper baseMapper;
+
+    private final EqAreaMapper areaMapper;
 
     private final IotService iotService;
 
@@ -209,9 +214,23 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         result.setEquipmentCode(bo.getEquipmentCode());
         //查看设备
         EqEquipmentVo eqEquipmentVo = baseMapper.selectVoById(bo.getEquipmentId());
+        EqArea eqArea = areaMapper.selectById(eqEquipmentVo.getAreaId());
+        result.setAreaId(eqArea==null?null:eqArea.getAreaId());
+        result.setAreaName(eqArea==null?null:eqArea.getAreaName());
+        result.setOwnerUserId(eqEquipmentVo.getUserId());
+
         //获取服务属性状态
         DeviceServerMsgDto serverMsg = iotService.httpServerGetSend(bo.getEquipmentCode());
         result.setLineStatus(serverMsg.getLineStatus()?1:0);
+
+        //获取客户端属性
+        DeviceClientMsgDto clientMsg = iotService.httpClientGetSend(bo.getEquipmentCode());
+        result.setEquipmentType(clientMsg.getEquipmentType());
+        result.setSerializableNum(clientMsg.getSerializableNum());
+        result.setModelVersion(clientMsg.getModelVersion());
+        result.setMcuVersion(clientMsg.getMcuVersion());
+
+
         //获取遥测数据
         DeviceMsgDto telemetryMsg = iotService.httpTelemetryGetSend(bo.getEquipmentCode());
 
