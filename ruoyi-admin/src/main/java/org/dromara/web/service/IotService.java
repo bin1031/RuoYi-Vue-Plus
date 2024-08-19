@@ -176,6 +176,21 @@ public class IotService {
         return deviceDto;
     }
 
+    /**
+     * 根据设备名称获取获取设备信息
+     * @param deviceName
+     * @return
+     */
+    public DeviceByDeviceName apiTenantDevicesByName(String deviceName){
+        Map<String, String> map = new HashMap<>();
+        map.put("deviceName",deviceName);
+        String send = getSend(CommonYmlConfig.URL_IOT_DEVICE_BY_NAME, map);
+        JSONObject jsonObject = JSON.parseObject(send);
+        DeviceByDeviceName deviceDto = jsonObject.toJavaObject(DeviceByDeviceName.class);
+        if (deviceDto.getId()==null) throw new RuntimeException(MessageUtils.message("message.fault.device.notfound"));
+        return deviceDto;
+    }
+
 
     public String getToken() {
         String token = tokenCache.getIfPresent("token");

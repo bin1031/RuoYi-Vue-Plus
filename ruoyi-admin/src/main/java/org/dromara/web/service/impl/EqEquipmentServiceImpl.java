@@ -14,10 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.dromara.system.domain.vo.SysUserVo;
 import org.dromara.system.service.ISysUserService;
 import org.dromara.web.device.*;
-import org.dromara.web.device.iot.DeviceClientMsgDto;
-import org.dromara.web.device.iot.DeviceDto;
-import org.dromara.web.device.iot.DeviceMsgDto;
-import org.dromara.web.device.iot.DeviceServerMsgDto;
+import org.dromara.web.device.iot.*;
 import org.dromara.web.domain.EqArea;
 import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.EqEquipmentDetailVo;
@@ -257,6 +254,14 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         String equipmentCode = bo.getEquipmentCode(); //这里的设备编码改成了设备mac地址
         //通过设备mac地址查询设备编码
         final String macPrefix = "mock_";
+
+        equipmentCode = macPrefix + equipmentCode;
+
+        //根据设备名称地址查询设备id（设备code）
+        DeviceByDeviceName deviceByNameDto = iotService.apiTenantDevicesByName(equipmentCode);//无信息会抛异常 无需判断
+        if (deviceByNameDto==null) throw new RuntimeException("设备不存在");
+        String equipmentName = equipmentCode;//暂时不存设备名称 下面从其他接口获取并存入了
+        equipmentCode = deviceByNameDto.getId().getId();
 
         LambdaQueryWrapper<EqEquipment> lqw = Wrappers.lambdaQuery();
         lqw.eq( EqEquipment::getEquipmentCode,equipmentCode);
