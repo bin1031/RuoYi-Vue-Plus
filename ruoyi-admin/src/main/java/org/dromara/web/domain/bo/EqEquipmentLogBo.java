@@ -63,6 +63,7 @@ public class EqEquipmentLogBo extends BaseEntity {
 
     /**
      * 状态 eq_status_log_type
+     *
      * 0.停止中 stop
      * 1.关闭中 closing
      * 2.开启中 openning
@@ -87,6 +88,9 @@ public class EqEquipmentLogBo extends BaseEntity {
      * 112.门体手动开启提醒
      * 113.半开门运行提醒
      * 114.门体停止运行提醒
+     *
+     * 500.设备离线 offline
+     * 501.设备在线 online
      */
 //    @NotNull(message = "状态不能为空", groups = { AddGroup.class, EditGroup.class })
     private Integer status;

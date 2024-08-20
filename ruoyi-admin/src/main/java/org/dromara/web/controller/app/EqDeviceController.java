@@ -135,7 +135,7 @@ public class EqDeviceController extends BaseController {
      * @return todo
      */
     @GetMapping("/getDeviceLogs")
-    public Map<String, List<EqEquipmentLogVo>> getDeviceLogs(EqAppHomeBo bo,PageQuery pageQuery){
+    public Map<String, List<EqEquipmentLogVo>> getDeviceLogs(EqAppHomeBo bo,String createdYearDay,PageQuery pageQuery){
         if (bo.getEquipmentId() == null) throw new ServiceException("设备ID不能为空");
         String zoneId = bo.getZoneId();
         if (StringUtils.isEmpty(zoneId)) throw new ServiceException("时区zoneId(如 UTC+08:00)不能为空");
@@ -149,6 +149,7 @@ public class EqDeviceController extends BaseController {
         EqEquipmentLogBo eqEquipmentLogBo = new EqEquipmentLogBo();
         eqEquipmentLogBo.setEquipmentId(bo.getEquipmentId());
         BeanUtil.copyProperties(bo, eqEquipmentLogBo);
+        eqEquipmentLogBo.setCreatedYearDay(createdYearDay);
         TableDataInfo<EqEquipmentLogVo> data = logService.queryPageList(eqEquipmentLogBo, pageQuery);
         List<EqEquipmentLogVo> rows = data.getRows();
         if (CollUtil.isEmpty(rows)) return new HashMap<>();
