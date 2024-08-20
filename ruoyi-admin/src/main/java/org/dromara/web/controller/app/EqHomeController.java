@@ -44,7 +44,6 @@ public class EqHomeController extends BaseController {
     private final IEqAreaService eqAreaService;
     private final IEqFamilyService eqFamilyService;
     private final IEqEquipmentService eqEquipmentService;
-
     private final IEqShareService shareService;
     private final ISysUserService userService;
     private final IEqUserConfigService eqUserConfigService;
@@ -249,9 +248,9 @@ public class EqHomeController extends BaseController {
         }
         bo.setSharedUserId(sysUserVo.getUserId());
         bo.setSharedUserName(sysUserVo.getUserName());
-        List<EqShareVo> eqShareVos = eqShareService.queryList(bo);
+        List<EqShareVo> eqShareVos = shareService.queryList(bo);
         if (!eqShareVos.isEmpty()) throw new RuntimeException("该成员已被分享");
-        return toAjax(eqShareService.insertByBo(bo));
+        return toAjax(shareService.insertByBo(bo));
     }
 
     /**
@@ -263,7 +262,7 @@ public class EqHomeController extends BaseController {
     @DeleteMapping("/deleteFamily/{sharedId}")
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable String sharedId) {
-        return toAjax(eqShareService.deleteBySharedId(sharedId));
+        return toAjax(shareService.deleteBySharedId(sharedId));
     }
 
     /**
@@ -275,7 +274,7 @@ public class EqHomeController extends BaseController {
     @DeleteMapping("/deleteMember/{shareId}")
     public R<Void> removeShare(@NotEmpty(message = "主键不能为空")
                           @PathVariable String shareId) {
-        return toAjax(eqShareService.deleteByShareId(shareId));
+        return toAjax(shareService.deleteByShareId(shareId));
     }
 
     /**
@@ -379,7 +378,7 @@ public class EqHomeController extends BaseController {
     }
 
 
-    private final IEqShareService eqShareService;
+
 
 
 }

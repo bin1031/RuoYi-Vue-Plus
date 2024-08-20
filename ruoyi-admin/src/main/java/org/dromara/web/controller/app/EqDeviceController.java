@@ -1,5 +1,6 @@
 package org.dromara.web.controller.app;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -147,6 +148,7 @@ public class EqDeviceController extends BaseController {
         if (zoneId.contains(" ")) zoneId = zoneId.replace(" ", "+");
         EqEquipmentLogBo eqEquipmentLogBo = new EqEquipmentLogBo();
         eqEquipmentLogBo.setEquipmentId(bo.getEquipmentId());
+        BeanUtil.copyProperties(bo, eqEquipmentLogBo);
         TableDataInfo<EqEquipmentLogVo> data = logService.queryPageList(eqEquipmentLogBo, pageQuery);
         List<EqEquipmentLogVo> rows = data.getRows();
         if (CollUtil.isEmpty(rows)) return new HashMap<>();
