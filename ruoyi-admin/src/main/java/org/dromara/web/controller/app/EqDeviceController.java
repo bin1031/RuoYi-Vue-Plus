@@ -223,9 +223,14 @@ public class EqDeviceController extends BaseController {
 
         //更新开合度状态到设备
         eqEquipmentBo.setEquipmentId(eqEquipmentVo.getEquipmentId());
-        eqEquipmentBo.setStatus(eqEquipmentLogBo.getOpenStatus());
-        eqEquipmentBo.setFaultStatus(eqEquipmentBo.getFaultStatus());
-        eqEquipmentBo.setLineStatus(eqEquipmentBo.getLineStatus());
+//        eqEquipmentBo.setStatus(eqEquipmentLogBo.getOpenStatus());//该参数暂时无用
+        if (status == 500||status==501){
+            eqEquipmentBo.setLineStatus(status-500);
+        }
+        if (status>=10&&status<=14){
+            eqEquipmentBo.setFaultStatus(eqEquipmentBo.getFaultStatus());
+        }
+
         eqEquipmentService.updateByBo(eqEquipmentBo);
     }
 
