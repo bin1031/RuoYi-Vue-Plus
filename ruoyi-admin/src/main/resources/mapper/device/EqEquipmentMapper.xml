@@ -37,12 +37,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             sys_user s ON e.user_id = s.user_id
         <where>
             <if test="nickName != null and nickName != ''">
-                AND nick_name like
+                AND s.nick_name like
                 CONCAT('%', #{nickName}, '%')
             </if>
         </where>
         GROUP BY
-            e.user_name, s.nick_name;
+            e.user_id,e.user_name, s.nick_name
     </select>
 
     <select id="selectStatisticEquipmentList" resultType="org.dromara.web.domain.vo.EqEquipmentStatisticsVo">
