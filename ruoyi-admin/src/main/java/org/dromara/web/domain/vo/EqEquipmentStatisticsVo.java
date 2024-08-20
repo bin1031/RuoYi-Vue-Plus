@@ -9,7 +9,7 @@ import java.io.Serializable;
 
 
 /**
- * 设备信息视图对象 eq_user_equipment
+ * 设备信息视图对象 eq_equipment_statistics
  *
  * @author zzc
  * @date 2024-08-13
