@@ -1,5 +1,6 @@
 package org.dromara.web.service.impl;
 
+import cn.hutool.core.collection.CollUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.dromara.common.core.utils.MapstructUtils;
@@ -70,6 +71,17 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
     public TableDataInfo<EqEquipmentVo> queryPageList(EqEquipmentBo bo, PageQuery pageQuery) {
         LambdaQueryWrapper<EqEquipment> lqw = buildQueryWrapper(bo);
         Page<EqEquipmentVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+        List<EqEquipmentVo> records = result.getRecords();
+        if (CollUtil.isEmpty(records)) return TableDataInfo.build(result);
+        //获取遥测数据
+
+        for (EqEquipmentVo record : records) {
+            String equipmentCode = record.getEquipmentCode();
+            DeviceMsgDto telemetryMsg = iotService.httpTelemetryGetSend(equipmentCode);
+            record.setStatus(telemetryMsg.getOpenPercentage());
+            record.setFaultStatus(telemetryMsg.getGarageException());
+        }
+
         return TableDataInfo.build(result);
     }
 
