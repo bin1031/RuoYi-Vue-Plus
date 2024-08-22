@@ -74,7 +74,7 @@ public class EqEquipmentBo extends BaseEntity {
     /**
      * 设备状态
      */
-    @NotNull(message = "设备状态不能为空", groups = { AddGroup.class, EditGroup.class })
+    @NotNull(message = "设备运行状态不能为空", groups = { AddGroup.class, EditGroup.class })
     private Integer status;
 
     /**

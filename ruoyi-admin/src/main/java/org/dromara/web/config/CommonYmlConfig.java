@@ -18,12 +18,14 @@ public class CommonYmlConfig {
     public static String URL_IOT_TELEMETRY = "遥测";
     public static String URL_IOT_OPERATE = "操作控制";
     public static String URL_IOT_DEVICE = "设备信息";
+    public static String URL_IOT_DEVICE_BY_NAME = "设备名称查询设备信息";
 
     public String baseurl = "";
     public String scopeAttribute = "";
     public String telemetry = "";
     public String operate = "";
     public String device = "";
+    public String deviceByName = "";
 
     @Value("${iot.url.scopeAttribute}")
     public String setScopeAttribute(String scopeAttribute) {
@@ -49,4 +51,11 @@ public class CommonYmlConfig {
     public String setDevice(String device) {
         return URL_IOT_DEVICE = device;
     }
+
+    @Value("${iot.url.deviceByName}")
+    public String setDeviceByName(String deviceByName) {
+        return URL_IOT_DEVICE_BY_NAME = deviceByName;
+    }
+
+
 }

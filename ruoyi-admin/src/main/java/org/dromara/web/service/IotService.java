@@ -60,6 +60,7 @@ public class IotService {
         map.put("entityType","DEVICE");
         map.put("entityId",deviceCode);
         String send = getSend(CommonYmlConfig.URL_IOT_TELEMETRY, map);
+        if (send.startsWith("{\"status\":")) return null;
         JSONObject jsonObject = JSON.parseObject(send);
         //转换
         Map<String, String> resultMap = new HashMap<>();
@@ -172,6 +173,21 @@ public class IotService {
         String send = getSend(CommonYmlConfig.URL_IOT_DEVICE, map);
         JSONObject jsonObject = JSON.parseObject(send);
         DeviceDto deviceDto = jsonObject.toJavaObject(DeviceDto.class);
+        if (deviceDto.getId()==null) throw new RuntimeException(MessageUtils.message("message.fault.device.notfound"));
+        return deviceDto;
+    }
+
+    /**
+     * 根据设备名称获取获取设备信息
+     * @param deviceName
+     * @return
+     */
+    public DeviceByDeviceName apiTenantDevicesByName(String deviceName){
+        Map<String, String> map = new HashMap<>();
+        map.put("deviceName",deviceName);
+        String send = getSend(CommonYmlConfig.URL_IOT_DEVICE_BY_NAME, map);
+        JSONObject jsonObject = JSON.parseObject(send);
+        DeviceByDeviceName deviceDto = jsonObject.toJavaObject(DeviceByDeviceName.class);
         if (deviceDto.getId()==null) throw new RuntimeException(MessageUtils.message("message.fault.device.notfound"));
         return deviceDto;
     }

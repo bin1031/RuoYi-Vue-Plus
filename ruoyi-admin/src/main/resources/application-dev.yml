@@ -95,7 +95,7 @@ spring.data:
     # 端口，默认为6379
     port: 6379
     # 数据库索引
-    database: 0
+    database: 2
     # redis 密码必须配置
     password: ruoyi123
     # 连接超时时间
@@ -264,3 +264,4 @@ iot:
     telemetry: /api/plugins/telemetry/{entityType}/{entityId}/values/timeseries
     operate: /api/plugins/rpc/oneway/{deviceId}
     device: /api/device/{deviceId}
+    deviceByName: /api/tenant/devices?deviceName={deviceName}

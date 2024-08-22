@@ -31,7 +31,7 @@ public class EqEquipmentLogBo extends BaseEntity {
     /**
      * 用户id
      */
-    @NotNull(message = "用户id不能为空", groups = { AddGroup.class, EditGroup.class })
+//    @NotNull(message = "用户id不能为空", groups = { AddGroup.class, EditGroup.class })
     private Long userId;
 
     /**
@@ -47,17 +47,23 @@ public class EqEquipmentLogBo extends BaseEntity {
     /**
      * 设备ID
      */
-    @NotNull(message = "设备ID不能为空", groups = { AddGroup.class, EditGroup.class })
+//    @NotNull(message = "设备ID不能为空", groups = { AddGroup.class, EditGroup.class })
     private Long equipmentId;
 
     /**
      * 设备编码
      */
-    @NotBlank(message = "设备编码不能为空", groups = { AddGroup.class, EditGroup.class })
+//    @NotBlank(message = "设备编码不能为空", groups = { AddGroup.class, EditGroup.class })
     private String equipmentCode;
 
     /**
+     * 设备名称
+     */
+    private String equipmentName;
+
+    /**
      * 状态 eq_status_log_type
+     *
      * 0.停止中 stop
      * 1.关闭中 closing
      * 2.开启中 openning
@@ -82,8 +88,11 @@ public class EqEquipmentLogBo extends BaseEntity {
      * 112.门体手动开启提醒
      * 113.半开门运行提醒
      * 114.门体停止运行提醒
+     *
+     * 500.设备离线 offline
+     * 501.设备在线 online
      */
-    @NotNull(message = "状态不能为空", groups = { AddGroup.class, EditGroup.class })
+//    @NotNull(message = "状态不能为空", groups = { AddGroup.class, EditGroup.class })
     private Integer status;
 
     /**

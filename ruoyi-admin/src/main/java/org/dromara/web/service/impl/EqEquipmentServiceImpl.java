@@ -1,6 +1,6 @@
 package org.dromara.web.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import cn.hutool.core.collection.CollUtil;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.MessageUtils;
@@ -14,10 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.dromara.system.domain.vo.SysUserVo;
 import org.dromara.system.service.ISysUserService;
 import org.dromara.web.device.*;
-import org.dromara.web.device.iot.DeviceClientMsgDto;
-import org.dromara.web.device.iot.DeviceDto;
-import org.dromara.web.device.iot.DeviceMsgDto;
-import org.dromara.web.device.iot.DeviceServerMsgDto;
+import org.dromara.web.device.iot.*;
 import org.dromara.web.domain.EqArea;
 import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.EqEquipmentDetailVo;
@@ -73,6 +70,21 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
     public TableDataInfo<EqEquipmentVo> queryPageList(EqEquipmentBo bo, PageQuery pageQuery) {
         LambdaQueryWrapper<EqEquipment> lqw = buildQueryWrapper(bo);
         Page<EqEquipmentVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+        List<EqEquipmentVo> records = result.getRecords();
+        if (CollUtil.isEmpty(records)) return TableDataInfo.build(result);
+        //获取遥测数据
+
+        for (EqEquipmentVo record : records) {
+            String equipmentCode = record.getEquipmentCode();
+            DeviceMsgDto telemetryMsg = iotService.httpTelemetryGetSend(equipmentCode);
+            if (telemetryMsg == null) {
+                record.setLineStatus(0);//未获取到数据统一为离线
+                continue;
+            }
+            record.setStatus(telemetryMsg.getOpenPercentage());
+            record.setFaultStatus(telemetryMsg.getGarageException());
+        }
+
         return TableDataInfo.build(result);
     }
 
@@ -222,7 +234,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         //获取服务属性状态
         DeviceServerMsgDto serverMsg = iotService.httpServerGetSend(bo.getEquipmentCode());
         result.setLineStatus(serverMsg.getLineStatus()?1:0);
-
+        if (!serverMsg.getLineStatus()) return result;
         //获取客户端属性
         DeviceClientMsgDto clientMsg = iotService.httpClientGetSend(bo.getEquipmentCode());
         result.setEquipmentType(clientMsg.getEquipmentType());
@@ -233,7 +245,10 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
 
         //获取遥测数据
         DeviceMsgDto telemetryMsg = iotService.httpTelemetryGetSend(bo.getEquipmentCode());
-
+        if (telemetryMsg == null) {
+            System.out.println("未获取到设备信息");
+            result.setLineStatus(0);
+        }
         //开合状态
         result.setOpenStatus(telemetryMsg.getOpenPercentage());
         result.setOpenStatusText(
@@ -254,15 +269,27 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
     @Override
     public Boolean bindDevice(EqAppHomeBo bo) {
 
-        String equipmentCode = bo.getEquipmentCode();
+        String equipmentCode = bo.getEquipmentCode(); //这里的设备编码改成了设备mac地址
+        //通过设备mac地址查询设备编码
+        final String macPrefix = "mock_";
+
+        equipmentCode = macPrefix + equipmentCode;
+
+        //根据设备名称地址查询设备id（设备code）
+        DeviceByDeviceName deviceByNameDto = iotService.apiTenantDevicesByName(equipmentCode);//无信息会抛异常 无需判断
+        if (deviceByNameDto==null) throw new RuntimeException(MessageUtils.message("iot.device.notFound"));
+        String equipmentName = equipmentCode;//暂时不存设备名称 下面从其他接口获取并存入了
+        equipmentCode = deviceByNameDto.getId().getId();
 
         LambdaQueryWrapper<EqEquipment> lqw = Wrappers.lambdaQuery();
         lqw.eq( EqEquipment::getEquipmentCode,equipmentCode);
         EqEquipmentVo eqEquipmentVo = baseMapper.selectVoOne(lqw);
-        if (eqEquipmentVo!=null) throw new RuntimeException("设备已绑定");
+        if (eqEquipmentVo!=null) throw new RuntimeException(MessageUtils.message("message.fault.device.isbind"));
 
         DeviceServerMsgDto deviceServerMsgDto = iotService.httpServerGetSend(equipmentCode);
-        if (!deviceServerMsgDto.getLineStatus()) throw new RuntimeException("设备未连接 无法绑定");
+        if (!deviceServerMsgDto.getLineStatus()) throw new RuntimeException(MessageUtils.message("message.fault.device.offline"));
+
+
 
         //从iot平台设置用户绑定 并获取设备信息
         DeviceDto deviceDto = iotService.httpDeviceGetSend(equipmentCode);//无信息会抛异常 无需判断
@@ -277,14 +304,17 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         eqEquipmentBo.setUserName(sysUserVo.getUserName());
         eqEquipmentBo.setNickName(sysUserVo.getNickName());
         DeviceMsgDto deviceMsgDto = iotService.httpTelemetryGetSend(equipmentCode);
+        if (deviceMsgDto==null){
+            eqEquipmentBo.setStatus(deviceMsgDto.getOpenPercentage());//使用半开作为状态值
+            eqEquipmentBo.setFaultStatus(deviceMsgDto.getGarageException());
+            eqEquipmentBo.setLineStatus(1);//在线
+        }else{
+            eqEquipmentBo.setLineStatus(0);//离线
+        }
 
-        eqEquipmentBo.setStatus(deviceMsgDto.getOpenPercentage());//使用半开作为状态值
-        eqEquipmentBo.setFaultStatus(deviceMsgDto.getGarageException());
-        eqEquipmentBo.setLineStatus(1);//在线
 
         //判断是否获取到信息 无信息会抛异常 无需判断
         EqEquipment add = MapstructUtils.convert(eqEquipmentBo, EqEquipment.class);
-        validEntityBeforeSave(add);
         baseMapper.insert(add);
         return true;
     }
@@ -308,8 +338,8 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
     }
 
     @Override
-    public EqEquipmentStatisticsVo statisticEquipmentList(Integer type, String startTime, String endTime) {
-        EqEquipmentStatisticsVo result = baseMapper.selectStatisticEquipmentList(type, startTime, endTime);
+    public EqEquipmentStatisticsVo selectEquipmentStatistic(Integer type, String startTime, String endTime) {
+        EqEquipmentStatisticsVo result = baseMapper.selectEquipmentStatistic(type, startTime, endTime);
         result.setType(type);
         return result;
     }
