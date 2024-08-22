@@ -60,6 +60,7 @@ public class IotService {
         map.put("entityType","DEVICE");
         map.put("entityId",deviceCode);
         String send = getSend(CommonYmlConfig.URL_IOT_TELEMETRY, map);
+        if (send.startsWith("{\"status\":")) return null;
         JSONObject jsonObject = JSON.parseObject(send);
         //转换
         Map<String, String> resultMap = new HashMap<>();
