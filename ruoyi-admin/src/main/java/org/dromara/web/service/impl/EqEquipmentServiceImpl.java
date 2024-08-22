@@ -271,17 +271,17 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
 
         //根据设备名称地址查询设备id（设备code）
         DeviceByDeviceName deviceByNameDto = iotService.apiTenantDevicesByName(equipmentCode);//无信息会抛异常 无需判断
-        if (deviceByNameDto==null) throw new RuntimeException("设备不存在");
+        if (deviceByNameDto==null) throw new RuntimeException(MessageUtils.message("iot.device.notFound"));
         String equipmentName = equipmentCode;//暂时不存设备名称 下面从其他接口获取并存入了
         equipmentCode = deviceByNameDto.getId().getId();
 
         LambdaQueryWrapper<EqEquipment> lqw = Wrappers.lambdaQuery();
         lqw.eq( EqEquipment::getEquipmentCode,equipmentCode);
         EqEquipmentVo eqEquipmentVo = baseMapper.selectVoOne(lqw);
-        if (eqEquipmentVo!=null) throw new RuntimeException("设备已绑定");
+        if (eqEquipmentVo!=null) throw new RuntimeException(MessageUtils.message("message.fault.device.isbind"));
 
         DeviceServerMsgDto deviceServerMsgDto = iotService.httpServerGetSend(equipmentCode);
-        if (!deviceServerMsgDto.getLineStatus()) throw new RuntimeException("设备未连接 无法绑定");
+        if (!deviceServerMsgDto.getLineStatus()) throw new RuntimeException(MessageUtils.message("message.fault.device.offline"));
 
 
 
