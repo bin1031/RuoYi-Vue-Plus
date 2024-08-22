@@ -105,5 +105,5 @@ public interface IEqEquipmentService {
      * @param type
      * @return
      */
-    EqEquipmentStatisticsVo statisticEquipmentList(Integer type, String startTime, String endTime);
+    EqEquipmentStatisticsVo selectEquipmentStatistic(Integer type, String startTime, String endTime);
 }
