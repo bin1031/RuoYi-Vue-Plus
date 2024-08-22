@@ -305,11 +305,12 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         eqEquipmentBo.setNickName(sysUserVo.getNickName());
         DeviceMsgDto deviceMsgDto = iotService.httpTelemetryGetSend(equipmentCode);
         if (deviceMsgDto==null){
+            eqEquipmentBo.setLineStatus(0);//离线
+            eqEquipmentBo.setStatus(0);
+        }else{
             eqEquipmentBo.setStatus(deviceMsgDto.getOpenPercentage());//使用半开作为状态值
             eqEquipmentBo.setFaultStatus(deviceMsgDto.getGarageException());
             eqEquipmentBo.setLineStatus(1);//在线
-        }else{
-            eqEquipmentBo.setLineStatus(0);//离线
         }
 
 
