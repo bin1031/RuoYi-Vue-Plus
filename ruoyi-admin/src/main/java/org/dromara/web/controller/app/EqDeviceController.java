@@ -1,5 +1,6 @@
 package org.dromara.web.controller.app;
 
+import cn.dev33.satoken.annotation.SaIgnore;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import jakarta.servlet.http.HttpServletRequest;
@@ -180,6 +181,7 @@ public class EqDeviceController extends BaseController {
      * 保存日志(iot使用 设备状态变动时会触发该状态)
      * @param eqEquipmentLogBo
      */
+    @SaIgnore
     @PostMapping("/saveDeviceLogs")
     public void saveDeviceLogs(@RequestBody EqEquipmentLogBo eqEquipmentLogBo){
         String equipmentName = eqEquipmentLogBo.getEquipmentName();
