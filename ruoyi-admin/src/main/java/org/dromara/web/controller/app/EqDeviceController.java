@@ -197,6 +197,7 @@ public class EqDeviceController extends BaseController {
         if (CollectionUtils.isEmpty(eqEquipmentVos)) return;
         EqEquipmentVo eqEquipmentVo = eqEquipmentVos.get(0);
         //日志数据组装
+        eqEquipmentLogBo.setEquipmentId(eqEquipmentVo.getEquipmentId());
         eqEquipmentLogBo.setEquipmentCode(equipmentCode);
         eqEquipmentLogBo.setEquipmentName(equipmentName);
         eqEquipmentLogBo.setUserId(eqEquipmentVo.getUserId());
