@@ -2,6 +2,7 @@ package org.dromara.web.controller.show;
 
 import lombok.RequiredArgsConstructor;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.web.domain.bo.EqEquipmentBo;
 import org.dromara.web.domain.vo.EqEquipmentStatisticsVo;
 import org.dromara.web.service.IEqEquipmentService;
 import org.springframework.web.bind.annotation.*;
@@ -13,6 +14,8 @@ import org.dromara.web.domain.vo.EqEquipmentLogVo;
 import org.dromara.web.domain.bo.EqEquipmentLogBo;
 import org.dromara.web.service.IEqEquipmentLogService;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
+
+import java.util.Map;
 
 /**
  * web端 统计分析
@@ -45,7 +48,11 @@ public class EqShowEquipmentLogController extends BaseController {
      */
 //    @SaCheckPermission("device:showEquipmentLog:list")
     @GetMapping("/selectEquipmentStatistic")
-    public R<EqEquipmentStatisticsVo> selectEquipmentStatistic(Integer type, String startTime, String endTime) {
+    public R<EqEquipmentStatisticsVo> selectEquipmentStatistic(EqEquipmentBo bo) {
+        Map<String, Object> params = bo.getParams();
+        Integer type = bo.getType();
+        String startTime = params.get("beginCreateTime") == null?null:params.get("beginCreateTime").toString();
+        String endTime = params.get("endCreateTime") == null?null:params.get("endCreateTime").toString();
         return R.ok(eqEquipmentService.selectEquipmentStatistic(type,startTime,endTime));
     }
 

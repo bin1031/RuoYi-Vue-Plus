@@ -17,16 +17,15 @@ import org.dromara.web.device.*;
 import org.dromara.web.device.iot.*;
 import org.dromara.web.domain.EqArea;
 import org.dromara.web.domain.bo.*;
-import org.dromara.web.domain.vo.EqEquipmentDetailVo;
-import org.dromara.web.domain.vo.EqEquipmentStatisticsVo;
-import org.dromara.web.domain.vo.EqUserEquipmentVo;
+import org.dromara.web.domain.vo.*;
 import org.dromara.web.mapper.EqAreaMapper;
+import org.dromara.web.service.IEqShareService;
 import org.dromara.web.service.IotService;
 import org.springframework.stereotype.Service;
-import org.dromara.web.domain.vo.EqEquipmentVo;
 import org.dromara.web.domain.EqEquipment;
 import org.dromara.web.mapper.EqEquipmentMapper;
 import org.dromara.web.service.IEqEquipmentService;
+import org.springframework.util.CollectionUtils;
 
 import java.util.*;
 
@@ -41,6 +40,7 @@ import java.util.*;
 public class EqEquipmentServiceImpl implements IEqEquipmentService {
 
     private final EqEquipmentMapper baseMapper;
+    private final IEqShareService shareService;
 
     private final EqAreaMapper areaMapper;
 
@@ -305,11 +305,12 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         eqEquipmentBo.setNickName(sysUserVo.getNickName());
         DeviceMsgDto deviceMsgDto = iotService.httpTelemetryGetSend(equipmentCode);
         if (deviceMsgDto==null){
+            eqEquipmentBo.setLineStatus(0);//离线
+            eqEquipmentBo.setStatus(0);
+        }else{
             eqEquipmentBo.setStatus(deviceMsgDto.getOpenPercentage());//使用半开作为状态值
             eqEquipmentBo.setFaultStatus(deviceMsgDto.getGarageException());
             eqEquipmentBo.setLineStatus(1);//在线
-        }else{
-            eqEquipmentBo.setLineStatus(0);//离线
         }
 
 
@@ -345,4 +346,23 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
     }
 
 
+
+
+    /**
+     * 检查要查询的userId 是否为分享给当前用户的userId
+     * 如果不是 则抛出异常 zzc  目前操作不进行对设备控制设置的权限控制 后续如有需要再添加该方法进行验证
+     * @param userId
+     * @param currentUserId
+     */
+    private void checkUserId(Long userId, Long currentUserId) {
+        if (!currentUserId.equals(userId)){
+            EqShareBo eqShareBo = new EqShareBo();
+            eqShareBo.setShareUserId(userId);
+            eqShareBo.setSharedUserId(currentUserId);
+            List<EqShareVo> eqShareVos = shareService.queryList(eqShareBo);
+            if (CollectionUtils.isEmpty(eqShareVos)){
+                throw new RuntimeException("您没有权限查看该设备");
+            }
+        }
+    }
 }

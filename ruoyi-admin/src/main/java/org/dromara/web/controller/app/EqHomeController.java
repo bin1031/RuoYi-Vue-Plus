@@ -22,6 +22,7 @@ import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.*;
 import org.dromara.web.service.*;
 import org.dromara.web.domain.bo.EqAppHomeBo;
+import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -325,11 +326,32 @@ public class EqHomeController extends BaseController {
     @PostMapping("/list")
     public TableDataInfo<EqEquipmentVo> list(EqAppHomeBo bo, PageQuery pageQuery){
         //当前用户为家庭主体 切换用户后需要传输用户id
-        if (bo.getUserId() == null) bo.setUserId(LoginHelper.getUserId());
+        Long currentUserId = LoginHelper.getUserId();
+        if (bo.getUserId() == null) bo.setUserId(currentUserId);
+        checkUserId(bo.getUserId(), currentUserId);
         // 下面返回的状态 会在设备状态变化时更新设备状态  状态更新由iot触发
         EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
         eqEquipmentBo.setUserId(bo.getUserId());
+        eqEquipmentBo.setAreaId(bo.getAreaId());
         return eqEquipmentService.queryPageList(eqEquipmentBo, pageQuery); //在设备表中增加了分布id
+    }
+
+    /**
+     * 检查要查询的userId 是否为分享给当前用户的userId
+     * 如果不是 则抛出异常
+     * @param userId
+     * @param currentUserId
+     */
+    private void checkUserId(Long userId, Long currentUserId) {
+        if (!currentUserId.equals(userId)){
+            EqShareBo eqShareBo = new EqShareBo();
+            eqShareBo.setShareUserId(userId);
+            eqShareBo.setSharedUserId(currentUserId);
+            List<EqShareVo> eqShareVos = shareService.queryList(eqShareBo);
+            if (CollectionUtils.isEmpty(eqShareVos)){
+                throw new RuntimeException("您没有权限查看该设备");
+            }
+        }
     }
 
 
