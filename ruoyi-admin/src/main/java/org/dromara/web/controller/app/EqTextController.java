@@ -102,7 +102,8 @@ public class EqTextController extends BaseController {
             MessageUtils.message("homepage.name7"),
             MessageUtils.message("homepage.name8"),
             MessageUtils.message("homepage.name9"),
-            MessageUtils.message("homepage.name10")
+            MessageUtils.message("homepage.name10"),
+            MessageUtils.message("homepage.name11")
         ));
 
         //《关门提醒》warningClose
@@ -113,7 +114,8 @@ public class EqTextController extends BaseController {
             MessageUtils.message("warningClose.name3"),
             MessageUtils.message("warningClose.name4"),
             MessageUtils.message("warningClose.name5"),
-            MessageUtils.message("warningClose.name6")
+            MessageUtils.message("warningClose.name6"),
+            MessageUtils.message("warningClose.name7")
         ));
 
         //《添加设备》add
@@ -161,7 +163,9 @@ public class EqTextController extends BaseController {
             MessageUtils.message("detail.name17"),
             MessageUtils.message("detail.name18"),
             MessageUtils.message("detail.name19"),
-            MessageUtils.message("detail.name20")
+            MessageUtils.message("detail.name20"),
+            MessageUtils.message("detail.name21"),
+            MessageUtils.message("detail.name22")
         ));
 
         //《倒计时设置》countdown
@@ -422,7 +426,8 @@ public class EqTextController extends BaseController {
             MessageUtils.message("family.name1"),
             MessageUtils.message("family.name2"),
             MessageUtils.message("family.name3"),
-            MessageUtils.message("family.name4")
+            MessageUtils.message("family.name4"),
+            MessageUtils.message("family.name5")
         ));
 
         //《成员管理》familyDetail
@@ -435,7 +440,8 @@ public class EqTextController extends BaseController {
             MessageUtils.message("familyDetail.name5"),
             MessageUtils.message("familyDetail.name6"),
             MessageUtils.message("familyDetail.name7"),
-            MessageUtils.message("familyDetail.name8")
+            MessageUtils.message("familyDetail.name8"),
+            MessageUtils.message("familyDetail.name9")
         ));
 
         //《设置语言》setLanguage
@@ -509,7 +515,14 @@ public class EqTextController extends BaseController {
             MessageUtils.message("ble.name61"),
             MessageUtils.message("ble.name62"),
             MessageUtils.message("ble.name63"),
-            MessageUtils.message("ble.name64")
+            MessageUtils.message("ble.name64"),
+            MessageUtils.message("ble.name65"),
+            MessageUtils.message("ble.name66"),
+            MessageUtils.message("ble.name67"),
+            MessageUtils.message("ble.name68"),
+            MessageUtils.message("ble.name69"),
+            MessageUtils.message("ble.name70"),
+            MessageUtils.message("ble.name71")
         ));
 
         return R.ok(result);
