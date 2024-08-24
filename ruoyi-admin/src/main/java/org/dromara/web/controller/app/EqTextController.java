@@ -103,7 +103,8 @@ public class EqTextController extends BaseController {
             MessageUtils.message("homepage.name8"),
             MessageUtils.message("homepage.name9"),
             MessageUtils.message("homepage.name10"),
-            MessageUtils.message("homepage.name11")
+            MessageUtils.message("homepage.name11"),
+            MessageUtils.message("homepage.name12")
         ));
 
         //《关门提醒》warningClose
