@@ -523,7 +523,8 @@ public class EqTextController extends BaseController {
             MessageUtils.message("ble.name68"),
             MessageUtils.message("ble.name69"),
             MessageUtils.message("ble.name70"),
-            MessageUtils.message("ble.name71")
+            MessageUtils.message("ble.name71"),
+            MessageUtils.message("ble.name72")
         ));
 
         return R.ok(result);
