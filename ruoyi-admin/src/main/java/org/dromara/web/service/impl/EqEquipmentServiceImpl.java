@@ -284,7 +284,10 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
 
 
         DeviceServerMsgDto deviceServerMsgDto = iotService.httpServerGetSend(equipmentCode);
-        if (!deviceServerMsgDto.getLineStatus()) throw new RuntimeException(MessageUtils.message("message.fault.device.offline"));
+        if (!deviceServerMsgDto.getLineStatus()) {
+            System.out.println("设备离线");//设备离线也给添加设备
+//            throw new RuntimeException(MessageUtils.message("message.fault.device.offline"));
+        }
 
 
 
