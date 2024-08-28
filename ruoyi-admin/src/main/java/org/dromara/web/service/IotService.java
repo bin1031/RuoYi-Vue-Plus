@@ -208,7 +208,7 @@ public class IotService {
         String longinUrl = "/api/auth/login";
         Map<String, Object> map = new HashMap<>();
         map.put("username", "tenant@thingsboard.org");
-        map.put("password", "tenant");
+        map.put("password", "jsDU89naXB4X2y!Y");
         String loginPath = baseUrl + longinUrl;
         HttpRequest request = HttpUtil.createPost(loginPath);
         HttpResponse execute = request.body(JSON.toJSONString(map)).execute();
