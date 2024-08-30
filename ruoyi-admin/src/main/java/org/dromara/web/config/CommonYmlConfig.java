@@ -13,6 +13,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class CommonYmlConfig {
 
+    public static String URL_IOT_USERNAME = "iot用户名";
+    public static String URL_IOT_PASSWORD = "iot密码";
+
     public static String URL_IOT_BASEURL = "ip端口";
     public static String URL_IOT_SCOPE_ATTRIBUTE = "作用域属性";
     public static String URL_IOT_TELEMETRY = "遥测";
@@ -20,12 +23,24 @@ public class CommonYmlConfig {
     public static String URL_IOT_DEVICE = "设备信息";
     public static String URL_IOT_DEVICE_BY_NAME = "设备名称查询设备信息";
 
+    public String username = "";
+    public String password = "";
+
     public String baseurl = "";
     public String scopeAttribute = "";
     public String telemetry = "";
     public String operate = "";
     public String device = "";
     public String deviceByName = "";
+
+    @Value("${iot.username}")
+    public String setUsername(String username) {
+        return URL_IOT_USERNAME = username;
+    }
+    @Value("${iot.password}")
+    public String setPassword(String password) {
+        return URL_IOT_PASSWORD = password;
+    }
 
     @Value("${iot.url.scopeAttribute}")
     public String setScopeAttribute(String scopeAttribute) {

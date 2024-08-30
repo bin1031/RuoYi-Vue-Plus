@@ -60,7 +60,7 @@ public class IotService {
         map.put("entityType","DEVICE");
         map.put("entityId",deviceCode);
         String send = getSend(CommonYmlConfig.URL_IOT_TELEMETRY, map);
-        if (send.startsWith("{\"status\":")) return null;
+        if (send.startsWith("{\"status\":") || "Device with requested id wasn't found!".equals(send)) return null;
         JSONObject jsonObject = JSON.parseObject(send);
         //转换
         Map<String, String> resultMap = new HashMap<>();
@@ -207,8 +207,8 @@ public class IotService {
         String token;
         String longinUrl = "/api/auth/login";
         Map<String, Object> map = new HashMap<>();
-        map.put("username", "tenant@thingsboard.org");
-        map.put("password", "jsDU89naXB4X2y!Y");
+        map.put("username", CommonYmlConfig.URL_IOT_USERNAME);
+        map.put("password", CommonYmlConfig.URL_IOT_PASSWORD);
         String loginPath = baseUrl + longinUrl;
         HttpRequest request = HttpUtil.createPost(loginPath);
         HttpResponse execute = request.body(JSON.toJSONString(map)).execute();

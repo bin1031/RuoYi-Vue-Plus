@@ -2,6 +2,7 @@ package org.dromara.web.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.MessageUtils;
 import org.dromara.common.core.utils.StringUtils;
@@ -37,6 +38,7 @@ import java.util.*;
  */
 @RequiredArgsConstructor
 @Service
+@Slf4j
 public class EqEquipmentServiceImpl implements IEqEquipmentService {
 
     private final EqEquipmentMapper baseMapper;
@@ -76,15 +78,24 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
 
         for (EqEquipmentVo record : records) {
             String equipmentCode = record.getEquipmentCode();
-            DeviceMsgDto telemetryMsg = iotService.httpTelemetryGetSend(equipmentCode);
-            if (telemetryMsg == null) {
-                record.setLineStatus(0);//未获取到数据统一为离线
-                continue;
+            if (record.getLineStatus() == 1){//在线更新数据
+                DeviceMsgDto telemetryMsg = iotService.httpTelemetryGetSend(equipmentCode);
+                if (telemetryMsg == null ){
+                    record.setLineStatus(0);//未获取到数据统一为离线
+                    log.warn("检测到设备离线状态未更新 设备[{}]离线为更新", equipmentCode);
+                    EqEquipment eqEquipment = new EqEquipment();
+                    eqEquipment.setEquipmentId(record.getEquipmentId());
+                    eqEquipment.setLineStatus(0);
+                    baseMapper.updateById(eqEquipment);
+                    log.warn("检测到设备离线状态未更新 设备[{}]离线已更新", equipmentCode);
+                    continue;
+                }
+                record.setStatus(telemetryMsg.getOpenPercentage());
+                record.setFaultStatus(telemetryMsg.getGarageException());
+            }else{
+                // 离线不需要调用接口 也不更新状态 在线离线状态要在事件触发的时候更新 否则性能很差
             }
-            record.setStatus(telemetryMsg.getOpenPercentage());
-            record.setFaultStatus(telemetryMsg.getGarageException());
         }
-
         return TableDataInfo.build(result);
     }
 

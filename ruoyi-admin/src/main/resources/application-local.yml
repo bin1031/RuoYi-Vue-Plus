@@ -259,6 +259,8 @@ justauth:
 
 iot:
   baseurl: http://118.89.86.111:8080
+  username: tenant@thingsboard.org
+  password: jsDU89naXB4X2y!Y
   url:
     scopeAttribute: /api/plugins/telemetry/{entityType}/{entityId}/values/attributes/{scope}
     telemetry: /api/plugins/telemetry/{entityType}/{entityId}/values/timeseries
