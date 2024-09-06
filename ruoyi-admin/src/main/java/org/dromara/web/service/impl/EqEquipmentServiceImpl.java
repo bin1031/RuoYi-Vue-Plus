@@ -204,6 +204,8 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
             case 6: cmd = DeviceCtlCmd.OPT_RESUME_COUNTDOWN; break;//复位照明时长
             case 7: cmd = DeviceCtlCmd.LightSwitch_true; break;//照明灯开关 开
             case 8: cmd = DeviceCtlCmd.LightSwitch_false; break;//照明灯开关 关
+            case 9: cmd = DeviceCtlCmd.RFControllorPair; break;//对码
+            case 10: cmd = DeviceCtlCmd.RFControllorErase; break;//清码
             default:
                 return "指令类型错误";
         }

@@ -38,5 +38,8 @@ public class DeviceCtlCmd {
     //照明灯开关	URC+ECTPS=GarageDoorLightControl,LightSwitch,0,true,{},98
     public static final String LightSwitch_true = "URC+ECTPS=GarageDoorLightControl,LightSwitch,0,true,{},98\r\n";
 
+    public static final String RFControllorPair = "URC+ECTAS=GarageDoor,RFControllorPair,{},{},\r\n";
+    public static final String RFControllorErase = "URC+ECTAS=GarageDoor,RFControllorErase,{},{},\r\n";
+
 
 }

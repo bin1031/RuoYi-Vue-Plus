@@ -187,5 +187,14 @@ public class DeviceMsgDto {
      * 114.门体停止运行提醒
      */
     private Integer warningStatus;
+
+
+    /**
+     * 1.遥控器对码中
+     * 2.遥控器对码完成
+     * 3.遥控器擦除中
+     * 4.遥控器擦除完成
+     */
+    private Integer checkCodeStatus;
 }
 
