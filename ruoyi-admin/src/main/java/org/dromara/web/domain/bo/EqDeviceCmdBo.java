@@ -39,8 +39,8 @@ public class EqDeviceCmdBo implements Serializable {
      * 6.灯光倒计时重置
      * 7.开灯
      * 8.关灯
-     * 9对码（暂无）
-     * 10.清码（暂无）
+     * 9对码
+     * 10.清码
      */
     private int operateType;
     /**
