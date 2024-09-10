@@ -278,7 +278,7 @@ flowable:
   activity-font-name: 宋体
   label-font-name: 宋体
   annotation-font-name: 宋体
-  # 关闭各个模块生成表，目前只使用工作流基础表
+  # 关闭各个模块生成表，目前只使用工作流基础表666
   idm:
     enabled: false
   cmmn:
