@@ -11,8 +11,8 @@ import org.springframework.stereotype.Component;
  */
 
 @Data
-@Component
-@ConfigurationProperties(prefix = "ruoyi")
+//@Component
+//@ConfigurationProperties(prefix = "ruoyi")
 public class RuoYiConfig {
 
     /**
