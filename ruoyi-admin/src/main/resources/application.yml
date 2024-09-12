@@ -124,7 +124,9 @@ security:
     # actuator 监控配置
     - /actuator
     - /actuator/**
+    ## app
     - /app/text/**
+    - /app/user/**
 
 # 多租户配置
 tenant:
