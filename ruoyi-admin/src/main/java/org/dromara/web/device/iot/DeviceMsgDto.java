@@ -204,5 +204,9 @@ public class DeviceMsgDto {
      * 4.遥控器擦除完成
      */
     private String checkCodeStatusStr;
+    /**
+     * 已配对遥控器数量
+     */
+    private Integer rfcNumber;
 }
 

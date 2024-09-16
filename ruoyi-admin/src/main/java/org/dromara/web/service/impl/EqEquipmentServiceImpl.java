@@ -220,7 +220,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         switch (operateType){
             case  1: cmd = DeviceSetCmd.AutomaticDoorClosingSwitch_false; break;//自动关门功能开关 关
             case  2: cmd = DeviceSetCmd.AutomaticDoorClosingSwitch_true; break;//自动关门功能开关 开
-            case  3: cmd = DeviceSetCmd.AutomaticDoorClosingTime; break;//延时自动关门的延时时长
+            case  3: cmd = DeviceSetCmd.AutomaticDoorClosingTime; break;//延时自动关门的延时时长(刷新倒计时时间)
             case  4: cmd = DeviceSetCmd.DoorRunningTimesSwitch_true; break;//运行次数开关
             case  5: cmd = DeviceSetCmd.DoorRunningTimesSwitch_false; break;//运行次数开关
             case  6: cmd = DeviceSetCmd.CountDownConfig; break;//倒计时设置时间
