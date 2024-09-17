@@ -57,6 +57,10 @@ public class EqShareVo implements Serializable {
      */
     @ExcelProperty(value = "被分享者名称")
     private String sharedUserName;
+    /**
+     * 被分享的设备IDs
+     */
+    private String sharedEquipmentIds;
 
 
 }

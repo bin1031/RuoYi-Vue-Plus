@@ -69,8 +69,8 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
      * @return 设备信息分页列表
      */
     @Override
-    public TableDataInfo<EqEquipmentVo> queryPageList(EqEquipmentBo bo, PageQuery pageQuery) {
-        LambdaQueryWrapper<EqEquipment> lqw = buildQueryWrapper(bo);
+    public TableDataInfo<EqEquipmentVo> queryPageList(EqEquipmentBo bo, PageQuery pageQuery,boolean shared,List<Long> equipmentIdIds) {
+        LambdaQueryWrapper<EqEquipment> lqw = buildQueryWrapper(bo,shared,equipmentIdIds);
         Page<EqEquipmentVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
         List<EqEquipmentVo> records = result.getRecords();
         if (CollUtil.isEmpty(records)) return TableDataInfo.build(result);
@@ -118,13 +118,17 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
      */
     @Override
     public List<EqEquipmentVo> queryList(EqEquipmentBo bo) {
-        LambdaQueryWrapper<EqEquipment> lqw = buildQueryWrapper(bo);
+        LambdaQueryWrapper<EqEquipment> lqw = buildQueryWrapper(bo,false,null);
         return baseMapper.selectVoList(lqw);
     }
 
-    private LambdaQueryWrapper<EqEquipment> buildQueryWrapper(EqEquipmentBo bo) {
+    private LambdaQueryWrapper<EqEquipment> buildQueryWrapper(EqEquipmentBo bo,boolean shared,List<Long> equipmentIdIds) {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<EqEquipment> lqw = Wrappers.lambdaQuery();
+        //查询分享的过滤设备ID
+        if(shared&& !CollectionUtils.isEmpty(equipmentIdIds)){
+            lqw.in(EqEquipment::getEquipmentId, equipmentIdIds);
+        }
         lqw.eq(bo.getAreaId() != null, EqEquipment::getAreaId, bo.getAreaId());
         lqw.eq(bo.getUserId() != null, EqEquipment::getUserId, bo.getUserId());
         lqw.eq(bo.getType() != null, EqEquipment::getType, bo.getType());

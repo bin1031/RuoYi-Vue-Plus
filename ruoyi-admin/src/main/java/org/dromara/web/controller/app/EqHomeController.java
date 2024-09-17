@@ -1,6 +1,7 @@
 package org.dromara.web.controller.app;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.secure.BCrypt;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.RequiredArgsConstructor;
@@ -27,8 +28,10 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * app通用业务
@@ -64,6 +67,7 @@ public class EqHomeController extends BaseController {
      */
     @Log(title = "用户配置", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
+    @SaIgnore
     @PutMapping("/editUserConfig")
     public R<Void> editUserConfig(@Validated(EditGroup.class) @RequestBody EqUserConfigBo bo) {
         return toAjax(eqUserConfigService.updateByBo(bo));
@@ -327,13 +331,18 @@ public class EqHomeController extends BaseController {
     public TableDataInfo<EqEquipmentVo> list(EqAppHomeBo bo, PageQuery pageQuery){
         //当前用户为家庭主体 切换用户后需要传输用户id
         Long currentUserId = LoginHelper.getUserId();
-        if (bo.getUserId() == null) bo.setUserId(currentUserId);
-        checkUserId(bo.getUserId(), currentUserId);
+        boolean shared=true;
+        List<Long> equipmentIdIds=null;
+        if (bo.getUserId() == null) {
+            bo.setUserId(currentUserId);
+            shared=false;
+        }
+        equipmentIdIds =checkUserId(bo.getUserId(), currentUserId);
         // 下面返回的状态 会在设备状态变化时更新设备状态  状态更新由iot触发
         EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
         eqEquipmentBo.setUserId(bo.getUserId());
         eqEquipmentBo.setAreaId(bo.getAreaId());
-        return eqEquipmentService.queryPageList(eqEquipmentBo, pageQuery); //在设备表中增加了分布id
+        return eqEquipmentService.queryPageList(eqEquipmentBo, pageQuery,shared,equipmentIdIds); //在设备表中增加了分布id
     }
 
     /**
@@ -342,7 +351,7 @@ public class EqHomeController extends BaseController {
      * @param userId
      * @param currentUserId
      */
-    private void checkUserId(Long userId, Long currentUserId) {
+    private List<Long> checkUserId(Long userId, Long currentUserId) {
         if (!currentUserId.equals(userId)){
             EqShareBo eqShareBo = new EqShareBo();
             eqShareBo.setShareUserId(userId);
@@ -350,8 +359,12 @@ public class EqHomeController extends BaseController {
             List<EqShareVo> eqShareVos = shareService.queryList(eqShareBo);
             if (CollectionUtils.isEmpty(eqShareVos)){
                 throw new RuntimeException("您没有权限查看该设备");
+            }else {
+                String ids= eqShareVos.get(0).getSharedEquipmentIds();
+                return Arrays.stream(ids.split(",")).map(Long::valueOf).collect(Collectors.toList());
             }
         }
+        return null;
     }
 
 

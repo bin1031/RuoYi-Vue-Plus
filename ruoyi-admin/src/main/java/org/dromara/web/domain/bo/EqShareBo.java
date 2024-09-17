@@ -49,6 +49,11 @@ public class EqShareBo extends BaseEntity {
      */
     @NotBlank(message = "被分享者名称不能为空", groups = { AddGroup.class, EditGroup.class })
     private String sharedUserName;
+    /**
+     * 被分享的设备IDs
+     */
+    @NotBlank(message = "被分享的设备不能为空", groups = { AddGroup.class, EditGroup.class })
+    private String sharedEquipmentIds;
 
 
 }

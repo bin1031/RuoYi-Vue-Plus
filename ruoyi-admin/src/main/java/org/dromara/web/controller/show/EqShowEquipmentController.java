@@ -42,7 +42,7 @@ public class EqShowEquipmentController extends BaseController {
     @SaCheckPermission("device:showEquipment:list")
     @GetMapping("/list")
     public TableDataInfo<EqEquipmentVo> list(EqEquipmentBo bo, PageQuery pageQuery) {
-        return eqEquipmentService.queryPageList(bo, pageQuery);
+        return eqEquipmentService.queryPageList(bo, pageQuery,false,null);
     }
 
     /**

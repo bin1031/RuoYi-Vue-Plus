@@ -32,7 +32,7 @@ public interface IEqEquipmentService {
      * @param pageQuery 分页参数
      * @return 设备信息分页列表
      */
-    TableDataInfo<EqEquipmentVo> queryPageList(EqEquipmentBo bo, PageQuery pageQuery);
+    TableDataInfo<EqEquipmentVo> queryPageList(EqEquipmentBo bo, PageQuery pageQuery,boolean shared,List<Long> equipmentIdIds);
 
     /**
      * 查询符合条件的设备信息列表
