@@ -24,7 +24,21 @@ import java.util.*;
 public class EqTextController extends BaseController {
 
 
+    /**
+     * 用户协议和隐私协议
+     * @return
+     */
+    @GetMapping("/protocol")
+    public R<Map<String,List<String>>> protocol(){
+        Map<String, List<String>> result = new HashMap<>();
 
+        //《登录》login
+        result.put("protocol",Arrays.asList(
+            MessageUtils.message("protocol.user"),
+            MessageUtils.message("protocol.personal")
+        ));
+        return R.ok(result);
+    }
     /**
      * 未设置设备详情页
      */
