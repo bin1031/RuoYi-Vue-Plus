@@ -167,7 +167,10 @@ public class EqUserController extends BaseController {
     //@ApiEncrypt
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
     @PutMapping("/updatePwd")
-    public R<Void> updatePwd(@Validated @RequestBody SysUserPasswordBo bo) {
+    public R<Void> updatePwd(@Validated @RequestBody EqSysUserPasswordBo bo) {
+        // 校验用户类型是否存在
+        if (!validEmail(bo.getUsername())) throw new UserException("user.email.not.valid");
+        validateEmailCode(bo.getTenantId(), bo.getUsername(), bo.getCode());
         SysUserVo user = userService.selectUserById(LoginHelper.getUserId());
         String password = user.getPassword();
         if (!BCrypt.checkpw(bo.getOldPassword(), password)) {
