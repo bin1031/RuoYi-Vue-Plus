@@ -24,6 +24,8 @@ import org.dromara.system.mapper.SysUserMapper;
 import org.dromara.system.service.ISysUserService;
 import org.springframework.stereotype.Service;
 
+import java.util.Random;
+
 /**
  * 注册校验方法
  *
@@ -54,7 +56,7 @@ public class SysRegisterService {
         }
         SysUserBo sysUser = new SysUserBo();
         sysUser.setUserName(username);
-        sysUser.setNickName(username);
+        sysUser.setNickName("mock_"+createNonceStr());
         sysUser.setPassword(BCrypt.hashpw(password));
         sysUser.setUserType(userType);
 
@@ -70,6 +72,14 @@ public class SysRegisterService {
             throw new UserException("user.register.error");
         }
         recordLogininfor(tenantId, username, Constants.REGISTER, MessageUtils.message("user.register.success"));
+    }
+    public static String createNonceStr(){
+        String sl = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        StringBuilder sb = new StringBuilder();
+        for(int i = 0 ; i < 10 ; i ++){
+            sb.append(sl.charAt(new Random().nextInt(sl.length())));
+        }
+        return sb.toString();
     }
 
     /**

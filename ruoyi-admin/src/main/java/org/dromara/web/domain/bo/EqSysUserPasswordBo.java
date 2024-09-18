@@ -9,7 +9,7 @@ import static org.dromara.common.core.constant.UserConstants.USERNAME_MAX_LENGTH
 import static org.dromara.common.core.constant.UserConstants.USERNAME_MIN_LENGTH;
 
 @Data
-public class EqSysUserPasswordBo {
+public class EqSysUserPasswordBo extends SysUserPasswordBo {
     /**
      * 用户名
      */
@@ -30,5 +30,9 @@ public class EqSysUserPasswordBo {
      */
     @NotBlank(message = "新密码不能为空")
     private String newPassword;
+    /**
+     * 旧密码
+     */
+    private String oldPassword;
 
 }

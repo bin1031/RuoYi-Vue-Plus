@@ -173,9 +173,10 @@ public class EqUserController extends BaseController {
         validateEmailCode(bo.getTenantId(), bo.getUsername(), bo.getCode());
         SysUserVo user = userService.selectUserById(LoginHelper.getUserId());
         String password = user.getPassword();
-//        if (!BCrypt.checkpw(bo.getOldPassword(), password)) {
-//            return R.fail("修改密码失败，旧密码错误");
-//        }
+        //bo.getOldPassword()不为空
+        if (StringUtils.isNotEmpty(bo.getOldPassword())&&!BCrypt.checkpw(bo.getOldPassword(), password)) {
+            return R.fail("修改密码失败，旧密码错误");
+        }
         if (BCrypt.checkpw(bo.getNewPassword(), password)) {
             return R.fail("新密码不能与旧密码相同");
         }
