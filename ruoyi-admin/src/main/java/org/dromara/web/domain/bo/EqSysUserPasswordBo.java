@@ -9,7 +9,7 @@ import static org.dromara.common.core.constant.UserConstants.USERNAME_MAX_LENGTH
 import static org.dromara.common.core.constant.UserConstants.USERNAME_MIN_LENGTH;
 
 @Data
-public class EqSysUserPasswordBo extends SysUserPasswordBo {
+public class EqSysUserPasswordBo {
     /**
      * 用户名
      */
