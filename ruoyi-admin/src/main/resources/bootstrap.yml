@@ -1,6 +1,6 @@
 spring:
   profiles:
-    active: local
+    active: dev
   application:
     name: saas-tenant-admin
   config:
@@ -19,7 +19,7 @@ spring:
 spring:
   config:
     activate:
-      on-profile: local
+      on-profile: dev
   cloud:
     nacos:
       discovery:
@@ -33,20 +33,20 @@ spring:
         group: dev
 
 ---
-# dev
+# prod
 spring:
   config:
     activate:
-      on-profile: dev
+      on-profile: prod
   cloud:
     nacos:
       discovery:
         server-addr: http://nacos:8848
-        namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
-        group: dev
+        namespace: rrrrrrrrr
+        group: prod
       config:
         server-addr: http://nacos:8848
         file-extension: yaml
-        namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
-        group: dev
+        namespace: rrrrrrrrr
+        group: prod
 

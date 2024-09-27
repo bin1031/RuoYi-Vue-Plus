@@ -1,10 +1,12 @@
 package org.dromara.common.security.config;
 
+import cn.dev33.satoken.context.SaHolder;
 import cn.dev33.satoken.exception.NotLoginException;
 import cn.dev33.satoken.filter.SaServletFilter;
 import cn.dev33.satoken.httpauth.basic.SaHttpBasicUtil;
 import cn.dev33.satoken.interceptor.SaInterceptor;
 import cn.dev33.satoken.router.SaRouter;
+import cn.dev33.satoken.same.SaSameUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import lombok.RequiredArgsConstructor;
@@ -87,6 +89,10 @@ public class SecurityConfig implements WebMvcConfigurer {
             .addInclude("/actuator", "/actuator/**")
             .setAuth(obj -> {
                 SaHttpBasicUtil.check(username + ":" + password);
+
+                // 校验 Same-Token 身份凭证     —— 以下两句代码可简化为：SaSameUtil.checkCurrentRequestToken();
+                String token = SaHolder.getRequest().getHeader(SaSameUtil.SAME_TOKEN);
+                SaSameUtil.checkToken(token);
             })
             .setError(e -> SaResult.error(e.getMessage()).setCode(HttpStatus.UNAUTHORIZED));
     }
