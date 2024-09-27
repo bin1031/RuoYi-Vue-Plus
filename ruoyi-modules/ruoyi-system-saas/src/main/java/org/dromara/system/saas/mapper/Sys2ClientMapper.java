@@ -1,0 +1,17 @@
+package org.dromara.system.saas.mapper;
+
+import org.apache.ibatis.annotations.Mapper;
+import org.dromara.system.saas.domain.Sys2Client;
+import org.dromara.system.saas.domain.vo.Sys2ClientVo;
+import org.dromara.common.mybatis.core.mapper.BaseMapperPlus;
+
+/**
+ * 授权管理Mapper接口
+ *
+ * @author Michelle.Chung
+ * @date 2023-05-15
+ */
+@Mapper
+public interface Sys2ClientMapper extends BaseMapperPlus<Sys2Client, Sys2ClientVo> {
+
+}

@@ -402,6 +402,16 @@ insert into sys_menu values('1509', '测试树表修改',   '1506', '3', '#',   
 insert into sys_menu values('1510', '测试树表删除',   '1506', '4', '#',    '', '',  1, 0, 'F', '0', '0', 'demo:tree:remove',              '#', 103, 1, sysdate(), null, null, '');
 insert into sys_menu values('1511', '测试树表导出',   '1506', '5', '#',    '', '',  1, 0, 'F', '0', '0', 'demo:tree:export',              '#', 103, 1, sysdate(), null, null, '');
 
+-- lizhw 后加
+insert into sys_menu values (1837445872877223939, '多应用菜单管理', '6', '3', 'menu', 'systemSaas/menu/index', '', 1, 0, 'C', '0', '0', 'systemSaas:menu:list', 'tree-table', 103, 1, sysdate(), null, null, '多应用菜单管理菜单');
+-- 菜单管理按钮
+insert into sys_menu values (1837445872877223940, '菜单查询', '6', '1', '', '', '', 1, 0, 'F', '0', '0', 'systemSaas:menu:query', '#', 103, 1, sysdate(), null, null, '');
+insert into sys_menu values (1837445872877223941, '菜单新增', '6', '2', '', '', '', 1, 0, 'F', '0', '0', 'systemSaas:menu:add', '#', 103, 1, sysdate(), null, null, '');
+insert into sys_menu values (1837445872877223942, '菜单修改', '6', '3', '', '', '', 1, 0, 'F', '0', '0', 'systemSaas:menu:edit', '#', 103, 1, sysdate(), null, null, '');
+insert into sys_menu values (1837445872877223943, '菜单删除', '6', '4', '', '', '', 1, 0, 'F', '0', '0', 'systemSaas:menu:remove', '#', 103, 1, sysdate(), null, null, '');
+
+
+
 -- ----------------------------
 -- 6、用户和角色关联表  用户N-1角色
 -- ----------------------------
