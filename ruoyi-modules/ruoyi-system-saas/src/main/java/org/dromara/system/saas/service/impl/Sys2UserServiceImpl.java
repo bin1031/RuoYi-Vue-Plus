@@ -17,7 +17,7 @@ import org.dromara.common.core.constant.CacheNames;
 import org.dromara.common.core.constant.UserConstants;
 import org.dromara.common.core.domain.dto.UserDTO;
 import org.dromara.common.core.exception.ServiceException;
-import org.dromara.common.core.service.TwoUserService;
+import org.dromara.common.core.service.SaasUserService;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.SpringUtils;
 import org.dromara.common.core.utils.StreamUtils;
@@ -51,7 +51,7 @@ import java.util.Map;
 @Slf4j
 @RequiredArgsConstructor
 @Service
-public class Sys2UserServiceImpl implements ISys2UserService, TwoUserService {
+public class Sys2UserServiceImpl implements ISys2UserService, SaasUserService {
 
     private final Sys2UserMapper baseMapper;
     private final Sys2DeptMapper deptMapper;

@@ -3,7 +3,7 @@ package org.dromara.system.saas.controller.system;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.domain.R;
-import org.dromara.common.core.service.TwoDictService;
+import org.dromara.common.core.service.SaasDictService;
 import org.dromara.common.log.annotation.Log;
 import org.dromara.common.log.enums.BusinessType;
 import org.dromara.common.mybatis.core.page.PageQuery;
@@ -28,7 +28,7 @@ import org.springframework.web.bind.annotation.*;
 public class Sys2NoticeController extends BaseController {
 
     private final ISys2NoticeService noticeService;
-    private final TwoDictService dictService;
+    private final SaasDictService dictService;
 
     /**
      * 获取通知公告列表

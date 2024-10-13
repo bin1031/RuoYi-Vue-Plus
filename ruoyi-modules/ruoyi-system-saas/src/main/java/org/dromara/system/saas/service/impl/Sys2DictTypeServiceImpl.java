@@ -9,7 +9,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.constant.CacheNames;
 import org.dromara.common.core.exception.ServiceException;
-import org.dromara.common.core.service.TwoDictService;
+import org.dromara.common.core.service.SaasDictService;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.SpringUtils;
 import org.dromara.common.core.utils.StreamUtils;
@@ -43,7 +43,7 @@ import java.util.stream.Collectors;
  */
 @RequiredArgsConstructor
 @Service
-public class Sys2DictTypeServiceImpl implements ISys2DictTypeService, TwoDictService {
+public class Sys2DictTypeServiceImpl implements ISys2DictTypeService, SaasDictService {
 
     private final Sys2DictTypeMapper baseMapper;
     private final Sys2DictDataMapper dictDataMapper;

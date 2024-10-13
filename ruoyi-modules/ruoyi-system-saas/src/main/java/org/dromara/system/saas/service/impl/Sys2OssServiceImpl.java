@@ -11,7 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.constant.CacheNames;
 import org.dromara.common.core.domain.dto.OssDTO;
 import org.dromara.common.core.exception.ServiceException;
-import org.dromara.common.core.service.TwoOssService;
+import org.dromara.common.core.service.SaasOssService;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.SpringUtils;
 import org.dromara.common.core.utils.StreamUtils;
@@ -48,7 +48,7 @@ import java.util.Map;
  */
 @RequiredArgsConstructor
 @Service
-public class Sys2OssServiceImpl implements ISys2OssService, TwoOssService {
+public class Sys2OssServiceImpl implements ISys2OssService, SaasOssService {
 
     private final Sys2OssMapper baseMapper;
 

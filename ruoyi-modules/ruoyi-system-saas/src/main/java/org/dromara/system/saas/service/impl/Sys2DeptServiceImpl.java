@@ -11,7 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.constant.CacheNames;
 import org.dromara.common.core.constant.UserConstants;
 import org.dromara.common.core.exception.ServiceException;
-import org.dromara.common.core.service.TwoDeptService;
+import org.dromara.common.core.service.SaasDeptService;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.SpringUtils;
 import org.dromara.common.core.utils.StringUtils;
@@ -43,7 +43,7 @@ import java.util.List;
  */
 @RequiredArgsConstructor
 @Service
-public class Sys2DeptServiceImpl implements ISys2DeptService, TwoDeptService {
+public class Sys2DeptServiceImpl implements ISys2DeptService, SaasDeptService {
 
     private final Sys2DeptMapper baseMapper;
     private final Sys2RoleMapper roleMapper;
