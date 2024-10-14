@@ -35,7 +35,7 @@ import java.util.*;
 public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
 
     private final SysSaasMenuMapper baseMapper;
-    private final Sys2ApplicationMapper applicationMapper;
+    private final SysSaasApplicationMapper applicationMapper;
     private final Sys2RoleMapper roleMapper;
     private final Sys2RoleMenuMapper roleMenuMapper;
     private final Sys2TenantPackageMapper tenantPackageMapper;
@@ -68,21 +68,6 @@ public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
                 .eq(StringUtils.isNotBlank(menu.getStatus()), SysSaasMenu::getStatus, menu.getStatus())
                 .orderByAsc(SysSaasMenu::getParentId)
                 .orderByAsc(SysSaasMenu::getOrderNum));
-
-            List<Long> appIds = menuList.stream().map(SysSaasMenuVo::getApplicationId).distinct().toList();
-            if (!appIds.isEmpty()){
-                List<SysSaasMenuVo> appList = applicationMapper.selectVoBatchIds(appIds)
-                        .stream()
-                        .map(item -> {
-                            SysSaasMenuVo sysSaasMenuVo = new SysSaasMenuVo();
-                            sysSaasMenuVo.setMenuName(item.getApplicationName());
-                            sysSaasMenuVo.setMenuId(item.getApplicationId());
-                            sysSaasMenuVo.setMenuType("A");
-                            return sysSaasMenuVo;
-                        }).toList();
-                //TODO 继续完善，展示应用后展示菜单
-                menuList.addAll(appList);
-            }
         } else {
             QueryWrapper<SysSaasMenu> wrapper = Wrappers.query();
             wrapper.inSql("r.role_id", "select role_id from sys2_user_role where user_id = " + userId)

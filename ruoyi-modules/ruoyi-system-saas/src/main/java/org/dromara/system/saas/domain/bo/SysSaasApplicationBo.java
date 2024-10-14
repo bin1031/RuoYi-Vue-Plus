@@ -1,24 +1,25 @@
 package org.dromara.system.saas.domain.bo;
 
-import org.dromara.system.saas.domain.Sys2Application;
-import org.dromara.common.mybatis.core.domain.BaseEntity;
-import org.dromara.common.core.validate.AddGroup;
-import org.dromara.common.core.validate.EditGroup;
 import io.github.linpeilie.annotations.AutoMapper;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import jakarta.validation.constraints.*;
+import org.dromara.common.core.validate.AddGroup;
+import org.dromara.common.core.validate.EditGroup;
+import org.dromara.common.mybatis.core.domain.BaseEntity;
+import org.dromara.system.saas.domain.SysSaasApplication;
 
 /**
  * 应用业务对象 sys_saas_application
  *
  * @author Lion Li
- * @date 2024-09-22
+ * @date 2024-10-14
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@AutoMapper(target = Sys2Application.class, reverseConvertGenerate = false)
-public class Sys2ApplicationBo extends BaseEntity {
+@AutoMapper(target = SysSaasApplication.class, reverseConvertGenerate = false)
+public class SysSaasApplicationBo extends BaseEntity {
 
     /**
      * id

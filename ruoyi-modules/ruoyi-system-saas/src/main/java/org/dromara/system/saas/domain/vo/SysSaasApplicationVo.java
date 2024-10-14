@@ -1,10 +1,10 @@
 package org.dromara.system.saas.domain.vo;
 
-import org.dromara.system.saas.domain.Sys2Application;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
+import org.dromara.system.saas.domain.SysSaasApplication;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -14,12 +14,12 @@ import java.io.Serializable;
  * 应用视图对象 sys_saas_application
  *
  * @author Lion Li
- * @date 2024-09-22
+ * @date 2024-10-14
  */
 @Data
 @ExcelIgnoreUnannotated
-@AutoMapper(target = Sys2Application.class)
-public class Sys2ApplicationVo implements Serializable {
+@AutoMapper(target = SysSaasApplication.class)
+public class SysSaasApplicationVo implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;

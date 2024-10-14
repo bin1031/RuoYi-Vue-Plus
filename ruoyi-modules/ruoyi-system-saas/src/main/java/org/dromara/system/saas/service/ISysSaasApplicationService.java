@@ -1,9 +1,9 @@
 package org.dromara.system.saas.service;
 
-import org.dromara.system.saas.domain.vo.Sys2ApplicationVo;
-import org.dromara.system.saas.domain.bo.Sys2ApplicationBo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
+import org.dromara.system.saas.domain.bo.SysSaasApplicationBo;
+import org.dromara.system.saas.domain.vo.SysSaasApplicationVo;
 
 import java.util.Collection;
 import java.util.List;
@@ -12,9 +12,9 @@ import java.util.List;
  * 应用Service接口
  *
  * @author Lion Li
- * @date 2024-09-22
+ * @date 2024-10-14
  */
-public interface ISys2ApplicationService {
+public interface ISysSaasApplicationService {
 
     /**
      * 查询应用
@@ -22,7 +22,7 @@ public interface ISys2ApplicationService {
      * @param applicationId 主键
      * @return 应用
      */
-    Sys2ApplicationVo queryById(Long applicationId);
+    SysSaasApplicationVo queryById(Long applicationId);
 
     /**
      * 分页查询应用列表
@@ -31,7 +31,7 @@ public interface ISys2ApplicationService {
      * @param pageQuery 分页参数
      * @return 应用分页列表
      */
-    TableDataInfo<Sys2ApplicationVo> queryPageList(Sys2ApplicationBo bo, PageQuery pageQuery);
+    TableDataInfo<SysSaasApplicationVo> queryPageList(SysSaasApplicationBo bo, PageQuery pageQuery);
 
     /**
      * 查询符合条件的应用列表
@@ -39,7 +39,7 @@ public interface ISys2ApplicationService {
      * @param bo 查询条件
      * @return 应用列表
      */
-    List<Sys2ApplicationVo> queryList(Sys2ApplicationBo bo);
+    List<SysSaasApplicationVo> queryList(SysSaasApplicationBo bo);
 
     /**
      * 新增应用
@@ -47,7 +47,7 @@ public interface ISys2ApplicationService {
      * @param bo 应用
      * @return 是否新增成功
      */
-    Boolean insertByBo(Sys2ApplicationBo bo);
+    Boolean insertByBo(SysSaasApplicationBo bo);
 
     /**
      * 修改应用
@@ -55,7 +55,7 @@ public interface ISys2ApplicationService {
      * @param bo 应用
      * @return 是否修改成功
      */
-    Boolean updateByBo(Sys2ApplicationBo bo);
+    Boolean updateByBo(SysSaasApplicationBo bo);
 
     /**
      * 校验并批量删除应用信息
