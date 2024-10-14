@@ -35,7 +35,6 @@ import java.util.*;
 public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
 
     private final SysSaasMenuMapper baseMapper;
-    private final SysSaasApplicationMapper applicationMapper;
     private final Sys2RoleMapper roleMapper;
     private final Sys2RoleMenuMapper roleMenuMapper;
     private final Sys2TenantPackageMapper tenantPackageMapper;
@@ -63,11 +62,12 @@ public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
         // 管理员显示所有菜单信息
         if (LoginHelper.isSuperAdmin(userId)) {
             menuList = baseMapper.selectVoList(new LambdaQueryWrapper<SysSaasMenu>()
-                .like(StringUtils.isNotBlank(menu.getMenuName()), SysSaasMenu::getMenuName, menu.getMenuName())
-                .eq(StringUtils.isNotBlank(menu.getVisible()), SysSaasMenu::getVisible, menu.getVisible())
-                .eq(StringUtils.isNotBlank(menu.getStatus()), SysSaasMenu::getStatus, menu.getStatus())
-                .orderByAsc(SysSaasMenu::getParentId)
-                .orderByAsc(SysSaasMenu::getOrderNum));
+                    .eq(ObjectUtil.isNotNull(menu.getApplicationId()), SysSaasMenu::getApplicationId, menu.getApplicationId())
+                    .like(StringUtils.isNotBlank(menu.getMenuName()), SysSaasMenu::getMenuName, menu.getMenuName())
+                    .eq(StringUtils.isNotBlank(menu.getVisible()), SysSaasMenu::getVisible, menu.getVisible())
+                    .eq(StringUtils.isNotBlank(menu.getStatus()), SysSaasMenu::getStatus, menu.getStatus())
+                    .orderByAsc(SysSaasMenu::getParentId)
+                    .orderByAsc(SysSaasMenu::getOrderNum));
         } else {
             QueryWrapper<SysSaasMenu> wrapper = Wrappers.query();
             wrapper.inSql("r.role_id", "select role_id from sys2_user_role where user_id = " + userId)

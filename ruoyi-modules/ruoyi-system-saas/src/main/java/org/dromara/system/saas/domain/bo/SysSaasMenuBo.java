@@ -22,6 +22,11 @@ import org.dromara.system.saas.domain.SysSaasMenu;
 @EqualsAndHashCode(callSuper = true)
 @AutoMapper(target = SysSaasMenu.class, reverseConvertGenerate = false)
 public class SysSaasMenuBo extends BaseEntity {
+    /**
+     * 应用id
+     */
+    @NotNull(message = "applicationId 不能为空")
+    private Long applicationId;
 
     /**
      * 菜单ID
