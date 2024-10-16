@@ -11,11 +11,11 @@ import org.dromara.common.core.utils.ValidatorUtils;
 import org.dromara.common.excel.core.ExcelListener;
 import org.dromara.common.excel.core.ExcelResult;
 import org.dromara.common.satoken.utils.LoginHelper;
-import org.dromara.system.saas.domain.bo.Sys2UserBo;
-import org.dromara.system.saas.domain.vo.Sys2UserImportVo;
-import org.dromara.system.saas.domain.vo.Sys2UserVo;
-import org.dromara.system.saas.service.ISys2ConfigService;
-import org.dromara.system.saas.service.ISys2UserService;
+import org.dromara.system.saas.domain.bo.SysSaasUserBo;
+import org.dromara.system.saas.domain.vo.SysSaasUserImportVo;
+import org.dromara.system.saas.domain.vo.SysSaasUserVo;
+import org.dromara.system.saas.service.ISysSaasConfigService;
+import org.dromara.system.saas.service.ISysSaasUserService;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.List;
@@ -26,9 +26,9 @@ import java.util.List;
  * @author Lion Li
  */
 @Slf4j
-public class SysUserImportListener extends AnalysisEventListener<Sys2UserImportVo> implements ExcelListener<Sys2UserImportVo> {
+public class SysUserImportListener extends AnalysisEventListener<SysSaasUserImportVo> implements ExcelListener<SysSaasUserImportVo> {
 
-    private final ISys2UserService userService;
+    private final ISysSaasUserService userService;
 
     private final String password;
 
@@ -42,20 +42,20 @@ public class SysUserImportListener extends AnalysisEventListener<Sys2UserImportV
     private final StringBuilder failureMsg = new StringBuilder();
 
     public SysUserImportListener(Boolean isUpdateSupport) {
-        String initPassword = SpringUtils.getBean(ISys2ConfigService.class).selectConfigByKey("sys.user.initPassword");
-        this.userService = SpringUtils.getBean(ISys2UserService.class);
+        String initPassword = SpringUtils.getBean(ISysSaasConfigService.class).selectConfigByKey("sys.user.initPassword");
+        this.userService = SpringUtils.getBean(ISysSaasUserService.class);
         this.password = BCrypt.hashpw(initPassword);
         this.isUpdateSupport = isUpdateSupport;
         this.operUserId = LoginHelper.getUserId();
     }
 
     @Override
-    public void invoke(Sys2UserImportVo userVo, AnalysisContext context) {
-        Sys2UserVo sysUser = this.userService.selectUserByUserName(userVo.getUserName());
+    public void invoke(SysSaasUserImportVo userVo, AnalysisContext context) {
+        SysSaasUserVo sysUser = this.userService.selectUserByUserName(userVo.getUserName());
         try {
             // 验证是否存在这个用户
             if (ObjectUtil.isNull(sysUser)) {
-                Sys2UserBo user = BeanUtil.toBean(userVo, Sys2UserBo.class);
+                SysSaasUserBo user = BeanUtil.toBean(userVo, SysSaasUserBo.class);
                 ValidatorUtils.validate(user);
                 user.setPassword(password);
                 user.setCreateBy(operUserId);
@@ -64,7 +64,7 @@ public class SysUserImportListener extends AnalysisEventListener<Sys2UserImportV
                 successMsg.append("<br/>").append(successNum).append("、账号 ").append(user.getUserName()).append(" 导入成功");
             } else if (isUpdateSupport) {
                 Long userId = sysUser.getUserId();
-                Sys2UserBo user = BeanUtil.toBean(userVo, Sys2UserBo.class);
+                SysSaasUserBo user = BeanUtil.toBean(userVo, SysSaasUserBo.class);
                 user.setUserId(userId);
                 ValidatorUtils.validate(user);
                 userService.checkUserAllowed(user.getUserId());
@@ -91,7 +91,7 @@ public class SysUserImportListener extends AnalysisEventListener<Sys2UserImportV
     }
 
     @Override
-    public ExcelResult<Sys2UserImportVo> getExcelResult() {
+    public ExcelResult<SysSaasUserImportVo> getExcelResult() {
         return new ExcelResult<>() {
 
             @Override
@@ -106,7 +106,7 @@ public class SysUserImportListener extends AnalysisEventListener<Sys2UserImportV
             }
 
             @Override
-            public List<Sys2UserImportVo> getList() {
+            public List<SysSaasUserImportVo> getList() {
                 return null;
             }
 

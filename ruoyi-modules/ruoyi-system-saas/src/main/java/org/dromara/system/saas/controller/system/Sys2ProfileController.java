@@ -14,15 +14,15 @@ import org.dromara.common.log.enums.BusinessType;
 import org.dromara.common.mybatis.helper.DataPermissionHelper;
 import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.common.web.core.BaseController;
-import org.dromara.system.saas.domain.bo.Sys2UserBo;
-import org.dromara.system.saas.domain.bo.Sys2UserPasswordBo;
-import org.dromara.system.saas.domain.bo.Sys2UserProfileBo;
+import org.dromara.system.saas.domain.bo.SysSaasUserBo;
+import org.dromara.system.saas.domain.bo.SysSaasUserPasswordBo;
+import org.dromara.system.saas.domain.bo.SysSaasUserProfileBo;
 import org.dromara.system.saas.domain.vo.TwoAvatarVo;
 import org.dromara.system.saas.domain.vo.TwoProfileVo;
-import org.dromara.system.saas.domain.vo.Sys2OssVo;
-import org.dromara.system.saas.domain.vo.Sys2UserVo;
-import org.dromara.system.saas.service.ISys2OssService;
-import org.dromara.system.saas.service.ISys2UserService;
+import org.dromara.system.saas.domain.vo.SysSaasOssVo;
+import org.dromara.system.saas.domain.vo.SysSaasUserVo;
+import org.dromara.system.saas.service.ISysSaasOssService;
+import org.dromara.system.saas.service.ISysSaasUserService;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -41,15 +41,15 @@ import java.util.Arrays;
 @RequestMapping("/system2/user/profile")
 public class Sys2ProfileController extends BaseController {
 
-    private final ISys2UserService userService;
-    private final ISys2OssService ossService;
+    private final ISysSaasUserService userService;
+    private final ISysSaasOssService ossService;
 
     /**
      * 个人信息
      */
     @GetMapping
     public R<TwoProfileVo> profile() {
-        Sys2UserVo user = userService.selectUserById(LoginHelper.getUserId());
+        SysSaasUserVo user = userService.selectUserById(LoginHelper.getUserId());
         TwoProfileVo twoProfileVo = new TwoProfileVo();
         twoProfileVo.setUser(user);
         twoProfileVo.setRoleGroup(userService.selectUserRoleGroup(user.getUserId()));
@@ -63,8 +63,8 @@ public class Sys2ProfileController extends BaseController {
     @RepeatSubmit
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
     @PutMapping
-    public R<Void> updateProfile(@Validated @RequestBody Sys2UserProfileBo profile) {
-        Sys2UserBo user = BeanUtil.toBean(profile, Sys2UserBo.class);
+    public R<Void> updateProfile(@Validated @RequestBody SysSaasUserProfileBo profile) {
+        SysSaasUserBo user = BeanUtil.toBean(profile, SysSaasUserBo.class);
         user.setUserId(LoginHelper.getUserId());
         String username = LoginHelper.getUsername();
         if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(user)) {
@@ -89,8 +89,8 @@ public class Sys2ProfileController extends BaseController {
     @ApiEncrypt
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
     @PutMapping("/updatePwd")
-    public R<Void> updatePwd(@Validated @RequestBody Sys2UserPasswordBo bo) {
-        Sys2UserVo user = userService.selectUserById(LoginHelper.getUserId());
+    public R<Void> updatePwd(@Validated @RequestBody SysSaasUserPasswordBo bo) {
+        SysSaasUserVo user = userService.selectUserById(LoginHelper.getUserId());
         String password = user.getPassword();
         if (!BCrypt.checkpw(bo.getOldPassword(), password)) {
             return R.fail("修改密码失败，旧密码错误");
@@ -119,7 +119,7 @@ public class Sys2ProfileController extends BaseController {
             if (!StringUtils.equalsAnyIgnoreCase(extension, MimeTypeUtils.IMAGE_EXTENSION)) {
                 return R.fail("文件格式不正确，请上传" + Arrays.toString(MimeTypeUtils.IMAGE_EXTENSION) + "格式");
             }
-            Sys2OssVo oss = ossService.upload(avatarfile);
+            SysSaasOssVo oss = ossService.upload(avatarfile);
             String avatar = oss.getUrl();
             if (userService.updateUserAvatar(LoginHelper.getUserId(), oss.getOssId())) {
                 TwoAvatarVo twoAvatarVo = new TwoAvatarVo();

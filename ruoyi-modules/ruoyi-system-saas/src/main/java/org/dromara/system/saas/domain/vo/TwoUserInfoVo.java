@@ -15,7 +15,7 @@ public class TwoUserInfoVo {
     /**
      * 用户基本信息
      */
-    private Sys2UserVo user;
+    private SysSaasUserVo user;
 
     /**
      * 菜单权限

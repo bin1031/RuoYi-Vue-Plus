@@ -13,7 +13,7 @@ public class TwoProfileVo {
     /**
      * 用户信息
      */
-    private Sys2UserVo user;
+    private SysSaasUserVo user;
 
     /**
      * 用户所属角色组

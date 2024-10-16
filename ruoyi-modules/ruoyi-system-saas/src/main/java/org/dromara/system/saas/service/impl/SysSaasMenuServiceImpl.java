@@ -35,9 +35,9 @@ import java.util.*;
 public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
 
     private final SysSaasMenuMapper baseMapper;
-    private final Sys2RoleMapper roleMapper;
-    private final Sys2RoleMenuMapper roleMenuMapper;
-    private final Sys2TenantPackageMapper tenantPackageMapper;
+    private final SysSaasRoleMapper roleMapper;
+    private final SysSaasRoleMenuMapper roleMenuMapper;
+    private final SysSaasTenantPackageMapper tenantPackageMapper;
 
     /**
      * 根据用户查询系统菜单列表
@@ -143,7 +143,7 @@ public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
      */
     @Override
     public List<Long> selectMenuListByRoleId(Long roleId) {
-        Sys2Role role = roleMapper.selectById(roleId);
+        SysSaasRole role = roleMapper.selectById(roleId);
         return baseMapper.selectMenuListByRoleId(roleId, role.getMenuCheckStrictly());
     }
 
@@ -155,7 +155,7 @@ public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
      */
     @Override
     public List<Long> selectMenuListByPackageId(Long packageId) {
-        Sys2TenantPackage tenantPackage = tenantPackageMapper.selectById(packageId);
+        SysSaasTenantPackage tenantPackage = tenantPackageMapper.selectById(packageId);
         List<Long> menuIds = StringUtils.splitTo(tenantPackage.getMenuIds(), Convert::toLong);
         if (CollUtil.isEmpty(menuIds)) {
             return List.of();
@@ -274,7 +274,7 @@ public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
      */
     @Override
     public boolean checkMenuExistRole(Long menuId) {
-        return roleMenuMapper.exists(new LambdaQueryWrapper<Sys2RoleMenu>().eq(Sys2RoleMenu::getMenuId, menuId));
+        return roleMenuMapper.exists(new LambdaQueryWrapper<SysSaasRoleMenu>().eq(SysSaasRoleMenu::getMenuId, menuId));
     }
 
     /**
