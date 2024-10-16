@@ -26,7 +26,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system2/dict/type")
+@RequestMapping("/system/saasDict/type")
 public class SysSaasDictTypeController extends BaseController {
 
     private final ISysSaasDictTypeService dictTypeService;

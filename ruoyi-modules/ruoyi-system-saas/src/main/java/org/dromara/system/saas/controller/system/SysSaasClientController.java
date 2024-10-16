@@ -31,7 +31,7 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system2/client")
+@RequestMapping("/system/saasClient")
 public class SysSaasClientController extends BaseController {
 
     private final ISysSaasClientService sysClientService;

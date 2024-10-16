@@ -38,8 +38,8 @@ import java.util.Arrays;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system2/user/profile")
-public class Sys2ProfileController extends BaseController {
+@RequestMapping("/system/saasUser/profile")
+public class SysSaasDeptProfileController extends BaseController {
 
     private final ISysSaasUserService userService;
     private final ISysSaasOssService ossService;

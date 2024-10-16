@@ -26,7 +26,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system2/config")
+@RequestMapping("/system/saasConfig")
 public class SysSaasConfigController extends BaseController {
 
     private final ISysSaasConfigService configService;

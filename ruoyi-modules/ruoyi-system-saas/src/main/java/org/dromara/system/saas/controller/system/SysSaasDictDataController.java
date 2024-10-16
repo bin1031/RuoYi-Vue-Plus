@@ -29,7 +29,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system2/dict/data")
+@RequestMapping("/system/saasDict/data")
 public class SysSaasDictDataController extends BaseController {
 
     private final ISysSaasDictDataService dictDataService;

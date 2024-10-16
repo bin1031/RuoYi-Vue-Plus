@@ -32,7 +32,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/systemSaas/menu")
+@RequestMapping("/system/saasMenu")
 public class SysSaasMenuController extends BaseController {
 
     private final ISysSaasMenuService menuService;
