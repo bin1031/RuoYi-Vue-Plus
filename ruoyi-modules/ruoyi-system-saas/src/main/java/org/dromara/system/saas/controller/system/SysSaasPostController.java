@@ -29,7 +29,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system2/post")
+@RequestMapping("/system/saasPost")
 public class SysSaasPostController extends BaseController {
 
     private final ISysSaasPostService postService;

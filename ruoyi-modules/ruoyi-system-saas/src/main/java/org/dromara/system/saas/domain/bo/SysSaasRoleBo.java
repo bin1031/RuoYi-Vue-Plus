@@ -12,7 +12,7 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.system.saas.domain.SysSaasRole;
 
 /**
- * 角色信息业务对象 sys2_role
+ * 角色信息业务对象 sys_saas_role
  *
  * @author Michelle.Chung
  */

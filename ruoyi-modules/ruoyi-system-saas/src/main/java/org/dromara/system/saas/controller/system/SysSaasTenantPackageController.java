@@ -34,7 +34,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system2/tenant/package")
+@RequestMapping("/system/saasTenant/package")
 @ConditionalOnProperty(value = "tenant.enable", havingValue = "true")
 public class SysSaasTenantPackageController extends BaseController {
 

@@ -10,7 +10,7 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.system.saas.domain.SysSaasPost;
 
 /**
- * 岗位信息业务对象 sys2_post
+ * 岗位信息业务对象 sys_saas_post
  *
  * @author Michelle.Chung
  */

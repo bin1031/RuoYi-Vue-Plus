@@ -3,7 +3,7 @@ package org.dromara.system.saas.service.impl;
 import cn.dev33.satoken.stp.StpUtil;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.satoken.utils.LoginHelper;
-import org.dromara.common.sensitive.core.SensitiveService;
+import org.dromara.common.sensitive.core.SaasSensitiveService;
 import org.dromara.common.tenant.helper.TenantHelper;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
  * @version 3.6.0
  */
 @Service
-public class SysSaasSensitiveServiceImpl implements SensitiveService {
+public class SysSaasSensitiveServiceImpl implements SaasSensitiveService {
 
     /**
      * 是否脱敏

@@ -154,13 +154,13 @@ insert into sys_saas_dept values(109, '000000', 102, '0,100,102',  '财务部门
 -- ----------------------------
 -- 2、用户信息表
 -- ----------------------------
-create table sys2_user (
+create table sys_saas_user (
                           user_id           bigint(20)      not null                   comment '用户ID',
                           tenant_id         varchar(20)     default '000000'           comment '租户编号',
                           dept_id           bigint(20)      default null               comment '部门ID',
                           user_name         varchar(30)     not null                   comment '用户账号',
                           nick_name         varchar(30)     not null                   comment '用户昵称',
-                          user_type         varchar(10)     default 'sys2_user'         comment '用户类型（sys2_user系统用户）',
+                          user_type         varchar(10)     default 'sys_saas_user'         comment '用户类型（sys_saas_user系统用户）',
                           email             varchar(50)     default ''                 comment '用户邮箱',
                           phonenumber       varchar(11)     default ''                 comment '手机号码',
                           sex               char(1)         default '0'                comment '用户性别（0男 1女 2未知）',
@@ -182,14 +182,14 @@ create table sys2_user (
 -- ----------------------------
 -- 初始化-用户信息表数据
 -- ----------------------------
-insert into sys2_user values(1, '000000', 103, 'admin', '疯狂的狮子Li', 'sys2_user', 'crazyLionLi@163.com', '15888888888', '1', null, '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', sysdate(), 103, 1, sysdate(), null, null, '管理员');
-insert into sys2_user values(3, '000000', 108, 'test', '本部门及以下 密码666666', 'sys2_user', '', '', '0', null, '$2a$10$b8yUzN0C71sbz.PhNOCgJe.Tu1yWC3RNrTyjSQ8p1W0.aaUXUJ.Ne', '0', '0', '127.0.0.1', sysdate(), 103, 1, sysdate(), 3, sysdate(), null);
-insert into sys2_user values(4, '000000', 102, 'test1', '仅本人 密码666666', 'sys2_user', '', '', '0', null, '$2a$10$b8yUzN0C71sbz.PhNOCgJe.Tu1yWC3RNrTyjSQ8p1W0.aaUXUJ.Ne', '0', '0', '127.0.0.1', sysdate(), 103, 1, sysdate(), 4, sysdate(), null);
+insert into sys_saas_user values(1, '000000', 103, 'admin', '疯狂的狮子Li', 'sys_saas_user', 'crazyLionLi@163.com', '15888888888', '1', null, '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', sysdate(), 103, 1, sysdate(), null, null, '管理员');
+insert into sys_saas_user values(3, '000000', 108, 'test', '本部门及以下 密码666666', 'sys_saas_user', '', '', '0', null, '$2a$10$b8yUzN0C71sbz.PhNOCgJe.Tu1yWC3RNrTyjSQ8p1W0.aaUXUJ.Ne', '0', '0', '127.0.0.1', sysdate(), 103, 1, sysdate(), 3, sysdate(), null);
+insert into sys_saas_user values(4, '000000', 102, 'test1', '仅本人 密码666666', 'sys_saas_user', '', '', '0', null, '$2a$10$b8yUzN0C71sbz.PhNOCgJe.Tu1yWC3RNrTyjSQ8p1W0.aaUXUJ.Ne', '0', '0', '127.0.0.1', sysdate(), 103, 1, sysdate(), 4, sysdate(), null);
 
 -- ----------------------------
 -- 3、岗位信息表
 -- ----------------------------
-create table sys2_post
+create table sys_saas_post
 (
     post_id       bigint(20)      not null                   comment '岗位ID',
     tenant_id     varchar(20)     default '000000'           comment '租户编号',
@@ -211,16 +211,16 @@ create table sys2_post
 -- ----------------------------
 -- 初始化-岗位信息表数据
 -- ----------------------------
-insert into sys2_post values(1, '000000', 103, 'ceo',  null, '董事长',    1, '0', 103, 1, sysdate(), null, null, '');
-insert into sys2_post values(2, '000000', 100, 'se',   null, '项目经理',  2, '0', 103, 1, sysdate(), null, null, '');
-insert into sys2_post values(3, '000000', 100, 'hr',   null, '人力资源',  3, '0', 103, 1, sysdate(), null, null, '');
-insert into sys2_post values(4, '000000', 100, 'user', null, '普通员工',  4, '0', 103, 1, sysdate(), null, null, '');
+insert into sys_saas_post values(1, '000000', 103, 'ceo',  null, '董事长',    1, '0', 103, 1, sysdate(), null, null, '');
+insert into sys_saas_post values(2, '000000', 100, 'se',   null, '项目经理',  2, '0', 103, 1, sysdate(), null, null, '');
+insert into sys_saas_post values(3, '000000', 100, 'hr',   null, '人力资源',  3, '0', 103, 1, sysdate(), null, null, '');
+insert into sys_saas_post values(4, '000000', 100, 'user', null, '普通员工',  4, '0', 103, 1, sysdate(), null, null, '');
 
 
 -- ----------------------------
 -- 4、角色信息表
 -- ----------------------------
-create table sys2_role (
+create table sys_saas_role (
                           role_id              bigint(20)      not null                   comment '角色ID',
                           tenant_id            varchar(20)     default '000000'           comment '租户编号',
                           role_name            varchar(30)     not null                   comment '角色名称',
@@ -243,9 +243,9 @@ create table sys2_role (
 -- ----------------------------
 -- 初始化-角色信息表数据
 -- ----------------------------
-insert into sys2_role values(1, '000000', '超级管理员',  'superadmin',  1, 1, 1, 1, '0', '0', 103, 1, sysdate(), null, null, '超级管理员');
-insert into sys2_role values(3, '000000', '本部门及以下', 'test1', 3, 4, 1, 1, '0', '0', 103, 1, sysdate(), null, null, '');
-insert into sys2_role values(4, '000000', '仅本人',      'test2', 4, 5, 1, 1, '0', '0', 103, 1, sysdate(), null, null, '');
+insert into sys_saas_role values(1, '000000', '超级管理员',  'superadmin',  1, 1, 1, 1, '0', '0', 103, 1, sysdate(), null, null, '超级管理员');
+insert into sys_saas_role values(3, '000000', '本部门及以下', 'test1', 3, 4, 1, 1, '0', '0', 103, 1, sysdate(), null, null, '');
+insert into sys_saas_role values(4, '000000', '仅本人',      'test2', 4, 5, 1, 1, '0', '0', 103, 1, sysdate(), null, null, '');
 
 -- ----------------------------
 -- 5、菜单权限表
@@ -439,7 +439,7 @@ insert into sys_menu values (1837445872877223943, '多应用菜单删除', '6', 
 -- ----------------------------
 -- 6、用户和角色关联表  用户N-1角色
 -- ----------------------------
-create table sys2_user_role (
+create table sys_saas_user_role (
                                user_id   bigint(20) not null comment '用户ID',
                                role_id   bigint(20) not null comment '角色ID',
                                primary key(user_id, role_id)
@@ -448,14 +448,14 @@ create table sys2_user_role (
 -- ----------------------------
 -- 初始化-用户和角色关联表数据
 -- ----------------------------
-insert into sys2_user_role values ('1', '1');
-insert into sys2_user_role values ('3', '3');
-insert into sys2_user_role values ('4', '4');
+insert into sys_saas_user_role values ('1', '1');
+insert into sys_saas_user_role values ('3', '3');
+insert into sys_saas_user_role values ('4', '4');
 
 -- ----------------------------
 -- 7、角色和菜单关联表  角色1-N菜单
 -- ----------------------------
-create table sys2_role_menu (
+create table sys_saas_role_menu (
                                role_id   bigint(20) not null comment '角色ID',
                                menu_id   bigint(20) not null comment '菜单ID',
                                primary key(role_id, menu_id)
@@ -464,89 +464,89 @@ create table sys2_role_menu (
 -- ----------------------------
 -- 初始化-角色和菜单关联表数据
 -- ----------------------------
-insert into sys2_role_menu values ('3', '1');
-insert into sys2_role_menu values ('3', '5');
-insert into sys2_role_menu values ('3', '100');
-insert into sys2_role_menu values ('3', '101');
-insert into sys2_role_menu values ('3', '102');
-insert into sys2_role_menu values ('3', '103');
-insert into sys2_role_menu values ('3', '104');
-insert into sys2_role_menu values ('3', '105');
-insert into sys2_role_menu values ('3', '106');
-insert into sys2_role_menu values ('3', '107');
-insert into sys2_role_menu values ('3', '108');
-insert into sys2_role_menu values ('3', '500');
-insert into sys2_role_menu values ('3', '501');
-insert into sys2_role_menu values ('3', '1001');
-insert into sys2_role_menu values ('3', '1002');
-insert into sys2_role_menu values ('3', '1003');
-insert into sys2_role_menu values ('3', '1004');
-insert into sys2_role_menu values ('3', '1005');
-insert into sys2_role_menu values ('3', '1006');
-insert into sys2_role_menu values ('3', '1007');
-insert into sys2_role_menu values ('3', '1008');
-insert into sys2_role_menu values ('3', '1009');
-insert into sys2_role_menu values ('3', '1010');
-insert into sys2_role_menu values ('3', '1011');
-insert into sys2_role_menu values ('3', '1012');
-insert into sys2_role_menu values ('3', '1013');
-insert into sys2_role_menu values ('3', '1014');
-insert into sys2_role_menu values ('3', '1015');
-insert into sys2_role_menu values ('3', '1016');
-insert into sys2_role_menu values ('3', '1017');
-insert into sys2_role_menu values ('3', '1018');
-insert into sys2_role_menu values ('3', '1019');
-insert into sys2_role_menu values ('3', '1020');
-insert into sys2_role_menu values ('3', '1021');
-insert into sys2_role_menu values ('3', '1022');
-insert into sys2_role_menu values ('3', '1023');
-insert into sys2_role_menu values ('3', '1024');
-insert into sys2_role_menu values ('3', '1025');
-insert into sys2_role_menu values ('3', '1026');
-insert into sys2_role_menu values ('3', '1027');
-insert into sys2_role_menu values ('3', '1028');
-insert into sys2_role_menu values ('3', '1029');
-insert into sys2_role_menu values ('3', '1030');
-insert into sys2_role_menu values ('3', '1031');
-insert into sys2_role_menu values ('3', '1032');
-insert into sys2_role_menu values ('3', '1033');
-insert into sys2_role_menu values ('3', '1034');
-insert into sys2_role_menu values ('3', '1035');
-insert into sys2_role_menu values ('3', '1036');
-insert into sys2_role_menu values ('3', '1037');
-insert into sys2_role_menu values ('3', '1038');
-insert into sys2_role_menu values ('3', '1039');
-insert into sys2_role_menu values ('3', '1040');
-insert into sys2_role_menu values ('3', '1041');
-insert into sys2_role_menu values ('3', '1042');
-insert into sys2_role_menu values ('3', '1043');
-insert into sys2_role_menu values ('3', '1044');
-insert into sys2_role_menu values ('3', '1045');
-insert into sys2_role_menu values ('3', '1500');
-insert into sys2_role_menu values ('3', '1501');
-insert into sys2_role_menu values ('3', '1502');
-insert into sys2_role_menu values ('3', '1503');
-insert into sys2_role_menu values ('3', '1504');
-insert into sys2_role_menu values ('3', '1505');
-insert into sys2_role_menu values ('3', '1506');
-insert into sys2_role_menu values ('3', '1507');
-insert into sys2_role_menu values ('3', '1508');
-insert into sys2_role_menu values ('3', '1509');
-insert into sys2_role_menu values ('3', '1510');
-insert into sys2_role_menu values ('3', '1511');
-insert into sys2_role_menu values ('4', '5');
-insert into sys2_role_menu values ('4', '1500');
-insert into sys2_role_menu values ('4', '1501');
-insert into sys2_role_menu values ('4', '1502');
-insert into sys2_role_menu values ('4', '1503');
-insert into sys2_role_menu values ('4', '1504');
-insert into sys2_role_menu values ('4', '1505');
-insert into sys2_role_menu values ('4', '1506');
-insert into sys2_role_menu values ('4', '1507');
-insert into sys2_role_menu values ('4', '1508');
-insert into sys2_role_menu values ('4', '1509');
-insert into sys2_role_menu values ('4', '1510');
-insert into sys2_role_menu values ('4', '1511');
+insert into sys_saas_role_menu values ('3', '1');
+insert into sys_saas_role_menu values ('3', '5');
+insert into sys_saas_role_menu values ('3', '100');
+insert into sys_saas_role_menu values ('3', '101');
+insert into sys_saas_role_menu values ('3', '102');
+insert into sys_saas_role_menu values ('3', '103');
+insert into sys_saas_role_menu values ('3', '104');
+insert into sys_saas_role_menu values ('3', '105');
+insert into sys_saas_role_menu values ('3', '106');
+insert into sys_saas_role_menu values ('3', '107');
+insert into sys_saas_role_menu values ('3', '108');
+insert into sys_saas_role_menu values ('3', '500');
+insert into sys_saas_role_menu values ('3', '501');
+insert into sys_saas_role_menu values ('3', '1001');
+insert into sys_saas_role_menu values ('3', '1002');
+insert into sys_saas_role_menu values ('3', '1003');
+insert into sys_saas_role_menu values ('3', '1004');
+insert into sys_saas_role_menu values ('3', '1005');
+insert into sys_saas_role_menu values ('3', '1006');
+insert into sys_saas_role_menu values ('3', '1007');
+insert into sys_saas_role_menu values ('3', '1008');
+insert into sys_saas_role_menu values ('3', '1009');
+insert into sys_saas_role_menu values ('3', '1010');
+insert into sys_saas_role_menu values ('3', '1011');
+insert into sys_saas_role_menu values ('3', '1012');
+insert into sys_saas_role_menu values ('3', '1013');
+insert into sys_saas_role_menu values ('3', '1014');
+insert into sys_saas_role_menu values ('3', '1015');
+insert into sys_saas_role_menu values ('3', '1016');
+insert into sys_saas_role_menu values ('3', '1017');
+insert into sys_saas_role_menu values ('3', '1018');
+insert into sys_saas_role_menu values ('3', '1019');
+insert into sys_saas_role_menu values ('3', '1020');
+insert into sys_saas_role_menu values ('3', '1021');
+insert into sys_saas_role_menu values ('3', '1022');
+insert into sys_saas_role_menu values ('3', '1023');
+insert into sys_saas_role_menu values ('3', '1024');
+insert into sys_saas_role_menu values ('3', '1025');
+insert into sys_saas_role_menu values ('3', '1026');
+insert into sys_saas_role_menu values ('3', '1027');
+insert into sys_saas_role_menu values ('3', '1028');
+insert into sys_saas_role_menu values ('3', '1029');
+insert into sys_saas_role_menu values ('3', '1030');
+insert into sys_saas_role_menu values ('3', '1031');
+insert into sys_saas_role_menu values ('3', '1032');
+insert into sys_saas_role_menu values ('3', '1033');
+insert into sys_saas_role_menu values ('3', '1034');
+insert into sys_saas_role_menu values ('3', '1035');
+insert into sys_saas_role_menu values ('3', '1036');
+insert into sys_saas_role_menu values ('3', '1037');
+insert into sys_saas_role_menu values ('3', '1038');
+insert into sys_saas_role_menu values ('3', '1039');
+insert into sys_saas_role_menu values ('3', '1040');
+insert into sys_saas_role_menu values ('3', '1041');
+insert into sys_saas_role_menu values ('3', '1042');
+insert into sys_saas_role_menu values ('3', '1043');
+insert into sys_saas_role_menu values ('3', '1044');
+insert into sys_saas_role_menu values ('3', '1045');
+insert into sys_saas_role_menu values ('3', '1500');
+insert into sys_saas_role_menu values ('3', '1501');
+insert into sys_saas_role_menu values ('3', '1502');
+insert into sys_saas_role_menu values ('3', '1503');
+insert into sys_saas_role_menu values ('3', '1504');
+insert into sys_saas_role_menu values ('3', '1505');
+insert into sys_saas_role_menu values ('3', '1506');
+insert into sys_saas_role_menu values ('3', '1507');
+insert into sys_saas_role_menu values ('3', '1508');
+insert into sys_saas_role_menu values ('3', '1509');
+insert into sys_saas_role_menu values ('3', '1510');
+insert into sys_saas_role_menu values ('3', '1511');
+insert into sys_saas_role_menu values ('4', '5');
+insert into sys_saas_role_menu values ('4', '1500');
+insert into sys_saas_role_menu values ('4', '1501');
+insert into sys_saas_role_menu values ('4', '1502');
+insert into sys_saas_role_menu values ('4', '1503');
+insert into sys_saas_role_menu values ('4', '1504');
+insert into sys_saas_role_menu values ('4', '1505');
+insert into sys_saas_role_menu values ('4', '1506');
+insert into sys_saas_role_menu values ('4', '1507');
+insert into sys_saas_role_menu values ('4', '1508');
+insert into sys_saas_role_menu values ('4', '1509');
+insert into sys_saas_role_menu values ('4', '1510');
+insert into sys_saas_role_menu values ('4', '1511');
 
 -- ----------------------------
 -- 8、角色和部门关联表  角色1-N部门
@@ -560,7 +560,7 @@ create table sys_saas_role_dept (
 -- ----------------------------
 -- 9、用户与岗位关联表  用户1-N岗位
 -- ----------------------------
-create table sys2_user_post
+create table sys_saas_user_post
 (
     user_id   bigint(20) not null comment '用户ID',
     post_id   bigint(20) not null comment '岗位ID',
@@ -570,7 +570,7 @@ create table sys2_user_post
 -- ----------------------------
 -- 初始化-用户与岗位关联表数据
 -- ----------------------------
-insert into sys2_user_post values ('1', '1');
+insert into sys_saas_user_post values ('1', '1');
 
 -- ----------------------------
 -- 10、操作日志记录
@@ -620,7 +620,7 @@ create table sys2_dict_type
     unique (tenant_id, dict_type)
 ) engine=innodb comment = '字典类型表';
 
-insert into sys2_dict_type values(1, '000000', '用户性别', 'sys2_user_sex',        103, 1, sysdate(), null, null, '用户性别列表');
+insert into sys2_dict_type values(1, '000000', '用户性别', 'sys_saas_user_sex',        103, 1, sysdate(), null, null, '用户性别列表');
 insert into sys2_dict_type values(2, '000000', '菜单状态', 'sys2_show_hide',       103, 1, sysdate(), null, null, '菜单状态列表');
 insert into sys2_dict_type values(3, '000000', '系统开关', 'sys2_normal_disable',  103, 1, sysdate(), null, null, '系统开关列表');
 insert into sys2_dict_type values(6, '000000', '系统是否', 'sys2_yes_no',          103, 1, sysdate(), null, null, '系统是否列表');
@@ -655,9 +655,9 @@ create table sys2_dict_data
     primary key (dict_code)
 ) engine=innodb comment = '字典数据表';
 
-insert into sys2_dict_data values(1, '000000', 1,  '男',       '0',       'sys2_user_sex',        '',   '',        'Y', 103, 1, sysdate(), null, null, '性别男');
-insert into sys2_dict_data values(2, '000000', 2,  '女',       '1',       'sys2_user_sex',        '',   '',        'N', 103, 1, sysdate(), null, null, '性别女');
-insert into sys2_dict_data values(3, '000000', 3,  '未知',     '2',       'sys2_user_sex',        '',   '',        'N', 103, 1, sysdate(), null, null, '性别未知');
+insert into sys2_dict_data values(1, '000000', 1,  '男',       '0',       'sys_saas_user_sex',        '',   '',        'Y', 103, 1, sysdate(), null, null, '性别男');
+insert into sys2_dict_data values(2, '000000', 2,  '女',       '1',       'sys_saas_user_sex',        '',   '',        'N', 103, 1, sysdate(), null, null, '性别女');
+insert into sys2_dict_data values(3, '000000', 3,  '未知',     '2',       'sys_saas_user_sex',        '',   '',        'N', 103, 1, sysdate(), null, null, '性别未知');
 insert into sys2_dict_data values(4, '000000', 1,  '显示',     '0',       'sys2_show_hide',       '',   'primary', 'Y', 103, 1, sysdate(), null, null, '显示菜单');
 insert into sys2_dict_data values(5, '000000', 2,  '隐藏',     '1',       'sys2_show_hide',       '',   'danger',  'N', 103, 1, sysdate(), null, null, '隐藏菜单');
 insert into sys2_dict_data values(6, '000000', 1,  '正常',     '0',       'sys2_normal_disable',  '',   'primary', 'Y', 103, 1, sysdate(), null, null, '正常状态');

@@ -6,13 +6,13 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
 /**
- * 用户和岗位关联 sys2_user_post
+ * 用户和岗位关联 sys_saas_user_post
  *
  * @author Lion Li
  */
 
 @Data
-@TableName("sys2_user_post")
+@TableName("sys_saas_user_post")
 public class SysSaasUserPost {
 
     /**

@@ -22,7 +22,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system2/social")
+@RequestMapping("/system/saasSocial")
 public class SysSaasSocialController extends BaseController {
 
     private final ISysSaasSocialService socialUserService;

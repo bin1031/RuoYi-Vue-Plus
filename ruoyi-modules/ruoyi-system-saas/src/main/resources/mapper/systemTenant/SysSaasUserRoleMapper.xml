@@ -5,8 +5,8 @@
 <mapper namespace="org.dromara.system.saas.mapper.SysSaasUserRoleMapper">
 
     <select id="selectUserIdsByRoleId" resultType="Long">
-        select u.user_id from sys2_user u
-        inner join sys2_user_role sur
+        select u.user_id from sys_saas_user u
+        inner join sys_saas_user_role sur
             on u.user_id = sur.user_id and sur.role_id = #{roleId}
     </select>
 

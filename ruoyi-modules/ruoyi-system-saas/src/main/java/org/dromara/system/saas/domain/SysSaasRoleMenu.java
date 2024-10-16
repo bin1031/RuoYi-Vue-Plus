@@ -6,13 +6,13 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
 /**
- * 角色和菜单关联 sys2_role_menu
+ * 角色和菜单关联 sys_saas_role_menu
  *
  * @author Lion Li
  */
 
 @Data
-@TableName("sys2_role_menu")
+@TableName("sys_saas_role_menu")
 public class SysSaasRoleMenu {
 
     /**

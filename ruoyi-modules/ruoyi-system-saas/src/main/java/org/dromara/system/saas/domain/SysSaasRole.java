@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
 /**
- * 角色表 sys2_role
+ * 角色表 sys_saas_role
  *
  * @author Lion Li
  */
@@ -17,7 +17,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys2_role")
+@TableName("sys_saas_role")
 public class SysSaasRole extends TenantEntity {
 
     /**

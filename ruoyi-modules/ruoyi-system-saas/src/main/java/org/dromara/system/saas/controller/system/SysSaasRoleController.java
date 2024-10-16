@@ -33,7 +33,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system2/role")
+@RequestMapping("/system/saasRole")
 public class SysSaasRoleController extends BaseController {
 
     private final ISysSaasRoleService roleService;

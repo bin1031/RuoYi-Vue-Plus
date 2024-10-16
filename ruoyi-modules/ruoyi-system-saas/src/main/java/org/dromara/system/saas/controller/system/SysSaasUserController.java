@@ -46,7 +46,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system2/user")
+@RequestMapping("/system/saasUser")
 public class SysSaasUserController extends BaseController {
 
     private final ISysSaasUserService userService;

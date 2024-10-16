@@ -13,7 +13,7 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.system.saas.domain.SysSaasUser;
 
 /**
- * 用户信息业务对象 sys2_user
+ * 用户信息业务对象 sys_saas_user
  *
  * @author Michelle.Chung
  */
@@ -57,7 +57,7 @@ public class SysSaasUserBo extends BaseEntity {
     private String nickName;
 
     /**
-     * 用户类型（sys2_user系统用户）
+     * 用户类型（sys_saas_user系统用户）
      */
     private String userType;
 

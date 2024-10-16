@@ -15,7 +15,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 /**
- * 岗位信息视图对象 sys2_post
+ * 岗位信息视图对象 sys_saas_post
  *
  * @author Michelle.Chung
  */

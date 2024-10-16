@@ -63,7 +63,7 @@ public class SysSaasUserImportVo implements Serializable {
      * 用户性别
      */
     @ExcelProperty(value = "用户性别", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "sys2_user_sex")
+    @ExcelDictFormat(dictType = "sys_saas_user_sex")
     private String sex;
 
     /**

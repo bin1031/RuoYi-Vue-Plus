@@ -7,14 +7,14 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 岗位表 sys2_post
+ * 岗位表 sys_saas_post
  *
  * @author Lion Li
  */
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys2_post")
+@TableName("sys_saas_post")
 public class SysSaasPost extends TenantEntity {
 
     /**

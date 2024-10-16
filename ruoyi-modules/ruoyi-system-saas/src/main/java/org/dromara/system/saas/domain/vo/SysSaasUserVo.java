@@ -17,7 +17,7 @@ import java.util.List;
 
 
 /**
- * 用户信息视图对象 sys2_user
+ * 用户信息视图对象 sys_saas_user
  *
  * @author Michelle.Chung
  */
@@ -54,7 +54,7 @@ public class SysSaasUserVo implements Serializable {
     private String nickName;
 
     /**
-     * 用户类型（sys2_user系统用户）
+     * 用户类型（sys_saas_user系统用户）
      */
     private String userType;
 
