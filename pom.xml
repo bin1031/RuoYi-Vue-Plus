@@ -403,6 +403,7 @@
         <module>ruoyi-common</module>
         <module>ruoyi-extend</module>
         <module>ruoyi-modules</module>
+        <module>ruoyi-api</module>
     </modules>
     <packaging>pom</packaging>
 
