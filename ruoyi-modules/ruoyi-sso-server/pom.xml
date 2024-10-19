@@ -1,0 +1,92 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<parent>
+		<groupId>org.dromara</groupId>
+		<artifactId>ruoyi-modules</artifactId>
+		<version>${revision}</version>
+	</parent>
+	<modelVersion>4.0.0</modelVersion>
+	<artifactId>ruoyi-sso-server</artifactId>
+
+	<description> sso-server </description>
+
+	<!-- 定义 Sa-Token 版本号 -->
+	<properties>
+		<sa-token.version>1.38.0</sa-token.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.alibaba.cloud</groupId>
+			<artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-openfeign</artifactId>
+		</dependency>
+		<!--	没有loadbalancer调用会报错	-->
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-loadbalancer</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>io.github.openfeign</groupId>
+			<artifactId>feign-okhttp</artifactId>
+		</dependency>
+
+		<!-- SpringBoot Web依赖 -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<!-- 视图引擎（在前后端不分离模式下提供视图支持） -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-thymeleaf</artifactId>
+		</dependency>
+
+
+		<dependency>
+			<groupId>org.dromara</groupId>
+			<artifactId>ruoyi-common-core</artifactId>
+		</dependency>
+		<!-- 缓存服务 -->
+		<dependency>
+			<groupId>org.dromara</groupId>
+			<artifactId>ruoyi-common-redis</artifactId>
+			<version>${revision}</version>
+		</dependency>
+
+		<!-- satoken -->
+		<dependency>
+			<groupId>org.dromara</groupId>
+			<artifactId>ruoyi-common-satoken</artifactId>
+			<version>${revision}</version>
+		</dependency>
+
+		<!-- 安全模块 -->
+		<dependency>
+			<groupId>org.dromara</groupId>
+			<artifactId>ruoyi-common-security</artifactId>
+			<version>${revision}</version>
+		</dependency>
+
+		<!-- 租户模块 -->
+		<dependency>
+			<groupId>org.dromara</groupId>
+			<artifactId>ruoyi-common-tenant</artifactId>
+			<version>${revision}</version>
+		</dependency>
+
+		<!-- Sa-Token 插件：整合SSO -->
+		<dependency>
+			<groupId>cn.dev33</groupId>
+			<artifactId>sa-token-sso</artifactId>
+			<version>1.38.0</version>
+		</dependency>
+	</dependencies>
+	
+	
+</project>
