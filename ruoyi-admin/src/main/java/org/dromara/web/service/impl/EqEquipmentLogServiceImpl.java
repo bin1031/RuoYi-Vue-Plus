@@ -140,4 +140,11 @@ public class EqEquipmentLogServiceImpl implements IEqEquipmentLogService {
         }
         return baseMapper.deleteByIds(ids) > 0;
     }
+
+    @Override
+    public int deleteLogBeforeDate(String date) {
+        LambdaQueryWrapper<EqEquipmentLog> lqw = Wrappers.lambdaQuery();
+        lqw.le(EqEquipmentLog::getCreatedYearDay,date);
+        return baseMapper.delete(lqw);
+    }
 }

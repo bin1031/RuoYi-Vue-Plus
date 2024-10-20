@@ -267,3 +267,12 @@ iot:
     operate: /api/plugins/rpc/oneway/{deviceId}
     device: /api/device/{deviceId}
     deviceByName: /api/tenant/devices?deviceName={deviceName}
+
+# 个推
+getui:
+  baseUrl: https://restapi.getui.com/v2/
+  # 配置管理、应用配置中获取
+  appId: npL6vVou0R9ht97RS78uG8
+  appKey: v4bFxTyIbg58qrGuTH8N03
+  appSecret: T5Rak0PGsc9ingNvrtSWo8
+  masterSecret: Cejg8JZIH790HTeEaq20b1

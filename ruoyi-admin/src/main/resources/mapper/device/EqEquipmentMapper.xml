@@ -28,6 +28,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             s.user_id,
             s.nick_name,
             s.user_name,
+            s.status,
             COUNT(e.equipment_id) AS bind_num, -- 设备总数
             SUM(CASE WHEN e.line_status = 0 THEN 1 ELSE 0 END) AS offline_num, -- 离线个数
             SUM(CASE WHEN e.line_status = 1 THEN 1 ELSE 0 END) AS online_num -- 在线个数
@@ -38,6 +39,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             ON e.user_id = s.user_id
         <where>
             s.user_type='app_user'
+            and s.del_flag = 0
             <if test="nickName != null and nickName != ''">
                 AND s.nick_name like
                 CONCAT('%', #{nickName}, '%')

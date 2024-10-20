@@ -121,6 +121,14 @@
             <version>3.5.1</version>
         </dependency>
 
+
+        <!-- https://mvnrepository.com/artifact/com.getui.push/restful-sdk -->
+        <dependency>
+            <groupId>com.getui.push</groupId>
+            <artifactId>restful-sdk</artifactId>
+            <version>1.0.5.0</version>
+        </dependency>
+
     </dependencies>
 
     <build>

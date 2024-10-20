@@ -42,6 +42,12 @@ public class EqUserEquipmentVo implements Serializable {
     private String userName;
 
     /**
+     * 帐号状态（0正常 1停用）
+     */
+    @ExcelProperty(value = "账号状态")
+    private String status;
+
+    /**
      * 绑定设备(个)
      */
     @ExcelProperty(value = "绑定设备(个)")

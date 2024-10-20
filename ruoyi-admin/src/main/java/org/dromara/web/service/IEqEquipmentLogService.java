@@ -65,4 +65,11 @@ public interface IEqEquipmentLogService {
      * @return 是否删除成功
      */
     Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid);
+
+    /**
+     * 删除指定日期之前的数据
+     * @param date
+     * @return
+     */
+    int deleteLogBeforeDate(String date);
 }
