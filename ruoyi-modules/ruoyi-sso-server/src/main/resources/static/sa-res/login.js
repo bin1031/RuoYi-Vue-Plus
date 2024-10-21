@@ -1,15 +1,11 @@
-// sa 
+// sa
 var sa = {};
 
-sa.setToken = function (token) {
-    localStorage.setItem("Authorization", token)
-};
-sa.getToken = function () {
-    return "Bearer " + localStorage.getItem("Authorization")
-};
-
-$.ajaxSettings.beforeSend = function (xhr, request) {
-    xhr.setRequestHeader("Authorization", sa.getToken());
+function setCookie(cname, cvalue, exdays) {
+    var d = new Date();
+    d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+    var expires = "expires=" + d.toGMTString();
+    document.cookie = cname + "=" + cvalue + "; " + expires;
 }
 
 // 打开loading
@@ -23,28 +19,6 @@ sa.hideLoading = function () {
     layer.closeAll();
 };
 
-
-$.ajax({
-    url: "sso/isLogin",
-    type: "get",
-    success: function (res) {
-        debugger
-        console.log('返回数据：', res);
-        sa.hideLoading();
-        if (res.code === 200 && res.data) {
-            layer.msg('登录成功', {anim: 0, icon: 6});
-        } else {
-            layer.msg("检验未登录！", {anim: 6, icon: 2});
-        }
-    },
-    error: function (xhr, type, errorThrown) {
-        sa.hideLoading();
-        if (xhr.status == 0) {
-            return layer.alert('无法连接到服务器，请检查网络');
-        }
-        return layer.alert("异常：" + JSON.stringify(xhr));
-    }
-});
 
 // ----------------------------------- 登录事件 -----------------------------------
 
@@ -63,9 +37,9 @@ $('.login-btn').click(function () {
             success: function (res) {
                 console.log('返回数据：', res);
                 sa.hideLoading();
-                if (res.code === 200) {
+                if (res.code == 200) {
                     layer.msg('登录成功', {anim: 0, icon: 6});
-                    sa.setToken(res.data);
+                    setCookie("Authorization", "Bearer " + res.data, 1);
                     setTimeout(function () {
                         location.reload();
                     }, 800)
@@ -94,6 +68,6 @@ $('[name=name],[name=pwd]').bind('keypress', function (event) {
 // 输入框获取焦点
 $("[name=name]").focus();
 
-// 打印信息 
+// 打印信息
 var str = "This page is provided by Sa-Token, Please refer to: " + "https://sa-token.cc/";
 console.log(str);

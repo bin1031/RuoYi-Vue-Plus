@@ -77,7 +77,7 @@ public class PasswordAuthStrategy implements IAuthStrategy {
         loginUser.setDeptId(2L);
         loginUser.setUsername("测试用户登录名");
         loginUser.setNickname("测试用户名称");
-        loginUser.setUserType("用户类型1");
+        loginUser.setUserType("app_user");
         return loginUser;
     }
 

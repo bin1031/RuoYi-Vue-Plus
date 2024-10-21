@@ -17,5 +17,5 @@ public class SaSsoServerApplication {
 		System.out.println("测试前需要根据官网文档修改hosts文件，测试账号密码：sa / 123456");
 		System.out.println();
 	}
-	
+
 }

@@ -1,13 +1,9 @@
-package com.pj.sso;
+package com.pj.controller;
 
-import cn.dev33.satoken.context.SaHolder;
-import cn.dev33.satoken.context.model.SaRequest;
-import cn.dev33.satoken.sign.SaSignUtil;
 import cn.dev33.satoken.sso.config.SaSsoServerConfig;
 import cn.dev33.satoken.sso.processor.SaSsoServerProcessor;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
-import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
 import com.pj.model.vo.LoginVo;
 import com.pj.model.vo.SysClientVo;
@@ -35,16 +31,6 @@ public class SsoServerController {
 	 */
 	@RequestMapping("/sso/*")
 	public Object ssoRequest() {
-		// 如果登录时没有提供redirect参数，则进入平台中心首页 /home，而不是重定向到 client 端
-		SaRequest req = SaHolder.getRequest();
-		if(req.isPath("/sso/auth") && !req.hasParam("redirect") && StpUtil.isLogin()) {
-			return SaHolder.getResponse().redirect("/home");
-		}
-
-		if(req.isPath("/sso/isLogin")) {
-			return SaResult.data(StpUtil.isLogin());
-		}
-
 		return SaSsoServerProcessor.instance.dister();
 	}
 
@@ -61,7 +47,6 @@ public class SsoServerController {
 		ssoServer.doLoginHandle = (name, pwd) -> {
 			// 此处仅做模拟登录，真实环境应该查询数据进行登录
 			if("sa".equals(name) && "123456".equals(pwd)) {
-				StpUtil.login(10001);
 				PasswordLoginBody body = new PasswordLoginBody();
 				body.setUsername("sa");
 				body.setPassword("123456");
@@ -71,12 +56,16 @@ public class SsoServerController {
 				body.setCode("code1");
 				body.setUuid("qweqw");
 
-
-
 				SysClientVo client = new SysClientVo();
 				client.setId(1L);
-				client.setTimeout(10000L);
-				client.setActiveTimeout(1000000L);
+				client.setClientId("ClientId1");
+				client.setClientKey("setClientKey");
+				client.setClientSecret("setClientSecret");
+				client.setGrantType("password");
+				client.setDeviceType("pc");
+				client.setActiveTimeout(604800L);
+				client.setTimeout(604800L);
+				client.setStatus("0");
 
 				LoginVo loginVo = IAuthStrategy.login(JSONUtil.toJsonStr(body), client, body.getGrantType());
 
@@ -85,24 +74,6 @@ public class SsoServerController {
 			return SaResult.error("登录失败！");
 		};
 
-	}
-
-	// 示例：获取数据接口（用于在模式三下，为 client 端开放拉取数据的接口）
-	@RequestMapping("/sso/getData")
-	public SaResult getData(String apiType, String loginId) {
-		System.out.println("---------------- 获取数据 ----------------");
-		System.out.println("apiType=" + apiType);
-		System.out.println("loginId=" + loginId);
-
-		// 校验签名：只有拥有正确秘钥发起的请求才能通过校验
-		SaSignUtil.checkRequest(SaHolder.getRequest());
-
-		// 自定义返回结果（模拟）
-		return SaResult.ok()
-				.set("id", loginId)
-				.set("name", "LinXiaoYu")
-				.set("sex", "女")
-				.set("age", 18);
 	}
 
 }

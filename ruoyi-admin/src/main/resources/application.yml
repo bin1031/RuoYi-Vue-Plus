@@ -92,6 +92,8 @@ sa-token:
   is-share: false
   # jwt秘钥
   jwt-secret-key: abcdefghijklmnopqrstuvwxyz
+  # token前缀
+  token-prefix: "Bearer"
 
 # security配置
 security:

@@ -1,6 +1,6 @@
 # 端口
 server:
-  port: 9002
+  port: 9000
 
 spring:
   cloud:
@@ -42,6 +42,8 @@ spring:
 sa-token:
   # token名称 (同时也是cookie名称)
   token-name: Authorization
+  # cookie写入
+  is-read-cookie: true
   # 是否允许同一账号并发登录 (为true时允许一起登录, 为false时新登录挤掉旧登录)
   is-concurrent: true
   # 在多人登录同一账号时，是否共用一个token (为true时所有登录共用一个token, 为false时每次登录新建一个token)
@@ -74,4 +76,3 @@ security:
     - /*/api-docs
     - /*/api-docs/**
 
-        
