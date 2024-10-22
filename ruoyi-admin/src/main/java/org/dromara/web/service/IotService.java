@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -44,6 +45,22 @@ public class IotService {
         DeviceCtlDto dto = new DeviceCtlDto();
         DeviceCtlDto.Params params = new DeviceCtlDto.Params();
         params.setCommand(cmd);
+        dto.setParams(params);
+        Map<String, String> paramMap = new HashMap<>();
+        paramMap.put("deviceId",deviceCode);
+        return postSendWithParam(CommonYmlConfig.URL_IOT_OPERATE, paramMap, JSON.toJSONString(dto));
+    }
+
+    /**
+     * 单独修改wifi
+     * @param deviceCode
+     * @param cmd
+     * @return
+     */
+    public String httpCtlPostWifiSend(String deviceCode,String cmd){
+        DeviceWifiCtlDto dto = new DeviceWifiCtlDto();
+        DeviceWifiCtlDto.Params params = new DeviceWifiCtlDto.Params();
+        params.setWifireset(cmd);
         dto.setParams(params);
         Map<String, String> paramMap = new HashMap<>();
         paramMap.put("deviceId",deviceCode);
@@ -195,6 +212,48 @@ public class IotService {
         if (deviceDto.getId()==null) throw new RuntimeException(MessageUtils.message("message.fault.device.notfound"));
         return deviceDto;
     }
+
+
+
+    /**
+     * 获取最新资源包
+     * @param deviceProfileId
+     * @return
+     */
+    public DeviceOtaPackages httpOtaPackages(String deviceProfileId){
+        Map<String, String> map = new HashMap<>();
+        map.put("deviceProfileId",deviceProfileId);
+        String send = getSend(CommonYmlConfig.URL_IOT_ota_otaPackages, map);
+        List<DeviceOtaPackages> deviceOtaPackages = JSON.parseArray(send, DeviceOtaPackages.class);
+        DeviceOtaPackages deviceDto = deviceOtaPackages.get(0);
+        if (deviceDto.getId()==null) throw new RuntimeException(MessageUtils.message("message.fault.device.notfound"));
+        return deviceDto;
+    }
+
+    /**
+     * 查询设备凭证
+     * @param deviceId
+     * @return
+     */
+    public DeviceCredentials httpCredentials(String deviceId){
+        Map<String, String> map = new HashMap<>();
+        map.put("deviceId",deviceId);
+        String send = getSend(CommonYmlConfig.URL_IOT_ota_credentials, map);
+        JSONObject jsonObject = JSON.parseObject(send);
+        DeviceCredentials deviceDto = jsonObject.toJavaObject(DeviceCredentials.class);
+        if (deviceDto.getId()==null) throw new RuntimeException(MessageUtils.message("message.fault.device.notfound"));
+        return deviceDto;
+    }
+
+    /**
+     * 查询设备凭证
+     */
+    public String httpPostUpdateOta(String accessToken,DeviceDto dto){
+        Map<String, String> paramMap = new HashMap<>();
+        paramMap.put("accessToken",accessToken);
+        return postSendWithParam(CommonYmlConfig.URL_IOT_ota_updateOta, paramMap, JSON.toJSONString(dto));
+    }
+
 
 
     public String getToken() {

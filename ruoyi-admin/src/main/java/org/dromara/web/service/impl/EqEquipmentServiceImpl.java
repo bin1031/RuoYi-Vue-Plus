@@ -210,11 +210,17 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
             case 8: cmd = DeviceCtlCmd.LightSwitch_false; break;//照明灯开关 关
             case 9: cmd = DeviceCtlCmd.RFControllorPair; break;//对码
             case 10: cmd = DeviceCtlCmd.RFControllorErase; break;//清码
+            case 20: cmd = DeviceCtlCmd.wifiDefault; break;//wifi单独修改
             default:
                 return "指令类型错误";
         }
         //增加操作次数 更新到设备表中
-        return iotService.httpCtlPostSend(bo.getEquipmentCode(),cmd);
+        if (operateType == 20){
+            return iotService.httpCtlPostWifiSend(bo.getEquipmentCode(),cmd);
+        }else {
+            return iotService.httpCtlPostSend(bo.getEquipmentCode(),cmd);
+        }
+
     }
 
     @Override
@@ -384,7 +390,22 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         return result;
     }
 
+    @Override
+    public String ota(String equipmentCode) {
+        //1.从iot平台设置用户绑定 并获取设备信息
+        DeviceDto deviceDto = iotService.httpDeviceGetSend(equipmentCode);
+        DeviceDto.DeviceProfileId deviceProfileId = deviceDto.getDeviceProfileId();
+        String profileIdId = deviceProfileId.getId();//获取配置id
+        //2.查询OTA资源包
+        DeviceOtaPackages deviceOtaPackages = iotService.httpOtaPackages(profileIdId);
+        //3.查询设备凭证
+        DeviceCredentials deviceCredentials = iotService.httpCredentials(equipmentCode);
+        String assesToken = deviceCredentials.getCredentialsId();
+        //4拿到凭证修改设备 使用获取设备信息的类信息作为参数
+        deviceDto.getFirmwareId().setId(deviceOtaPackages.getId().getId());//设置升级包id
 
+        return iotService.httpPostUpdateOta(assesToken,deviceDto);
+    }
 
 
     /**

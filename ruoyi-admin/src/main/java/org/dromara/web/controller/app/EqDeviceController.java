@@ -93,9 +93,14 @@ public class EqDeviceController extends BaseController {
     }
 
     /**
-     * 控制设备 门 灯光 控制
-     * 传参设备编码
+     * ota升级到最新版本
      */
+    @GetMapping("/ota")
+    public R<String> ota(String equipmentCode){
+        if (equipmentCode == null) throw new ServiceException("设备编码不能为空");
+        return R.ok(eqEquipmentService.ota(equipmentCode));
+    }
+
     @GetMapping("/operate")
     public R<String> operate(EqDeviceCmdBo bo){
         if (bo.getEquipmentCode() == null) throw new ServiceException("设备编码不能为空");

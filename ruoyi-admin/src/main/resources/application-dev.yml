@@ -267,6 +267,9 @@ iot:
     operate: /api/plugins/rpc/oneway/{deviceId}
     device: /api/device/{deviceId}
     deviceByName: /api/tenant/devices?deviceName={deviceName}
+    otaPackages: /api/otaPackages/{deviceProfileId}/FIRMWARE?pageSize=10&page=0
+    credentials: /api/device/{deviceId}/credentials
+    updateOta: /api/device?accessToken={accessToken}
 
 # 个推
 getui:

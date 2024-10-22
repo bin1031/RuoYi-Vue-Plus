@@ -23,6 +23,10 @@ public class CommonYmlConfig {
     public static String URL_IOT_DEVICE = "设备信息";
     public static String URL_IOT_DEVICE_BY_NAME = "设备名称查询设备信息";
 
+    public static String URL_IOT_ota_otaPackages = "查询ota升级包";
+    public static String URL_IOT_ota_credentials = "获取凭证";
+    public static String URL_IOT_ota_updateOta = "更新ota";
+
     public String username = "";
     public String password = "";
 
@@ -32,6 +36,10 @@ public class CommonYmlConfig {
     public String operate = "";
     public String device = "";
     public String deviceByName = "";
+
+    public String otaPackages = "";
+    public String credentials = "";
+    public String updateOta = "";
 
     @Value("${iot.username}")
     public String setUsername(String username) {
@@ -73,4 +81,18 @@ public class CommonYmlConfig {
     }
 
 
+    @Value("${iot.url.otaPackages}")
+    public String setOtaPackages(String otaPackages) {
+        return URL_IOT_ota_otaPackages = otaPackages;
+    }
+
+    @Value("${iot.url.credentials}")
+    public String setCredentials(String credentials) {
+        return URL_IOT_ota_credentials = credentials;
+    }
+
+    @Value("${iot.url.updateOta}")
+    public String setUpdateOta(String updateOta) {
+        return URL_IOT_ota_updateOta = updateOta;
+    }
 }

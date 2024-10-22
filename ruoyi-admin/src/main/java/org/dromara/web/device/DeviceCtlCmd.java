@@ -40,6 +40,6 @@ public class DeviceCtlCmd {
 
     public static final String RFControllorPair = "URC+ECTAS=GarageDoor,RFControllorPair,{},{},\r\n";
     public static final String RFControllorErase = "URC+ECTAS=GarageDoor,RFControllorErase,{},{},\r\n";
-
+    public static final String wifiDefault = "wifiDefault\r\n";//wifi默认值 随意填写
 
 }

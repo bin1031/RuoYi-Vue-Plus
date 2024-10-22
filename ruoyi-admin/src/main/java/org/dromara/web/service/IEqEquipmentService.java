@@ -106,4 +106,6 @@ public interface IEqEquipmentService {
      * @return
      */
     EqEquipmentStatisticsVo selectEquipmentStatistic(Integer type, String startTime, String endTime);
+
+    String ota(String equipmentCode);
 }

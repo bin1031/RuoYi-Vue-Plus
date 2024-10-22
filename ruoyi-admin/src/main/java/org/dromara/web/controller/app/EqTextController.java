@@ -83,7 +83,11 @@ public class EqTextController extends BaseController {
             MessageUtils.message("login.name2"),
             MessageUtils.message("login.name3"),
             MessageUtils.message("login.name4"),
-            MessageUtils.message("login.name5")
+            MessageUtils.message("login.name5"),
+            MessageUtils.message("login.name6"),
+            MessageUtils.message("login.name7"),
+            MessageUtils.message("login.name8"),
+            MessageUtils.message("login.name9")
         ));
 
         //《注册》register
@@ -130,7 +134,10 @@ public class EqTextController extends BaseController {
             MessageUtils.message("warningClose.name4"),
             MessageUtils.message("warningClose.name5"),
             MessageUtils.message("warningClose.name6"),
-            MessageUtils.message("warningClose.name7")
+            MessageUtils.message("warningClose.name7"),
+            MessageUtils.message("warningClose.name8"),
+            MessageUtils.message("warningClose.name9"),
+            MessageUtils.message("warningClose.name10")
         ));
 
         //《添加设备》add
@@ -180,7 +187,14 @@ public class EqTextController extends BaseController {
             MessageUtils.message("detail.name19"),
             MessageUtils.message("detail.name20"),
             MessageUtils.message("detail.name21"),
-            MessageUtils.message("detail.name22")
+            MessageUtils.message("detail.name22"),
+            MessageUtils.message("detail.name23"),
+            MessageUtils.message("detail.name24"),
+            MessageUtils.message("detail.name25"),
+            MessageUtils.message("detail.name26"),
+            MessageUtils.message("detail.name27"),
+            MessageUtils.message("detail.name28"),
+            MessageUtils.message("detail.name29")
         ));
 
         //《倒计时设置》countdown
@@ -226,7 +240,8 @@ public class EqTextController extends BaseController {
             MessageUtils.message("clearcode.name2"),
             MessageUtils.message("clearcode.name3"),
             MessageUtils.message("clearcode.name4"),
-            MessageUtils.message("clearcode.name5")
+            MessageUtils.message("clearcode.name5"),
+            MessageUtils.message("clearcode.name6")
         ));
 
         //《设备掉线详情》offDetail
@@ -259,7 +274,14 @@ public class EqTextController extends BaseController {
             MessageUtils.message("set.name19"),
             MessageUtils.message("set.name20"),
             MessageUtils.message("set.name21"),
-            MessageUtils.message("set.name22")
+            MessageUtils.message("set.name22"),
+            MessageUtils.message("set.name23"),
+            MessageUtils.message("set.name24"),
+            MessageUtils.message("set.name25"),
+            MessageUtils.message("set.name26"),
+            MessageUtils.message("set.name27"),
+            MessageUtils.message("set.name28"),
+            MessageUtils.message("set.name29")
         ));
 
         //《通用》setCommon
@@ -538,7 +560,8 @@ public class EqTextController extends BaseController {
             MessageUtils.message("ble.name69"),
             MessageUtils.message("ble.name70"),
             MessageUtils.message("ble.name71"),
-            MessageUtils.message("ble.name72")
+            MessageUtils.message("ble.name72"),
+            MessageUtils.message("ble.name73")
         ));
 
         return R.ok(result);
