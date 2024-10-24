@@ -6,5 +6,11 @@ package org.dromara.common.core.service;
  * @author AprilWind
  */
 public interface RoleService {
-
+    /**
+     * 根据roleKey查询角色名称
+     *
+     * @param roleKey roleKey
+     * @return 角色名称
+     */
+    String selectRoleByRoleKey(String roleKey);
 }

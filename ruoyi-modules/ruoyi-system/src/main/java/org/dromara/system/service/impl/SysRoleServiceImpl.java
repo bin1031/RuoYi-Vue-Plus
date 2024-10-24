@@ -14,6 +14,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.constant.CacheNames;
 import org.dromara.common.core.constant.SystemConstants;
+import org.dromara.common.core.constant.CacheNames;
 import org.dromara.common.core.constant.TenantConstants;
 import org.dromara.common.core.domain.model.LoginUser;
 import org.dromara.common.core.exception.ServiceException;
@@ -36,6 +37,7 @@ import org.dromara.system.mapper.SysRoleMenuMapper;
 import org.dromara.system.mapper.SysUserRoleMapper;
 import org.dromara.system.service.ISysRoleService;
 import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -549,4 +551,17 @@ public class SysRoleServiceImpl implements ISysRoleService, RoleService {
         });
     }
 
+
+    /**
+     * 根据roleKey查询角色名称
+     *
+     * @param roleKey roleKey
+     * @return 角色名称
+     */
+    @Cacheable(cacheNames = CacheNames.SYS_ROLE, key = "#roleKey")
+    @Override
+    public String selectRoleByRoleKey(String roleKey) {
+        final SysRoleVo roleVo = baseMapper.selectByRoleKey(roleKey);
+        return roleVo.getRoleName();
+    }
 }
