@@ -279,3 +279,18 @@ getui:
   appKey: v4bFxTyIbg58qrGuTH8N03
   appSecret: T5Rak0PGsc9ingNvrtSWo8
   masterSecret: Cejg8JZIH790HTeEaq20b1
+
+
+#平台
+platform:
+  appId: npL6vVou0R9ht97RS78uG8
+  appKey: v4bFxTyIbg58qrGuTH8N03
+  masterSecret: Cejg8JZIH790HTeEaq20b1
+  packageName: com.getui.demo
+
+#企业
+custom:
+  appId: npL6vVou0R9ht97RS78uG8
+  appKey: v4bFxTyIbg58qrGuTH8N03
+  masterSecret: Cejg8JZIH790HTeEaq20b1
+  packageName: com.getui.demo
