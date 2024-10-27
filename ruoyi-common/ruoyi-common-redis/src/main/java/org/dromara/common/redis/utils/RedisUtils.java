@@ -544,8 +544,8 @@ public class RedisUtils {
      * </P>
      * @see KeysScanOptions
      */
-    public static Collection<String> keys(final KeysScanOptions KeysScanOptions) {
-        Stream<String> keysStream = CLIENT.getKeys().getKeysStream(KeysScanOptions);
+    public static Collection<String> keys(final KeysScanOptions keysScanOptions) {
+        Stream<String> keysStream = CLIENT.getKeys().getKeysStream(keysScanOptions);
         return keysStream.collect(Collectors.toList());
     }
 
