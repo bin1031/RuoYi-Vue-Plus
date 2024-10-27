@@ -535,7 +535,7 @@ public class RedisUtils {
 
     /**
      * 通过扫描参数获取缓存的基本对象列表
-     * @param KeysScanOptions 扫描参数
+     * @param keysScanOptions 扫描参数
      * <P>
      * limit-设置扫描的限制数量(默认为0,查询全部)
      * pattern-设置键的匹配模式(默认为null)
