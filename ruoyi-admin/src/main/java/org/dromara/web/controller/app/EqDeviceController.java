@@ -101,6 +101,10 @@ public class EqDeviceController extends BaseController {
         return R.ok(eqEquipmentService.ota(equipmentCode));
     }
 
+    /**
+     * 控制设备 门 灯光 控制
+     * 传参设备编码
+     */
     @GetMapping("/operate")
     public R<String> operate(EqDeviceCmdBo bo){
         if (bo.getEquipmentCode() == null) throw new ServiceException("设备编码不能为空");

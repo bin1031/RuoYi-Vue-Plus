@@ -307,7 +307,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         //通过设备mac地址查询设备编码
         final String macPrefix = "mock_";
 
-        equipmentCode = macPrefix + equipmentCode;
+        equipmentCode = macPrefix + equipmentCode.toLowerCase();
 
         //根据设备名称地址查询设备id（设备code）
         DeviceByDeviceName deviceByNameDto = iotService.apiTenantDevicesByName(equipmentCode);//无信息会抛异常 无需判断
