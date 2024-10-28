@@ -108,4 +108,5 @@ public interface IEqEquipmentService {
     EqEquipmentStatisticsVo selectEquipmentStatistic(Integer type, String startTime, String endTime);
 
     String ota(String equipmentCode);
+    public EqVersionBo otaVersion(String equipmentCode);
 }

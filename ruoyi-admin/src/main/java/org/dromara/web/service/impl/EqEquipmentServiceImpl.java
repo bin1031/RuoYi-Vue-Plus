@@ -397,7 +397,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         DeviceDto.DeviceProfileId deviceProfileId = deviceDto.getDeviceProfileId();
         String profileIdId = deviceProfileId.getId();//获取配置id
         //2.查询OTA资源包
-        DeviceOtaPackages deviceOtaPackages = iotService.httpOtaPackages(profileIdId);
+        DeviceOtaPackages deviceOtaPackages = iotService.httpOtaLastPackages(profileIdId);
         //3.查询设备凭证
         DeviceCredentials deviceCredentials = iotService.httpCredentials(equipmentCode);
         String assesToken = deviceCredentials.getCredentialsId();
@@ -407,6 +407,39 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         return iotService.httpPostUpdateOta(assesToken,deviceDto);
     }
 
+    @Override
+    public EqVersionBo otaVersion(String equipmentCode) {
+        EqVersionBo eqVersionBo = new EqVersionBo();
+        //1.从iot平台设置用户绑定 并获取设备信息
+        DeviceDto deviceDto = iotService.httpDeviceGetSend(equipmentCode);
+        DeviceDto.DeviceProfileId deviceProfileId = deviceDto.getDeviceProfileId();
+        String profileIdId = deviceProfileId.getId();//获取配置id
+        //2.查询OTA资源包
+//        DeviceOtaPackages deviceOtaPackages = iotService.httpOtaLastPackages(profileIdId);
+        List<DeviceOtaPackages> list = iotService.httpOtaPackages(profileIdId);
+        DeviceOtaPackages lastOtaPackage = list.get(0);
+        DeviceOtaPackages currentOtaPackage = null;
+        //设备包版本id
+        String currentPackageId = deviceDto.getFirmwareId().getId();
+        String lastPackageId = lastOtaPackage.getId().getId();
+        for (DeviceOtaPackages deviceOtaPackages : list) {
+            if (deviceOtaPackages.getId().getId().equals(currentPackageId))
+                currentOtaPackage = deviceOtaPackages;
+        }
+        if (currentOtaPackage == null) throw new RuntimeException("当前设备版本不存在");
+        if (currentPackageId.equals(lastPackageId)){
+            eqVersionBo.setNeedUpdate(false);
+            eqVersionBo.setCurrentVersionId(currentPackageId);
+            eqVersionBo.setCurrentVersion(currentOtaPackage.getVersion());
+        }else {
+            eqVersionBo.setNeedUpdate(true);
+            eqVersionBo.setCurrentVersionId(currentPackageId);
+            eqVersionBo.setCurrentVersion(currentOtaPackage.getVersion());
+            eqVersionBo.setLatestVersionId(lastPackageId);
+            eqVersionBo.setLatestVersion(lastOtaPackage.getVersion());
+        }
+        return eqVersionBo;
+    }
 
     /**
      * 检查要查询的userId 是否为分享给当前用户的userId

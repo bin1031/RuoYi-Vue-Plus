@@ -220,7 +220,7 @@ public class IotService {
      * @param deviceProfileId
      * @return
      */
-    public DeviceOtaPackages httpOtaPackages(String deviceProfileId){
+    public DeviceOtaPackages httpOtaLastPackages(String deviceProfileId){
         Map<String, String> map = new HashMap<>();
         map.put("deviceProfileId",deviceProfileId);
         String send = getSend(CommonYmlConfig.URL_IOT_ota_otaPackages, map);
@@ -228,6 +228,19 @@ public class IotService {
         DeviceOtaPackages deviceDto = deviceOtaPackages.get(0);
         if (deviceDto.getId()==null) throw new RuntimeException(MessageUtils.message("message.fault.device.notfound"));
         return deviceDto;
+    }
+
+    /**
+     * 获取所有资源包
+     * @param deviceProfileId
+     * @return
+     */
+    public List<DeviceOtaPackages> httpOtaPackages(String deviceProfileId){
+        Map<String, String> map = new HashMap<>();
+        map.put("deviceProfileId",deviceProfileId);
+        String send = getSend(CommonYmlConfig.URL_IOT_ota_otaPackages, map);
+        List<DeviceOtaPackages> deviceOtaPackages = JSON.parseArray(send, DeviceOtaPackages.class);
+        return deviceOtaPackages;
     }
 
     /**

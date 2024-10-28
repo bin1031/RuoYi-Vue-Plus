@@ -102,6 +102,17 @@ public class EqDeviceController extends BaseController {
     }
 
     /**
+     * 查看当前版本和最新版本
+     * @param equipmentCode
+     * @return
+     */
+    @GetMapping("/otaVersion")
+    public R<EqVersionBo> otaVersion(String equipmentCode){
+        if (equipmentCode == null) throw new ServiceException("设备编码不能为空");
+        return R.ok(eqEquipmentService.otaVersion(equipmentCode));
+    }
+
+    /**
      * 控制设备 门 灯光 控制
      * 传参设备编码
      */
