@@ -281,7 +281,8 @@ public class EqTextController extends BaseController {
             MessageUtils.message("set.name26"),
             MessageUtils.message("set.name27"),
             MessageUtils.message("set.name28"),
-            MessageUtils.message("set.name29")
+            MessageUtils.message("set.name29"),
+            MessageUtils.message("set.name30")
         ));
 
         //《通用》setCommon
