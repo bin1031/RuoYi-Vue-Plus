@@ -31,5 +31,9 @@ public class DeviceClientMsgDto implements Serializable {
      * MCU版本
      */
     private String mcuVersion;
+    /**
+     * wifi名称
+     */
+    private String wifiName;
 }
 

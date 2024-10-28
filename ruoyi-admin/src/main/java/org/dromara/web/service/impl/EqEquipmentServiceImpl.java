@@ -275,6 +275,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         result.setSerializableNum(clientMsg.getSerializableNum());
         result.setModelVersion(clientMsg.getModelVersion());
         result.setMcuVersion(clientMsg.getMcuVersion());
+        result.setWifiName(clientMsg.getWifiName());
 
 
         //获取遥测数据
@@ -420,6 +421,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         DeviceOtaPackages lastOtaPackage = list.get(0);
         DeviceOtaPackages currentOtaPackage = null;
         //设备包版本id
+        if (deviceDto.getFirmwareId()==null) throw new RuntimeException("设备未绑定OTA版本");
         String currentPackageId = deviceDto.getFirmwareId().getId();
         String lastPackageId = lastOtaPackage.getId().getId();
         for (DeviceOtaPackages deviceOtaPackages : list) {

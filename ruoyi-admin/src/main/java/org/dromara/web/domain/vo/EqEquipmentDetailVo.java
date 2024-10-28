@@ -159,6 +159,11 @@ public class EqEquipmentDetailVo implements Serializable {
      */
     private String mcuVersion;
 
+    /**
+     * wifi名称
+     */
+    private String wifiName;
+
 
     /**
      * 设备状态

@@ -151,7 +151,7 @@ public class IotService {
         map.put("entityType","DEVICE");
         map.put("entityId",deviceCode);
         map.put("scope","CLIENT_SCOPE");
-        String send = getSend(CommonYmlConfig.URL_IOT_SCOPE_ATTRIBUTE + "?keys=equipmentType,serializableNum,modelVersion,mcuVersion", map);
+        String send = getSend(CommonYmlConfig.URL_IOT_SCOPE_ATTRIBUTE + "?keys=equipmentType,serializableNum,modelVersion,mcuVersion,ssid", map);
 //        String send = getSend(CommonYmlConfig.URL_IOT_SCOPE_ATTRIBUTE + "?keys=", map);
         log.info("客户端属性获取：设备信息获取成功,设备编号：{}，IOT接口返回：{}", deviceCode, send);
         if (send.startsWith("{")) throw new RuntimeException(MessageUtils.message("message.fault.device.notfound"));
@@ -177,6 +177,8 @@ public class IotService {
                 result.setModelVersion(JSON.parseObject(resultString).getString("value"));
             }else if (key.equals("mcuVersion")){
                 result.setMcuVersion(JSON.parseObject(resultString).getString("value"));
+            }else if (key.equals("ssid")){
+                result.setWifiName(JSON.parseObject(resultString).getString("value"));
             }
         }
         return result;
@@ -239,7 +241,9 @@ public class IotService {
         Map<String, String> map = new HashMap<>();
         map.put("deviceProfileId",deviceProfileId);
         String send = getSend(CommonYmlConfig.URL_IOT_ota_otaPackages, map);
-        List<DeviceOtaPackages> deviceOtaPackages = JSON.parseArray(send, DeviceOtaPackages.class);
+        JSONObject jsonObject = JSONObject.parseObject(send);
+        String data = jsonObject.getString("data");
+        List<DeviceOtaPackages> deviceOtaPackages = JSON.parseArray(data, DeviceOtaPackages.class);
         return deviceOtaPackages;
     }
 
