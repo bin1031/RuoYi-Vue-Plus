@@ -51,7 +51,7 @@ public class EqShowUserEquipmentController extends BaseController {
         String equipmentCode = bo.getEquipmentCode();
         if (equipmentCode == null) throw new ServiceException("设备编码不能为空");
         if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");//分享用户要使用家庭主体的用户id
-        return R.ok(eqEquipmentService.bindDevice(bo));
+        return R.ok(eqEquipmentService.bindDevice(bo) != null);
     }
 
 

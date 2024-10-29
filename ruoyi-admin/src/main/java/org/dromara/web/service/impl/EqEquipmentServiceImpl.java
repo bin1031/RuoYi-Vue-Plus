@@ -302,7 +302,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
     }
 
     @Override
-    public Boolean bindDevice(EqAppHomeBo bo) {
+    public Long bindDevice(EqAppHomeBo bo) {
 
         String equipmentCode = bo.getEquipmentCode(); //这里的设备编码改成了设备mac地址
         //通过设备mac地址查询设备编码
@@ -363,7 +363,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         }else{
             baseMapper.insert(add);
         }
-        return true;
+        return add.getEquipmentId();
     }
 
     @Override

@@ -80,10 +80,11 @@ public interface IEqEquipmentService {
 
     /**
      * 绑定设备
+     *
      * @param bo
      * @return
      */
-    Boolean bindDevice(EqAppHomeBo bo);
+    Long bindDevice(EqAppHomeBo bo);
 
     /**
      * 批量更新

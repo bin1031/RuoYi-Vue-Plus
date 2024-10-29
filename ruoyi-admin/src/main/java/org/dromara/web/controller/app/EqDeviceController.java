@@ -70,7 +70,7 @@ public class EqDeviceController extends BaseController {
      * @return
      */
     @GetMapping("/bindDevice")
-    public R<Boolean> bindDevice(EqAppHomeBo bo){
+    public R<Long> bindDevice(EqAppHomeBo bo){
         String equipmentCode = bo.getEquipmentCode();
         if (equipmentCode == null) throw new ServiceException("设备编码不能为空");
         if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");//分享用户要使用家庭主体的用户id
