@@ -1,6 +1,7 @@
 package org.dromara.web.controller.app;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.secure.BCrypt;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.io.FileUtil;
@@ -212,6 +213,34 @@ public class EqUserController extends BaseController {
         return R.fail("上传图片异常，请联系管理员");
     }
 
+
+    /**
+     * 忘记密码
+     *
+     * @param bo 忘记密码
+     */
+    @RepeatSubmit
+    @SaIgnore
+    @PutMapping("/updatePwdWithEmailCode")
+    public R<Void> updatePwdWithEmailCode(@Validated @RequestBody EqSysUserPasswordBo bo) {
+        // 校验用户类型是否存在
+        if (!validEmail(bo.getUsername())) throw new UserException("user.email.not.valid");
+        validateEmailCode(bo.getTenantId(), bo.getUsername(), bo.getCode());
+        SysUserVo user = userService.selectUserByUserName(bo.getUsername());
+        String password = user.getPassword();
+        //bo.getOldPassword()不为空
+        if (StringUtils.isNotEmpty(bo.getOldPassword())&&!BCrypt.checkpw(bo.getOldPassword(), password)) {
+            return R.fail("修改密码失败，旧密码错误");
+        }
+        if (BCrypt.checkpw(bo.getNewPassword(), password)) {
+            return R.fail("新密码不能与旧密码相同");
+        }
+
+        if (userService.resetUserPwd(user.getUserId(), BCrypt.hashpw(bo.getNewPassword())) > 0) {
+            return R.ok();
+        }
+        return R.fail("修改密码异常，请联系管理员");
+    }
 
 
 

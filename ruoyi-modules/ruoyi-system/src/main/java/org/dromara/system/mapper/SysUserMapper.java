@@ -75,10 +75,10 @@ public interface SysUserMapper extends BaseMapperPlus<SysUser, SysUserVo> {
     long countUserById(Long userId);
 
     @Override
-    @DataPermission({
-        @DataColumn(key = "deptName", value = "dept_id"),
-        @DataColumn(key = "userName", value = "user_id")
-    })
+//    @DataPermission({
+//        @DataColumn(key = "deptName", value = "dept_id"),
+//        @DataColumn(key = "userName", value = "user_id")
+//    })
     int update(@Param(Constants.ENTITY) SysUser user, @Param(Constants.WRAPPER) Wrapper<SysUser> updateWrapper);
 
     @Override
