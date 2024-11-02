@@ -3,6 +3,9 @@ package org.dromara.web.controller.app;
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.http.HttpResponse;
+import cn.hutool.http.HttpUtil;
+import com.alibaba.fastjson.JSONObject;
 import jakarta.servlet.http.HttpServletRequest;
 
 import lombok.RequiredArgsConstructor;
@@ -23,6 +26,7 @@ import org.dromara.web.device.iot.DeviceDto;
 import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.*;
 import org.dromara.web.service.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -147,6 +151,39 @@ public class EqDeviceController extends BaseController {
         if (bo.getEquipmentId() == null) throw new ServiceException("设备ID不能为空");
         return R.ok(eqEquipmentService.getDeviceMsg(bo));
     }
+
+    @Autowired
+    private IEqClientIdService eqClientIdService;
+    /**
+     * app通知
+     */
+    @GetMapping("/appAdvice")
+    public R<Void> appAdvice(@RequestBody EqEquipmentLogBo param){
+        JSONObject pushInfo = new JSONObject();
+        //设备查询
+        EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
+        eqEquipmentBo.setEquipmentCode(param.getEquipmentCode());
+        List<EqEquipmentVo> eqEquipmentVos = eqEquipmentService.queryList(eqEquipmentBo);
+        if (CollectionUtils.isEmpty(eqEquipmentVos)) return R.ok("设备未绑定用户");
+        EqEquipmentVo eqEquipmentVo = eqEquipmentVos.get(0);
+
+        //cid查询
+        EqClientIdBo bo = new EqClientIdBo();
+        bo.setUserId(eqEquipmentVo.getUserId());
+        List<EqClientIdVo> eqClientIdVos = eqClientIdService.queryList(bo);
+        if (CollectionUtils.isEmpty(eqClientIdVos)) return R.ok("为查询到设备cid");
+        EqClientIdVo eqClientId = eqClientIdVos.get(0);
+
+
+        pushInfo.put("cids", Collections.singletonList(eqClientId.getCid()));
+//pushInfo.put("getui_alias","unipush2_"+ pay0rder.getStoreId());
+        pushInfo.put("title","莫克通知");
+        pushInfo.put("content",param.getStatus());//todo
+        pushInfo.put("data",new JSONObject());
+        HttpResponse response = HttpUtil.createPost("appPushconfig.getuniPushcloudurl()").body(pushInfo.toJSONString()).execute();
+        return R.ok("消息发送成功");
+    }
+
 
 
     /**
