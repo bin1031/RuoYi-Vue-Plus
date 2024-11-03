@@ -2,6 +2,7 @@
 var sa = {};
 
 function setCookie(cname, cvalue, exdays) {
+    //TODO 这里需要先清理旧token，可以用jscookie包，然后sso登录还有点问题，sso的首页访问不了
     var d = new Date();
     d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
     var expires = "expires=" + d.toGMTString();

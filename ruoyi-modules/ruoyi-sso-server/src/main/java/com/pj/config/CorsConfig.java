@@ -38,7 +38,7 @@ public class CorsConfig implements WebMvcConfigurer {
         config.addAllowedMethod("*");
         config.setAllowCredentials(true);
         config.setMaxAge(3600L);
-        source.registerCorsConfiguration("/**", config);
+        source.registerCorsConfiguration("/**", config);//TODO 配置跨域的请求路径，后续生产需要改
         FilterRegistrationBean<CorsFilter> bean = new FilterRegistrationBean<>(new CorsFilter(source));
         bean.setOrder(Ordered.HIGHEST_PRECEDENCE);
         return bean;

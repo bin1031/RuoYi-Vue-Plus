@@ -1,6 +1,6 @@
 # 端口
 server:
-  port: 9000
+  port: 19000
 
 spring:
   cloud:
@@ -40,23 +40,28 @@ spring:
 
 # Sa-Token配置
 sa-token:
+  sign:
+    # API 接口签名秘钥 （随便乱摁几个字母即可）
+    secret-key: kQwIOrYbtXmSDkwEiFngrKidMcdrgKor
+  # 读写同源，开启后每次访问都会自动续期
   # token名称 (同时也是cookie名称)
   token-name: Authorization
-  # cookie写入
+  # cookie写入 TODO 后续必须关掉，cookie 有安全隐患
   is-read-cookie: true
   # 是否允许同一账号并发登录 (为true时允许一起登录, 为false时新登录挤掉旧登录)
   is-concurrent: true
-  # 在多人登录同一账号时，是否共用一个token (为true时所有登录共用一个token, 为false时每次登录新建一个token)
-  is-share: false
+  # 在多人登录同一账号时，是否共用一个token (为true(默认)时所有登录共用一个token, 为false时每次登录新建一个token)，这个为false会导致登陆多次后redis内存的token不能很好释放
+  is-share: true
   # jwt秘钥
-  jwt-secret-key: abcdefghijklmnopqrstuvwxyz
+  jwt-secret-key: abcdcosctlklmnopqrstuvwxyz
 
   # ------- SSO-模式二相关配置
   sso-server:
     # Ticket有效期 (单位: 秒)，默认五分钟
     ticket-timeout: 300
-    # 所有允许的授权回调地址
+    # 所有允许的授权回调地址 TODO 生产和测试一定要改
     allow-url: "*"
+  active-timeout: 30
 
 # ruoyi-security配置
 security:
@@ -75,4 +80,5 @@ security:
     # swagger 文档配置
     - /*/api-docs
     - /*/api-docs/**
+    - /sso/signout
 
