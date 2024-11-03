@@ -87,7 +87,12 @@ public class EqTextController extends BaseController {
             MessageUtils.message("login.name6"),
             MessageUtils.message("login.name7"),
             MessageUtils.message("login.name8"),
-            MessageUtils.message("login.name9")
+            MessageUtils.message("login.name9"),
+            MessageUtils.message("login.name10"),
+            MessageUtils.message("login.name11"),
+            MessageUtils.message("login.name12"),
+            MessageUtils.message("login.name13"),
+            MessageUtils.message("login.name14")
         ));
 
         //《注册》register
@@ -282,7 +287,9 @@ public class EqTextController extends BaseController {
             MessageUtils.message("set.name27"),
             MessageUtils.message("set.name28"),
             MessageUtils.message("set.name29"),
-            MessageUtils.message("set.name30")
+            MessageUtils.message("set.name30"),
+            MessageUtils.message("set.name31"),
+            MessageUtils.message("set.name32")
         ));
 
         //《通用》setCommon
