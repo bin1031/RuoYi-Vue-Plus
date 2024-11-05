@@ -8,8 +8,9 @@ import org.dromara.common.core.factory.YmlPropertySourceFactory;
 import org.dromara.common.satoken.core.dao.PlusSaTokenDao;
 import org.dromara.common.satoken.core.service.SaPermissionImpl;
 import org.dromara.common.satoken.handler.SaTokenExceptionHandler;
-import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.PropertySource;
 
 /**
@@ -17,7 +18,7 @@ import org.springframework.context.annotation.PropertySource;
  *
  * @author Lion Li
  */
-@AutoConfiguration
+@Configuration
 @PropertySource(value = "classpath:common-satoken.yml", factory = YmlPropertySourceFactory.class)
 public class SaTokenConfig {
 
@@ -39,6 +40,7 @@ public class SaTokenConfig {
      * 自定义dao层存储
      */
     @Bean
+    @Primary
     public SaTokenDao saTokenDao() {
         return new PlusSaTokenDao();
     }

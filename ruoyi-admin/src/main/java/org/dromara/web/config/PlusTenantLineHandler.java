@@ -1,4 +1,4 @@
-package org.dromara.common.tenant.handle;
+package org.dromara.web.config;
 
 import cn.hutool.core.collection.ListUtil;
 import com.baomidou.mybatisplus.extension.plugins.handler.TenantLineHandler;

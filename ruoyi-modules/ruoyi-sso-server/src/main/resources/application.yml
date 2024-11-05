@@ -94,23 +94,10 @@ dubbo:
   registry:
     address: nacos://127.0.0.1:8848
     group: DUBBO_GROUP
-    username: ${spring.cloud.nacos.username}
-    password: ${spring.cloud.nacos.password}
+    username: nacos
+    password: nacos
     parameters:
       namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
-  metadata-report:
-    address: redis://${spring.data.redis.host}:${spring.data.redis.port}
-    group: DUBBO_GROUP
-    username: dubbo
-    password: ${spring.data.redis.password}
-    # 集群开关
-    cluster: false
-    parameters:
-      namespace: ${spring.profiles.active}
-      database: ${spring.data.redis.database}
-      timeout: ${spring.data.redis.timeout}
-      # 集群地址 cluster 为 true 生效
-      backup: 127.0.0.1:6379,127.0.0.1:6381
   # 消费者相关配置
   consumer:
     # 结果缓存(LRU算法)
