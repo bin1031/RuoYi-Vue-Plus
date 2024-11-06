@@ -84,7 +84,6 @@
 		<dependency>
 			<groupId>org.dromara</groupId>
 			<artifactId>ruoyi-api-system</artifactId>
-			<version>${revision}</version>
 		</dependency>
 
 		<!-- Sa-Token 插件：整合SSO -->

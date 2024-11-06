@@ -5,9 +5,9 @@ import cn.dev33.satoken.jwt.StpLogicJwtForSimple;
 import cn.dev33.satoken.stp.StpInterface;
 import cn.dev33.satoken.stp.StpLogic;
 import org.dromara.common.core.factory.YmlPropertySourceFactory;
-import org.dromara.common.satoken.core.dao.PlusSaTokenDao;
 import org.dromara.common.satoken.core.service.SaPermissionImpl;
 import org.dromara.common.satoken.handler.SaTokenExceptionHandler;
+import org.dromara.common.tenant.core.TenantSaTokenDao;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
@@ -41,11 +41,12 @@ public class SaTokenConfig {
      */
     @Bean
     @Primary
-    public SaTokenDao saTokenDao() {
-        return new PlusSaTokenDao();
+    public SaTokenDao tenantSaTokenDao() {
+        return new TenantSaTokenDao();
     }
 
     /**
+     *
      * 异常处理器
      */
     @Bean

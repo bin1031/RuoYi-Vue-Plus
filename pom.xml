@@ -396,6 +396,13 @@
                 <version>${revision}</version>
             </dependency>
 
+            <!-- system dubbo 远程调用模块 -->
+            <dependency>
+                <groupId>org.dromara</groupId>
+                <artifactId>ruoyi-api-system</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
             <!-- Apache Dubbo 配置 -->
             <dependency>
                 <groupId>org.apache.dubbo</groupId>
