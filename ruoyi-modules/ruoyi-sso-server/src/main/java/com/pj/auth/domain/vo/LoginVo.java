@@ -1,4 +1,4 @@
-package com.pj.model.vo;
+package com.pj.auth.domain.vo;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;

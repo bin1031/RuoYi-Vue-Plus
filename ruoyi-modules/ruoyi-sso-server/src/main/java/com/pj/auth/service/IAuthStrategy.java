@@ -1,10 +1,9 @@
-package com.pj.service;
+package com.pj.auth.service;
 
-
-import com.pj.model.vo.LoginVo;
-import com.pj.model.vo.SysClientVo;
+import com.pj.auth.domain.vo.LoginVo;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.SpringUtils;
+import org.dromara.system.api.domain.vo.RemoteClientVo;
 
 /**
  * 授权策略
@@ -23,9 +22,9 @@ public interface IAuthStrategy {
      * @param grantType 授权类型
      * @return 登录验证信息
      */
-    static LoginVo login(String body, SysClientVo client, String grantType) {
+    static LoginVo login(String body, RemoteClientVo client, String grantType) {
         // 授权类型和客户端id
-        String beanName = grantType + IAuthStrategy.BASE_NAME;
+        String beanName = grantType + BASE_NAME;
         if (!SpringUtils.containsBean(beanName)) {
             throw new ServiceException("授权类型不正确!");
         }
@@ -40,6 +39,6 @@ public interface IAuthStrategy {
      * @param client 授权管理视图对象
      * @return 登录验证信息
      */
-    LoginVo login(String body, SysClientVo client);
+    LoginVo login(String body, RemoteClientVo client);
 
 }

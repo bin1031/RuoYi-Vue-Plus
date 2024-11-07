@@ -3,12 +3,8 @@ server:
   port: 19000
 
 spring:
-  cloud:
-    nacos:
-      discovery:
-        server-addr: http://127.0.0.1:8848
-        namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
-        group: ${spring.profiles.active}
+  application:
+    name: ruoyi-sso-server
   # Redis配置 （SSO模式一和模式二使用Redis来同步会话）
   data:
     redis:
@@ -77,27 +73,29 @@ security:
     - /*/api-docs/**
     - /sso/signout
 
-# 内置配置 不允许修改 如需修改请在 nacos 上写相同配置覆盖
+# dubbo
 dubbo:
+  config:
+  protocol:
+    name: tri
+    port: 20880
   application:
+    qos-enable: false
     logger: slf4j
-    # 元数据中心 local 本地 remote 远程 这里使用远程便于其他服务获取
-    metadataType: remote
-    # 可选值 interface、instance、all，默认是 all，即接口级地址、应用级地址都注册
-    register-mode: instance
-    service-discovery:
-      # FORCE_INTERFACE，只消费接口级地址，如无地址则报错，单订阅 2.x 地址
-      # APPLICATION_FIRST，智能决策接口级/应用级地址，双订阅
-      # FORCE_APPLICATION，只消费应用级地址，如无地址则报错，单订阅 3.x 地址
-      migration: FORCE_APPLICATION
+    name: ${spring.application.name}
   # 注册中心配置
   registry:
     address: nacos://127.0.0.1:8848
     group: DUBBO_GROUP
-    username: nacos
-    password: nacos
     parameters:
       namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
+#  metadata-report:
+#    address: redis://${spring.data.redis.host}:${spring.data.redis.port}
+#    # 集群开关，目前单机
+#    cluster: false
+#    parameters:
+#      database: 6
+#      timeout: ${spring.data.redis.timeout}
   # 消费者相关配置
   consumer:
     # 结果缓存(LRU算法)

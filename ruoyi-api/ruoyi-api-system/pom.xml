@@ -12,7 +12,7 @@
     <artifactId>ruoyi-api-system</artifactId>
 
     <description>
-        ruoyi-api-system系统接口模块
+        ruoyi-api-system系统接口模块 TODO  记得改名 ruoyi-api-system-saas
     </description>
 
     <dependencies>

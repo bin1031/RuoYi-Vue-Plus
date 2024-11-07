@@ -5,13 +5,26 @@ import cn.dev33.satoken.context.model.SaRequest;
 import cn.dev33.satoken.sso.config.SaSsoServerConfig;
 import cn.dev33.satoken.sso.processor.SaSsoServerProcessor;
 import cn.dev33.satoken.stp.StpUtil;
-import cn.dev33.satoken.util.SaResult;
-import cn.hutool.json.JSONUtil;
-import com.pj.model.vo.LoginVo;
-import com.pj.model.vo.SysClientVo;
-import com.pj.service.IAuthStrategy;
-import org.dromara.common.core.domain.model.PasswordLoginBody;
+import cn.hutool.core.util.ObjectUtil;
+import com.pj.auth.domain.vo.LoginVo;
+import com.pj.auth.service.IAuthStrategy;
+import com.pj.auth.service.SysLoginService;
+import com.pj.helper.LoginSaasHelper;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.dubbo.config.annotation.DubboReference;
+import org.dromara.common.core.constant.UserConstants;
+import org.dromara.common.core.domain.R;
+import org.dromara.common.core.domain.model.LoginBody;
+import org.dromara.common.core.utils.MessageUtils;
+import org.dromara.common.core.utils.StringUtils;
+import org.dromara.common.core.utils.ValidatorUtils;
+import org.dromara.common.json.utils.JsonUtils;
+import org.dromara.system.api.RemoteClientService;
+import org.dromara.system.api.domain.vo.RemoteClientVo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.ModelAndView;
@@ -22,7 +35,13 @@ import org.springframework.web.servlet.ModelAndView;
  * @author click33
  */
 @RestController
+@RequiredArgsConstructor
+@Slf4j
 public class SsoServerController {
+    private final SysLoginService sysLoginService;
+
+    @DubboReference
+    private RemoteClientService remoteClientService;
 
     /**
      * SSO-Server端：处理所有SSO相关请求
@@ -41,6 +60,32 @@ public class SsoServerController {
         return SaSsoServerProcessor.instance.dister();
     }
 
+    @PostMapping("/sso/doLogin")
+    public Object ssoDoLoginRequest(@RequestBody String body) {
+        LoginBody loginBody = JsonUtils.parseObject(body, LoginBody.class);
+        ValidatorUtils.validate(loginBody);
+        // 授权类型和客户端id
+        String clientId = loginBody.getClientId();
+        String grantType = loginBody.getGrantType();
+        RemoteClientVo clientVo = remoteClientService.queryByClientId(clientId);
+
+        // 查询不到 client 或 client 内不包含 grantType
+        if (ObjectUtil.isNull(clientVo) || !StringUtils.contains(clientVo.getGrantType(), grantType)) {
+            log.info("客户端id: {} 认证类型：{} 异常!.", clientId, grantType);
+            return R.fail(MessageUtils.message("auth.grant.type.error"));
+        } else if (!UserConstants.NORMAL.equals(clientVo.getStatus())) {
+            return R.fail(MessageUtils.message("auth.grant.type.blocked"));
+        }
+        // 校验租户
+        sysLoginService.checkTenant(loginBody.getTenantId());
+        // 登录
+        LoginVo loginVo = IAuthStrategy.login(body, clientVo, grantType);
+
+        Long userId = LoginSaasHelper.getUserId();
+        log.info(userId + "欢迎登录RuoYi-Cloud-Plus微服务管理系统");
+        return R.ok(loginVo);
+    }
+
     // 配置SSO相关参数
     @Autowired
     private void configSso(SaSsoServerConfig ssoServer) {
@@ -49,38 +94,6 @@ public class SsoServerController {
         ssoServer.notLoginView = () -> {
             return new ModelAndView("sa-login.html");
         };
-
-        // 配置：登录处理函数
-        ssoServer.doLoginHandle = (name, pwd) -> {
-            // 此处仅做模拟登录，真实环境应该查询数据进行登录
-            if ("sa".equals(name) && "123456".equals(pwd)) {
-                PasswordLoginBody body = new PasswordLoginBody();
-                body.setUsername("sa");
-                body.setPassword("123456");
-                body.setClientId("ClientId");
-                body.setGrantType("password");
-                body.setTenantId("1");
-                body.setCode("code1");
-                body.setUuid("qweqw");
-
-                SysClientVo client = new SysClientVo();
-                client.setId(1L);
-                client.setClientId("ClientId1");
-                client.setClientKey("setClientKey");
-                client.setClientSecret("setClientSecret");
-                client.setGrantType("password");
-                client.setDeviceType("pc");
-                client.setActiveTimeout(1800L);
-                client.setTimeout(300L);
-                client.setStatus("0");
-
-                LoginVo loginVo = IAuthStrategy.login(JSONUtil.toJsonStr(body), client, body.getGrantType());
-
-                return SaResult.ok("登录成功！").setData(StpUtil.getTokenValue());
-            }
-            return SaResult.error("登录失败！");
-        };
-
     }
 
 }

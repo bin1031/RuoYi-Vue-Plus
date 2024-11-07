@@ -1,4 +1,4 @@
-package com.pj.model.vo;
+package com.pj.auth.domain.vo;
 
 import lombok.Data;
 
