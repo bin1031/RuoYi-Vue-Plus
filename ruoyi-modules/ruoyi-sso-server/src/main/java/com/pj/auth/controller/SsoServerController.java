@@ -1,4 +1,4 @@
-package com.pj.controller;
+package com.pj.auth.controller;
 
 import cn.dev33.satoken.context.SaHolder;
 import cn.dev33.satoken.context.model.SaRequest;
@@ -9,7 +9,7 @@ import cn.hutool.core.util.ObjectUtil;
 import com.pj.auth.domain.vo.LoginVo;
 import com.pj.auth.service.IAuthStrategy;
 import com.pj.auth.service.SysLoginService;
-import com.pj.helper.LoginSaasHelper;
+import com.pj.auth.config.satoken.LoginSaasHelper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.dubbo.config.annotation.DubboReference;
@@ -60,6 +60,7 @@ public class SsoServerController {
         return SaSsoServerProcessor.instance.dister();
     }
 
+//    @ApiEncrypt
     @PostMapping("/sso/doLogin")
     public Object ssoDoLoginRequest(@RequestBody String body) {
         LoginBody loginBody = JsonUtils.parseObject(body, LoginBody.class);

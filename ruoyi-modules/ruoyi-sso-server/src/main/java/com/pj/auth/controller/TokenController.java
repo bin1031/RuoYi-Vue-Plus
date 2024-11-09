@@ -11,7 +11,7 @@ import com.pj.auth.form.RegisterBody;
 import com.pj.auth.form.SocialLoginBody;
 import com.pj.auth.service.IAuthStrategy;
 import com.pj.auth.service.SysLoginService;
-import com.pj.helper.LoginSaasHelper;
+import com.pj.auth.config.satoken.LoginSaasHelper;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

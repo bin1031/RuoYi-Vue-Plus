@@ -1,7 +1,6 @@
-package com.pj.core.service;
+package com.pj.auth.config.satoken;
 
 import cn.dev33.satoken.stp.StpInterface;
-import com.pj.helper.LoginSaasHelper;
 import org.dromara.common.core.enums.UserType;
 import org.dromara.system.api.model.LoginUser;
 

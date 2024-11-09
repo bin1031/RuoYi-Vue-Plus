@@ -1,18 +1,18 @@
-package com.pj.config;
+package com.pj.auth.config;
 
 import cn.dev33.satoken.jwt.StpLogicJwtForSimple;
 import cn.dev33.satoken.stp.StpInterface;
 import cn.dev33.satoken.stp.StpLogic;
-import com.pj.core.service.SaPermissionImpl;
-import com.pj.handler.SaTokenExceptionHandler;
-import com.pj.helper.LoginSaasHelper;
+import com.pj.auth.config.satoken.SaPermissionImpl;
+import com.pj.auth.config.satoken.SaTokenExceptionHandler;
+import com.pj.auth.config.satoken.LoginSaasHelper;
 import org.dromara.common.log.aspect.CommonLogTenantIntercept;
 import org.dromara.system.api.model.LoginUser;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * sa-token 配置
+ * sa-token 配置 转移到gateway后鉴权移到gateway
  *
  * @author Lion Li
  */

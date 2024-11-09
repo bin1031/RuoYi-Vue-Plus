@@ -1,4 +1,4 @@
-package com.pj.helper;
+package com.pj.auth.config.satoken;
 
 import cn.dev33.satoken.session.SaSession;
 import cn.dev33.satoken.stp.SaLoginModel;

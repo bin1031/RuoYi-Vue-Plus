@@ -10,7 +10,7 @@ import com.baomidou.lock.annotation.Lock4j;
 import com.pj.auth.form.RegisterBody;
 import com.pj.auth.properties.CaptchaProperties;
 import com.pj.auth.properties.UserPasswordProperties;
-import com.pj.helper.LoginSaasHelper;
+import com.pj.auth.config.satoken.LoginSaasHelper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import me.zhyd.oauth.model.AuthUser;

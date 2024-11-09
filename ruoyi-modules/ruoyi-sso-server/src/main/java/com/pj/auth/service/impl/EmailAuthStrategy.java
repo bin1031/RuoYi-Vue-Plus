@@ -6,7 +6,7 @@ import com.pj.auth.domain.vo.LoginVo;
 import com.pj.auth.form.EmailLoginBody;
 import com.pj.auth.service.IAuthStrategy;
 import com.pj.auth.service.SysLoginService;
-import com.pj.helper.LoginSaasHelper;
+import com.pj.auth.config.satoken.LoginSaasHelper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.dubbo.config.annotation.DubboReference;

@@ -1,4 +1,4 @@
-package com.pj.config;
+package com.pj.auth.config;
 
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;

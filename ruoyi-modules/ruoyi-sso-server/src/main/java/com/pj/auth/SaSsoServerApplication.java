@@ -1,4 +1,4 @@
-package com.pj;
+package com.pj.auth;
 
 import cn.dev33.satoken.sso.SaSsoManager;
 import org.apache.dubbo.config.spring.context.annotation.EnableDubbo;
