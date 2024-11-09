@@ -1,4 +1,4 @@
-package com.pj.auth.captcha;
+package org.ruoyi.sso.server.captcha;
 
 import cn.hutool.captcha.generator.CodeGenerator;
 import cn.hutool.core.math.Calculator;

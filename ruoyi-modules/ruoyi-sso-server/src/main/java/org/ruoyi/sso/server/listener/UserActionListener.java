@@ -1,4 +1,4 @@
-package com.pj.auth.listener;
+package org.ruoyi.sso.server.listener;
 
 import cn.dev33.satoken.config.SaTokenConfig;
 import cn.dev33.satoken.listener.SaTokenListener;
@@ -7,7 +7,7 @@ import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.convert.Convert;
 import cn.hutool.http.useragent.UserAgent;
 import cn.hutool.http.useragent.UserAgentUtil;
-import com.pj.auth.config.satoken.LoginSaasHelper;
+import org.ruoyi.sso.server.config.satoken.LoginSaasHelper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.dubbo.config.annotation.DubboReference;

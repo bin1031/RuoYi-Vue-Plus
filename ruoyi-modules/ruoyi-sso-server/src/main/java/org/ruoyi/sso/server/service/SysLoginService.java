@@ -1,4 +1,4 @@
-package com.pj.auth.service;
+package org.ruoyi.sso.server.service;
 
 import cn.dev33.satoken.exception.NotLoginException;
 import cn.dev33.satoken.secure.BCrypt;
@@ -7,10 +7,10 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.lock.annotation.Lock4j;
-import com.pj.auth.form.RegisterBody;
-import com.pj.auth.properties.CaptchaProperties;
-import com.pj.auth.properties.UserPasswordProperties;
-import com.pj.auth.config.satoken.LoginSaasHelper;
+import org.ruoyi.sso.server.form.RegisterBody;
+import org.ruoyi.sso.server.properties.CaptchaProperties;
+import org.ruoyi.sso.server.properties.UserPasswordProperties;
+import org.ruoyi.sso.server.config.satoken.LoginSaasHelper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import me.zhyd.oauth.model.AuthUser;

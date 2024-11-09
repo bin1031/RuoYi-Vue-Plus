@@ -1,4 +1,4 @@
-package com.pj.auth.controller;
+package org.ruoyi.sso.server.controller;
 
 import cn.dev33.satoken.context.SaHolder;
 import cn.dev33.satoken.stp.StpUtil;

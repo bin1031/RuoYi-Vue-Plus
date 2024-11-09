@@ -1,14 +1,14 @@
-package com.pj.auth.service.impl;
+package org.ruoyi.sso.server.service.impl;
 
 import cn.dev33.satoken.secure.BCrypt;
 import cn.dev33.satoken.stp.SaLoginModel;
 import cn.dev33.satoken.stp.StpUtil;
-import com.pj.auth.domain.vo.LoginVo;
-import com.pj.auth.form.PasswordLoginBody;
-import com.pj.auth.properties.CaptchaProperties;
-import com.pj.auth.service.IAuthStrategy;
-import com.pj.auth.service.SysLoginService;
-import com.pj.auth.config.satoken.LoginSaasHelper;
+import org.ruoyi.sso.server.domain.vo.LoginVo;
+import org.ruoyi.sso.server.form.PasswordLoginBody;
+import org.ruoyi.sso.server.properties.CaptchaProperties;
+import org.ruoyi.sso.server.service.IAuthStrategy;
+import org.ruoyi.sso.server.service.SysLoginService;
+import org.ruoyi.sso.server.config.satoken.LoginSaasHelper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.dubbo.config.annotation.DubboReference;

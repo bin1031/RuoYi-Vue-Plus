@@ -1,4 +1,4 @@
-package com.pj.auth.domain.vo;
+package org.ruoyi.sso.server.domain.vo;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;

@@ -1,8 +1,8 @@
-package com.pj.auth.enums;
+package org.ruoyi.sso.server.enums;
 
 import cn.hutool.captcha.generator.CodeGenerator;
 import cn.hutool.captcha.generator.RandomGenerator;
-import com.pj.auth.captcha.UnsignedMathGenerator;
+import org.ruoyi.sso.server.captcha.UnsignedMathGenerator;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 

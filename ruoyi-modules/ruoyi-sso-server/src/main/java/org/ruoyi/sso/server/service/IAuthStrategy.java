@@ -1,6 +1,6 @@
-package com.pj.auth.service;
+package org.ruoyi.sso.server.service;
 
-import com.pj.auth.domain.vo.LoginVo;
+import org.ruoyi.sso.server.domain.vo.LoginVo;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.SpringUtils;
 import org.dromara.system.api.domain.vo.RemoteClientVo;

@@ -1,4 +1,4 @@
-package com.pj.auth.config;
+package org.ruoyi.sso.server.config;
 
 import cn.hutool.captcha.CaptchaUtil;
 import cn.hutool.captcha.CircleCaptcha;

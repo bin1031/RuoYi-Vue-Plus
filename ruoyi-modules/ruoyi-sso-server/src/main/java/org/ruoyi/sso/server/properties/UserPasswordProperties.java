@@ -1,4 +1,4 @@
-package com.pj.auth.properties;
+package org.ruoyi.sso.server.properties;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;

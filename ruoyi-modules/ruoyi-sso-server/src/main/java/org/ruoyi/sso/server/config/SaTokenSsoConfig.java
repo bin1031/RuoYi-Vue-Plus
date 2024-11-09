@@ -1,11 +1,11 @@
-package com.pj.auth.config;
+package org.ruoyi.sso.server.config;
 
 import cn.dev33.satoken.jwt.StpLogicJwtForSimple;
 import cn.dev33.satoken.stp.StpInterface;
 import cn.dev33.satoken.stp.StpLogic;
-import com.pj.auth.config.satoken.SaPermissionImpl;
-import com.pj.auth.config.satoken.SaTokenExceptionHandler;
-import com.pj.auth.config.satoken.LoginSaasHelper;
+import org.ruoyi.sso.server.config.satoken.SaPermissionImpl;
+import org.ruoyi.sso.server.config.satoken.SaTokenExceptionHandler;
+import org.ruoyi.sso.server.config.satoken.LoginSaasHelper;
 import org.dromara.common.log.aspect.CommonLogTenantIntercept;
 import org.dromara.system.api.model.LoginUser;
 import org.springframework.context.annotation.Bean;

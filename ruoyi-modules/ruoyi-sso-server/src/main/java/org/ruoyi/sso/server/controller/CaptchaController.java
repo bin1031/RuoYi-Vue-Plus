@@ -1,11 +1,11 @@
-package com.pj.auth.controller;
+package org.ruoyi.sso.server.controller;
 
 import cn.hutool.captcha.AbstractCaptcha;
 import cn.hutool.captcha.generator.CodeGenerator;
 import cn.hutool.core.util.IdUtil;
-import com.pj.auth.domain.vo.CaptchaVo;
-import com.pj.auth.enums.CaptchaType;
-import com.pj.auth.properties.CaptchaProperties;
+import org.ruoyi.sso.server.domain.vo.CaptchaVo;
+import org.ruoyi.sso.server.enums.CaptchaType;
+import org.ruoyi.sso.server.properties.CaptchaProperties;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.constant.Constants;

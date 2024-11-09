@@ -1,4 +1,4 @@
-package com.pj.auth.config.satoken;
+package org.ruoyi.sso.server.config.satoken;
 
 import cn.dev33.satoken.stp.StpInterface;
 import org.dromara.common.core.enums.UserType;

@@ -1,4 +1,4 @@
-package com.pj.auth.enums;
+package org.ruoyi.sso.server.enums;
 
 import cn.hutool.captcha.AbstractCaptcha;
 import cn.hutool.captcha.CircleCaptcha;

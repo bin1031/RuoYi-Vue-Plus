@@ -1,4 +1,4 @@
-package com.pj.auth.service.impl;
+package org.ruoyi.sso.server.service.impl;
 
 import cn.dev33.satoken.stp.SaLoginModel;
 import cn.dev33.satoken.stp.StpUtil;
@@ -6,15 +6,15 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.map.MapUtil;
 import cn.hutool.http.HttpUtil;
 import cn.hutool.http.Method;
-import com.pj.auth.config.satoken.LoginSaasHelper;
+import org.ruoyi.sso.server.config.satoken.LoginSaasHelper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import me.zhyd.oauth.model.AuthResponse;
 import me.zhyd.oauth.model.AuthUser;
 import org.apache.dubbo.config.annotation.DubboReference;
-import com.pj.auth.domain.vo.LoginVo;
-import com.pj.auth.form.SocialLoginBody;
-import com.pj.auth.service.IAuthStrategy;
+import org.ruoyi.sso.server.domain.vo.LoginVo;
+import org.ruoyi.sso.server.form.SocialLoginBody;
+import org.ruoyi.sso.server.service.IAuthStrategy;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.StreamUtils;
 import org.dromara.common.core.utils.ValidatorUtils;

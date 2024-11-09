@@ -1,4 +1,4 @@
-package com.pj.auth.form;
+package org.ruoyi.sso.server.form;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;

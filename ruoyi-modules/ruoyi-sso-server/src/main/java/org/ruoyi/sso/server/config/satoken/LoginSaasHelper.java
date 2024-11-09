@@ -1,4 +1,4 @@
-package com.pj.auth.config.satoken;
+package org.ruoyi.sso.server.config.satoken;
 
 import cn.dev33.satoken.session.SaSession;
 import cn.dev33.satoken.stp.SaLoginModel;

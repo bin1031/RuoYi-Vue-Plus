@@ -1,4 +1,4 @@
-package com.pj.auth.config;
+package org.ruoyi.sso.server.config;
 
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;

@@ -1,7 +1,7 @@
-package com.pj.auth.domain.convert;
+package org.ruoyi.sso.server.domain.convert;
 
 import io.github.linpeilie.BaseMapper;
-import com.pj.auth.domain.vo.TenantListVo;
+import org.ruoyi.sso.server.domain.vo.TenantListVo;
 import org.dromara.system.api.domain.vo.RemoteTenantVo;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
