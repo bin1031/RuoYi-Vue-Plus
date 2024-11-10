@@ -10,6 +10,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>ruoyi-api-system</artifactId>
+    <version>${revision}-SNAPSHOT</version>
+    <packaging>jar</packaging>
 
     <description>
         ruoyi-api-system系统接口模块 TODO  记得改名 ruoyi-api-system-saas
