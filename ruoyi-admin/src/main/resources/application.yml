@@ -1,3 +1,49 @@
+spring:
+  profiles:
+    active: dev
+  application:
+    name: saas-tenant-admin
+  config:
+    import:
+      #使用nacos配置 demo-boot-v3对应上面的data-id
+      nacos:application
+  cloud:
+    nacos:
+      config:
+        file-extension: yaml
+        group: DEFAULT_GROUP
+        refresh-enabled: true
+        server-addr: http://localhost:8848
+        namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
+
+# dubbo
+dubbo:
+  config:
+  protocol:
+    name: tri
+    port: 20881
+  application:
+    qos-enable: false
+    logger: slf4j
+    name: ${spring.application.name}
+  # 注册中心配置
+  registry:
+    address: nacos://127.0.0.1:8848
+    group: DUBBO_GROUP
+    parameters:
+      namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
+  consumer:
+    # 结果缓存(LRU算法)
+    # 会有数据不一致问题 建议在注解局部开启
+    cache: false
+    # 支持校验注解
+    validation: jvalidationNew
+    # 调用重试 不包括第一次 0为不需要重试
+    retries: 0
+    # 初始化检查
+    check: false
+
+
 captcha:
   enable: true
   # 页面 <参数设置> 可开启关闭 验证码校验
@@ -47,40 +93,6 @@ user:
     maxRetryCount: 5
     # 密码锁定时间（默认10分钟）
     lockTime: 10
-
-# Spring配置
-spring:
-  threads:
-    # 开启虚拟线程 仅jdk21可用
-    virtual:
-      enabled: false
-  # 资源信息
-  messages:
-    # 国际化资源文件路径
-    basename: i18n/messages
-  # 文件上传
-  servlet:
-    multipart:
-      # 单个文件大小
-      max-file-size: 10MB
-      # 设置总上传的文件大小
-      max-request-size: 20MB
-  mvc:
-    # 设置静态资源路径 防止所有请求都去查静态资源
-    static-path-pattern: /static/**
-    format:
-      date-time: yyyy-MM-dd HH:mm:ss
-  jackson:
-    # 日期格式化
-    date-format: yyyy-MM-dd HH:mm:ss
-    serialization:
-      # 格式化输出
-      indent_output: false
-      # 忽略无法转换的对象
-      fail_on_empty_beans: false
-    deserialization:
-      # 允许对象忽略json中不存在的属性
-      fail_on_unknown_properties: false
 
 # Sa-Token配置
 sa-token:
@@ -234,6 +246,42 @@ thread-pool:
   queueCapacity: 128
   # 线程池维护线程所允许的空闲时间
   keepAliveSeconds: 300
+
+
+--- # Spring配置
+spring:
+  threads:
+    # 开启虚拟线程 仅jdk21可用
+    virtual:
+      enabled: false
+  # 资源信息
+  messages:
+    # 国际化资源文件路径
+    basename: i18n/messages
+  # 文件上传
+  servlet:
+    multipart:
+      # 单个文件大小
+      max-file-size: 10MB
+      # 设置总上传的文件大小
+      max-request-size: 20MB
+  mvc:
+    # 设置静态资源路径 防止所有请求都去查静态资源
+    static-path-pattern: /static/**
+    format:
+      date-time: yyyy-MM-dd HH:mm:ss
+  jackson:
+    # 日期格式化
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      # 格式化输出
+      indent_output: false
+      # 忽略无法转换的对象
+      fail_on_empty_beans: false
+    deserialization:
+      # 允许对象忽略json中不存在的属性
+      fail_on_unknown_properties: false
+
 
 --- # 分布式锁 lock4j 全局配置
 lock4j:
