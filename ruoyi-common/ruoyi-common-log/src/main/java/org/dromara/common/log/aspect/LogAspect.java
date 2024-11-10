@@ -49,8 +49,7 @@ public class LogAspect {
         if (commonLogTenantIntercept != null) {
             log.info("CommonLogTenantIntercept 有实现对象: " + commonLogTenantIntercept.getClass().getName());
         } else {
-            System.exit(0);
-            throw new RuntimeException("CommonLogTenantIntercept 未实现, 请实现 CommonLogTenantIntercept 接口");
+            log.warn("CommonLogTenantIntercept 未实现, 请实现 CommonLogTenantIntercept 接口");
         }
     }
 
