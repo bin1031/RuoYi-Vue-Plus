@@ -1,4 +1,4 @@
-package org.dromara.system.api.domain;
+package org.dromara.system.api.model;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -13,7 +13,7 @@ import java.io.Serializable;
  */
 @Data
 @NoArgsConstructor
-public class SysUserOnline implements Serializable {
+public class SysSaasUserOnlineDTO implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
