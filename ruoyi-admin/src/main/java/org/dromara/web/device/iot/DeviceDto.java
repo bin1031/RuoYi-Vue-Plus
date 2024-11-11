@@ -65,11 +65,13 @@ public class DeviceDto implements Serializable {
         @NoArgsConstructor
         @Data
         public static class Configuration {
+            private String type = "DEFAULT";
         }
 
         @NoArgsConstructor
         @Data
         public static class TransportConfiguration {
+            private String type = "MQTT";
         }
     }
 
@@ -90,5 +92,8 @@ public class DeviceDto implements Serializable {
     @NoArgsConstructor
     @Data
     public static class AdditionalInfo {
+        private boolean gateway = false;
+        private boolean overwriteActivityTime = false;
+        private String description = "";
     }
 }

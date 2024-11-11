@@ -403,6 +403,8 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         DeviceCredentials deviceCredentials = iotService.httpCredentials(equipmentCode);
         String assesToken = deviceCredentials.getCredentialsId();
         //4拿到凭证修改设备 使用获取设备信息的类信息作为参数
+        if (deviceDto.getFirmwareId()==null) deviceDto.setFirmwareId(new DeviceDto.FirmwareId());
+        deviceDto.getFirmwareId().setEntityType("OTA_PACKAGE");
         deviceDto.getFirmwareId().setId(deviceOtaPackages.getId().getId());//设置升级包id
 
         return iotService.httpPostUpdateOta(assesToken,deviceDto);
