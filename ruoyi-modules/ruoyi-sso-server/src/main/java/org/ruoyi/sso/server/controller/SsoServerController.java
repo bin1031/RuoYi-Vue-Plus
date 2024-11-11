@@ -3,8 +3,13 @@ package org.ruoyi.sso.server.controller;
 import cn.dev33.satoken.context.SaHolder;
 import cn.dev33.satoken.context.model.SaRequest;
 import cn.dev33.satoken.sso.config.SaSsoServerConfig;
+import cn.dev33.satoken.sso.processor.SaSsoClientProcessor;
 import cn.dev33.satoken.sso.processor.SaSsoServerProcessor;
+import cn.dev33.satoken.sso.template.SaSsoUtil;
+import cn.dev33.satoken.sso.util.SaSsoConsts;
 import cn.dev33.satoken.stp.StpUtil;
+import cn.dev33.satoken.util.SaFoxUtil;
+import cn.dev33.satoken.util.SaResult;
 import cn.hutool.core.util.ObjectUtil;
 import org.ruoyi.sso.server.domain.vo.LoginVo;
 import org.ruoyi.sso.server.service.IAuthStrategy;
@@ -86,6 +91,41 @@ public class SsoServerController {
         log.info(userId + "欢迎登录RuoYi-Cloud-Plus微服务管理系统");
         return R.ok(loginVo);
     }
+
+    // 当前是否登录
+    @RequestMapping("/sso/isLogin")
+    public Object isLogin() {
+        return SaResult.data(StpUtil.isLogin());
+    }
+
+    /**
+     * 获取 redirectUrl
+     */
+    @RequestMapping("/sso/getRedirectUrl")
+    public SaResult getRedirectUrl(String redirect, String mode, String client) {
+        // 未登录情况下，返回 code=401
+        if (!StpUtil.isLogin()) {
+            return SaResult.code(401);
+        }
+        // 已登录情况下，构建 redirectUrl
+        redirect = SaFoxUtil.decoderUrl(redirect);
+        if (SaSsoConsts.MODE_SIMPLE.equals(mode)) {
+            // 模式一
+            SaSsoUtil.checkRedirectUrl(redirect);
+            return SaResult.data(redirect);
+        } else {
+            // 模式二或模式三
+            String redirectUrl = SaSsoUtil.buildRedirectUrl(StpUtil.getLoginId(), client, redirect);
+            return SaResult.data(redirectUrl);
+        }
+    }
+
+    // SSO-Server：单点注销
+    @RequestMapping("/sso/logout")
+    public Object ssoSignout() {
+        return SaSsoClientProcessor.instance.ssoLogoutByMode2();
+    }
+
 
     // 配置SSO相关参数
     @Autowired
