@@ -75,7 +75,12 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         List<EqEquipmentVo> records = result.getRecords();
         if (CollUtil.isEmpty(records)) return TableDataInfo.build(result);
         //获取遥测数据
+        initEqEquipmentVo(records);
+        return TableDataInfo.build(result);
+    }
 
+    @Override
+    public void initEqEquipmentVo(List<EqEquipmentVo> records) {
         for (EqEquipmentVo record : records) {
             String equipmentCode = record.getEquipmentCode();
             if (record.getLineStatus() == 1){//在线更新数据
@@ -107,7 +112,6 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
                 // 离线不需要调用接口 也不更新状态 在线离线状态要在事件触发的时候更新 否则性能很差
             }
         }
-        return TableDataInfo.build(result);
     }
 
     /**

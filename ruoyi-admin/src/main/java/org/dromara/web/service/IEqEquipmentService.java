@@ -34,6 +34,9 @@ public interface IEqEquipmentService {
      */
     TableDataInfo<EqEquipmentVo> queryPageList(EqEquipmentBo bo, PageQuery pageQuery,boolean shared,List<Long> equipmentIdIds);
 
+
+    void initEqEquipmentVo(List<EqEquipmentVo> records);
+
     /**
      * 查询符合条件的设备信息列表
      *

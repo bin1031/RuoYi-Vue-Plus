@@ -312,24 +312,52 @@ public class EqDeviceController extends BaseController {
         DeviceByDeviceName deviceByNameDto = iotService.apiTenantDevicesByName(equipmentName);//无信息会抛异常 无需判断
         if (deviceByNameDto==null) throw new RuntimeException("设备不存在");
         String equipmentCode = deviceByNameDto.getId().getId();
-        //设备查询
+        //查询设备信息
         EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
         eqEquipmentBo.setEquipmentCode(equipmentCode);
         List<EqEquipmentVo> eqEquipmentVos = eqEquipmentService.queryList(eqEquipmentBo);
         if (CollectionUtils.isEmpty(eqEquipmentVos)) return;
         EqEquipmentVo eqEquipmentVo = eqEquipmentVos.get(0);
+
+        Long userId = eqEquipmentVo.getUserId();
+        //设备详情查询
         EqAppHomeBo bo = new EqAppHomeBo();
         bo.setEquipmentId(eqEquipmentVo.getEquipmentId());
         bo.setEquipmentCode(eqEquipmentVo.getEquipmentCode());
         EqEquipmentDetailVo deviceMsg = eqEquipmentService.getDeviceMsg(bo);
 
-        Long userId = eqEquipmentVo.getUserId();
+        //设备列表
+        EqEquipmentBo eqEquipmentBo2 = new EqEquipmentBo();
+        eqEquipmentBo2.setUserId(userId);
+        List<EqEquipmentVo> list2 = eqEquipmentService.queryList(eqEquipmentBo2);
+        eqEquipmentService.initEqEquipmentVo(list2);
+
+
+        //查看设备被分享者
+        EqShareBo shareBo = new EqShareBo();
+        shareBo.setShareUserId(userId);
+        List<EqShareVo> eqShareVos = shareService.queryList(shareBo);
+        List<Long> userIds = new ArrayList<>();
+        userIds.add(userId);
+        if (CollUtil.isNotEmpty(eqShareVos)){
+            for (EqShareVo eqShareVo : eqShareVos) {
+                userIds.add(eqShareVo.getSharedUserId());
+            }
+        }
+        //数据结构
+        Map<String, Object> result = new HashMap<>();
+        result.put("detail", deviceMsg);
+        result.put("list", list2);
+
+        //推送消息
         scheduledExecutorService.schedule(() -> {
             WebSocketMessageDto dto = new WebSocketMessageDto();
-            dto.setMessage(JSONObject.toJSONString(deviceMsg));
-            dto.setSessionKeys(List.of(userId));
+            dto.setMessage(JSONObject.toJSONString(result));
+//            dto.setSessionKeys(List.of(userId));
+            dto.setSessionKeys(userIds);
             WebSocketUtils.publishMessage(dto);
         }, 3, TimeUnit.SECONDS);
+
     }
 
 }
