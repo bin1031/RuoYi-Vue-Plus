@@ -404,11 +404,13 @@
                 <version>${revision}</version>
             </dependency>
 
-            <!-- system dubbo 远程调用模块 -->
+            <!-- system dubbo api 的依赖配置 -->
             <dependency>
                 <groupId>org.dromara</groupId>
-                <artifactId>ruoyi-api-system</artifactId>
+                <artifactId>ruoyi-api-bom</artifactId>
                 <version>${revision}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
 
             <!-- Apache Dubbo 配置 -->

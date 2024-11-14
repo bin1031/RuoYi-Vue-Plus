@@ -9,14 +9,15 @@
     <modelVersion>4.0.0</modelVersion>
 
     <modules>
+        <module>ruoyi-api-bom</module>
         <module>ruoyi-api-system</module>
     </modules>
 
     <artifactId>ruoyi-api</artifactId>
+    <version>${revision}</version>
     <packaging>pom</packaging>
 
     <description>
-        ruoyi-api系统接口
+        ruoyi-api api依赖项
     </description>
-
 </project>
