@@ -1,12 +1,14 @@
 package org.dromara.common.websocket.constant;
 
+import org.dromara.common.websocket.config.properties.WebSocketProperties;
+import org.springframework.beans.factory.annotation.Autowired;
+
 /**
  * websocket的常量配置
  *
  * @author zendwang
  */
 public interface WebSocketConstants {
-
     /**
      * websocketSession中的参数的key
      */
@@ -26,4 +28,8 @@ public interface WebSocketConstants {
      * 服务端心跳恢复的字符串
      */
     String PONG = "pong";
+
+    String detail = "/detail";
+
+    String list = "/list";
 }

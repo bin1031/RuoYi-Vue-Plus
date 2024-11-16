@@ -77,5 +77,11 @@ public interface Constants {
      */
     Long TOP_PARENT_ID = 0L;
 
+
+    //websocket 相关
+    String WEBSOCKET_METHOD = "webSocket_method";
+    String METHOD_EQ_DETAIL = "detail";
+
+    String METHOD_EQ_LIST = "list";
 }
 

@@ -349,6 +349,24 @@ public class EqHomeController extends BaseController {
         return eqEquipmentService.queryPageList(eqEquipmentBo, pageQuery,shared,equipmentIdIds); //在设备表中增加了分布id
     }
 
+    public TableDataInfo<EqEquipmentVo> listForWebSocket(EqAppHomeBo bo, PageQuery pageQuery,LoginUser loginUser){
+        //当前用户为家庭主体 切换用户后需要传输用户id
+//        Long currentUserId = LoginHelper.getUserId();
+        Long currentUserId = loginUser.getUserId();
+        boolean shared=true;
+        List<Long> equipmentIdIds=null;
+        if (bo.getUserId() == null) {
+            bo.setUserId(currentUserId);
+            shared=false;
+        }
+        equipmentIdIds =checkUserId(bo.getUserId(), currentUserId);
+        // 下面返回的状态 会在设备状态变化时更新设备状态  状态更新由iot触发
+        EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
+        eqEquipmentBo.setUserId(bo.getUserId());
+        eqEquipmentBo.setAreaId(bo.getAreaId());
+        return eqEquipmentService.queryPageList(eqEquipmentBo, pageQuery,shared,equipmentIdIds); //在设备表中增加了分布id
+    }
+
     /**
      * 检查要查询的userId 是否为分享给当前用户的userId
      * 如果不是 则抛出异常

@@ -1,11 +1,15 @@
 package org.dromara.common.websocket.handler;
 
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.json.JSONObject;
+import cn.hutool.json.JSONUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.domain.model.LoginUser;
+import org.dromara.common.websocket.constant.WebSocketConstants;
 import org.dromara.common.websocket.dto.WebSocketMessageDto;
 import org.dromara.common.websocket.holder.WebSocketSessionHolder;
 import org.dromara.common.websocket.utils.WebSocketUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.socket.*;
 import org.springframework.web.socket.handler.AbstractWebSocketHandler;
 
@@ -37,6 +41,9 @@ public class PlusWebSocketHandler extends AbstractWebSocketHandler {
         log.info("[connect] sessionId: {},userId:{},userType:{}", session.getId(), loginUser.getUserId(), loginUser.getUserType());
     }
 
+    @Autowired
+    WebSocketApi webSocketApi;
+
     /**
      * 处理接收到的文本消息
      *
@@ -48,12 +55,26 @@ public class PlusWebSocketHandler extends AbstractWebSocketHandler {
     protected void handleTextMessage(WebSocketSession session, TextMessage message) throws Exception {
         // 从WebSocket会话中获取登录用户信息
         LoginUser loginUser = (LoginUser) session.getAttributes().get(LOGIN_USER_KEY);
+        String currentPath = session.getUri().getPath();
+        String lastPath = WebSocketSessionHolder.getSessions(loginUser.getUserId()).getUri().getPath();
+        if (!currentPath.equals(lastPath)){
+            WebSocketSessionHolder.addSession(loginUser.getUserId(), session);
+        }
+        String payload = message.getPayload();
+        if (currentPath.contains(WebSocketConstants.detail)){
+            webSocketApi.dealWithDetailMsg(loginUser, payload);
 
-        // 创建WebSocket消息DTO对象
-        WebSocketMessageDto webSocketMessageDto = new WebSocketMessageDto();
-        webSocketMessageDto.setSessionKeys(List.of(loginUser.getUserId()));
-        webSocketMessageDto.setMessage(message.getPayload());
-        WebSocketUtils.publishMessage(webSocketMessageDto);
+        } else if (currentPath.contains(WebSocketConstants.list)) {
+            webSocketApi.dealWithListMsg(loginUser, payload);
+
+        } else {
+            // 创建WebSocket消息DTO对象
+            WebSocketMessageDto webSocketMessageDto = new WebSocketMessageDto();
+            webSocketMessageDto.setSessionKeys(List.of(loginUser.getUserId()));
+            webSocketMessageDto.setMessage(payload);
+            WebSocketUtils.publishMessage(webSocketMessageDto);
+        }
+
     }
 
     /**
