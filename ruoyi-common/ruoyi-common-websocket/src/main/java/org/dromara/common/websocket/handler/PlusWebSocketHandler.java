@@ -54,6 +54,7 @@ public class PlusWebSocketHandler extends AbstractWebSocketHandler {
     @Override
     protected void handleTextMessage(WebSocketSession session, TextMessage message) throws Exception {
         // 从WebSocket会话中获取登录用户信息
+        log.info("socket：接受到消息 {}", message.getPayload());
         LoginUser loginUser = (LoginUser) session.getAttributes().get(LOGIN_USER_KEY);
         String currentPath = session.getUri().getPath();
         String lastPath = WebSocketSessionHolder.getSessions(loginUser.getUserId()).getUri().getPath();
