@@ -1,6 +1,7 @@
 package org.dromara.web.domain.bo;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 
 /**
@@ -9,6 +10,7 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
  * @Date : 2024/7/16 23:01
  * @Description :
  **/
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class EqAppHomeBo  extends BaseEntity{
     /**

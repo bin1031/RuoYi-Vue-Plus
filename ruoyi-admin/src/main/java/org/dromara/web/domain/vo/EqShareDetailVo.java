@@ -4,6 +4,7 @@ import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.dromara.web.domain.EqShare;
 
 import java.io.Serial;
@@ -17,6 +18,7 @@ import java.util.List;
  * @author zzc
  * @date 2024-07-19
  */
+@EqualsAndHashCode(callSuper = true)
 @Data
 @ExcelIgnoreUnannotated
 public class EqShareDetailVo extends EqShareVo {
