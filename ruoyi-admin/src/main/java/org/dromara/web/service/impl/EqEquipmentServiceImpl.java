@@ -259,6 +259,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
 
     @Override
     public EqEquipmentDetailVo getDeviceMsg(EqAppHomeBo bo) {
+        log.info("OpenStatusText开合状态:{},{}",MessageUtils.message("openStatus.name0"),MessageUtils.message("openStatus.name1"));
         EqEquipmentDetailVo result = new EqEquipmentDetailVo();
         result.setEquipmentId(bo.getEquipmentId());
         result.setEquipmentCode(bo.getEquipmentCode());

@@ -3,6 +3,7 @@ package org.dromara.web.controller.app;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.secure.BCrypt;
+import cn.hutool.core.bean.BeanUtil;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.domain.R;
@@ -325,6 +326,17 @@ public class EqHomeController extends BaseController {
     @Log(title = "分布管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/areaIdsDelete/{areaIds}")
     public R<Void> areaIdsDelete(@NotEmpty(message = "主键不能为空") @PathVariable Long[] areaIds) {
+        if (areaIds.length>1) return R.fail("请选择一条数据进行删除");
+        EqEquipmentBo eqEquipmentBo = new EqEquipmentBo();
+        eqEquipmentBo.setAreaId(areaIds[0]);
+        List<EqEquipmentVo> eqEquipmentVos = eqEquipmentService.queryList(eqEquipmentBo);
+        if (!eqEquipmentVos.isEmpty()){
+            List<EqEquipmentBo> bos = BeanUtil.copyToList(eqEquipmentVos, EqEquipmentBo.class);
+            for (EqEquipmentBo bo : bos) {
+                bo.setAreaId(null);
+                eqEquipmentService.updateByBo(bo);
+            }
+        }
         return toAjax(eqAreaService.deleteWithValidByIds(List.of(areaIds), true));
     }
 

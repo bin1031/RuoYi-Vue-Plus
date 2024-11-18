@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.constant.Constants;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.domain.model.LoginUser;
+import org.dromara.common.json.utils.JsonUtils;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.redis.utils.RedisUtils;
@@ -65,7 +66,7 @@ public class WebSocketBusinessHandler implements WebSocketApi {
         }
 
 //        EqEquipmentDetailVo data = deviceMsg.getData();
-        sendMsg = JSON.toJSONString(deviceMsg);
+        sendMsg = JsonUtils.toJsonString(deviceMsg);
         log.info("socket详情发送：{}",sendMsg);
         sendMsg(sendMsg,loginUser.getUserId());
     }
@@ -99,7 +100,7 @@ public class WebSocketBusinessHandler implements WebSocketApi {
                 log.error("获取设备列表失败：{}",e.getMessage());
             }
         }
-        sendMsg = isTure?JSON.toJSONString(list):sendMsg;
+        sendMsg = isTure? JsonUtils.toJsonString(list):sendMsg;
         log.info("socket列表发送：{}",sendMsg);
         sendMsg(sendMsg,loginUser.getUserId());
     }
