@@ -63,7 +63,9 @@ public class EqTextController extends BaseController {
             MessageUtils.message("noinit.name15"),
             MessageUtils.message("noinit.name16"),
             MessageUtils.message("noinit.name17"),
-            MessageUtils.message("noinit.name18")
+            MessageUtils.message("noinit.name18"),
+            MessageUtils.message("noinit.name19"),
+            MessageUtils.message("noinit.name20")
         );
         return R.ok(list);
     }
@@ -324,7 +326,9 @@ public class EqTextController extends BaseController {
             MessageUtils.message("noinit.name15"),
             MessageUtils.message("noinit.name16"),
             MessageUtils.message("noinit.name17"),
-            MessageUtils.message("noinit.name18")
+            MessageUtils.message("noinit.name18"),
+            MessageUtils.message("noinit.name19"),
+            MessageUtils.message("noinit.name20")
         ));
 
         //《修改设备名称》setEqname
