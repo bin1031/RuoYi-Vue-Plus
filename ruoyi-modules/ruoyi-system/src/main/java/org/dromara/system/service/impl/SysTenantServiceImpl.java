@@ -264,6 +264,12 @@ public class SysTenantServiceImpl implements ISysTenantService {
         SysTenant tenant = MapstructUtils.convert(bo, SysTenant.class);
         tenant.setTenantId(null);
         tenant.setPackageId(null);
+
+        String domain = tenant.getDomain();
+        if (domain != null && !domain.isBlank()) {
+            tenant.setDomain(domain.toLowerCase());
+        }
+
         return baseMapper.updateById(tenant) > 0;
     }
 
