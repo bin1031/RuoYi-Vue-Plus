@@ -77,7 +77,8 @@ public class MultipartVo implements Serializable {
         /**
          * 从上传部分的内容生成的实体标签
          */
-        private String entryTag;
+        private String eTag;
+
     }
 
 }
