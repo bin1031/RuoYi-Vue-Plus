@@ -109,6 +109,7 @@
             left join flow_instance b on a.instance_id = b.id
             left join flow_definition c on a.definition_id = c.id where
             a.del_flag ='0' and b.del_flag = '0' and c.del_flag = '0' and a.node_type in ('1','3','4')
+            GROUP BY a.definition_id
         ) t ${ew.getCustomSqlSegment}
     </select>
 
