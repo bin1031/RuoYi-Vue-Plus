@@ -124,6 +124,12 @@ public class SysTenantServiceImpl implements ISysTenantService {
             new LambdaQueryWrapper<SysTenant>().select(SysTenant::getTenantId), x -> {return Convert.toStr(x);});
         String tenantId = generateTenantId(tenantIds);
         add.setTenantId(tenantId);
+
+        String domain = add.getDomain();
+        if (domain != null && !domain.isBlank()) {
+            add.setDomain(domain.toLowerCase());
+        }
+
         boolean flag = baseMapper.insert(add) > 0;
         if (!flag) {
             throw new ServiceException("创建租户失败");
