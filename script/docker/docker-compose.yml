@@ -113,6 +113,20 @@ services:
 #      - /docker/skywalking/agent/:/ruoyi/skywalking/agent
     privileged: true
     network_mode: "host"
+  ruoyi-sso-server:
+    image: ruoyi/ruoyi-sso-server:5.2.2
+    container_name: ruoyi-sso-server
+    environment:
+      # 时区上海
+      TZ: Asia/Shanghai
+      SERVER_PORT: 19000
+    volumes:
+      # 配置文件
+      - /docker/server1/logs/:/ruoyi/server/logs/
+      # skywalking 探针
+    #      - /docker/skywalking/agent/:/ruoyi/skywalking/agent
+    privileged: true
+    network_mode: "host"
 
   ruoyi-server2:
     image: ruoyi/ruoyi-server:5.2.2
