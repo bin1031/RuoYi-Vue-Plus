@@ -11,7 +11,9 @@ RUN mkdir -p /ruoyi/server/logs \
 
 WORKDIR /ruoyi/server
 
-ENV SERVER_PORT=8080 LANG=C.UTF-8 LC_ALL=C.UTF-8 JAVA_OPTS=""
+ENV SERVER_PORT=19000 LANG=C.UTF-8 LC_ALL=C.UTF-8 JAVA_OPTS=""
+# 设置一个默认的容器名
+ENV CONTAINER_NAME ruoyi-sso-server
 
 EXPOSE ${SERVER_PORT}
 

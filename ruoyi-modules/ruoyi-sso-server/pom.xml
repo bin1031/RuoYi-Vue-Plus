@@ -1,184 +1,178 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<parent>
-		<groupId>org.dromara</groupId>
-		<artifactId>ruoyi-modules</artifactId>
-		<version>${revision}</version>
-	</parent>
-	<modelVersion>4.0.0</modelVersion>
-	<artifactId>ruoyi-sso-server</artifactId>
-	<packaging>jar</packaging>
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>org.dromara</groupId>
+        <artifactId>ruoyi-modules</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>ruoyi-sso-server</artifactId>
+    <packaging>jar</packaging>
 
-	<description> sso-server </description>
+    <description>sso-server</description>
 
-	<!-- 定义 Sa-Token 版本号 -->
-	<properties>
-		<sa-token.version>1.38.0</sa-token.version>
-	</properties>
+    <!-- 定义 Sa-Token 版本号 -->
+    <properties>
+        <sa-token.version>1.38.0</sa-token.version>
+    </properties>
 
-	<dependencies>
-		<dependency>
-			<groupId>com.alibaba.cloud</groupId>
-			<artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
-		</dependency>
+    <dependencies>
 
-		<!-- SpringBoot Web依赖 -->
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-web</artifactId>
-		</dependency>
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-common-core</artifactId>
+        </dependency>
+        <!-- 缓存服务 -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-common-redis</artifactId>
+            <version>${revision}</version>
+        </dependency>
 
-		<dependency>
-			<groupId>org.dromara</groupId>
-			<artifactId>ruoyi-common-core</artifactId>
-		</dependency>
-		<!-- 缓存服务 -->
-		<dependency>
-			<groupId>org.dromara</groupId>
-			<artifactId>ruoyi-common-redis</artifactId>
-			<version>${revision}</version>
-		</dependency>
+        <!-- 租户模块 -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-common-tenant</artifactId>
+            <version>${revision}</version>
+        </dependency>
 
-		<!-- RuoYi Common Redis-->
-		<dependency>
-			<groupId>org.dromara</groupId>
-			<artifactId>ruoyi-common-redis</artifactId>
-		</dependency>
-		<!-- Sa-Token 权限认证, 在线文档：http://sa-token.dev33.cn/ -->
-		<dependency>
-			<groupId>cn.dev33</groupId>
-			<artifactId>sa-token-spring-boot3-starter</artifactId>
-		</dependency>
+        <!-- 远程调用模块 TODO rename -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-api-system</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-common-log</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-common-ratelimiter</artifactId>
+        </dependency>
 
-		<!-- Sa-Token 整合 jwt -->
-		<dependency>
-			<groupId>cn.dev33</groupId>
-			<artifactId>sa-token-jwt</artifactId>
-		</dependency>
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-common-social</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-common-encrypt</artifactId>
+        </dependency>
 
-<!--		<dependency>-->
-<!--			<groupId>com.github.ben-manes.caffeine</groupId>-->
-<!--			<artifactId>caffeine</artifactId>-->
-<!--		</dependency>-->
-		<!-- Sa-Token 整合 Redis （使用 jackson 序列化方式） -->
-		<dependency>
-			<groupId>cn.dev33</groupId>
-			<artifactId>sa-token-redis-jackson</artifactId>
-			<version>1.38.0</version>
-		</dependency>
-		<dependency>
-			<groupId>org.apache.commons</groupId>
-			<artifactId>commons-pool2</artifactId>
-		</dependency>
-
-		<!-- Sa-Token 插件：整合SSO -->
-		<dependency>
-			<groupId>cn.dev33</groupId>
-			<artifactId>sa-token-sso</artifactId>
-			<version>1.38.0</version>
-		</dependency>
-
-		<!-- Sa-Token 插件：整合SSO -->
-		<dependency>
-			<groupId>cn.dev33</groupId>
-			<artifactId>sa-token-sso</artifactId>
-			<version>1.38.0</version>
-		</dependency>
-
-<!--		&lt;!&ndash; 安全模块 &ndash;&gt;-->
-<!--		<dependency>-->
-<!--			<groupId>org.dromara</groupId>-->
-<!--			<artifactId>ruoyi-common-security</artifactId>-->
-<!--			<version>${revision}</version>-->
-<!--		</dependency>-->
-
-		<!-- 租户模块 -->
-		<dependency>
-			<groupId>org.dromara</groupId>
-			<artifactId>ruoyi-common-tenant</artifactId>
-			<version>${revision}</version>
-		</dependency>
-
-		<!-- 远程调用模块 TODO rename -->
-		<dependency>
-			<groupId>org.dromara</groupId>
-			<artifactId>ruoyi-api-system</artifactId>
-		</dependency>
-
-		<!-- Apache Dubbo 配置 -->
-		<dependency>
-			<groupId>org.apache.dubbo</groupId>
-			<artifactId>dubbo-spring-boot-starter</artifactId>
-		</dependency>
-
-		<dependency>
-			<groupId>org.apache.dubbo</groupId>
-			<artifactId>dubbo-nacos-spring-boot-starter</artifactId>
-		</dependency>
+        <!--		&lt;!&ndash; 安全模块 &ndash;&gt;-->
+        <!--		<dependency>-->
+        <!--			<groupId>org.dromara</groupId>-->
+        <!--			<artifactId>ruoyi-common-security</artifactId>-->
+        <!--			<version>${revision}</version>-->
+        <!--		</dependency>-->
 
 
-		<!-- JustAuth 的依赖配置-->
-		<dependency>
-			<groupId>me.zhyd.oauth</groupId>
-			<artifactId>JustAuth</artifactId>
-			<version>1.16.6</version>
-		</dependency>
-		<dependency>
-			<groupId>org.dromara</groupId>
-			<artifactId>ruoyi-common-log</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.dromara</groupId>
-			<artifactId>ruoyi-common-ratelimiter</artifactId>
-		</dependency>
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+        </dependency>
 
-		<dependency>
-			<groupId>cn.hutool</groupId>
-			<artifactId>hutool-captcha</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.dromara</groupId>
-			<artifactId>ruoyi-common-social</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.dromara</groupId>
-			<artifactId>ruoyi-common-encrypt</artifactId>
-		</dependency>
+        <!-- SpringBoot Web依赖 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
 
-<!--		<dependency>-->
-<!--			<groupId>org.apache.dubbo</groupId>-->
-<!--			<artifactId>dubbo-metadata-report-redis</artifactId>-->
-<!--			<exclusions>-->
-<!--				<exclusion>-->
-<!--					<groupId>redis.clients</groupId>-->
-<!--					<artifactId>jedis</artifactId>-->
-<!--				</exclusion>-->
-<!--			</exclusions>-->
-<!--		</dependency>-->
+        <!-- Sa-Token 权限认证, 在线文档：http://sa-token.dev33.cn/ -->
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-spring-boot3-starter</artifactId>
+        </dependency>
 
-	</dependencies>
-	<build>
-		<finalName>${project.artifactId}</finalName>
-		<plugins>
-			<plugin>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
-				<version>${spring-boot.version}</version>
-				<executions>
-					<execution>
-						<goals>
-							<goal>repackage</goal>
-						</goals>
-					</execution>
-				</executions>
-			</plugin>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-jar-plugin</artifactId>
-				<version>${maven-jar-plugin.version}</version>
-			</plugin>
-		</plugins>
-	</build>
+        <!-- Sa-Token 整合 jwt -->
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-jwt</artifactId>
+        </dependency>
+
+        <!-- Sa-Token 整合 Redis （使用 jackson 序列化方式） -->
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-redis-jackson</artifactId>
+            <version>1.38.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-pool2</artifactId>
+        </dependency>
+
+        <!-- Sa-Token 插件：整合SSO -->
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-sso</artifactId>
+            <version>1.38.0</version>
+        </dependency>
+
+        <!-- Sa-Token 插件：整合SSO -->
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-sso</artifactId>
+            <version>1.38.0</version>
+        </dependency>
+
+        <!-- Apache Dubbo 配置 -->
+        <dependency>
+            <groupId>org.apache.dubbo</groupId>
+            <artifactId>dubbo-spring-boot-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.dubbo</groupId>
+            <artifactId>dubbo-nacos-spring-boot-starter</artifactId>
+        </dependency>
+
+
+        <!-- JustAuth 的依赖配置-->
+        <dependency>
+            <groupId>me.zhyd.oauth</groupId>
+            <artifactId>JustAuth</artifactId>
+            <version>1.16.6</version>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-captcha</artifactId>
+        </dependency>
+
+        <!--		<dependency>-->
+        <!--			<groupId>org.apache.dubbo</groupId>-->
+        <!--			<artifactId>dubbo-metadata-report-redis</artifactId>-->
+        <!--			<exclusions>-->
+        <!--				<exclusion>-->
+        <!--					<groupId>redis.clients</groupId>-->
+        <!--					<artifactId>jedis</artifactId>-->
+        <!--				</exclusion>-->
+        <!--			</exclusions>-->
+        <!--		</dependency>-->
+
+    </dependencies>
+    <build>
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>${maven-jar-plugin.version}</version>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>

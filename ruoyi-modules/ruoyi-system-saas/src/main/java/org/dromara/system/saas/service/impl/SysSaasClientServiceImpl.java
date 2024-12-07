@@ -51,7 +51,7 @@ public class SysSaasClientServiceImpl implements ISysSaasClientService {
     /**
      * 查询客户端管理
      */
-    @Cacheable(cacheNames = CacheNames.SYS_CLIENT, key = "#clientId")
+    @Cacheable(cacheNames = CacheNames.SYS_SAAS_CLIENT, key = "#clientId")
     @Override
     public SysSaasClientVo queryByClientId(String clientId) {
         return baseMapper.selectVoOne(new LambdaQueryWrapper<SysSaasClient>().eq(SysSaasClient::getClientId, clientId));
@@ -109,7 +109,7 @@ public class SysSaasClientServiceImpl implements ISysSaasClientService {
     /**
      * 修改客户端管理
      */
-    @CacheEvict(cacheNames = CacheNames.SYS_CLIENT, key = "#bo.clientId")
+    @CacheEvict(cacheNames = CacheNames.SYS_SAAS_CLIENT, key = "#bo.clientId")
     @Override
     public Boolean updateByBo(SysSaasClientBo bo) {
         SysSaasClient update = MapstructUtils.convert(bo, SysSaasClient.class);
@@ -121,7 +121,7 @@ public class SysSaasClientServiceImpl implements ISysSaasClientService {
     /**
      * 修改状态
      */
-    @CacheEvict(cacheNames = CacheNames.SYS_CLIENT, key = "#clientId")
+    @CacheEvict(cacheNames = CacheNames.SYS_SAAS_CLIENT, key = "#clientId")
     @Override
     public int updateUserStatus(String clientId, String status) {
         return baseMapper.update(null,
@@ -140,7 +140,7 @@ public class SysSaasClientServiceImpl implements ISysSaasClientService {
     /**
      * 批量删除客户端管理
      */
-    @CacheEvict(cacheNames = CacheNames.SYS_CLIENT, allEntries = true)
+    @CacheEvict(cacheNames = CacheNames.SYS_SAAS_CLIENT, allEntries = true)
     @Override
     public Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid) {
         if (isValid) {
