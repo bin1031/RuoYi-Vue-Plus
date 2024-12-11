@@ -1,8 +1,8 @@
 package org.dromara.common.web.config.properties;
 
 import org.dromara.common.web.enums.CaptchaCategory;
-import org.dromara.common.web.enums.CaptchaType;
 import lombok.Data;
+import org.dromara.common.web.enums.InputCaptchaType;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
@@ -11,7 +11,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @author Lion Li
  */
 @Data
-@ConfigurationProperties(prefix = "captcha")
+@ConfigurationProperties(prefix = "security.captcha")
 public class CaptchaProperties {
 
     private Boolean enable;
@@ -19,20 +19,48 @@ public class CaptchaProperties {
     /**
      * 验证码类型
      */
-    private CaptchaType type;
+    private String type;
 
     /**
-     * 验证码类别
+     * 输入验证码的相关配置
      */
-    private CaptchaCategory category;
+    private InputCaptchaProperties input;
 
     /**
-     * 数字验证码位数
+     * 行为验证码的相关配置
      */
-    private Integer numberLength;
+    private ActCaptchaProperties act;
 
-    /**
-     * 字符验证码长度
-     */
-    private Integer charLength;
+    @Data
+    public static class InputCaptchaProperties {
+
+        /**
+         * 验证码类型 math 数组计算, char 字符验证
+         */
+        private InputCaptchaType type;
+
+        /**
+         * 验证码类别 line 线段干扰, circle 圆圈干扰, shear 扭曲干扰, random 随机行为验证码
+         */
+        private CaptchaCategory category;
+
+        /**
+         * 数字验证码位数
+         */
+        private Integer numberLength;
+
+        /**
+         * 字符验证码长度
+         */
+        private Integer charLength;
+    }
+
+    @Data
+    public static class ActCaptchaProperties {
+
+        /**
+         * 行为验证码类型 random 随机行为验证码
+         */
+        private String type;
+    }
 }
