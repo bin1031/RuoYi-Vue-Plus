@@ -51,6 +51,8 @@
         <anyline.version>8.7.2-20241022</anyline.version>
         <!--工作流配置-->
         <flowable.version>7.0.1</flowable.version>
+        <!-- 行为验证码配置 -->
+        <tianai-captcha.version>1.5.1</tianai-captcha.version>
 
         <!-- 插件版本 -->
         <maven-jar-plugin.version>3.2.2</maven-jar-plugin.version>

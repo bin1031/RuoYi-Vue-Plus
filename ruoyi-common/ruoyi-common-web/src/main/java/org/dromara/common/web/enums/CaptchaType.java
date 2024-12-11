@@ -1,8 +1,5 @@
 package org.dromara.common.web.enums;
 
-import cn.hutool.captcha.generator.CodeGenerator;
-import cn.hutool.captcha.generator.RandomGenerator;
-import org.dromara.common.web.utils.UnsignedMathGenerator;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -18,12 +15,12 @@ public enum CaptchaType {
     /**
      * 数字
      */
-    MATH(UnsignedMathGenerator.class),
+    INPUT("INPUT"),
 
     /**
      * 字符
      */
-    CHAR(RandomGenerator.class);
+    ACT("ACT");
 
-    private final Class<? extends CodeGenerator> clazz;
+    private final String type;
 }
