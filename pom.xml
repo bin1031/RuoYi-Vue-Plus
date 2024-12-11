@@ -40,6 +40,9 @@
         <!-- 离线IP地址定位库 -->
         <ip2region.version>2.7.0</ip2region.version>
 
+        <!-- 谷歌开发并开源的图像文字识别引擎 -->
+        <tesseract.version>5.13.0</tesseract.version>
+
         <!-- OSS 配置 -->
         <aws.sdk.version>2.28.22</aws.sdk.version>
         <aws.crt.version>0.31.3</aws.crt.version>
@@ -314,6 +317,13 @@
                 <groupId>org.lionsoul</groupId>
                 <artifactId>ip2region</artifactId>
                 <version>${ip2region.version}</version>
+            </dependency>
+
+            <!-- 谷歌开发并开源的图像文字识别引擎 -->
+            <dependency>
+                <groupId>net.sourceforge.tess4j</groupId>
+                <artifactId>tess4j</artifactId>
+                <version>${tesseract.version}</version>
             </dependency>
 
             <dependency>
