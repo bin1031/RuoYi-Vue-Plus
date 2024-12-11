@@ -94,6 +94,12 @@
             <artifactId>ip2region</artifactId>
         </dependency>
 
+        <!-- 谷歌开发并开源的图像文字识别引擎 -->
+        <dependency>
+            <groupId>net.sourceforge.tess4j</groupId>
+            <artifactId>tess4j</artifactId>
+        </dependency>
+
     </dependencies>
 
 </project>
