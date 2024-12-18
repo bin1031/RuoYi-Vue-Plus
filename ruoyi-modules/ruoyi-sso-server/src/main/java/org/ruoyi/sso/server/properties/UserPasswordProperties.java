@@ -17,13 +17,13 @@ import org.springframework.context.annotation.Configuration;
 public class UserPasswordProperties {
 
     /**
-     * 密码最大错误次数
+     * 密码最大错误次数，默认5次
      */
-    private Integer maxRetryCount;
+    private Integer maxRetryCount = 5;
 
     /**
      * 密码锁定时间（默认10分钟）
      */
-    private Integer lockTime;
+    private Integer lockTime = 10;
 
 }

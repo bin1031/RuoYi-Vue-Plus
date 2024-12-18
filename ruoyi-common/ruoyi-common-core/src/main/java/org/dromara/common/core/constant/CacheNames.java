@@ -41,10 +41,13 @@ public interface CacheNames {
     String SYS_CLIENT = GlobalConstants.GLOBAL_REDIS_KEY + "sys_client#30d";
 
     /**
-     * 客户端
+     * saas客户端
      */
     String SYS_SAAS_CLIENT = GlobalConstants.GLOBAL_REDIS_KEY + "sys_saas_client#30d";
-
+    /**
+     * saas部门
+     */
+    String SYS_SAAS_DEPT = "sys_saas_dept#30d";
     /**
      * 用户账户
      */

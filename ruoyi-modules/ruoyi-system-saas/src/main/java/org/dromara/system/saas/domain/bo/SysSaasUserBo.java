@@ -24,11 +24,6 @@ import org.dromara.system.saas.domain.SysSaasUser;
 @AutoMapper(target = SysSaasUser.class, reverseConvertGenerate = false)
 public class SysSaasUserBo extends BaseEntity {
 
-    /**
-     * 应用id
-     */
-    @NotBlank(message = "不能为空")
-    private Long applicationId;
 
     /**
      * 用户ID

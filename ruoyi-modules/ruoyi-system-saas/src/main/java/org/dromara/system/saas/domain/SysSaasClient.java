@@ -8,14 +8,14 @@ import lombok.EqualsAndHashCode;
 import java.io.Serial;
 
 /**
- * 授权管理对象 sys2_client
+ * 授权管理对象 sys_saas_client
  *
  * @author Michelle.Chung
  * @date 2023-05-15
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys2_client")
+@TableName("sys_saas_client")
 public class SysSaasClient extends BaseEntity {
 
     @Serial

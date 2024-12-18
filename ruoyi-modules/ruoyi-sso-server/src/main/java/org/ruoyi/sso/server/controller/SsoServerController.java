@@ -165,7 +165,7 @@ public class SsoServerController {
         }
         // 已登录情况下，构建 redirectUrl
         redirect = SaFoxUtil.decoderUrl(redirect);
-        if (SaSsoConsts.MODE_SIMPLE.equals(mode)) {
+            if (SaSsoConsts.MODE_SIMPLE.equals(mode)) {
             // 模式一
             SaSsoUtil.checkRedirectUrl(redirect);
             return SaResult.data(redirect);

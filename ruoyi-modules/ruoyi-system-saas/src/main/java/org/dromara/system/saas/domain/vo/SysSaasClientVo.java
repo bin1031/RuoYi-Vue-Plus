@@ -14,7 +14,7 @@ import java.util.List;
 
 
 /**
- * 授权管理视图对象 sys2_client
+ * 授权管理视图对象 sys_saas_client
  *
  * @author Michelle.Chung
  * @date 2023-05-15

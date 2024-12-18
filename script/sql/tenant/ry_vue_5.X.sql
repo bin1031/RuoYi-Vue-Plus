@@ -819,7 +819,7 @@ insert into sys2_oss_config values (5, '000000', 'image',  'ruoyi',            '
 -- ----------------------------
 -- 系统授权表
 -- ----------------------------
-create table sys2_client (
+create table sys_saas_client (
                             id                  bigint(20)    not null            comment 'id',
                             client_id           varchar(64)   default null        comment '客户端id',
                             client_key          varchar(32)   default null        comment '客户端key',
@@ -837,6 +837,3 @@ create table sys2_client (
                             update_time         datetime      default null        comment '更新时间',
                             primary key (id)
 ) engine=innodb comment='系统授权表';
-
-insert into sys2_client values (1, 'e5cd7e4891bf95d1d19206ce24a7b32e', 'pc', 'pc123', 'password,social', 'pc', 1800, 604800, 0, 0, 103, 1, sysdate(), 1, sysdate());
-insert into sys2_client values (2, '428a8310cd442757ae699df5d894f051', 'app', 'app123', 'password,sms,social', 'android', 1800, 604800, 0, 0, 103, 1, sysdate(), 1, sysdate());
