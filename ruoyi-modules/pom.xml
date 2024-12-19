@@ -16,7 +16,6 @@
         <module>ruoyi-system</module>
         <module>ruoyi-system-saas</module>
 <!--        <module>ruoyi-workflow</module>-->
-        <module>ruoyi-sso-server</module>
     </modules>
 
     <artifactId>ruoyi-modules</artifactId>

@@ -459,6 +459,7 @@
         <module>ruoyi-extend</module>
         <module>ruoyi-modules</module>
         <module>ruoyi-api</module>
+        <module>ruoyi-site</module>
     </modules>
     <packaging>pom</packaging>
 
