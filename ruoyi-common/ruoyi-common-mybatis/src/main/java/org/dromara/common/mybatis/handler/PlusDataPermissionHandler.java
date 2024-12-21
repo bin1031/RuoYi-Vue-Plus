@@ -1,5 +1,6 @@
 package org.dromara.common.mybatis.handler;
 
+import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.annotation.AnnotationUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
@@ -86,6 +87,9 @@ public class PlusDataPermissionHandler {
      * @return 数据过滤条件的 SQL 片段
      */
     public Expression getSqlSegment(Expression where, String mappedStatementId, boolean isSelect) {
+        if (!StpUtil.isLogin()) {
+            return where;
+        }
         // 获取数据权限配置
         DataPermission dataPermission = getDataPermission(mappedStatementId);
         // 获取当前登录用户信息
