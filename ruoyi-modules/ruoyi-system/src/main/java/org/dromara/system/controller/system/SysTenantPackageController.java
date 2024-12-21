@@ -69,7 +69,7 @@ public class SysTenantPackageController extends BaseController {
     @PostMapping("/export")
     public void export(SysTenantPackageBo bo, HttpServletResponse response) {
         List<SysTenantPackageVo> list = tenantPackageService.queryList(bo);
-        ExcelUtil.exportExcel(list, "租户套餐", SysTenantPackageVo.class, response);
+        ExcelUtil.exportExcel(list, null, "租户套餐", SysTenantPackageVo.class, response);
     }
 
     /**

@@ -77,16 +77,17 @@ public class ExcelUtil {
     /**
      * 导出excel
      *
-     * @param list      导出数据集合
-     * @param sheetName 工作表的名称
-     * @param clazz     实体类
-     * @param response  响应体
+     * @param list                    导出数据集合
+     * @param excludeColumnFieldNames 排除的列字段名称集合
+     * @param sheetName               工作表的名称
+     * @param clazz                   实体类
+     * @param response                响应体
      */
-    public static <T> void exportExcel(List<T> list, String sheetName, Class<T> clazz, HttpServletResponse response) {
+    public static <T> void exportExcel(List<T> list, Collection<String> excludeColumnFieldNames, String sheetName, Class<T> clazz, HttpServletResponse response) {
         try {
             resetResponse(sheetName, response);
             ServletOutputStream os = response.getOutputStream();
-            exportExcel(list, sheetName, clazz, false, os, null);
+            exportExcel(list, excludeColumnFieldNames, sheetName, clazz, false, os, null);
         } catch (IOException e) {
             throw new RuntimeException("导出Excel异常");
         }
@@ -95,17 +96,18 @@ public class ExcelUtil {
     /**
      * 导出excel
      *
-     * @param list      导出数据集合
-     * @param sheetName 工作表的名称
-     * @param clazz     实体类
-     * @param response  响应体
-     * @param options   级联下拉选
+     * @param list                    导出数据集合
+     * @param excludeColumnFieldNames 排除的列字段名称集合
+     * @param sheetName               工作表的名称
+     * @param clazz                   实体类
+     * @param response                响应体
+     * @param options                 级联下拉选
      */
-    public static <T> void exportExcel(List<T> list, String sheetName, Class<T> clazz, HttpServletResponse response, List<DropDownOptions> options) {
+    public static <T> void exportExcel(List<T> list, Collection<String> excludeColumnFieldNames, String sheetName, Class<T> clazz, HttpServletResponse response, List<DropDownOptions> options) {
         try {
             resetResponse(sheetName, response);
             ServletOutputStream os = response.getOutputStream();
-            exportExcel(list, sheetName, clazz, false, os, options);
+            exportExcel(list, excludeColumnFieldNames, sheetName, clazz, false, os, options);
         } catch (IOException e) {
             throw new RuntimeException("导出Excel异常");
         }
@@ -114,17 +116,18 @@ public class ExcelUtil {
     /**
      * 导出excel
      *
-     * @param list      导出数据集合
-     * @param sheetName 工作表的名称
-     * @param clazz     实体类
-     * @param merge     是否合并单元格
-     * @param response  响应体
+     * @param list                    导出数据集合
+     * @param excludeColumnFieldNames 排除的列字段名称集合
+     * @param sheetName               工作表的名称
+     * @param clazz                   实体类
+     * @param merge                   是否合并单元格
+     * @param response                响应体
      */
-    public static <T> void exportExcel(List<T> list, String sheetName, Class<T> clazz, boolean merge, HttpServletResponse response) {
+    public static <T> void exportExcel(List<T> list, Collection<String> excludeColumnFieldNames, String sheetName, Class<T> clazz, boolean merge, HttpServletResponse response) {
         try {
             resetResponse(sheetName, response);
             ServletOutputStream os = response.getOutputStream();
-            exportExcel(list, sheetName, clazz, merge, os, null);
+            exportExcel(list, excludeColumnFieldNames, sheetName, clazz, merge, os, null);
         } catch (IOException e) {
             throw new RuntimeException("导出Excel异常");
         }
@@ -133,18 +136,19 @@ public class ExcelUtil {
     /**
      * 导出excel
      *
-     * @param list      导出数据集合
-     * @param sheetName 工作表的名称
-     * @param clazz     实体类
-     * @param merge     是否合并单元格
-     * @param response  响应体
-     * @param options   级联下拉选
+     * @param list                    导出数据集合
+     * @param excludeColumnFieldNames 排除的列字段名称集合
+     * @param sheetName               工作表的名称
+     * @param clazz                   实体类
+     * @param merge                   是否合并单元格
+     * @param response                响应体
+     * @param options                 级联下拉选
      */
-    public static <T> void exportExcel(List<T> list, String sheetName, Class<T> clazz, boolean merge, HttpServletResponse response, List<DropDownOptions> options) {
+    public static <T> void exportExcel(List<T> list, Collection<String> excludeColumnFieldNames, String sheetName, Class<T> clazz, boolean merge, HttpServletResponse response, List<DropDownOptions> options) {
         try {
             resetResponse(sheetName, response);
             ServletOutputStream os = response.getOutputStream();
-            exportExcel(list, sheetName, clazz, merge, os, options);
+            exportExcel(list, excludeColumnFieldNames, sheetName, clazz, merge, os, options);
         } catch (IOException e) {
             throw new RuntimeException("导出Excel异常");
         }
@@ -153,43 +157,49 @@ public class ExcelUtil {
     /**
      * 导出excel
      *
-     * @param list      导出数据集合
-     * @param sheetName 工作表的名称
-     * @param clazz     实体类
-     * @param os        输出流
+     * @param list                    导出数据集合
+     * @param excludeColumnFieldNames 排除的列字段名称集合
+     * @param sheetName               工作表的名称
+     * @param clazz                   实体类
+     * @param os                      输出流
      */
-    public static <T> void exportExcel(List<T> list, String sheetName, Class<T> clazz, OutputStream os) {
-        exportExcel(list, sheetName, clazz, false, os, null);
+    public static <T> void exportExcel(List<T> list, Collection<String> excludeColumnFieldNames, String sheetName, Class<T> clazz, OutputStream os) {
+        exportExcel(list, excludeColumnFieldNames, sheetName, clazz, false, os, null);
     }
 
     /**
      * 导出excel
      *
-     * @param list      导出数据集合
-     * @param sheetName 工作表的名称
-     * @param clazz     实体类
-     * @param os        输出流
-     * @param options   级联下拉选内容
+     * @param list                    导出数据集合
+     * @param excludeColumnFieldNames 排除的列字段名称集合
+     * @param sheetName               工作表的名称
+     * @param clazz                   实体类
+     * @param os                      输出流
+     * @param options                 级联下拉选内容
      */
-    public static <T> void exportExcel(List<T> list, String sheetName, Class<T> clazz, OutputStream os, List<DropDownOptions> options) {
-        exportExcel(list, sheetName, clazz, false, os, options);
+    public static <T> void exportExcel(List<T> list, Collection<String> excludeColumnFieldNames, String sheetName, Class<T> clazz, OutputStream os, List<DropDownOptions> options) {
+        exportExcel(list, excludeColumnFieldNames, sheetName, clazz, false, os, options);
     }
 
     /**
      * 导出excel
      *
-     * @param list      导出数据集合
-     * @param sheetName 工作表的名称
-     * @param clazz     实体类
-     * @param merge     是否合并单元格
-     * @param os        输出流
+     * @param list                    导出数据集合
+     * @param excludeColumnFieldNames 排除的列字段名称集合
+     * @see com.alibaba.excel.write.builder.AbstractExcelWriterParameterBuilder#excludeColumnFieldNames(java.util.Collection)
+     * @param sheetName               工作表的名称
+     * @param clazz                   实体类
+     * @param merge                   是否合并单元格
+     * @param os                      输出流
      */
-    public static <T> void exportExcel(List<T> list, String sheetName, Class<T> clazz, boolean merge,
+    public static <T> void exportExcel(List<T> list, Collection<String> excludeColumnFieldNames, String sheetName, Class<T> clazz, boolean merge,
                                        OutputStream os, List<DropDownOptions> options) {
         ExcelWriterSheetBuilder builder = EasyExcel.write(os, clazz)
             .autoCloseStream(false)
             // 自动适配
             .registerWriteHandler(new LongestMatchColumnWidthStyleStrategy())
+            // 忽略自定义列
+            .excludeColumnFieldNames(excludeColumnFieldNames)
             // 大数值自动转换 防止失真
             .registerConverter(new ExcelBigNumberConvert())
             .registerWriteHandler(new DataWriteHandler(list.get(0).getClass()))

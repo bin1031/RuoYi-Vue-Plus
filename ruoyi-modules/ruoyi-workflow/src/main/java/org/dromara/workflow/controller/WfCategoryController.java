@@ -54,7 +54,7 @@ public class WfCategoryController extends BaseController {
     @PostMapping("/export")
     public void export(WfCategoryBo bo, HttpServletResponse response) {
         List<WfCategoryVo> list = wfCategoryService.queryList(bo);
-        ExcelUtil.exportExcel(list, "流程分类", WfCategoryVo.class, response);
+        ExcelUtil.exportExcel(list, null, "流程分类", WfCategoryVo.class, response);
     }
 
     /**
