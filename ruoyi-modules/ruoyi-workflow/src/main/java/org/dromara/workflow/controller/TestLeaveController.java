@@ -54,7 +54,7 @@ public class TestLeaveController extends BaseController {
     @PostMapping("/export")
     public void export(TestLeaveBo bo, HttpServletResponse response) {
         List<TestLeaveVo> list = testLeaveService.queryList(bo);
-        ExcelUtil.exportExcel(list, "请假", TestLeaveVo.class, response);
+        ExcelUtil.exportExcel(list, null, "请假", TestLeaveVo.class, response);
     }
 
     /**
