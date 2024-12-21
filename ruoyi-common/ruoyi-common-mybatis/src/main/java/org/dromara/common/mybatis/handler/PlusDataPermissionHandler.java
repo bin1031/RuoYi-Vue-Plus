@@ -87,6 +87,7 @@ public class PlusDataPermissionHandler {
      * @return 数据过滤条件的 SQL 片段
      */
     public Expression getSqlSegment(Expression where, String mappedStatementId, boolean isSelect) {
+        // 未登录，则不过滤数据（防止租户未登录 查询数据异常）
         if (!StpUtil.isLogin()) {
             return where;
         }
