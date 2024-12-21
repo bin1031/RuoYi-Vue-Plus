@@ -98,7 +98,7 @@ public class ExportExcelServiceImpl implements IExportExcelService {
             return everyRowData;
         });
 
-        ExcelUtil.exportExcel(outList, "下拉框示例", ExportDemoVo.class, response, options);
+        ExcelUtil.exportExcel(outList, null, "下拉框示例", ExportDemoVo.class, response, options);
     }
 
     private String buildOptions(List<DemoCityData> cityDataList, Integer id) {

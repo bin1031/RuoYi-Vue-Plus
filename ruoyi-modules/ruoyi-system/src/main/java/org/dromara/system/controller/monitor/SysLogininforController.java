@@ -50,7 +50,7 @@ public class SysLogininforController extends BaseController {
     @PostMapping("/export")
     public void export(SysLogininforBo logininfor, HttpServletResponse response) {
         List<SysLogininforVo> list = logininforService.selectLogininforList(logininfor);
-        ExcelUtil.exportExcel(list, "登录日志", SysLogininforVo.class, response);
+        ExcelUtil.exportExcel(list, null, "登录日志", SysLogininforVo.class, response);
     }
 
     /**

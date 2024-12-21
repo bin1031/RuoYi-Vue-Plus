@@ -62,7 +62,7 @@ public class WfFormManageController extends BaseController {
     @PostMapping("/export")
     public void export(WfFormManageBo bo, HttpServletResponse response) {
         List<WfFormManageVo> list = wfFormManageService.queryList(bo);
-        ExcelUtil.exportExcel(list, "表单管理", WfFormManageVo.class, response);
+        ExcelUtil.exportExcel(list, null, "表单管理", WfFormManageVo.class, response);
     }
 
     /**
