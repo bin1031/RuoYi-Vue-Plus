@@ -346,6 +346,7 @@ public class EqHomeController extends BaseController {
     @PostMapping("/list")
     public TableDataInfo<EqEquipmentVo> list(EqAppHomeBo bo, PageQuery pageQuery){
         //当前用户为家庭主体 切换用户后需要传输用户id
+        //zc todo 需要返回半开门设置
         Long currentUserId = LoginHelper.getUserId();
         boolean shared=true;
         List<Long> equipmentIdIds=null;

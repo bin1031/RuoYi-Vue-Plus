@@ -41,7 +41,9 @@ public class SecurityConfig {
                         new AntPathRequestMatcher(adminContextPath + "/assets/**"),
                         new AntPathRequestMatcher(adminContextPath + "/login"),
                         new AntPathRequestMatcher("/actuator"),
-                        new AntPathRequestMatcher("/actuator/**")
+                        new AntPathRequestMatcher("/actuator/**"),
+                        new AntPathRequestMatcher("/protocal"),
+                        new AntPathRequestMatcher("/protocal/**")
                     ).permitAll()
                     .anyRequest().authenticated())
             .formLogin((formLogin) ->

@@ -16,12 +16,17 @@ import org.dromara.web.config.LastWebSocketParamDto;
 import org.dromara.web.controller.app.EqDeviceController;
 import org.dromara.web.controller.app.EqHomeController;
 import org.dromara.web.domain.bo.EqAppHomeBo;
+import org.dromara.web.domain.bo.EqUserConfigBo;
 import org.dromara.web.domain.vo.EqEquipmentDetailVo;
 import org.dromara.web.domain.vo.EqEquipmentVo;
+import org.dromara.web.domain.vo.EqUserConfigVo;
+import org.dromara.web.service.IEqUserConfigService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Locale;
 
 /**
  * @ClassName : WebSocketHandler
@@ -39,18 +44,23 @@ public class WebSocketBusinessHandler implements WebSocketApi {
     @Autowired
     private EqHomeController homeController;
 
+    @Autowired
+    private IEqUserConfigService userConfigService;
+
     @Override
     public void dealWithDetailMsg(LoginUser loginUser, String msg) {
         EqAppHomeBo bo = null;
         String sendMsg = "";
         R<EqEquipmentDetailVo> deviceMsg = null;
         boolean isTrue = true;
+        Long userId = loginUser.getUserId();
         try {
+            initLanguage(userId);
             bo = JSON.parseObject(msg, EqAppHomeBo.class);
             LastWebSocketParamDto dto = new LastWebSocketParamDto();
             dto.setMethod(Constants.METHOD_EQ_DETAIL);
             dto.setBo(bo);
-            RedisUtils.setCacheObject(Constants.WEBSOCKET_METHOD+loginUser.getUserId(),dto);
+            RedisUtils.setCacheObject(Constants.WEBSOCKET_METHOD+ userId,dto);
         } catch (Exception e) {
             log.error("参数错误");
             isTrue = false;
@@ -68,7 +78,19 @@ public class WebSocketBusinessHandler implements WebSocketApi {
 //        EqEquipmentDetailVo data = deviceMsg.getData();
         sendMsg = JsonUtils.toJsonString(deviceMsg);
         log.info("socket详情发送：{}",sendMsg);
-        sendMsg(sendMsg,loginUser.getUserId());
+        sendMsg(sendMsg, userId);
+    }
+
+    private void initLanguage(Long userId) {
+        EqUserConfigBo userConfigBo = new EqUserConfigBo();
+        userConfigBo.setUserId(userId);
+        List<EqUserConfigVo> eqUserConfigVos = userConfigService.queryList(userConfigBo);
+        if(!eqUserConfigVos.isEmpty()){
+            EqUserConfigVo eqUserConfigVo = eqUserConfigVos.get(0);
+            String languageType = eqUserConfigVo.getLanguageType();
+            String[] languages = languageType.split("_");
+            LocaleContextHolder.setDefaultLocale(new Locale(languages[0], languages[1]));
+        }
     }
 
     @Override
@@ -76,12 +98,14 @@ public class WebSocketBusinessHandler implements WebSocketApi {
         EqAppHomeBo bo = null;
         String sendMsg = "";
         boolean isTure = true;
+        Long userId = loginUser.getUserId();
         try {
+            initLanguage(userId);
             bo = JSON.parseObject(msg, EqAppHomeBo.class);
             LastWebSocketParamDto dto = new LastWebSocketParamDto();
             dto.setMethod(Constants.METHOD_EQ_LIST);
             dto.setBo(bo);
-            RedisUtils.setCacheObject(Constants.WEBSOCKET_METHOD +loginUser.getUserId(),dto);
+            RedisUtils.setCacheObject(Constants.WEBSOCKET_METHOD + userId,dto);
         } catch (Exception e) {
             log.error("参数错误");
             sendMsg = "参数错误";
@@ -102,7 +126,7 @@ public class WebSocketBusinessHandler implements WebSocketApi {
         }
         sendMsg = isTure? JsonUtils.toJsonString(list):sendMsg;
         log.info("socket列表发送：{}",sendMsg);
-        sendMsg(sendMsg,loginUser.getUserId());
+        sendMsg(sendMsg, userId);
     }
 
 

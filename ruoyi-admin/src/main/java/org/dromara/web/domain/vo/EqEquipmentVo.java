@@ -101,6 +101,12 @@ public class EqEquipmentVo implements Serializable {
     private Integer lineStatus;
 
     /**
+     * //半开门功能开关：关 false
+     * //半开门功能开关：开 true
+     */
+    private Boolean PartOpenSwitch;
+
+    /**
      * 绑定时间
      */
     @ExcelProperty(value = "绑定时间")

@@ -3,6 +3,7 @@ package org.dromara.web.service.impl;
 import cn.hutool.core.collection.CollUtil;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.MessageUtils;
 import org.dromara.common.core.utils.StringUtils;
@@ -97,6 +98,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
                 }
                 record.setStatus(telemetryMsg.getOpenPercentage());
                 record.setFaultStatus(telemetryMsg.getGarageException());
+                record.setPartOpenSwitch(telemetryMsg.getPartOpenSwitch());
 
                 //开合状态
                 record.setOpenStatus(telemetryMsg.getOpenPercentage());
@@ -432,6 +434,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         //2.查询OTA资源包
 //        DeviceOtaPackages deviceOtaPackages = iotService.httpOtaLastPackages(profileIdId);
         List<DeviceOtaPackages> list = iotService.httpOtaPackages(profileIdId);
+        if (CollUtil.isEmpty(list)) throw new ServiceException("未获取到OTA资源包");
         DeviceOtaPackages lastOtaPackage = list.get(0);
         DeviceOtaPackages currentOtaPackage = null;
 
