@@ -185,6 +185,23 @@ public class ExcelUtil {
      */
     public static <T> void exportExcel(List<T> list, String sheetName, Class<T> clazz, boolean merge,
                                        OutputStream os, List<DropDownOptions> options) {
+        exportExcel(list, sheetName, clazz, merge, os, options, null);
+    }
+
+    /**
+     * 导出Excel（支持自定义字段列选择）
+     *
+     * @param list       导出数据集合
+     * @param sheetName  工作表的名称
+     * @param clazz      实体类，用于定义Excel列的映射
+     * @param merge      是否合并单元格
+     * @param os         输出流，用于将生成的Excel写入指定位置
+     * @param options    下拉框选项配置
+     * @param fieldNames 自定义导出的字段名称集合，可控制导出的列范围
+     * @param <T>        数据类型的泛型
+     */
+    public static <T> void exportExcel(List<T> list, String sheetName, Class<T> clazz, boolean merge,
+                                       OutputStream os, List<DropDownOptions> options, List<String> fieldNames) {
         ExcelWriterSheetBuilder builder = EasyExcel.write(os, clazz)
             .autoCloseStream(false)
             // 自动适配
@@ -192,6 +209,9 @@ public class ExcelUtil {
             // 大数值自动转换 防止失真
             .registerConverter(new ExcelBigNumberConvert())
             .sheet(sheetName);
+        if (CollUtil.isNotEmpty(fieldNames)) {
+            builder.includeColumnFieldNames(fieldNames);
+        }
         if (merge) {
             // 合并处理器
             builder.registerWriteHandler(new CellMergeStrategy(list, true));
