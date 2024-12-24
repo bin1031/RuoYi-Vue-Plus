@@ -11,6 +11,7 @@
 
     <modules>
         <module>ruoyi-sso-server</module>
+        <module>ruoyi-h5</module>
     </modules>
 
     <artifactId>ruoyi-site</artifactId>
