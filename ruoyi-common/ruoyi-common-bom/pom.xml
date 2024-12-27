@@ -82,6 +82,12 @@
                 <version>${revision}</version>
             </dependency>
 
+            <dependency>
+                <groupId>org.dromara</groupId>
+                <artifactId>ruoyi-common-pdf</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
             <!-- 限流 -->
             <dependency>
                 <groupId>org.dromara</groupId>
