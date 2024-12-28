@@ -37,8 +37,11 @@ public class MybatisPlusConfig {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
         // 多租户插件 必须放到第一位
         try {
-            TenantLineInnerInterceptor tenant = SpringUtils.getBean(TenantLineInnerInterceptor.class);
-            interceptor.addInnerInterceptor(tenant);
+            boolean enableTenant = Boolean.parseBoolean(SpringUtils.getProperty("tenant.enable"));
+            if (enableTenant) {
+                TenantLineInnerInterceptor tenant = SpringUtils.getBean(TenantLineInnerInterceptor.class);
+                interceptor.addInnerInterceptor(tenant);
+            }
         } catch (BeansException ignore) {
         }
         // 数据权限处理
