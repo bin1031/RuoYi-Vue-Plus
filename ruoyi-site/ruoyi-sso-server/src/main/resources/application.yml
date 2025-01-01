@@ -28,6 +28,10 @@ spring:
           max-idle: 10
           # 连接池中的最小空闲连接
           min-idle: 0
+  cloud:
+    nacos:
+      discovery:
+        server-addr: http://127.0.0.1:8848
 
 # Sa-Token配置
 sa-token:
