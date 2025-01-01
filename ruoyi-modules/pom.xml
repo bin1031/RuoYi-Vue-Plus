@@ -15,6 +15,7 @@
 <!--        <module>ruoyi-job</module>-->
         <module>ruoyi-system</module>
         <module>ruoyi-system-saas</module>
+<!--        <module>ruoyi-h5-saas</module>-->
 <!--        <module>ruoyi-workflow</module>-->
     </modules>
 
