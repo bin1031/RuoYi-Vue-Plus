@@ -2,6 +2,7 @@ package com.luban.api.dao;
 
 import com.luban.api.entity.Scripts;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Mapper;
 
 /**
  * <p>
@@ -11,6 +12,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * @author lizhengwei
  * @since 2024-06-21
  */
+@Mapper
 public interface ScriptsDao extends BaseMapper<Scripts> {
 
 }
