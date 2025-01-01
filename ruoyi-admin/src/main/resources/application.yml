@@ -1,6 +1,6 @@
 spring:
   profiles:
-    active: dev
+    active: ${profiles.active}
   application:
     name: saas-tenant-admin
   config:
@@ -577,3 +577,8 @@ justauth:
       client-id: 10**********6
       client-secret: 1f7d08**********5b7**********29e
       redirect-uri: ${justauth.address}/social-callback?source=gitlab
+
+# 开发环境配置
+server:
+  # 服务器的HTTP端口，默认为19100
+  port: 19100
