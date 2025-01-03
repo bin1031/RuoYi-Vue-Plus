@@ -343,7 +343,7 @@ public class EqDeviceController extends BaseController {
      * 在设备状态变化的时候会实时推送设备信息到前端
      * @param eqEquipmentLogBo
      */
-    @SaIgnore
+    /*@SaIgnore
     @PostMapping("/sendDeviceMsg")
     public void sendDeviceMsg(@RequestBody EqEquipmentLogBo eqEquipmentLogBo){
         String equipmentName = eqEquipmentLogBo.getEquipmentName();
@@ -397,7 +397,7 @@ public class EqDeviceController extends BaseController {
             WebSocketUtils.publishMessage(dto);
         }, 3, TimeUnit.SECONDS);
 
-    }
+    }*/
 
 
 }
