@@ -96,8 +96,20 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
                     log.warn("检测到设备离线状态未更新 设备[{}]离线已更新", equipmentCode);
                     continue;
                 }
-                record.setStatus(telemetryMsg.getOpenPercentage());
-                record.setFaultStatus(telemetryMsg.getGarageException());
+                int status = 0;
+                Integer garageException = telemetryMsg.getGarageException();
+                if (garageException ==11||garageException ==12||garageException ==13||garageException ==14){
+                    status = garageException;
+                }else{//10 无故障
+                    if (telemetryMsg.getWorkState()==0){
+//                        status = telemetryMsg.getOpenPercentage();
+                        status = telemetryMsg.getWorkState();
+                    }else {
+                        status = telemetryMsg.getWorkState();
+                    }
+                }
+                record.setStatus(status);
+                record.setFaultStatus(garageException);
                 record.setPartOpenSwitch(telemetryMsg.getPartOpenSwitch());
 
                 //开合状态
@@ -108,8 +120,14 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
                         :MessageUtils.message("openStatus.name1")+ telemetryMsg.getOpenPercentage()+"%");
 
                 //运行状态
-                record.setRunStatus(telemetryMsg.getGarageException()==10?telemetryMsg.getWorkState():telemetryMsg.getGarageException());
-                record.setRunStatusText(MessageUtils.message("runStatus.name"+record.getRunStatus()));
+                record.setRunStatus(garageException ==10?telemetryMsg.getWorkState(): garageException);
+                String runStatusText = "";
+                if (status == 0){
+                    runStatusText = record.getOpenStatusText();
+                }else {
+                    runStatusText = MessageUtils.message("runStatus.name"+record.getRunStatus());
+                }
+                record.setRunStatusText(runStatusText);
             }else{
                 // 离线不需要调用接口 也不更新状态 在线离线状态要在事件触发的时候更新 否则性能很差
             }
@@ -307,7 +325,15 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
 
         //运行状态
         result.setRunStatus(telemetryMsg.getGarageException()==10?telemetryMsg.getWorkState():telemetryMsg.getGarageException());
-        result.setRunStatusText(MessageUtils.message("runStatus.name"+result.getRunStatus()));
+        Integer runStatus = result.getRunStatus();
+        String runStatusText = "";
+        if (runStatus == 0){
+            runStatusText = result.getOpenStatusText();
+        }else {
+            runStatusText = MessageUtils.message("runStatus.name"+result.getRunStatus());
+        }
+        result.setRunStatusText(runStatusText);
+//        result.setRunStatusText(MessageUtils.message("runStatus.name"+ runStatus));
 
         result.setEquipmentName(eqEquipmentVo.getEquipmentName());
         result.setBindTime(eqEquipmentVo.getBindTime());

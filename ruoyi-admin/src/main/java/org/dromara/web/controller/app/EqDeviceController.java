@@ -244,6 +244,37 @@ public class EqDeviceController extends BaseController {
     }
 
     /**
+     * 状态 eq_status_log_type
+     *
+     * 0.停止中 stop
+     * 1.关闭中 closing
+     * 2.开启中 openning
+     *
+     * 10.无异常 none
+     * 11.红外故障 irException
+     * 12.电机运转故障 motorRunException
+     * 13.电机维护故障 motorMaintainException
+     * 14.设备故障 deviceException
+     *
+     * 101.烟雾报警
+     * 102.红外触发报警
+     * 103.电机运行报警
+     * 104.电机维修报警
+     * 105.非APP开门提醒
+     * 106.非APP关门提醒
+     * 107.关门故障报警
+     * 108.开门故障报警
+     * 109.开门运行提醒
+     * 110.关门运行提醒
+     * 111.忘记关门提醒
+     * 112.门体手动开启提醒
+     * 113.半开门运行提醒
+     * 114.门体停止运行提醒
+     *
+     * 500.设备离线 offline
+     * 501.设备在线 online
+     */
+    /**
      * 保存日志(iot使用 设备状态变动时会触发该状态)
      * @param eqEquipmentLogBo
      */
@@ -288,7 +319,10 @@ public class EqDeviceController extends BaseController {
         eqEquipmentLogBo.setDayOfWeek(dayOfWeek - 1);// Calendar类中星期日为1，星期一为2，依此类推
 
         //更新状态
-        logService.insertByBo(eqEquipmentLogBo);
+        if(!(status==0 ||status==108 ||status==109 ||status==110 ||status==111 ||status==112 ||status==113||status==114||status==500||status==501) )
+        {
+            logService.insertByBo(eqEquipmentLogBo);
+        }
 
         //更新开合度状态到设备
         eqEquipmentBo.setEquipmentId(eqEquipmentVo.getEquipmentId());
@@ -299,7 +333,7 @@ public class EqDeviceController extends BaseController {
         if (status>=10&&status<=14){
             eqEquipmentBo.setFaultStatus(eqEquipmentBo.getFaultStatus());
         }
-
+        eqEquipmentBo.setStatus(status);
         eqEquipmentService.updateByBo(eqEquipmentBo);
     }
 

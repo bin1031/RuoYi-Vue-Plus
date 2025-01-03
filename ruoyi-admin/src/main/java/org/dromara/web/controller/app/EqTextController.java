@@ -213,6 +213,31 @@ public class EqTextController extends BaseController {
         ));
 
         //《数据日志》log
+        result.put("logStatus",Arrays.asList(
+            MessageUtils.message("logStatus.name0"),
+            MessageUtils.message("logStatus.name1"),
+            MessageUtils.message("logStatus.name2"),
+            MessageUtils.message("logStatus.name10"),
+            MessageUtils.message("logStatus.name11"),
+            MessageUtils.message("logStatus.name12"),
+            MessageUtils.message("logStatus.name13"),
+            MessageUtils.message("logStatus.name14"),
+            MessageUtils.message("logStatus.name101"),
+            MessageUtils.message("logStatus.name102"),
+            MessageUtils.message("logStatus.name103"),
+            MessageUtils.message("logStatus.name104"),
+            MessageUtils.message("logStatus.name105"),
+            MessageUtils.message("logStatus.name106"),
+            MessageUtils.message("logStatus.name107"),
+            MessageUtils.message("logStatus.name108"),
+            MessageUtils.message("logStatus.name109"),
+            MessageUtils.message("logStatus.name110"),
+            MessageUtils.message("logStatus.name111"),
+            MessageUtils.message("logStatus.name112"),
+            MessageUtils.message("logStatus.name113"),
+            MessageUtils.message("logStatus.name114")
+        ));
+
         result.put("log",Arrays.asList(
             MessageUtils.message("log.name0"),
             MessageUtils.message("log.name1"),
