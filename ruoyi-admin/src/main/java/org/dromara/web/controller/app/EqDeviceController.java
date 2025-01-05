@@ -283,6 +283,8 @@ public class EqDeviceController extends BaseController {
     public void saveDeviceLogs(@RequestBody EqEquipmentLogBo eqEquipmentLogBo){
         String equipmentName = eqEquipmentLogBo.getEquipmentName();
         Integer status = eqEquipmentLogBo.getStatus();
+        List<String> statusList = Arrays.asList("101", "102", "103", "104", "105", "106", "107", "108", "1", "2", "112", "113");
+        if (!statusList.contains(status.toString())) return;
         //设备id查询
         DeviceByDeviceName deviceByNameDto = iotService.apiTenantDevicesByName(equipmentName);//无信息会抛异常 无需判断
         if (deviceByNameDto==null) throw new RuntimeException("设备不存在");
