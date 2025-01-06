@@ -1,0 +1,11 @@
+spring:
+  profiles:
+    active: ${profiles.active}
+  application:
+    name: ruoyi-tams
+
+# 开发环境配置
+server:
+  # 服务器的HTTP端口，默认为19100
+  port: 19201
+

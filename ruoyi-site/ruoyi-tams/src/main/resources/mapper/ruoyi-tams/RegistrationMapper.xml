@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lhd.tams.module.registration.dao.RegistrationMapper">
+    <select id="selectRegistrationMapperSum" resultType="RegistrationListVO">
+        select r.student_id,
+               s.name          student_name,
+               s.phone         student_phone,
+               r.course_id,
+               c.name          course_name,
+               sum(r.duration) duration,
+               sum(r.lesson)   lesson
+        from t_registration r
+                 left join t_student s on s.id = r.student_id
+                 left join t_course c on c.id = r.course_id
+        where 1 = 1
+            and r.enable_state = 1
+        <if test=" params != null ">
+            <if test=" params.studentIdList != null and params.studentIdList.size != 0 ">
+                and s.id in
+                <foreach collection="params.studentIdList" item="item" open="(" close=")" separator=",">
+                    #{item}
+                </foreach>
+            </if>
+            <if test=" params.courseIdList != null and params.courseIdList.size != 0 ">
+                and c.id in
+                <foreach collection="params.courseIdList" item="item" open="(" close=")" separator=",">
+                    #{item}
+                </foreach>
+            </if>
+            <if test=" params.startClassTime != null">
+                and r.class_time >= #{params.startClassTime}
+            </if>
+            <if test=" params.endClassTime != null">
+                and r.class_time &lt;= #{params.endClassTime}
+            </if>
+        </if>
+        group by r.student_id, s.name, s.phone, r.course_id, c.name
+        order by s.name, duration, lesson
+    </select>
+</mapper>
