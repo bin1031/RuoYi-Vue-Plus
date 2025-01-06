@@ -141,8 +141,9 @@ public class EqIotDeviceController extends BaseController {
      */
     @SaIgnore
     @PostMapping("/sendDeviceMsg2")
-    public void sendDeviceMsg2(@RequestBody EqEquipmentLogBo eqEquipmentLogBo){
-        String status = eqEquipmentLogBo.getStatus() + "";
+    public void sendDeviceMsg2(@RequestBody EqEquipmentLogBo eqEquipmentLogBo) throws InterruptedException {
+        Thread.sleep(1000);
+        /*String status = eqEquipmentLogBo.getStatus() + "";
         String statusCache = tokenCache.getIfPresent("status");
         if (StringUtils.isEmpty(statusCache)){
             tokenCache.put("status",status);
@@ -152,7 +153,7 @@ public class EqIotDeviceController extends BaseController {
             }else{
                 return;
             }
-        }
+        }*/
         String equipmentName = eqEquipmentLogBo.getEquipmentName();
         //设备id查询
         DeviceByDeviceName deviceByNameDto = iotService.apiTenantDevicesByName(equipmentName);//无信息会抛异常 无需判断
