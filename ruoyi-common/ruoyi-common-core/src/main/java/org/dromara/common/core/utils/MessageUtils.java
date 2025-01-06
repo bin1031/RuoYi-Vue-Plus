@@ -30,6 +30,7 @@ public class MessageUtils {
     public static String message(String code, Object... args) {
         try {
             Locale locale = LocaleContextHolder.getLocale();
+            log.info("获取国际化资源文件: {}~{}", locale.toLanguageTag(), code);
 //            if (locale.toLanguageTag().equals("en")) locale = Locale.CHINA;//zc change with userid because socket I18n
             return MESSAGE_SOURCE.getMessage(code, args, locale);
         } catch (NoSuchMessageException e) {

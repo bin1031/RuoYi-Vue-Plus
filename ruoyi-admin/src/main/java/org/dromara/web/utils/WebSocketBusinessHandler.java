@@ -82,14 +82,16 @@ public class WebSocketBusinessHandler implements WebSocketApi {
     }
 
     private void initLanguage(Long userId) {
-        EqUserConfigBo userConfigBo = new EqUserConfigBo();
-        userConfigBo.setUserId(userId);
-        List<EqUserConfigVo> eqUserConfigVos = userConfigService.queryList(userConfigBo);
-        if(!eqUserConfigVos.isEmpty()){
-            EqUserConfigVo eqUserConfigVo = eqUserConfigVos.get(0);
-            String languageType = eqUserConfigVo.getLanguageType();
-            String[] languages = languageType.split("_");
-            LocaleContextHolder.setDefaultLocale(new Locale(languages[0], languages[1]));
+        synchronized (this){
+            EqUserConfigBo userConfigBo = new EqUserConfigBo();
+            userConfigBo.setUserId(userId);
+            List<EqUserConfigVo> eqUserConfigVos = userConfigService.queryList(userConfigBo);
+            if(!eqUserConfigVos.isEmpty()){
+                EqUserConfigVo eqUserConfigVo = eqUserConfigVos.get(0);
+                String languageType = eqUserConfigVo.getLanguageType();
+                String[] languages = languageType.split("_");
+                LocaleContextHolder.setDefaultLocale(new Locale(languages[0], languages[1]));
+            }
         }
     }
 

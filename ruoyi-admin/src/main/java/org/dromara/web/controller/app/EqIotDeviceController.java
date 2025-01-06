@@ -142,7 +142,7 @@ public class EqIotDeviceController extends BaseController {
     @SaIgnore
     @PostMapping("/sendDeviceMsg2")
     public void sendDeviceMsg2(@RequestBody EqEquipmentLogBo eqEquipmentLogBo) throws InterruptedException {
-        Thread.sleep(1000);
+//        Thread.sleep(1000);
         /*String status = eqEquipmentLogBo.getStatus() + "";
         String statusCache = tokenCache.getIfPresent("status");
         if (StringUtils.isEmpty(statusCache)){
