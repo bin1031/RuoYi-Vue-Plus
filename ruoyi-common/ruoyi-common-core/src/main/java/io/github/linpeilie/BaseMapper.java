@@ -24,7 +24,7 @@ public interface BaseMapper<S, T> {
     T convert(S source, @MappingTarget T target);
 
     default T convert(S source, @MappingTarget T target, Consumer<T> beanConsumer) {
-        T bean = convert(source,target);
+        T bean = convert(source, target);
         if (Objects.nonNull(bean) && Objects.nonNull(beanConsumer)) {
             beanConsumer.accept(bean);
         }
