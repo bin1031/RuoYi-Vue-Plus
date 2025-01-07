@@ -117,7 +117,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
                 record.setOpenStatusText(
                     telemetryMsg.getOpenPercentage()==0
                         ?MessageUtils.message("openStatus.name0")
-                        :MessageUtils.message("openStatus.name1")+ telemetryMsg.getOpenPercentage()+"%");
+                        :MessageUtils.message("openStatus.name1"));
 
                 //运行状态
                 record.setRunStatus(garageException ==10?telemetryMsg.getWorkState(): garageException);
@@ -321,7 +321,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
         result.setOpenStatusText(
             telemetryMsg.getOpenPercentage()==0
             ?MessageUtils.message("openStatus.name0")
-            :MessageUtils.message("openStatus.name1")+ telemetryMsg.getOpenPercentage()+"%");
+            :MessageUtils.message("openStatus.name1"));
 
         //运行状态
         result.setRunStatus(telemetryMsg.getGarageException()==10?telemetryMsg.getWorkState():telemetryMsg.getGarageException());
