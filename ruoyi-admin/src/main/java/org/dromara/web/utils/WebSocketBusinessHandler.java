@@ -90,7 +90,10 @@ public class WebSocketBusinessHandler implements WebSocketApi {
                 EqUserConfigVo eqUserConfigVo = eqUserConfigVos.get(0);
                 String languageType = eqUserConfigVo.getLanguageType();
                 String[] languages = languageType.split("_");
-                LocaleContextHolder.setDefaultLocale(new Locale(languages[0], languages[1]));
+//                LocaleContextHolder.setDefaultLocale(new Locale(languages[0], languages[1]));
+                LocaleContextHolder.setLocale(new Locale(languages[0], languages[1]));
+                // 从HTTP请求中获取Locale
+
             }
         }
     }
