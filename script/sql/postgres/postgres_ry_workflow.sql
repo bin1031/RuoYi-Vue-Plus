@@ -9,7 +9,7 @@ CREATE TABLE flow_definition
     category        varchar(100) NULL,                          -- 流程类别
     "version"       varchar(20)  NOT NULL,                      -- 流程版本
     is_publish      int2         NOT NULL DEFAULT 0,            -- 是否发布（0未发布 1已发布 9失效）
-    form_custom bpchar(1) NULL DEFAULT 'N':: character varying, -- 审批表单是否自定义（Y是 N否）
+    form_custom     bpchar(1) NULL DEFAULT 'N':: character varying, -- 审批表单是否自定义（Y是 N否）
     form_path       varchar(100) NULL,                          -- 审批表单路径
     activity_status int2         NOT NULL DEFAULT 1,            -- 流程激活状态（0挂起 1激活）
     listener_type   varchar(100) NULL,                          -- 监听器类型
@@ -17,7 +17,7 @@ CREATE TABLE flow_definition
     ext             varchar(500) NULL,                          -- 扩展字段，预留给业务系统使用
     create_time     timestamp    NULL,                          -- 创建时间
     update_time     timestamp    NULL,                          -- 更新时间
-    del_flag bpchar(1) NULL DEFAULT '0':: character varying,    -- 删除标志
+    del_flag        bpchar(1) NULL DEFAULT '0':: character varying,    -- 删除标志
     tenant_id       varchar(40)  NULL,                          -- 租户id
     CONSTRAINT flow_definition_pkey PRIMARY KEY (id)
 );
@@ -56,12 +56,12 @@ CREATE TABLE flow_node
     listener_path   varchar(400)  NULL,                                 -- 监听器路径
     handler_type    varchar(100)  NULL,                                 -- 处理器类型
     handler_path    varchar(400)  NULL,                                 -- 处理器路径
-    form_custom bpchar(1) NULL DEFAULT 'N':: character varying,         -- 审批表单是否自定义（Y是 N否）
+    form_custom     bpchar(1) NULL DEFAULT 'N':: character varying,         -- 审批表单是否自定义（Y是 N否）
     form_path       varchar(100)  NULL,                                 -- 审批表单路径
     "version"       varchar(20)   NOT NULL,                             -- 版本
     create_time     timestamp     NULL,                                 -- 创建时间
     update_time     timestamp     NULL,                                 -- 更新时间
-    del_flag bpchar(1) NULL DEFAULT '0':: character varying,            -- 删除标志
+    del_flag        bpchar(1) NULL DEFAULT '0':: character varying,            -- 删除标志
     tenant_id       varchar(40)   NULL,                                 -- 租户id
     CONSTRAINT flow_node_pkey PRIMARY KEY (id)
 );
@@ -104,7 +104,7 @@ CREATE TABLE flow_skip
     coordinate     varchar(100) NULL,                        -- 坐标
     create_time    timestamp    NULL,                        -- 创建时间
     update_time    timestamp    NULL,                        -- 更新时间
-    del_flag bpchar(1) NULL DEFAULT '0':: character varying, -- 删除标志
+    del_flag       bpchar(1) NULL DEFAULT '0':: character varying, -- 删除标志
     tenant_id      varchar(40)  NULL,                        -- 租户id
     CONSTRAINT flow_skip_pkey PRIMARY KEY (id)
 );
@@ -140,7 +140,7 @@ CREATE TABLE flow_instance
     create_time     timestamp    NULL,                                    -- 创建时间
     update_time     timestamp    NULL,                                    -- 更新时间
     ext             varchar(500) NULL,                                    -- 扩展字段，预留给业务系统使用
-    del_flag bpchar(1) NULL DEFAULT '0':: character varying,              -- 删除标志
+    del_flag        bpchar(1) NULL DEFAULT '0':: character varying,              -- 删除标志
     tenant_id       varchar(40)  NULL,                                    -- 租户id
     CONSTRAINT flow_instance_pkey PRIMARY KEY (id)
 );
@@ -170,11 +170,11 @@ CREATE TABLE flow_task
     node_code     varchar(100) NOT NULL,                        -- 节点编码
     node_name     varchar(100) NULL,                            -- 节点名称
     node_type     int2         NOT NULL,                        -- 节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）
-    form_custom bpchar(1) NULL DEFAULT 'N':: character varying, -- 审批表单是否自定义（Y是 N否）
+    form_custom   bpchar(1) NULL DEFAULT 'N':: character varying, -- 审批表单是否自定义（Y是 N否）
     form_path     varchar(100) NULL,                            -- 审批表单路径
     create_time   timestamp    NULL,                            -- 创建时间
     update_time   timestamp    NULL,                            -- 更新时间
-    del_flag bpchar(1) NULL DEFAULT '0':: character varying,    -- 删除标志
+    del_flag      bpchar(1) NULL DEFAULT '0':: character varying,    -- 删除标志
     tenant_id     varchar(40)  NULL,                            -- 租户id
     CONSTRAINT flow_task_pkey PRIMARY KEY (id)
 );
@@ -209,13 +209,13 @@ CREATE TABLE flow_his_task
     collaborator     varchar(40)  NULL,                         -- 协作人(只有转办、会签、票签、委派)
     skip_type        varchar(10)  NULL,                         -- 流转类型（PASS通过 REJECT退回 NONE无动作）
     flow_status      varchar(20)  NOT NULL,                     -- 流程状态（0待提交 1审批中 2 审批通过 8已完成 9已退回 10失效）
-    form_custom bpchar(1) NULL DEFAULT 'N':: character varying, -- 审批表单是否自定义（Y是 N否）
+    form_custom      bpchar(1) NULL DEFAULT 'N':: character varying, -- 审批表单是否自定义（Y是 N否）
     form_path        varchar(100) NULL,                         -- 审批表单路径
     ext              varchar(500) NULL,                         -- 扩展字段，预留给业务系统使用
     message          varchar(500) NULL,                         -- 审批意见
     create_time      timestamp    NULL,                         -- 创建时间
     update_time      timestamp    NULL,                         -- 更新时间
-    del_flag bpchar(1) NULL DEFAULT '0':: character varying,    -- 删除标志
+    del_flag         bpchar(1) NULL DEFAULT '0':: character varying,    -- 删除标志
     tenant_id        varchar(40)  NULL,                         -- 租户id
     CONSTRAINT flow_his_task_pkey PRIMARY KEY (id)
 );
@@ -247,13 +247,13 @@ COMMENT ON COLUMN flow_his_task.tenant_id IS '租户id';
 CREATE TABLE flow_user
 (
     id           int8        NOT NULL,                       -- 主键id
-    "type" bpchar(1) NOT NULL,                               -- 人员类型（1待办任务的审批人权限 2待办任务的转办人权限 3流程实例的抄送人权限 4待办任务的委托人权限）
+    "type"       bpchar(1) NOT NULL,                         -- 人员类型（1待办任务的审批人权限 2待办任务的转办人权限 3流程实例的抄送人权限 4待办任务的委托人权限）
     processed_by varchar(80) NULL,                           -- 权限人
     associated   int8        NOT NULL,                       -- 任务表id
     create_time  timestamp   NULL,                           -- 创建时间
     create_by    varchar(80) NULL,                           -- 创建人
     update_time  timestamp   NULL,                           -- 更新时间
-    del_flag bpchar(1) NULL DEFAULT '0':: character varying, -- 删除标志
+    del_flag     bpchar(1) NULL DEFAULT '0':: character varying, -- 删除标志
     tenant_id    varchar(40) NULL,                           -- 租户id
     CONSTRAINT flow_user_pk PRIMARY KEY (id)
 );
@@ -275,18 +275,18 @@ COMMENT ON COLUMN flow_user.tenant_id IS '租户id';
 -- ----------------------------
 CREATE TABLE flow_category
 (
-    category_id   BIGINT      NOT NULL COMMENT '流程分类ID',
-    tenant_id     VARCHAR(20)  DEFAULT '000000' COMMENT '租户编号',
-    parent_id     BIGINT       DEFAULT 0 COMMENT '父流程分类id',
-    ancestors     VARCHAR(500) DEFAULT '' COMMENT '祖级列表',
-    category_name VARCHAR(30) NOT NULL COMMENT '流程分类名称',
-    order_num     INT          DEFAULT 0 COMMENT '显示顺序',
-    del_flag      CHAR(1)      DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
-    create_dept   BIGINT COMMENT '创建部门',
-    create_by     BIGINT COMMENT '创建者',
-    create_time   TIMESTAMP COMMENT '创建时间',
-    update_by     BIGINT COMMENT '更新者',
-    update_time   TIMESTAMP COMMENT '更新时间',
+    category_id   int8         NOT NULL,
+    tenant_id     VARCHAR(20)  DEFAULT '000000'::varchar,
+    parent_id     int8         DEFAULT 0,
+    ancestors     VARCHAR(500) DEFAULT ''::varchar,
+    category_name VARCHAR(30)  NOT NULL,
+    order_num     INT          DEFAULT 0,
+    del_flag      CHAR         DEFAULT '0'::bpchar,
+    create_dept   int8,
+    create_by     int8,
+    create_time   TIMESTAMP,
+    update_by     int8,
+    update_time   TIMESTAMP,
     PRIMARY KEY (category_id)
 );
 
@@ -320,19 +320,19 @@ INSERT INTO flow_category VALUES (109, '000000', 102, '0,100,102', '离职', 2, 
 -- ----------------------------
 CREATE TABLE test_leave
 (
-    id          BIGINT       NOT NULL COMMENT 'id',
-    tenant_id   VARCHAR(20) DEFAULT '000000' COMMENT '租户编号',
-    leave_type  VARCHAR(255) NOT NULL COMMENT '请假类型',
-    start_date  TIMESTAMP    NOT NULL COMMENT '开始时间',
-    end_date    TIMESTAMP    NOT NULL COMMENT '结束时间',
-    leave_days  INT          NOT NULL COMMENT '请假天数',
-    remark      VARCHAR(255) COMMENT '请假原因',
-    status      VARCHAR(255) COMMENT '状态',
-    create_dept BIGINT COMMENT '创建部门',
-    create_by   BIGINT COMMENT '创建者',
-    create_time TIMESTAMP COMMENT '创建时间',
-    update_by   BIGINT COMMENT '更新者',
-    update_time TIMESTAMP COMMENT '更新时间',
+    id          int8         NOT NULL,
+    tenant_id   VARCHAR(20)  DEFAULT '000000'::varchar,
+    leave_type  VARCHAR(255) NOT NULL,
+    start_date  TIMESTAMP    NOT NULL,
+    end_date    TIMESTAMP    NOT NULL,
+    leave_days  int2          NOT NULL,
+    remark      VARCHAR(255),
+    status      VARCHAR(255),
+    create_dept int8,
+    create_by   int8,
+    create_time TIMESTAMP,
+    update_by   int8,
+    update_time TIMESTAMP,
     PRIMARY KEY (id)
 );
 
@@ -362,17 +362,17 @@ INSERT INTO sys_menu VALUES ('11622', '流程分类', '11616', '1', 'category', 
 INSERT INTO sys_menu VALUES ('11629', '我发起的', '11618', '1', 'myDocument', 'workflow/task/myDocument', '', '1', '1', 'C', '0', '0', '', 'guide', 103, 1, now(), NULL, NULL, '');
 INSERT INTO sys_menu VALUES ('11630', '流程监控', '11616', '4', 'monitor', '', '', '1', '0', 'M', '0', '0', '', 'monitor', 103, 1, now(), NULL, NULL, '');
 INSERT INTO sys_menu VALUES ('11631', '待办任务', '11630', '2', 'allTaskWaiting', 'workflow/task/allTaskWaiting', '', '1', '1', 'C', '0', '0', '', 'waiting', 103, 1, now(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11623', '流程分类查询', '11622', '1', '#', '', '', 1, 0, 'F', '0', '0', 'workflow:category:query', '#', 103, 1, now(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11624', '流程分类新增', '11622', '2', '#', '', '', 1, 0, 'F', '0', '0', 'workflow:category:add', '#', 103, 1, now(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11625', '流程分类修改', '11622', '3', '#', '', '', 1, 0, 'F', '0', '0', 'workflow:category:edit', '#', 103, 1, now(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11626', '流程分类删除', '11622', '4', '#', '', '', 1, 0, 'F', '0', '0', 'workflow:category:remove', '#', 103, 1, now(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11627', '流程分类导出', '11622', '5', '#', '', '', 1, 0, 'F', '0', '0', 'workflow:category:export', '#', 103, 1, now(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11638', '请假申请', 5, 1, 'leave', 'workflow/leave/index', '', 1, 0, 'C', '0', '0', 'workflow:leave:list', '#', 103, 1, now(), NULL, NULL, '请假申请菜单');
-INSERT INTO sys_menu VALUES ('11639', '请假申请查询', 11638, 1, '#', '', '', 1, 0, 'F', '0', '0', 'workflow:leave:query', '#', 103, 1, now(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11640', '请假申请新增', 11638, 2, '#', '', '', 1, 0, 'F', '0', '0', 'workflow:leave:add', '#', 103, 1, now(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11641', '请假申请修改', 11638, 3, '#', '', '', 1, 0, 'F', '0', '0', 'workflow:leave:edit', '#', 103, 1, now(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11642', '请假申请删除', 11638, 4, '#', '', '', 1, 0, 'F', '0', '0', 'workflow:leave:remove', '#', 103, 1, now(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11643', '请假申请导出', 11638, 5, '#', '', '', 1, 0, 'F', '0', '0', 'workflow:leave:export', '#', 103, 1, now(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11623', '流程分类查询', '11622', '1', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:category:query', '#', 103, 1, now(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11624', '流程分类新增', '11622', '2', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:category:add', '#', 103, 1, now(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11625', '流程分类修改', '11622', '3', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:category:edit', '#', 103, 1, now(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11626', '流程分类删除', '11622', '4', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:category:remove', '#', 103, 1, now(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11627', '流程分类导出', '11622', '5', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:category:export', '#', 103, 1, now(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11638', '请假申请', '5', '1', 'leave', 'workflow/leave/index', '', '1', '0', 'C', '0', '0', 'workflow:leave:list', '#', 103, 1, now(), NULL, NULL, '请假申请菜单');
+INSERT INTO sys_menu VALUES ('11639', '请假申请查询', '11638', '1', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:leave:query', '#', 103, 1, now(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11640', '请假申请新增', '11638', '2', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:leave:add', '#', 103, 1, now(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11641', '请假申请修改', '11638', '3', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:leave:edit', '#', 103, 1, now(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11642', '请假申请删除', '11638', '4', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:leave:remove', '#', 103, 1, now(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11643', '请假申请导出', '11638', '5', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:leave:export', '#', 103, 1, now(), NULL, NULL, '');
 
 INSERT INTO sys_dict_type VALUES (13, '000000', '业务状态', 'wf_business_status', 103, 1, now(), NULL, NULL, '业务状态列表');
 INSERT INTO sys_dict_type VALUES (14, '000000', '表单类型', 'wf_form_type', 103, 1, now(), NULL, NULL, '表单类型列表');

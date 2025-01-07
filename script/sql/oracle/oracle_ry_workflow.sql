@@ -1,11 +1,7 @@
--- ----------------------------
--- 0、warm-flow-all.sql，地址：https://gitee.com/dromara/warm-flow/blob/master/sql/oracle/oracle-wram-flow-all.sql
--- ----------------------------
+
 create table FLOW_DEFINITION
 (
-    ID NUMBER (20) not null
-        constraint FLOW_DEFINITION_PK
-        primary key,
+    ID NUMBER (20) not null,
     FLOW_CODE VARCHAR2 (40) not null,
     FLOW_NAME VARCHAR2 (100) not null,
     CATEGORY VARCHAR2 (100),
@@ -21,64 +17,31 @@ create table FLOW_DEFINITION
     UPDATE_TIME DATE,
     DEL_FLAG VARCHAR2 (1) default '0',
     TENANT_ID VARCHAR2 (40)
-) /
+);
 
-comment on table FLOW_DEFINITION is '流程定义表'
-/
+alter table FLOW_DEFINITION add constraint PK_FLOW_DEFINITION primary key (ID);
 
-comment on column FLOW_DEFINITION.ID is '主键id'
-/
-
-comment on column FLOW_DEFINITION.FLOW_CODE is '流程编码'
-/
-
-comment on column FLOW_DEFINITION.FLOW_NAME is '流程名称'
-/
-
-comment on column FLOW_DEFINITION.CATEGORY is '流程类别'
-/
-
-comment on column FLOW_DEFINITION.VERSION is '流程版本'
-/
-
-comment on column FLOW_DEFINITION.IS_PUBLISH is '是否发布 (0未发布 1已发布 9失效)'
-/
-
-comment on column FLOW_DEFINITION.FORM_CUSTOM is '审批表单是否自定义 (Y是 N否)'
-/
-
-comment on column FLOW_DEFINITION.FORM_PATH is '审批表单路径'
-/
-
-comment on column FLOW_DEFINITION.ACTIVITY_STATUS is '流程激活状态（0挂起 1激活）'
-/
-
-comment on column FLOW_DEFINITION.LISTENER_TYPE is '监听器类型'
-/
-
-comment on column FLOW_DEFINITION.LISTENER_PATH is '监听器路径'
-/
-
-comment on column FLOW_DEFINITION.EXT is '扩展字段，预留给业务系统使用'
-/
-
-comment on column FLOW_DEFINITION.CREATE_TIME is '创建时间'
-/
-
-comment on column FLOW_DEFINITION.UPDATE_TIME is '更新时间'
-/
-
-comment on column FLOW_DEFINITION.DEL_FLAG is '删除标志'
-/
-
-comment on column FLOW_DEFINITION.TENANT_ID is '租户id'
-/
+comment on table FLOW_DEFINITION is '流程定义表';
+comment on column FLOW_DEFINITION.ID is '主键id';
+comment on column FLOW_DEFINITION.FLOW_CODE is '流程编码';
+comment on column FLOW_DEFINITION.FLOW_NAME is '流程名称';
+comment on column FLOW_DEFINITION.CATEGORY is '流程类别';
+comment on column FLOW_DEFINITION.VERSION is '流程版本';
+comment on column FLOW_DEFINITION.IS_PUBLISH is '是否发布 (0未发布 1已发布 9失效)';
+comment on column FLOW_DEFINITION.FORM_CUSTOM is '审批表单是否自定义 (Y是 N否)';
+comment on column FLOW_DEFINITION.FORM_PATH is '审批表单路径';
+comment on column FLOW_DEFINITION.ACTIVITY_STATUS is '流程激活状态（0挂起 1激活）';
+comment on column FLOW_DEFINITION.LISTENER_TYPE is '监听器类型';
+comment on column FLOW_DEFINITION.LISTENER_PATH is '监听器路径';
+comment on column FLOW_DEFINITION.EXT is '扩展字段，预留给业务系统使用';
+comment on column FLOW_DEFINITION.CREATE_TIME is '创建时间';
+comment on column FLOW_DEFINITION.UPDATE_TIME is '更新时间';
+comment on column FLOW_DEFINITION.DEL_FLAG is '删除标志';
+comment on column FLOW_DEFINITION.TENANT_ID is '租户id';
 
 create table FLOW_NODE
 (
-    ID NUMBER (20) not null
-        constraint FLOW_NODE_PK
-        primary key,
+    ID NUMBER (20) not null,
     NODE_TYPE NUMBER (1) not null,
     DEFINITION_ID NUMBER (20) not null,
     NODE_CODE VARCHAR2 (100) not null,
@@ -99,79 +62,36 @@ create table FLOW_NODE
     DEL_FLAG VARCHAR2 (1) default '0',
     TENANT_ID VARCHAR2 (40),
     PERMISSION_FLAG VARCHAR2 (200)
-) /
+);
 
-comment on table FLOW_NODE is '流程节点表'
-/
+alter table FLOW_NODE add constraint PK_FLOW_NODE primary key (ID);
 
-comment on column FLOW_NODE.ID is '主键id'
-/
-
-comment on column FLOW_NODE.NODE_TYPE is '节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）'
-/
-
-comment on column FLOW_NODE.DEFINITION_ID is '对应flow_definition表的id'
-/
-
-comment on column FLOW_NODE.NODE_CODE is '流程节点编码'
-/
-
-comment on column FLOW_NODE.NODE_NAME is '流程节点名称'
-/
-
-comment on column FLOW_NODE.NODE_RATIO is '流程签署比例值'
-/
-
-comment on column FLOW_NODE.COORDINATE is '坐标'
-/
-
-comment on column FLOW_NODE.SKIP_ANY_NODE is '是否可以退回任意节点（Y是 N否）即将删除'
-/
-
-comment on column FLOW_NODE.ANY_NODE_SKIP is '任意结点跳转'
-/
-
-comment on column FLOW_NODE.LISTENER_TYPE is '监听器类型'
-/
-
-comment on column FLOW_NODE.LISTENER_PATH is '监听器路径'
-/
-
-comment on column FLOW_NODE.HANDLER_TYPE is '处理器类型'
-/
-
-comment on column FLOW_NODE.HANDLER_PATH is '处理器路径'
-/
-
-comment on column FLOW_NODE.FORM_CUSTOM is '审批表单是否自定义 (Y是 N否)'
-/
-
-comment on column FLOW_NODE.FORM_PATH is '审批表单路径'
-/
-
-comment on column FLOW_NODE.VERSION is '版本'
-/
-
-comment on column FLOW_NODE.CREATE_TIME is '创建时间'
-/
-
-comment on column FLOW_NODE.UPDATE_TIME is '更新时间'
-/
-
-comment on column FLOW_NODE.DEL_FLAG is '删除标志'
-/
-
-comment on column FLOW_NODE.TENANT_ID is '租户id'
-/
-
-comment on column FLOW_NODE.PERMISSION_FLAG is '权限标识（权限类型:权限标识，可以多个，用逗号隔开)'
-/
+comment on table FLOW_NODE is '流程节点表';
+comment on column FLOW_NODE.ID is '主键id';
+comment on column FLOW_NODE.NODE_TYPE is '节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）';
+comment on column FLOW_NODE.DEFINITION_ID is '对应flow_definition表的id';
+comment on column FLOW_NODE.NODE_CODE is '流程节点编码';
+comment on column FLOW_NODE.NODE_NAME is '流程节点名称';
+comment on column FLOW_NODE.NODE_RATIO is '流程签署比例值';
+comment on column FLOW_NODE.COORDINATE is '坐标';
+comment on column FLOW_NODE.SKIP_ANY_NODE is '是否可以退回任意节点（Y是 N否）即将删除';
+comment on column FLOW_NODE.ANY_NODE_SKIP is '任意结点跳转';
+comment on column FLOW_NODE.LISTENER_TYPE is '监听器类型';
+comment on column FLOW_NODE.LISTENER_PATH is '监听器路径';
+comment on column FLOW_NODE.HANDLER_TYPE is '处理器类型';
+comment on column FLOW_NODE.HANDLER_PATH is '处理器路径';
+comment on column FLOW_NODE.FORM_CUSTOM is '审批表单是否自定义 (Y是 N否)';
+comment on column FLOW_NODE.FORM_PATH is '审批表单路径';
+comment on column FLOW_NODE.VERSION is '版本';
+comment on column FLOW_NODE.CREATE_TIME is '创建时间';
+comment on column FLOW_NODE.UPDATE_TIME is '更新时间';
+comment on column FLOW_NODE.DEL_FLAG is '删除标志';
+comment on column FLOW_NODE.TENANT_ID is '租户id';
+comment on column FLOW_NODE.PERMISSION_FLAG is '权限标识（权限类型:权限标识，可以多个，用逗号隔开)';
 
 create table FLOW_SKIP
 (
-    ID NUMBER (20) not null
-        constraint FLOW_SKIP_PK
-        primary key,
+    ID NUMBER (20) not null,
     DEFINITION_ID NUMBER (20) not null,
     NOW_NODE_CODE VARCHAR2 (100) not null,
     NOW_NODE_TYPE NUMBER (1),
@@ -185,58 +105,29 @@ create table FLOW_SKIP
     UPDATE_TIME DATE,
     DEL_FLAG VARCHAR2 (1) default '0',
     TENANT_ID VARCHAR2 (40)
-) /
+);
 
-comment on table FLOW_SKIP is '节点跳转关联表'
-/
+alter table FLOW_SKIP add constraint PK_FLOW_SKIP primary key (ID);
 
-comment on column FLOW_SKIP.ID is '主键id'
-/
-
-comment on column FLOW_SKIP.DEFINITION_ID is '流程定义id'
-/
-
-comment on column FLOW_SKIP.NOW_NODE_CODE is '当前流程节点类型 (0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关)'
-/
-
-comment on column FLOW_SKIP.NOW_NODE_TYPE is '下一个流程节点类型 (0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关)'
-/
-
-comment on column FLOW_SKIP.NEXT_NODE_CODE is '下一个流程节点编码'
-/
-
-comment on column FLOW_SKIP.NEXT_NODE_TYPE is '下一个流程节点类型 (0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关)'
-/
-
-comment on column FLOW_SKIP.SKIP_NAME is '跳转名称'
-/
-
-comment on column FLOW_SKIP.SKIP_TYPE is '跳转类型 (PASS审批通过 REJECT退回)'
-/
-
-comment on column FLOW_SKIP.SKIP_CONDITION is '跳转条件'
-/
-
-comment on column FLOW_SKIP.COORDINATE is '坐标'
-/
-
-comment on column FLOW_SKIP.CREATE_TIME is '创建时间'
-/
-
-comment on column FLOW_SKIP.UPDATE_TIME is '更新时间'
-/
-
-comment on column FLOW_SKIP.DEL_FLAG is '删除标志'
-/
-
-comment on column FLOW_SKIP.TENANT_ID is '租户id'
-/
+comment on table FLOW_SKIP is '节点跳转关联表';
+comment on column FLOW_SKIP.ID is '主键id';
+comment on column FLOW_SKIP.DEFINITION_ID is '流程定义id';
+comment on column FLOW_SKIP.NOW_NODE_CODE is '当前流程节点类型 (0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关)';
+comment on column FLOW_SKIP.NOW_NODE_TYPE is '下一个流程节点类型 (0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关)';
+comment on column FLOW_SKIP.NEXT_NODE_CODE is '下一个流程节点编码';
+comment on column FLOW_SKIP.NEXT_NODE_TYPE is '下一个流程节点类型 (0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关)';
+comment on column FLOW_SKIP.SKIP_NAME is '跳转名称';
+comment on column FLOW_SKIP.SKIP_TYPE is '跳转类型 (PASS审批通过 REJECT退回)';
+comment on column FLOW_SKIP.SKIP_CONDITION is '跳转条件';
+comment on column FLOW_SKIP.COORDINATE is '坐标';
+comment on column FLOW_SKIP.CREATE_TIME is '创建时间';
+comment on column FLOW_SKIP.UPDATE_TIME is '更新时间';
+comment on column FLOW_SKIP.DEL_FLAG is '删除标志';
+comment on column FLOW_SKIP.TENANT_ID is '租户id';
 
 create table FLOW_INSTANCE
 (
-    ID NUMBER not null
-        constraint FLOW_INSTANCE_PK
-        primary key,
+    ID NUMBER not null,
     DEFINITION_ID NUMBER not null,
     BUSINESS_ID VARCHAR2 (40) not null,
     NODE_TYPE NUMBER (1),
@@ -251,62 +142,30 @@ create table FLOW_INSTANCE
     EXT VARCHAR2 (500),
     DEL_FLAG VARCHAR2 (1) default '0',
     TENANT_ID VARCHAR2 (40)
-) /
+);
 
-comment on table FLOW_INSTANCE is '流程实例表'
-/
+alter table FLOW_INSTANCE add constraint PK_FLOW_INSTANCE primary key (ID);
 
-comment on column FLOW_INSTANCE.ID is '主键id'
-/
-
-comment on column FLOW_INSTANCE.DEFINITION_ID is '对应flow_definition表的id'
-/
-
-comment on column FLOW_INSTANCE.BUSINESS_ID is '业务id'
-/
-
-comment on column FLOW_INSTANCE.NODE_TYPE is '开始节点类型 (0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关)'
-/
-
-comment on column FLOW_INSTANCE.NODE_CODE is '开始节点编码'
-/
-
-comment on column FLOW_INSTANCE.NODE_NAME is '开始节点名称'
-/
-
-comment on column FLOW_INSTANCE.VARIABLE is '任务变量'
-/
-
-comment on column FLOW_INSTANCE.FLOW_STATUS is '流程状态（0待提交 1审批中 2 审批通过 3自动通过 4终止 5作废 6撤销 7取回  8已完成 9已退回 10失效）'
-/
-
-comment on column FLOW_INSTANCE.ACTIVITY_STATUS is '流程激活状态（0挂起 1激活）'
-/
-
-comment on column FLOW_INSTANCE.CREATE_BY is '创建者'
-/
-
-comment on column FLOW_INSTANCE.CREATE_TIME is '创建时间'
-/
-
-comment on column FLOW_INSTANCE.UPDATE_TIME is '更新时间'
-/
-
-comment on column FLOW_INSTANCE.EXT is '扩展字段，预留给业务系统使用'
-/
-
-comment on column FLOW_INSTANCE.DEL_FLAG is '删除标志'
-/
-
-comment on column FLOW_INSTANCE.TENANT_ID is '租户id'
-/
-
+comment on table FLOW_INSTANCE is '流程实例表';
+comment on column FLOW_INSTANCE.ID is '主键id';
+comment on column FLOW_INSTANCE.DEFINITION_ID is '对应flow_definition表的id';
+comment on column FLOW_INSTANCE.BUSINESS_ID is '业务id';
+comment on column FLOW_INSTANCE.NODE_TYPE is '开始节点类型 (0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关)';
+comment on column FLOW_INSTANCE.NODE_CODE is '开始节点编码';
+comment on column FLOW_INSTANCE.NODE_NAME is '开始节点名称';
+comment on column FLOW_INSTANCE.VARIABLE is '任务变量';
+comment on column FLOW_INSTANCE.FLOW_STATUS is '流程状态（0待提交 1审批中 2 审批通过 3自动通过 4终止 5作废 6撤销 7取回  8已完成 9已退回 10失效）';
+comment on column FLOW_INSTANCE.ACTIVITY_STATUS is '流程激活状态（0挂起 1激活）';
+comment on column FLOW_INSTANCE.CREATE_BY is '创建者';
+comment on column FLOW_INSTANCE.CREATE_TIME is '创建时间';
+comment on column FLOW_INSTANCE.UPDATE_TIME is '更新时间';
+comment on column FLOW_INSTANCE.EXT is '扩展字段，预留给业务系统使用';
+comment on column FLOW_INSTANCE.DEL_FLAG is '删除标志';
+comment on column FLOW_INSTANCE.TENANT_ID is '租户id';
 
 create table FLOW_TASK
 (
-    ID NUMBER (20) not null
-        constraint FLOW_TASK_PK
-        primary key,
+    ID NUMBER (20) not null,
     DEFINITION_ID NUMBER (20) not null,
     INSTANCE_ID NUMBER (20) not null,
     NODE_CODE VARCHAR2 (100),
@@ -318,46 +177,23 @@ create table FLOW_TASK
     UPDATE_TIME DATE,
     DEL_FLAG VARCHAR2 (1) default '0',
     TENANT_ID VARCHAR2 (40)
-) /
+);
 
-comment on table FLOW_TASK is '待办任务表'
-/
+alter table FLOW_TASK add constraint PK_FLOW_TASK primary key (ID);
 
-comment on column FLOW_TASK.ID is '主键id'
-/
-
-comment on column FLOW_TASK.DEFINITION_ID is '对应flow_definition表的id'
-/
-
-comment on column FLOW_TASK.INSTANCE_ID is '对应flow_instance表的id'
-/
-
-comment on column FLOW_TASK.NODE_CODE is '节点编码'
-/
-
-comment on column FLOW_TASK.NODE_NAME is '节点名称'
-/
-
-comment on column FLOW_TASK.NODE_TYPE is '节点类型 (0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关)'
-/
-
-comment on column FLOW_TASK.FORM_CUSTOM is '审批表单是否自定义 (Y是 N否)'
-/
-
-comment on column FLOW_TASK.FORM_PATH is '审批表单路径'
-/
-
-comment on column FLOW_TASK.CREATE_TIME is '创建时间'
-/
-
-comment on column FLOW_TASK.UPDATE_TIME is '更新时间'
-/
-
-comment on column FLOW_TASK.DEL_FLAG is '删除标志'
-/
-
-comment on column FLOW_TASK.TENANT_ID is '租户id'
-/
+comment on table FLOW_TASK is '待办任务表';
+comment on column FLOW_TASK.ID is '主键id';
+comment on column FLOW_TASK.DEFINITION_ID is '对应flow_definition表的id';
+comment on column FLOW_TASK.INSTANCE_ID is '对应flow_instance表的id';
+comment on column FLOW_TASK.NODE_CODE is '节点编码';
+comment on column FLOW_TASK.NODE_NAME is '节点名称';
+comment on column FLOW_TASK.NODE_TYPE is '节点类型 (0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关)';
+comment on column FLOW_TASK.FORM_CUSTOM is '审批表单是否自定义 (Y是 N否)';
+comment on column FLOW_TASK.FORM_PATH is '审批表单路径';
+comment on column FLOW_TASK.CREATE_TIME is '创建时间';
+comment on column FLOW_TASK.UPDATE_TIME is '更新时间';
+comment on column FLOW_TASK.DEL_FLAG is '删除标志';
+comment on column FLOW_TASK.TENANT_ID is '租户id';
 
 create table FLOW_HIS_TASK
 (
@@ -383,83 +219,37 @@ create table FLOW_HIS_TASK
     UPDATE_TIME DATE,
     DEL_FLAG VARCHAR2 (1) default '0',
     TENANT_ID VARCHAR2 (40)
+);
 
-) /
+alter table FLOW_HIS_TASK add constraint PK_FLOW_HIS_TASK primary key (ID);
 
-comment on table FLOW_HIS_TASK is '历史任务记录表'
-/
-
-comment on column FLOW_HIS_TASK.ID is '主键id'
-/
-
-comment on column FLOW_HIS_TASK.DEFINITION_ID is '对应flow_definition表的id'
-/
-
-comment on column FLOW_HIS_TASK.INSTANCE_ID is '对应flow_instance表的id'
-/
-
-comment on column FLOW_HIS_TASK.TASK_ID is '对应flow_task表的id'
-/
-
-comment on column FLOW_HIS_TASK.NODE_CODE is '开始节点编码'
-/
-
-comment on column FLOW_HIS_TASK.NODE_NAME is '开始节点名称'
-/
-
-comment on column FLOW_HIS_TASK.NODE_TYPE is '开始节点类型 (0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关)'
-/
-
-comment on column FLOW_HIS_TASK.TARGET_NODE_CODE is '目标节点编码'
-/
-
-comment on column FLOW_HIS_TASK.TARGET_NODE_NAME is '目标节点名称'
-/
-
-comment on column FLOW_HIS_TASK.SKIP_TYPE is '流转类型（PASS通过 REJECT退回 NONE无动作）'
-/
-
-comment on column FLOW_HIS_TASK.FLOW_STATUS is '流程状态（1审批中 2 审批通过 9已退回 10失效）'
-/
-
-comment on column FLOW_HIS_TASK.FORM_CUSTOM is '审批表单是否自定义 (Y是 N否)'
-/
-
-comment on column FLOW_HIS_TASK.FORM_PATH is '审批表单路径'
-/
-
-comment on column FLOW_HIS_TASK.MESSAGE is '审批意见'
-/
-
-comment on column FLOW_HIS_TASK.EXT is '扩展字段，预留给业务系统使用'
-/
-
-comment on column FLOW_HIS_TASK.CREATE_TIME is '任务开始时间'
-/
-
-comment on column FLOW_HIS_TASK.UPDATE_TIME is '审批完成时间'
-/
-
-comment on column FLOW_HIS_TASK.DEL_FLAG is '删除标志'
-/
-
-comment on column FLOW_HIS_TASK.TENANT_ID is '租户id'
-/
-
-comment on column FLOW_HIS_TASK.APPROVER is '审批者'
-/
-
-comment on column FLOW_HIS_TASK.COOPERATE_TYPE is '协作方式(1审批 2转办 3委派 4会签 5票签 6加签 7减签)'
-/
-
-comment on column FLOW_HIS_TASK.COLLABORATOR is '协作人'
-/
+comment on table FLOW_HIS_TASK is '历史任务记录表';
+comment on column FLOW_HIS_TASK.ID is '主键id';
+comment on column FLOW_HIS_TASK.DEFINITION_ID is '对应flow_definition表的id';
+comment on column FLOW_HIS_TASK.INSTANCE_ID is '对应flow_instance表的id';
+comment on column FLOW_HIS_TASK.TASK_ID is '对应flow_task表的id';
+comment on column FLOW_HIS_TASK.NODE_CODE is '开始节点编码';
+comment on column FLOW_HIS_TASK.NODE_NAME is '开始节点名称';
+comment on column FLOW_HIS_TASK.NODE_TYPE is '开始节点类型 (0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关)';
+comment on column FLOW_HIS_TASK.TARGET_NODE_CODE is '目标节点编码';
+comment on column FLOW_HIS_TASK.TARGET_NODE_NAME is '目标节点名称';
+comment on column FLOW_HIS_TASK.SKIP_TYPE is '流转类型（PASS通过 REJECT退回 NONE无动作）';
+comment on column FLOW_HIS_TASK.FLOW_STATUS is '流程状态（1审批中 2 审批通过 9已退回 10失效）';
+comment on column FLOW_HIS_TASK.FORM_CUSTOM is '审批表单是否自定义 (Y是 N否)';
+comment on column FLOW_HIS_TASK.FORM_PATH is '审批表单路径';
+comment on column FLOW_HIS_TASK.MESSAGE is '审批意见';
+comment on column FLOW_HIS_TASK.EXT is '扩展字段，预留给业务系统使用';
+comment on column FLOW_HIS_TASK.CREATE_TIME is '任务开始时间';
+comment on column FLOW_HIS_TASK.UPDATE_TIME is '审批完成时间';
+comment on column FLOW_HIS_TASK.DEL_FLAG is '删除标志';
+comment on column FLOW_HIS_TASK.TENANT_ID is '租户id';
+comment on column FLOW_HIS_TASK.APPROVER is '审批者';
+comment on column FLOW_HIS_TASK.COOPERATE_TYPE is '协作方式(1审批 2转办 3委派 4会签 5票签 6加签 7减签)';
+comment on column FLOW_HIS_TASK.COLLABORATOR is '协作人';
 
 create table FLOW_USER
 (
-    ID NUMBER (20) not null
-        constraint FLOW_USER_PK
-        primary key,
+    ID NUMBER (20) not null,
     TYPE VARCHAR2 (1) not null,
     PROCESSED_BY VARCHAR2 (80),
     ASSOCIATED NUMBER (20) not null,
@@ -468,42 +258,22 @@ create table FLOW_USER
     UPDATE_TIME DATE,
     DEL_FLAG VARCHAR2 (1) default '0',
     TENANT_ID VARCHAR2 (40)
-) /
+);
 
-comment on table FLOW_USER is '待办任务表'
-/
+alter table FLOW_USER add constraint PK_FLOW_USER primary key (ID);
 
-comment on column FLOW_USER.ID is '主键id'
-/
+comment on table FLOW_USER is '待办任务表';
+comment on column FLOW_USER.ID is '主键id';
+comment on column FLOW_USER.TYPE is '人员类型（1待办任务的审批人权限 2待办任务的转办人权限 3待办任务的委托人权限）';
+comment on column FLOW_USER.PROCESSED_BY is '权限人)';
+comment on column FLOW_USER.ASSOCIATED is '任务表id';
+comment on column FLOW_USER.CREATE_TIME is '创建时间';
+comment on column FLOW_USER.CREATE_BY is '节点名称';
+comment on column FLOW_USER.UPDATE_TIME is '更新时间';
+comment on column FLOW_USER.DEL_FLAG is '删除标志';
+comment on column FLOW_USER.TENANT_ID is '租户id';
 
-comment on column FLOW_USER.TYPE is '人员类型（1待办任务的审批人权限 2待办任务的转办人权限 3待办任务的委托人权限）'
-/
-
-comment on column FLOW_USER.PROCESSED_BY is '权限人)'
-/
-
-comment on column FLOW_USER.ASSOCIATED is '任务表id'
-/
-
-comment on column FLOW_USER.CREATE_TIME is '创建时间'
-/
-
-comment on column FLOW_USER.CREATE_BY is '节点名称'
-/
-
-comment on column FLOW_USER.UPDATE_TIME is '更新时间'
-/
-
-comment on column FLOW_USER.DEL_FLAG is '删除标志'
-/
-
-comment on column FLOW_USER.TENANT_ID is '租户id'
-/
-
-create index USER_PROCESSED_TYPE
-    on FLOW_USER (PROCESSED_BY, TYPE)
-    /
-
+create index USER_PROCESSED_TYPE on FLOW_USER (PROCESSED_BY, TYPE);
 
 -- ----------------------------
 -- 流程分类表
@@ -521,9 +291,10 @@ CREATE TABLE flow_category
     create_by NUMBER (20),
     create_time DATE,
     update_by NUMBER (20),
-    update_time DATE,
-    CONSTRAINT pk_flow_category PRIMARY KEY (category_id)
+    update_time DATE
 );
+
+alter table flow_category add constraint pk_flow_category primary key (category_id);
 
 COMMENT ON TABLE flow_category IS '流程分类';
 COMMENT ON COLUMN flow_category.category_id IS '流程分类ID';
@@ -568,9 +339,10 @@ CREATE TABLE test_leave
     create_by NUMBER (20),
     create_time DATE,
     update_by NUMBER (20),
-    update_time DATE,
-    CONSTRAINT pk_test_leave PRIMARY KEY (id)
+    update_time DATE
 );
+
+alter table test_leave add constraint pk_test_leave primary key (id);
 
 COMMENT ON TABLE test_leave IS '请假申请表';
 COMMENT ON COLUMN test_leave.id IS 'ID';
@@ -599,18 +371,18 @@ INSERT INTO sys_menu VALUES ('11629', '我发起的', '11618', '1', 'myDocument'
 INSERT INTO sys_menu VALUES ('11630', '流程监控', '11616', '4', 'monitor', '', '', '1', '0', 'M', '0', '0', '', 'monitor', 103, 1, SYSDATE, NULL, NULL, '');
 INSERT INTO sys_menu VALUES ('11631', '待办任务', '11630', '2', 'allTaskWaiting', 'workflow/task/allTaskWaiting', '', '1', '1', 'C', '0', '0', '', 'waiting', 103, 1, SYSDATE, NULL, NULL, '');
 
-INSERT INTO sys_menu VALUES ('11623', '流程分类查询', '11622', '1', '#', '', '', 1, 0, 'F', '0', '0', 'workflow:category:query', '#', 103, 1, SYSDATE, NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11624', '流程分类新增', '11622', '2', '#', '', '', 1, 0, 'F', '0', '0', 'workflow:category:add', '#', 103, 1, SYSDATE, NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11625', '流程分类修改', '11622', '3', '#', '', '', 1, 0, 'F', '0', '0', 'workflow:category:edit', '#', 103, 1, SYSDATE, NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11626', '流程分类删除', '11622', '4', '#', '', '', 1, 0, 'F', '0', '0', 'workflow:category:remove', '#', 103, 1, SYSDATE, NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('11627', '流程分类导出', '11622', '5', '#', '', '', 1, 0, 'F', '0', '0', 'workflow:category:export', '#', 103, 1, SYSDATE, NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11623', '流程分类查询', '11622', '1', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:category:query', '#', 103, 1, SYSDATE, NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11624', '流程分类新增', '11622', '2', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:category:add', '#', 103, 1, SYSDATE, NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11625', '流程分类修改', '11622', '3', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:category:edit', '#', 103, 1, SYSDATE, NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11626', '流程分类删除', '11622', '4', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:category:remove', '#', 103, 1, SYSDATE, NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11627', '流程分类导出', '11622', '5', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:category:export', '#', 103, 1, SYSDATE, NULL, NULL, '');
 
-INSERT INTO sys_menu VALUES (11638, '请假申请', 5, 1, 'leave', 'workflow/leave/index', '', 1, 0, 'C', '0', '0', 'workflow:leave:list', '#', 103, 1, SYSDATE, NULL, NULL, '请假申请菜单');
-INSERT INTO sys_menu VALUES (11639, '请假申请查询', 11638, 1, '#', '', '', 1, 0, 'F', '0', '0', 'workflow:leave:query', '#', 103, 1, SYSDATE, NULL, NULL, '');
-INSERT INTO sys_menu VALUES (11640, '请假申请新增', 11638, 2, '#', '', '', 1, 0, 'F', '0', '0', 'workflow:leave:add', '#', 103, 1, SYSDATE, NULL, NULL, '');
-INSERT INTO sys_menu VALUES (11641, '请假申请修改', 11638, 3, '#', '', '', 1, 0, 'F', '0', '0', 'workflow:leave:edit', '#', 103, 1, SYSDATE, NULL, NULL, '');
-INSERT INTO sys_menu VALUES (11642, '请假申请删除', 11638, 4, '#', '', '', 1, 0, 'F', '0', '0', 'workflow:leave:remove', '#', 103, 1, SYSDATE, NULL, NULL, '');
-INSERT INTO sys_menu VALUES (11643, '请假申请导出', 11638, 5, '#', '', '', 1, 0, 'F', '0', '0', 'workflow:leave:export', '#', 103, 1, SYSDATE, NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11638', '请假申请', '5', '1', 'leave', 'workflow/leave/index', '', '1', '0', 'C', '0', '0', 'workflow:leave:list', '#', 103, 1, SYSDATE, NULL, NULL, '请假申请菜单');
+INSERT INTO sys_menu VALUES ('11639', '请假申请查询', '11638', '1', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:leave:query', '#', 103, 1, SYSDATE, NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11640', '请假申请新增', '11638', '2', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:leave:add', '#', 103, 1, SYSDATE, NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11641', '请假申请修改', '11638', '3', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:leave:edit', '#', 103, 1, SYSDATE, NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11642', '请假申请删除', '11638', '4', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:leave:remove', '#', 103, 1, SYSDATE, NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('11643', '请假申请导出', '11638', '5', '#', '', '', '1', '0', 'F', '0', '0', 'workflow:leave:export', '#', 103, 1, SYSDATE, NULL, NULL, '');
 
 INSERT INTO sys_dict_type VALUES (13, '000000', '业务状态', 'wf_business_status', 103, 1, SYSDATE, NULL, NULL, '业务状态列表');
 INSERT INTO sys_dict_type VALUES (14, '000000', '表单类型', 'wf_form_type', 103, 1, SYSDATE, NULL, NULL, '表单类型列表');
