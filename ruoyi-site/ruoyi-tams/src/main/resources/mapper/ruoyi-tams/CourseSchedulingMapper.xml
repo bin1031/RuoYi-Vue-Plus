@@ -9,7 +9,7 @@
                cs.date, cs.attend_time attendTime, cs.finish_time finishTime
     </sql>
 
-    <select id="selectCourseSchedulingList" resultType="CourseSchedulingListVO">
+    <select id="selectCourseSchedulingList" resultType="com.lhd.tams.module.coursescheduling.model.vo.CourseSchedulingListVO">
         select
         <include refid="column"></include>
         from t_course_scheduling cs
@@ -22,7 +22,7 @@
         </if>
     </select>
 
-    <select id="selectCourseSchedulingById" resultType="CourseSchedulingListVO">
+    <select id="selectCourseSchedulingById" resultType="com.lhd.tams.module.coursescheduling.model.vo.CourseSchedulingListVO">
         select
         <include refid="column"></include>
         from t_course_scheduling cs
@@ -55,7 +55,7 @@
         order by time
     </select>
 
-    <select id="selectByDateRange" resultType="CourseSchedulingExportVO">
+    <select id="selectByDateRange" resultType="com.lhd.tams.module.coursescheduling.model.vo.CourseSchedulingExportVO">
         select date,
                concat(date_format(cs.attend_time, '%H:%i'), '-', date_format(cs.finish_time, '%H:%i')) time,
                classroom.name classroomName,
@@ -72,7 +72,7 @@
         order by date, time
     </select>
 
-    <select id="selectReportTeacherCount" resultType="CourseSchedulingReportVO">
+    <select id="selectReportTeacherCount" resultType="com.lhd.tams.module.coursescheduling.model.vo.CourseSchedulingReportVO">
         select teacher.id, teacher.name, count(cs.id) count
         from t_teacher teacher
         left join t_course_scheduling cs on teacher.id = cs.teacher_id
@@ -81,7 +81,7 @@
         order by count desc;
     </select>
 
-    <select id="selectReportCourseCount" resultType="CourseSchedulingReportVO">
+    <select id="selectReportCourseCount" resultType="com.lhd.tams.module.coursescheduling.model.vo.CourseSchedulingReportVO">
         select course.id, course.name, course.background_color color, count(cs.id) count
         from t_course course
         left join t_course_scheduling cs on course.id = cs.course_id

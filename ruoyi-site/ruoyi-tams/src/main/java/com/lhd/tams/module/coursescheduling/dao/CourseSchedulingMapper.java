@@ -7,12 +7,14 @@ import com.lhd.tams.module.coursescheduling.model.data.CourseSchedulingDO;
 import com.lhd.tams.module.coursescheduling.model.vo.CourseSchedulingExportVO;
 import com.lhd.tams.module.coursescheduling.model.vo.CourseSchedulingListVO;
 import com.lhd.tams.module.coursescheduling.model.vo.CourseSchedulingReportVO;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+@Mapper
 public interface CourseSchedulingMapper extends BaseMapper<CourseSchedulingDO> {
 
     List<CourseSchedulingListVO> selectCourseSchedulingList(@Param(Constants.WRAPPER) Wrapper<?> queryWrapper);
