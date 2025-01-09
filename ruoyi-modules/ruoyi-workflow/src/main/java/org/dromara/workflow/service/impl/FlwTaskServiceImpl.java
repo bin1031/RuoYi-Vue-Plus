@@ -361,48 +361,20 @@ public class FlwTaskServiceImpl implements IFlwTaskService {
             if (ObjectUtil.isNull(task)) {
                 throw new ServiceException("任务不存在！");
             }
-            List<FlowNode> flowNodes = flowNodeMapper.selectList(new LambdaQueryWrapper<FlowNode>().eq(FlowNode::getDefinitionId, task.getDefinitionId()));
             Instance inst = insService.getById(task.getInstanceId());
             BusinessStatusEnum.checkBackStatus(inst.getFlowStatus());
             Long definitionId = task.getDefinitionId();
             Definition definition = defService.getById(definitionId);
             String applyNodeCode = WorkflowUtils.applyNodeCode(definitionId);
-            List<FlowTaskVo> listRunTask = flwTaskMapper.getListRunTask(new QueryWrapper<FlowTaskBo>().eq("instance_id", task.getInstanceId()));
-            //不是当前节点的待审任务
-            List<FlowTaskVo> taskVos = StreamUtils.filter(listRunTask, e -> !e.getId().equals(taskId));
-            WorkflowUtils.deleteRunTask(StreamUtils.toList(taskVos, FlowTaskVo::getId));
-            if (applyNodeCode.equals(bo.getNodeCode())) {
-                WorkflowUtils.backTask(message, inst.getId(), bo.getNodeCode(), TaskStatusEnum.BACK.getStatus(), TaskStatusEnum.BACK.getStatus());
-            } else {
-                WorkflowUtils.backTask(message, inst.getId(), bo.getNodeCode(), TaskStatusEnum.WAITING.getStatus(), TaskStatusEnum.BACK.getStatus());
-            }
-            //删除记录
-            FlowNode node = flowNodes.stream().filter(e -> e.getNodeCode().equals(task.getNodeCode())).findFirst().orElse(null);
-            if (node.getNodeRatio().compareTo(BigDecimal.ZERO) > 0) {
-                List<FlowHisTask> flowHisTasks = flowHisTaskMapper.selectList(
-                    new LambdaQueryWrapper<FlowHisTask>()
-                        .eq(FlowHisTask::getFlowStatus, BusinessStatusEnum.BACK.getStatus())
-                        .eq(FlowHisTask::getTaskId, taskId)
-                        .ne(FlowHisTask::getApprover, LoginHelper.getUserIdStr())
-                );
-                if (CollUtil.isNotEmpty(flowHisTasks)) {
-                    flowHisTaskMapper.deleteByIds(StreamUtils.toList(flowHisTasks, FlowHisTask::getId));
-                }
-            }
+            FlowParams flowParams = FlowParams.build();
+            flowParams.nodeCode(bo.getNodeCode());
+            flowParams.message(message);
+            flowParams.skipType(SkipType.REJECT.getKey());
+            flowParams.flowStatus(applyNodeCode.equals(bo.getNodeCode()) ? TaskStatusEnum.BACK.getStatus() : TaskStatusEnum.WAITING.getStatus())
+                .hisStatus(TaskStatusEnum.BACK.getStatus());
+            taskService.skip(task.getId(), flowParams);
+
             Instance instance = insService.getById(inst.getId());
-            //判断或节点是否有多个，只保留一个
-            List<FlowTask> currentTaskList = selectByInstId(instance.getId());
-            if (CollUtil.isNotEmpty(currentTaskList)) {
-                List<String> nodeCodes = StreamUtils.toList(currentTaskList, FlowTask::getNodeCode);
-                List<FlowNode> nodeCodeList = StreamUtils.filter(flowNodes, flowNode -> nodeCodes.contains(flowNode.getNodeCode()));
-                for (Node n : nodeCodeList) {
-                    List<FlowTask> flowTasks = currentTaskList.stream().filter(e -> e.getNodeCode().equals(n.getNodeCode()) && n.getNodeRatio().compareTo(BigDecimal.ZERO) == 0).collect(Collectors.toList());
-                    if (flowTasks.size() > 1) {
-                        flowTasks.remove(0);
-                        WorkflowUtils.deleteRunTask(StreamUtils.toList(flowTasks, Task::getId));
-                    }
-                }
-            }
             this.setHandler(instance, task, null);
             // 消息通知
             WorkflowUtils.sendMessage(definition.getFlowName(), instance.getId(), messageType, notice);
@@ -413,11 +385,6 @@ public class FlwTaskServiceImpl implements IFlwTaskService {
         }
     }
 
-    /**
-     * 获取可驳回节点
-     *
-     * @param instanceId 实例id
-     */
     /**
      * 获取可驳回的前置节点
      *
