@@ -13,6 +13,30 @@ spring:
     # 环境配置
     active: @profiles.active@
 
+
+# sa-token配置
+sa-token:
+  sign:
+    # API client和server之间调用 接口签名秘钥 （随便乱摁几个字母即可）
+    secret-key: kQwIOrYbtXmSDkwEiFngrKidMcdrgKor
+  # token名称 (同时也是cookie名称)
+  token-name: Authorization
+  # 允许动态设置 token 有效期
+  dynamic-active-timeout: true
+  # 允许从 header 读取 token
+  is-read-header: true
+  # 关闭 cookie 鉴权 从根源杜绝 csrf 漏洞风险
+  is-read-cookie: false
+  # SSO-相关配置
+  sso-client:
+    # SSO-Server 端主机地址
+    server-url: http://sa-sso-server.com:19000
+    auth-url: http://localhost:9000/#/sso-login
+    client: "pc"
+  #jwt密钥
+  jwt-secret-key: abcdcosctlklmnopqrstuvwxyz
+  token-prefix: Bearer
+
 --- # nacos 配置
 spring:
   cloud:
