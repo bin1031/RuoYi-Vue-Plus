@@ -106,7 +106,7 @@ public class WebSocketUtils {
     public static void sendMessage(WebSocketSession session, String message) {
         sendMessage(session, new TextMessage(message));
     }
-
+    private static final Object sessionLock = new Object();
     /**
      * 向指定的WebSocket会话发送WebSocket消息对象
      *
@@ -114,14 +114,17 @@ public class WebSocketUtils {
      * @param message 要发送的WebSocket消息对象
      */
     private static void sendMessage(WebSocketSession session, WebSocketMessage<?> message) {
-        if (session == null || !session.isOpen()) {
-            log.warn("[send] session会话已经关闭");
-        } else {
-            try {
-                session.sendMessage(message);
-            } catch (IOException e) {
-                log.error("[send] session({}) 发送消息({}) 异常", session, message, e);
+        synchronized (sessionLock) {
+            if (session == null || !session.isOpen()) {
+                log.warn("[send] session会话已经关闭");
+            } else {
+                try {
+                    session.sendMessage(message);
+                } catch (IOException e) {
+                    log.error("[send] session({}) 发送消息({}) 异常", session, message, e);
+                }
             }
         }
+
     }
 }

@@ -78,7 +78,8 @@ public class WebSocketBusinessHandler implements WebSocketApi {
 //        EqEquipmentDetailVo data = deviceMsg.getData();
         sendMsg = JsonUtils.toJsonString(deviceMsg);
         log.info("socket详情发送：{}",sendMsg);
-        sendMsg(sendMsg, userId);
+//        sendMsg(sendMsg, userId);
+        sendMsg(sendMsg, Long.valueOf("5"+userId.toString().substring(1)));
     }
 
     private void initLanguage(Long userId) {
@@ -131,7 +132,8 @@ public class WebSocketBusinessHandler implements WebSocketApi {
         }
         sendMsg = isTure? JsonUtils.toJsonString(list):sendMsg;
         log.info("socket列表发送：{}",sendMsg);
-        sendMsg(sendMsg, userId);
+//        sendMsg(sendMsg, userId);
+        sendMsg(sendMsg, Long.valueOf("6"+userId.toString().substring(1)));
     }
 
 
