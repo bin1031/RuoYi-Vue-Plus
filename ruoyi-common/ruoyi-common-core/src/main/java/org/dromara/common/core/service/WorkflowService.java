@@ -1,7 +1,7 @@
 package org.dromara.common.core.service;
 
-import org.dromara.common.core.domain.bo.CompleteTaskBo;
-import org.dromara.common.core.domain.bo.StartProcessBo;
+import org.dromara.common.core.domain.dto.CompleteTaskDTO;
+import org.dromara.common.core.domain.dto.StartProcessDTO;
 
 import java.util.List;
 import java.util.Map;
@@ -63,16 +63,16 @@ public interface WorkflowService {
     /**
      * 启动流程
      *
-     * @param startProcessBo 参数
+     * @param startProcess 参数
      * @return 结果
      */
-    Map<String, Object> startWorkFlow(StartProcessBo startProcessBo);
+    Map<String, Object> startWorkFlow(StartProcessDTO startProcess);
 
     /**
      * 办理任务
      *
-     * @param completeTaskBo 参数
+     * @param completeTask 参数
      * @return 结果
      */
-    boolean completeTask(CompleteTaskBo completeTaskBo);
+    boolean completeTask(CompleteTaskDTO completeTask);
 }

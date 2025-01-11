@@ -1,9 +1,7 @@
-package org.dromara.common.core.domain.bo;
+package org.dromara.common.core.domain.dto;
 
 
-import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
-import org.dromara.common.core.validate.AddGroup;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -17,7 +15,7 @@ import java.util.Objects;
  * @author may
  */
 @Data
-public class StartProcessBo implements Serializable {
+public class StartProcessDTO implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -25,13 +23,11 @@ public class StartProcessBo implements Serializable {
     /**
      * 业务唯一值id
      */
-    @NotBlank(message = "业务ID不能为空", groups = {AddGroup.class})
     private String businessId;
 
     /**
      * 流程定义编码
      */
-    @NotBlank(message = "流程定义编码不能为空", groups = {AddGroup.class})
     private String flowCode;
 
     /**

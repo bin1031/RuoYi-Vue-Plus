@@ -1,8 +1,6 @@
-package org.dromara.common.core.domain.bo;
+package org.dromara.common.core.domain.dto;
 
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import org.dromara.common.core.validate.AddGroup;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -17,7 +15,7 @@ import java.util.Objects;
  * @author may
  */
 @Data
-public class CompleteTaskBo implements Serializable {
+public class CompleteTaskDTO implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -25,7 +23,6 @@ public class CompleteTaskBo implements Serializable {
     /**
      * 任务id
      */
-    @NotNull(message = "任务id不能为空", groups = {AddGroup.class})
     private Long taskId;
 
     /**
@@ -36,7 +33,7 @@ public class CompleteTaskBo implements Serializable {
     /**
      * 抄送人员
      */
-    private List<FlowCopy> flowCopyList;
+    private List<FlowCopyDTO> flowCopyList;
 
     /**
      * 消息类型
@@ -60,7 +57,6 @@ public class CompleteTaskBo implements Serializable {
 
     /**
      * 扩展变量(此处为逗号分隔的ossId)
-     * @return
      */
     private String ext;
 

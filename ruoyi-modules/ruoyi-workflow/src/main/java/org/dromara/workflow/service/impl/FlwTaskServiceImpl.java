@@ -11,8 +11,6 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.dromara.common.core.domain.bo.CompleteTaskBo;
-import org.dromara.common.core.domain.bo.StartProcessBo;
 import org.dromara.common.core.domain.dto.UserDTO;
 import org.dromara.common.core.enums.BusinessStatusEnum;
 import org.dromara.common.core.exception.ServiceException;
@@ -39,7 +37,6 @@ import org.dromara.warm.flow.orm.mapper.FlowTaskMapper;
 import org.dromara.workflow.common.enums.TaskAssigneeType;
 import org.dromara.workflow.common.enums.TaskStatusEnum;
 import org.dromara.workflow.domain.bo.*;
-import org.dromara.common.core.domain.bo.FlowCopy;
 import org.dromara.workflow.domain.vo.FlowHisTaskVo;
 import org.dromara.workflow.domain.vo.FlowTaskVo;
 import org.dromara.workflow.handler.FlowProcessEventHandler;
@@ -139,7 +136,7 @@ public class FlwTaskServiceImpl implements IFlwTaskService {
             List<String> messageType = completeTaskBo.getMessageType();
             String notice = completeTaskBo.getNotice();
             // 获取抄送人
-            List<FlowCopy> flowCopyList = completeTaskBo.getFlowCopyList();
+            List<FlowCopyBo> flowCopyList = completeTaskBo.getFlowCopyList();
             FlowTask flowTask = flowTaskMapper.selectById(taskId);
             Instance ins = insService.getById(flowTask.getInstanceId());
             // 获取流程定义信息
@@ -175,7 +172,7 @@ public class FlwTaskServiceImpl implements IFlwTaskService {
      * @param task         (当前任务)未办理的任务
      * @param flowCopyList 抄送人
      */
-    private void setHandler(Instance instance, FlowTask task, List<FlowCopy> flowCopyList) {
+    private void setHandler(Instance instance, FlowTask task, List<FlowCopyBo> flowCopyList) {
         if (ObjectUtil.isNull(instance)) {
             return;
         }
@@ -208,7 +205,7 @@ public class FlwTaskServiceImpl implements IFlwTaskService {
      * @param task         任务信息
      * @param flowCopyList 抄送人
      */
-    public void setCopy(FlowTask task, List<FlowCopy> flowCopyList) {
+    public void setCopy(FlowTask task, List<FlowCopyBo> flowCopyList) {
         if (CollUtil.isEmpty(flowCopyList)) {
             return;
         }
@@ -225,7 +222,7 @@ public class FlwTaskServiceImpl implements IFlwTaskService {
         FlowParams flowParams = FlowParams.build();
         flowParams.skipType(SkipType.NONE.getKey());
         flowParams.hisStatus(TaskStatusEnum.COPY.getStatus());
-        flowParams.message("【抄送给】" + StreamUtils.join(flowCopyList, FlowCopy::getUserName));
+        flowParams.message("【抄送给】" + StreamUtils.join(flowCopyList, FlowCopyBo::getUserName));
         HisTask hisTask = hisTaskService.setSkipHisTask(task, flowNode, flowParams);
         hisTask.setCreateTime(updateTime);
         hisTask.setUpdateTime(updateTime);

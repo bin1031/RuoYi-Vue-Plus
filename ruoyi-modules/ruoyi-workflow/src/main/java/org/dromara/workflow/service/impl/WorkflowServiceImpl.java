@@ -1,12 +1,15 @@
 package org.dromara.workflow.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ObjectUtil;
 import lombok.RequiredArgsConstructor;
-import org.dromara.common.core.domain.bo.CompleteTaskBo;
-import org.dromara.common.core.domain.bo.StartProcessBo;
+import org.dromara.common.core.domain.dto.CompleteTaskDTO;
+import org.dromara.common.core.domain.dto.StartProcessDTO;
 import org.dromara.common.core.service.WorkflowService;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.warm.flow.orm.entity.FlowInstance;
+import org.dromara.workflow.domain.bo.CompleteTaskBo;
+import org.dromara.workflow.domain.bo.StartProcessBo;
 import org.dromara.workflow.service.IFlwDefinitionService;
 import org.dromara.workflow.service.IFlwInstanceService;
 import org.dromara.workflow.service.IFlwTaskService;
@@ -26,7 +29,7 @@ public class WorkflowServiceImpl implements WorkflowService {
 
     private final IFlwInstanceService flwInstanceService;
     private final IFlwDefinitionService flwDefinitionService;
-    private final IFlwTaskService iFlwTaskService;
+    private final IFlwTaskService flwTaskService;
 
     /**
      * 删除流程实例
@@ -97,20 +100,20 @@ public class WorkflowServiceImpl implements WorkflowService {
     /**
      * 启动流程
      *
-     * @param startProcessBo 参数
+     * @param startProcess 参数
      */
     @Override
-    public Map<String, Object> startWorkFlow(StartProcessBo startProcessBo) {
-        return iFlwTaskService.startWorkFlow(startProcessBo);
+    public Map<String, Object> startWorkFlow(StartProcessDTO startProcess) {
+        return flwTaskService.startWorkFlow(BeanUtil.toBean(startProcess, StartProcessBo.class));
     }
 
     /**
      * 办理任务
      *
-     * @param completeTaskBo 参数
+     * @param completeTask 参数
      */
     @Override
-    public boolean completeTask(CompleteTaskBo completeTaskBo) {
-        return iFlwTaskService.completeTask(completeTaskBo);
+    public boolean completeTask(CompleteTaskDTO completeTask) {
+        return flwTaskService.completeTask(BeanUtil.toBean(completeTask, CompleteTaskBo.class));
     }
 }

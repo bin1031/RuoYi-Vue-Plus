@@ -1,4 +1,4 @@
-package org.dromara.common.core.domain.bo;
+package org.dromara.common.core.domain.dto;
 
 import lombok.Data;
 
@@ -12,7 +12,7 @@ import java.io.Serializable;
  * @author may
  */
 @Data
-public class FlowCopy implements Serializable {
+public class FlowCopyDTO implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
