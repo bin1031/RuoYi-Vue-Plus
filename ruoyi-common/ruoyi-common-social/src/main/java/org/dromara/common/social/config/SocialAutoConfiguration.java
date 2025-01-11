@@ -15,11 +15,6 @@ import org.springframework.context.annotation.Bean;
 @EnableConfigurationProperties(SocialProperties.class)
 public class SocialAutoConfiguration {
 
-
-    public SocialAutoConfiguration() {
-        System.out.println("[AutoConfiguration] |- SDK 自动装配启动");
-    }
-
     @Bean
     public AuthStateCache authStateCache() {
         return new AuthRedisStateCache();

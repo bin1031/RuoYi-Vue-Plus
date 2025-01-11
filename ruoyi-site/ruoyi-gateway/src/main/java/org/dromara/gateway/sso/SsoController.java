@@ -73,7 +73,7 @@ public class SsoController {
             clientLoginUrl = joinParam(clientLoginUrl, paramName.back, back);
         }
 
-        // 返回 ticket
+        // 返回url
         return joinParam(serverUrl, paramName.redirect, SaFoxUtil.encodeUrl(clientLoginUrl));
     }
 
