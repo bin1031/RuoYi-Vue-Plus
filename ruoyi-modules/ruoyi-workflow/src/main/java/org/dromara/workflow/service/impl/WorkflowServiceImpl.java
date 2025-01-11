@@ -2,11 +2,14 @@ package org.dromara.workflow.service.impl;
 
 import cn.hutool.core.util.ObjectUtil;
 import lombok.RequiredArgsConstructor;
+import org.dromara.common.core.domain.bo.CompleteTaskBo;
+import org.dromara.common.core.domain.bo.StartProcessBo;
 import org.dromara.common.core.service.WorkflowService;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.warm.flow.orm.entity.FlowInstance;
 import org.dromara.workflow.service.IFlwDefinitionService;
 import org.dromara.workflow.service.IFlwInstanceService;
+import org.dromara.workflow.service.IFlwTaskService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -23,6 +26,7 @@ public class WorkflowServiceImpl implements WorkflowService {
 
     private final IFlwInstanceService flwInstanceService;
     private final IFlwDefinitionService flwDefinitionService;
+    private final IFlwTaskService iFlwTaskService;
 
     /**
      * 删除流程实例
@@ -88,5 +92,25 @@ public class WorkflowServiceImpl implements WorkflowService {
     @Override
     public void syncDef(String tenantId) {
         flwDefinitionService.syncDef(tenantId);
+    }
+
+    /**
+     * 启动流程
+     *
+     * @param startProcessBo 参数
+     */
+    @Override
+    public Map<String, Object> startWorkFlow(StartProcessBo startProcessBo) {
+        return iFlwTaskService.startWorkFlow(startProcessBo);
+    }
+
+    /**
+     * 办理任务
+     *
+     * @param completeTaskBo 参数
+     */
+    @Override
+    public boolean completeTask(CompleteTaskBo completeTaskBo) {
+        return iFlwTaskService.completeTask(completeTaskBo);
     }
 }

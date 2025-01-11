@@ -40,7 +40,7 @@ import org.dromara.workflow.domain.bo.FlowInstanceBo;
 import org.dromara.workflow.domain.bo.FlowInvalidBo;
 import org.dromara.workflow.domain.vo.FlowHisTaskVo;
 import org.dromara.workflow.domain.vo.FlowInstanceVo;
-import org.dromara.workflow.domain.vo.VariableVo;
+import org.dromara.workflow.domain.vo.FlowVariableVo;
 import org.dromara.workflow.handler.FlowProcessEventHandler;
 import org.dromara.workflow.mapper.FlwCategoryMapper;
 import org.dromara.workflow.mapper.FlwInstanceMapper;
@@ -352,13 +352,13 @@ public class FlwInstanceServiceImpl implements IFlwInstanceService {
         Map<String, Object> map = new HashMap<>();
         FlowInstance flowInstance = flowInstanceMapper.selectById(instanceId);
         Map<String, Object> variableMap = flowInstance.getVariableMap();
-        List<VariableVo> list = new ArrayList<>();
+        List<FlowVariableVo> list = new ArrayList<>();
         if (CollUtil.isNotEmpty(variableMap)) {
             for (Map.Entry<String, Object> entry : variableMap.entrySet()) {
-                VariableVo variableVo = new VariableVo();
-                variableVo.setKey(entry.getKey());
-                variableVo.setValue(entry.getValue().toString());
-                list.add(variableVo);
+                FlowVariableVo flowVariableVo = new FlowVariableVo();
+                flowVariableVo.setKey(entry.getKey());
+                flowVariableVo.setValue(entry.getValue().toString());
+                list.add(flowVariableVo);
             }
         }
         map.put("variableList", list);

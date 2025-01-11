@@ -1,5 +1,8 @@
 package org.dromara.common.core.service;
 
+import org.dromara.common.core.domain.bo.CompleteTaskBo;
+import org.dromara.common.core.domain.bo.StartProcessBo;
+
 import java.util.List;
 import java.util.Map;
 
@@ -22,6 +25,7 @@ public interface WorkflowService {
      * 获取当前流程状态
      *
      * @param taskId 任务id
+     * @return 状态
      */
     String getBusinessStatusByTaskId(Long taskId);
 
@@ -29,6 +33,7 @@ public interface WorkflowService {
      * 获取当前流程状态
      *
      * @param businessId 业务id
+     * @return 状态
      */
     String getBusinessStatus(String businessId);
 
@@ -54,4 +59,20 @@ public interface WorkflowService {
      * @param tenantId 租户id
      */
     void syncDef(String tenantId);
+
+    /**
+     * 启动流程
+     *
+     * @param startProcessBo 参数
+     * @return 结果
+     */
+    Map<String, Object> startWorkFlow(StartProcessBo startProcessBo);
+
+    /**
+     * 办理任务
+     *
+     * @param completeTaskBo 参数
+     * @return 结果
+     */
+    boolean completeTask(CompleteTaskBo completeTaskBo);
 }

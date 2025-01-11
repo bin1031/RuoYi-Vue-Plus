@@ -1,9 +1,8 @@
-package org.dromara.workflow.domain.bo;
+package org.dromara.common.core.domain.bo;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import org.dromara.common.core.validate.AddGroup;
-import org.dromara.workflow.domain.vo.FlowCopy;
 
 import java.io.Serial;
 import java.io.Serializable;

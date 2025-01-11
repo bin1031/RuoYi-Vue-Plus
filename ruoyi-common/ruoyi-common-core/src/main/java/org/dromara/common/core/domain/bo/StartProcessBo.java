@@ -1,4 +1,4 @@
-package org.dromara.workflow.domain.bo;
+package org.dromara.common.core.domain.bo;
 
 
 import jakarta.validation.constraints.NotBlank;

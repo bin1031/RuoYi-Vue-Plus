@@ -1,4 +1,4 @@
-package org.dromara.workflow.domain.vo;
+package org.dromara.common.core.domain.bo;
 
 import lombok.Data;
 
