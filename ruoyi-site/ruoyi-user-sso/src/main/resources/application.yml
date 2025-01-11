@@ -1,0 +1,12 @@
+# Tomcat
+server:
+  port: 19200
+
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: mall-h5
+  profiles:
+    # 环境配置
+    active: @profiles.active@

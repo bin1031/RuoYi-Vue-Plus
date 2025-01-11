@@ -34,11 +34,12 @@ public class AuthFilter {
             .addInclude("/**")
             .addExclude("/actuator", "/actuator/**")
             .addExclude("/favicon.ico", "/sso/getSsoAuthUrl", "/sso/isLogin", "/sso/doLoginByTicket")
+            .addExclude(ignoreWhite.getWhites().toArray(new String[0]))
             // 鉴权方法：每次访问进入
             .setAuth(obj -> {
                 // 登录校验 -- 拦截所有路由
                 SaRouter.match("/**")
-                    .notMatch(ignoreWhite.getWhites())
+//                    .notMatch(ignoreWhite.getWhites())
                     .check(r -> {
                         ServerHttpRequest request = SaReactorSyncHolder.getContext().getRequest();
                         // 检查是否登录 是否有token

@@ -37,15 +37,15 @@ services:
     networks:
       - docker_default
 #  # 前端
-#  sso-server-vue3:
-#    image: sso-server-vue3:latest
-#    container_name: sso-server-vue3
-#    ports:
-#      - 8701:80
-#    environment:
-#      - 'TZ="Asia/Shanghai"'
-#    networks:
-#      - docker_default
+  sso-server-vue3:
+    image: sso-server-vue3:latest
+    container_name: sso-server-vue3
+    ports:
+      - 8701:80
+    environment:
+      - 'TZ="Asia/Shanghai"'
+    networks:
+      - docker_default
 networks:
   docker_default:
     external: true

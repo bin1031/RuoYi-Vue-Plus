@@ -9,6 +9,7 @@ import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaFoxUtil;
 import cn.dev33.satoken.util.SaResult;
 import org.springframework.util.StringUtils;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -72,8 +73,8 @@ public class SsoController {
             clientLoginUrl = joinParam(clientLoginUrl, paramName.back, back);
         }
 
-        // 返回
-        return joinParam(serverUrl, paramName.redirect, clientLoginUrl);
+        // 返回 ticket
+        return joinParam(serverUrl, paramName.redirect, SaFoxUtil.encodeUrl(clientLoginUrl));
     }
 
     /**
@@ -118,5 +119,13 @@ public class SsoController {
     public Object ssoRequest() {
         return SaSsoClientProcessor.instance.dister();
     }
+
+
+    @GetMapping("/sso/getUserInfo")
+    public SaResult getUserInfo() {
+        //TODO 后续改成统一从指定用户服务取，用户应该通一接口
+        return SaResult.data(StpUtil.getTokenSession().get("loginUser"));
+    }
+
 
 }
