@@ -7,10 +7,10 @@ import cn.dev33.satoken.reactor.filter.SaReactorFilter;
 import cn.dev33.satoken.router.SaRouter;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.constant.HttpStatus;
 import org.dromara.common.core.utils.SpringUtils;
 import org.dromara.common.core.utils.StringUtils;
-import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.gateway.config.properties.IgnoreWhiteProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,7 +22,9 @@ import org.springframework.http.server.reactive.ServerHttpRequest;
  * @author Lion Li
  */
 @Configuration
+@Slf4j
 public class AuthFilter {
+    public static final String CLIENT_KEY = "clientid";
 
     /**
      * 注册 Sa-Token 全局过滤器
@@ -54,9 +56,9 @@ public class AuthFilter {
                         }
 
                         // 检查 header 与 param 里的 clientid 与 token 里的是否一致
-                        String headerCid = request.getHeaders().getFirst(LoginHelper.CLIENT_KEY);
-                        String paramCid = request.getQueryParams().getFirst(LoginHelper.CLIENT_KEY);
-                        String clientId = StpUtil.getExtra(LoginHelper.CLIENT_KEY).toString();
+                        String headerCid = request.getHeaders().getFirst(CLIENT_KEY);
+                        String paramCid = request.getQueryParams().getFirst(CLIENT_KEY);
+                        String clientId = StpUtil.getExtra(CLIENT_KEY).toString();
                         if (!StringUtils.equalsAny(clientId, headerCid, paramCid)) {
                             // token 无效
                             throw NotLoginException.newInstance(StpUtil.getLoginType(),
@@ -71,7 +73,8 @@ public class AuthFilter {
                         // }
                     });
             }).setError(e -> {
-                if (e instanceof NotLoginException) {
+                    log.error("认证错误", e);
+                    if (e instanceof NotLoginException) {
                     return SaResult.error(e.getMessage()).setCode(HttpStatus.UNAUTHORIZED);
                 }
                 return SaResult.error("认证失败，无法访问系统资源").setCode(HttpStatus.UNAUTHORIZED);

@@ -44,7 +44,7 @@ sa-token:
   # 是否允许同一账号并发登录 (为true时允许一起登录, 为false时新登录挤掉旧登录)
   is-concurrent: true
   # 在多人登录同一账号时，是否共用一个token (为true(默认)时所有登录共用一个token, 为false时每次登录新建一个token)，这个为false会导致登陆多次后redis内存的token不能很好释放
-  is-share: true
+  is-share: false
   # jwt秘钥
   jwt-secret-key: abcdcosctlklmnopqrstuvwxyz
 
@@ -56,7 +56,6 @@ sa-token:
     allow-url: "*"
 
     auth-url: http://sa-sso-server.com:5173/#/sso-login
-  active-timeout: 30
 
 
 # api接口加密
