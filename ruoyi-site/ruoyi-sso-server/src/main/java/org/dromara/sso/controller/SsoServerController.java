@@ -172,7 +172,7 @@ public class SsoServerController {
         } else {
             //支持vue页面
             String routerUrlSuffix = "";
-            int routerUrlIdx = redirect.indexOf("#/");
+            int routerUrlIdx = redirect.lastIndexOf("#/");
             if (routerUrlIdx != -1) {
                 routerUrlSuffix = redirect.substring(routerUrlIdx);
                 redirect = redirect.substring(0, routerUrlIdx);
