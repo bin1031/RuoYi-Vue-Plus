@@ -119,7 +119,7 @@ security:
     - /error
     - /*/api-docs
     - /*/api-docs/**
-    - /warm-flow-ui/**
+    - /warm-flow-ui/token-name
 
 # 多租户配置
 tenant:
