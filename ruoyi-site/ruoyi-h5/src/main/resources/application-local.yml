@@ -1,5 +1,13 @@
 --- # spring 配置
 spring:
+  cloud:
+    nacos:
+      # nacos 服务地址
+      server-addr: http://127.0.0.1:8848
+      discovery:
+        # 注册组
+        group: DUBBO_GROUP
+        namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
   # 资源信息
   messages:
     # 国际化资源文件路径

@@ -5,20 +5,20 @@ FROM bellsoft/liberica-openjdk-debian:17.0.11-cds
 
 LABEL maintainer="lizhw"
 
-RUN mkdir -p /ruoyi/gateway/logs  \
-    /ruoyi/gateway/temp  \
+RUN mkdir -p /ruoyi/server/logs \
+    /ruoyi/server/temp \
     /ruoyi/skywalking/agent
 
-WORKDIR /ruoyi/gateway
+WORKDIR /ruoyi/server
 
 ENV SERVER_PORT=18000 LANG=C.UTF-8 LC_ALL=C.UTF-8 JAVA_OPTS=""
 
 EXPOSE ${SERVER_PORT}
 
-ADD ./target/ruoyi-gateway.jar ./app.jar
+ADD ./target/ruoyi-gateway.jar ./
 
 ENTRYPOINT java -Djava.security.egd=file:/dev/./urandom -Dserver.port=${SERVER_PORT} \
            #-Dskywalking.agent.service_name=ruoyi-gateway \
            #-javaagent:/ruoyi/skywalking/agent/skywalking-agent.jar \
            -XX:+HeapDumpOnOutOfMemoryError -XX:+UseZGC ${JAVA_OPTS} \
-           -jar app.jar
+           -jar ruoyi-gateway.jar

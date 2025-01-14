@@ -32,10 +32,11 @@
             <artifactId>caffeine</artifactId>
         </dependency>
 
-<!--        <dependency>-->
-<!--            <groupId>org.dromara</groupId>-->
-<!--            <artifactId>ruoyi-common-nacos</artifactId>-->
-<!--        </dependency>-->
+        <!-- SpringCloud Alibaba Nacos -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+        </dependency>
 
         <!-- SpringBoot Actuator -->
         <dependency>

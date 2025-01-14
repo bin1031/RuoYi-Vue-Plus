@@ -1,5 +1,13 @@
 --- # spring 配置
 spring:
+  cloud:
+    nacos:
+      # nacos 服务地址
+      server-addr: http://nacos-registry:8848
+      discovery:
+        # 注册组
+        group: DUBBO_GROUP
+        namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
   # 资源信息
   messages:
     # 国际化资源文件路径
@@ -76,7 +84,7 @@ spring:
           # 连接池中的最大空闲连接
           max-idle: 10
           # 连接池中的最小空闲连接
-          min-idle: 0
+          min-idle: 1
 
 
 springdoc:
@@ -161,7 +169,6 @@ dubbo:
     group: DUBBO_GROUP
     parameters:
       namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
-  # 消费者相关配置
   consumer:
     # 结果缓存(LRU算法)
     # 会有数据不一致问题 建议在注解局部开启

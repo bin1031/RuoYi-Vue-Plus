@@ -5,22 +5,22 @@ FROM bellsoft/liberica-openjdk-debian:17.0.11-cds
 
 LABEL maintainer="lizhw"
 
-RUN mkdir -p /ruoyi/resource/logs \
-    /ruoyi/resource/temp \
+RUN mkdir -p /ruoyi/server/logs \
+    /ruoyi/server/temp \
     /ruoyi/skywalking/agent
 
-WORKDIR /ruoyi/resource
+WORKDIR /ruoyi/server
 
 ENV SERVER_PORT=19200 LANG=C.UTF-8 LC_ALL=C.UTF-8 JAVA_OPTS=""
 
 EXPOSE ${SERVER_PORT}
 
-ADD ./target/ruoyi-h5.jar ./app.jar
+ADD ./target/ruoyi-h5.jar ./
 
 ENTRYPOINT java -Djava.security.egd=file:/dev/./urandom -Dserver.port=${SERVER_PORT} \
             # 应用名称 如果想区分集群节点监控 改成不同的名称即可
             #-Dskywalking.agent.service_name=ruoyi-h5 \
            #-javaagent:/ruoyi/skywalking/agent/skywalking-agent.jar \
            -XX:+HeapDumpOnOutOfMemoryError -XX:+UseZGC ${JAVA_OPTS} \
-           -jar app.jar
+           -jar ruoyi-h5.jar
 

@@ -12,22 +12,3 @@ spring:
   profiles:
     # 环境配置
     active: @profiles.active@
-
-
---- # nacos 配置
-spring:
-  cloud:
-    nacos:
-      # nacos 服务地址
-      server-addr: http://localhost:8848
-      discovery:
-        # 注册组
-        group: dev
-        namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
-      config:
-        # 配置组
-        group: dev
-        namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
-  config:
-    import:
-      - optional:nacos:application-common.yml

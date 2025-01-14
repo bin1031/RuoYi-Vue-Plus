@@ -22,7 +22,7 @@ security:
 spring:
   data:
     redis:
-      host: localhost # Redis服务器地址
+      host: redis # Redis服务器地址
       database: 0 # Redis数据库索引（默认为0）
       port: 6379 # Redis服务器连接端口
       password: Lzw8800580/
@@ -31,6 +31,13 @@ spring:
       # 是否开启ssl
       ssl.enabled: false
   cloud:
+    nacos:
+      # nacos 服务地址
+      server-addr: http://nacos-registry:8848
+      discovery:
+        # 注册组
+        group: DUBBO_GROUP
+        namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
     # 网关配置
     gateway:
       # 打印请求日志(自定义)
@@ -38,7 +45,7 @@ spring:
       discovery:
         locator:
           lowerCaseServiceId: true
-          enabled: true
+          enabled: true #开启注册中心路由
       routes:
         # 认证中心
         - id: ruoyi-auth
@@ -109,6 +116,8 @@ sa-token:
     # SSO-Server 端主机地址
     server-url: http://sa-sso-server.com:19000
     auth-url: http://sa-sso-server.com:8701/?mode=ticket#/sso-login
+    # SSO-Server 端校验ticket地址
+    check-ticket-url: http://ruoyi-sso-server:19000
     # pc 客户端id
     client: e5cd7e4891bf95d1d19206ce24a7b32e
   #jwt密钥

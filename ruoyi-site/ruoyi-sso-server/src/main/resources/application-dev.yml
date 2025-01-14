@@ -105,7 +105,6 @@ security:
 
 # dubbo
 dubbo:
-  config:
   protocol:
     name: tri
     port: 20880
@@ -119,14 +118,6 @@ dubbo:
     group: DUBBO_GROUP
     parameters:
       namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
-  #  metadata-report:
-  #    address: redis://${spring.data.redis.host}:${spring.data.redis.port}
-  #    # 集群开关，目前单机
-  #    cluster: false
-  #    parameters:
-  #      database: 6
-  #      timeout: ${spring.data.redis.timeout}
-  # 消费者相关配置
   consumer:
     # 结果缓存(LRU算法)
     # 会有数据不一致问题 建议在注解局部开启

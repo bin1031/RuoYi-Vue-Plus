@@ -4,7 +4,7 @@ services:
     image: ruoyi-admin:latest
     container_name: ruoyi-admin
     ports:
-      - 19100:19100
+      - "19100:19100"
     environment:
       - 'TZ="Asia/Shanghai"'
     networks:
@@ -18,7 +18,7 @@ services:
     image: ruoyi-sso-server:latest
     container_name: ruoyi-sso-server
     ports:
-      - 19000:19000
+      - "19000:19000"
     environment:
       - 'TZ="Asia/Shanghai"'
     networks:
@@ -32,7 +32,7 @@ services:
     image: ruoyi-h5:latest
     container_name: ruoyi-h5
     ports:
-      - 19200:19200
+      - "19200:19200"
     environment:
       - 'TZ="Asia/Shanghai"'
     networks:
@@ -46,7 +46,7 @@ services:
     image: ruoyi-gateway:latest
     container_name: ruoyi-gateway
     ports:
-      - 18000:18000
+      - "18000:18000"
     environment:
       - 'TZ="Asia/Shanghai"'
     networks:
@@ -60,7 +60,7 @@ services:
     image: sso-server-vue3:latest
     container_name: sso-server-vue3
     ports:
-      - 8701:80
+      - "8701:80"
     environment:
       - 'TZ="Asia/Shanghai"'
     networks:

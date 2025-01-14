@@ -5,9 +5,12 @@ import cn.dev33.satoken.sso.config.SaSsoClientConfig;
 import cn.dev33.satoken.sso.model.SaCheckTicketResult;
 import cn.dev33.satoken.sso.name.ParamName;
 import cn.dev33.satoken.sso.processor.SaSsoClientProcessor;
+import cn.dev33.satoken.stp.SaLoginModel;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaFoxUtil;
 import cn.dev33.satoken.util.SaResult;
+import org.dromara.common.core.enums.DeviceType;
+import org.dromara.gateway.filter.AuthFilter;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -104,7 +107,11 @@ public class SsoController {
     @RequestMapping("/sso/doLoginByTicket")
     public SaResult doLoginByTicket(@RequestParam() String ticket) {
         SaCheckTicketResult ctr = SaSsoClientProcessor.instance.checkTicket(ticket, "/sso/doLoginByTicket");
-        StpUtil.login(ctr.loginId, ctr.remainSessionTimeout);
+        SaLoginModel model = new SaLoginModel();
+        model.setDevice(DeviceType.PC.getDevice());
+        model.setTimeout(ctr.remainSessionTimeout);
+        model.setExtra(AuthFilter.CLIENT_KEY, SaSsoManager.getClientConfig().getClient());
+        StpUtil.login(ctr.loginId, model);
         return SaResult.data(StpUtil.getTokenValue());
     }
 
