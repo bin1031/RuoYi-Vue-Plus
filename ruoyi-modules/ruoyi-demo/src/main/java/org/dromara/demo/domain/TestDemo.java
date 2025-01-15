@@ -62,7 +62,6 @@ public class TestDemo extends TenantEntity {
     /**
      * 删除标志
      */
-    @TableLogic
     private Long delFlag;
 
 }

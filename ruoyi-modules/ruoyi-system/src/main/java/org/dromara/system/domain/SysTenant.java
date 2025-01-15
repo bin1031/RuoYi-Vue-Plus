@@ -97,7 +97,6 @@ public class SysTenant extends BaseEntity {
     /**
      * 删除标志（0代表存在 2代表删除）
      */
-    @TableLogic
     private String delFlag;
 
 }

@@ -24,6 +24,8 @@ mybatis-plus:
       # 主键类型
       # AUTO 自增 NONE 空 INPUT 用户输入 ASSIGN_ID 雪花 ASSIGN_UUID 唯一 UUID
       idType: ASSIGN_ID
+      # 逻辑删除字段 (此处配置后, 可不使用@TableLogic注解)
+      logicDeleteField: delFlag
       # 逻辑已删除值(可按需求随意修改)
       logicDeleteValue: 1
       # 逻辑未删除值
