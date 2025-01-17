@@ -1,8 +1,6 @@
 package org.dromara.common.websocket.handler;
 
 import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.json.JSONObject;
-import cn.hutool.json.JSONUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.domain.model.LoginUser;
 import org.dromara.common.websocket.constant.WebSocketConstants;
@@ -10,11 +8,13 @@ import org.dromara.common.websocket.dto.WebSocketMessageDto;
 import org.dromara.common.websocket.holder.WebSocketSessionHolder;
 import org.dromara.common.websocket.utils.WebSocketUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import org.springframework.web.socket.*;
 import org.springframework.web.socket.handler.AbstractWebSocketHandler;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
 
 import static org.dromara.common.websocket.constant.WebSocketConstants.LOGIN_USER_KEY;
 
@@ -24,8 +24,10 @@ import static org.dromara.common.websocket.constant.WebSocketConstants.LOGIN_USE
  * @author zendwang
  */
 @Slf4j
+@Service
 public class PlusWebSocketHandler extends AbstractWebSocketHandler {
-
+    @Autowired
+    WebSocketApi webSocketApi;
     /**
      * 连接成功后
      */
@@ -37,7 +39,7 @@ public class PlusWebSocketHandler extends AbstractWebSocketHandler {
             log.info("[connect] invalid token received. sessionId: {}", session.getId());
             return;
         }
-        String currentPath = session.getUri().getPath();
+        String currentPath = Objects.requireNonNull(session.getUri()).getPath();
         Long userId = loginUser.getUserId();
         if (currentPath.contains(WebSocketConstants.detail)){
             WebSocketSessionHolder.addSession(Long.valueOf("5"+userId.toString().substring(1) ), session);
@@ -50,8 +52,7 @@ public class PlusWebSocketHandler extends AbstractWebSocketHandler {
         log.info("[connect] sessionId: {},userId:{},userType:{}", session.getId(), userId, loginUser.getUserType());
     }
 
-    @Autowired
-    WebSocketApi webSocketApi;
+
 
 
     /**
@@ -66,17 +67,17 @@ public class PlusWebSocketHandler extends AbstractWebSocketHandler {
         // 从WebSocket会话中获取登录用户信息
         log.info("socket：接受到消息 {}", message.getPayload());
         LoginUser loginUser = (LoginUser) session.getAttributes().get(LOGIN_USER_KEY);
-        String currentPath = session.getUri().getPath();
+        String currentPath = Objects.requireNonNull(session.getUri()).getPath();
         /*String lastPath = WebSocketSessionHolder.getSessions(loginUser.getUserId()).getUri().getPath();
         if (!currentPath.equals(lastPath)){
             WebSocketSessionHolder.addSession(loginUser.getUserId(), session);
         }*/
         String payload = message.getPayload();
         if (currentPath.contains(WebSocketConstants.detail)){
-            webSocketApi.dealWithDetailMsg(loginUser, payload);
+            webSocketApi.dealWithDetailMsg2(loginUser, payload,1);
 
         } else if (currentPath.contains(WebSocketConstants.list)) {
-            webSocketApi.dealWithListMsg(loginUser, payload);
+            webSocketApi.dealWithListMsg2(loginUser, payload,1);
 
         } else {
             // 创建WebSocket消息DTO对象
