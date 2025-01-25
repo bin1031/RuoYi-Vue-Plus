@@ -63,7 +63,7 @@ public class ${ClassName}Controller extends BaseController {
     @PostMapping("/export")
     public void export(${ClassName}Bo bo, HttpServletResponse response) {
         List<${ClassName}Vo> list = ${className}Service.queryList(bo);
-        ExcelUtil.exportExcel(list, "${functionName}", ${ClassName}Vo.class, response);
+        ExcelUtil.exportExcel(list, "${functionName}", ${ClassName}Vo.class, response, bo.getParams());
     }
 
     /**

@@ -53,7 +53,7 @@ public class SysClientController extends BaseController {
     @PostMapping("/export")
     public void export(SysClientBo bo, HttpServletResponse response) {
         List<SysClientVo> list = sysClientService.queryList(bo);
-        ExcelUtil.exportExcel(list, "客户端管理", SysClientVo.class, response);
+        ExcelUtil.exportExcel(list, "客户端管理", SysClientVo.class, response, bo.getParams());
     }
 
     /**

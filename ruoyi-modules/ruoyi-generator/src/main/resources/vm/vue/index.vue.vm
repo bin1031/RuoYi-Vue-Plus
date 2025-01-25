@@ -245,6 +245,8 @@
         </div>
       </template>
     </el-dialog>
+    <!-- 动态列导出选择弹窗 -->
+    <ExportSelector ref="exportSelector" @submitCallback="exportCallback" :className="'${packageName}.domain.vo.${ClassName}Vo'"></ExportSelector>
   </div>
 </template>
 
@@ -258,6 +260,7 @@ const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { ${dictsNoSymbol} } = toRefs<any>(proxy?.useDict(${dicts}));
 #end
 
+const exportSelector = ref<ExportSelector>(null);
 const ${businessName}List = ref<${BusinessName}VO[]>([]);
 const buttonLoading = ref(false);
 const loading = ref(true);
@@ -448,10 +451,14 @@ const handleDelete = async (row?: ${BusinessName}VO) => {
 
 /** 导出按钮操作 */
 const handleExport = () => {
-  proxy?.download('${moduleName}/${businessName}/export', {
-    ...queryParams.value
-  }, `${businessName}_#[[${new Date().getTime()}]]#.xlsx`)
+  exportSelector.value.init();
 }
+
+/** 导出动态列回调 */
+const exportCallback = (columnNames: string[]) => {
+  const params = proxy?.addExportClassNameAndColumnNames(queryParams.value, columnNames);
+  proxy?.download('${moduleName}/${businessName}/export', params, `${businessName}_#[[${new Date().getTime()}]]#.xlsx`)
+};
 
 onMounted(() => {
   getList();
