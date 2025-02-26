@@ -476,7 +476,8 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
             eqVersionBo.setCurrentVersion(currentVersion);
             eqVersionBo.setLatestVersion(null);
         }else{
-            eqVersionBo.setNeedUpdate(true);
+            if (StringUtils.isBlank(currentVersion)) throw new RuntimeException("设备无当前OTA版本");
+            eqVersionBo.setNeedUpdate(currentVersion.equals(lastOtaPackage.getVersion()));
             eqVersionBo.setCurrentVersion(currentVersion);
             eqVersionBo.setLatestVersion(lastOtaPackage.getVersion());
         }

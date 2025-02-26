@@ -9,6 +9,7 @@ import com.alibaba.fastjson.JSONObject;
 import jakarta.servlet.http.HttpServletRequest;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import org.dromara.common.core.constant.Constants;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.domain.model.LoginUser;
@@ -55,6 +56,7 @@ import java.util.stream.Collectors;
  * @date 2024-07-14
  */
 @Validated
+@Log4j2
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/app/device")
@@ -131,6 +133,7 @@ public class EqDeviceController extends BaseController {
      */
     @GetMapping("/operate")
     public R<String> operate(EqDeviceCmdBo bo){
+        log.info("设备控制参数 userId：{}, equipmentCode：{}, operateType：{}",bo.getUserId(),bo.getEquipmentCode(),bo.getOperateType());
         if (bo.getEquipmentCode() == null) throw new ServiceException("设备编码不能为空");
         if (bo.getOperateType() == 0) throw new ServiceException("操作类型不能为0");
         if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");

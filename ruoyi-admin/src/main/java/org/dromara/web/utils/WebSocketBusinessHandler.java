@@ -203,6 +203,8 @@ public class WebSocketBusinessHandler implements WebSocketApi {
             pageQuery.setPageSize(100);
             try {
                 list = homeController.listForWebSocket(bo, pageQuery,loginUser);
+                canSendFlag = true;
+                /* zc 去除去重
                 if (type == 1){
                     canSendFlag = true;
                 }else{
@@ -211,9 +213,10 @@ public class WebSocketBusinessHandler implements WebSocketApi {
                     List<EqEquipmentListVo> currentVoList = new ArrayList<>();
                     if (rows !=null && !rows.isEmpty()){
                         currentVoList = BeanUtil.copyToList(rows, EqEquipmentListVo.class);
+
                         if (RedisUtils.hasKey(key)){
-                            List<EqEquipmentVo> cacheList = RedisUtils.getCacheList(key);
-                            for (EqEquipmentVo cacheVo : cacheList) {
+                            List<EqEquipmentListVo> cacheList = RedisUtils.getCacheList(key);
+                            for (EqEquipmentListVo cacheVo : cacheList) {
                                 for (EqEquipmentListVo currentVo : currentVoList) {
                                     if (cacheVo.getEquipmentId().equals(currentVo.getEquipmentId())){
                                         if (
@@ -232,7 +235,7 @@ public class WebSocketBusinessHandler implements WebSocketApi {
                                     }
                                 }
                             }
-
+                            if (canSendFlag) RedisUtils.setCacheList(key,currentVoList);
                         }else{
                             RedisUtils.setCacheList(key,currentVoList);
                             canSendFlag = true;
@@ -240,7 +243,7 @@ public class WebSocketBusinessHandler implements WebSocketApi {
                     }else{
                         canSendFlag = true;
                     }
-                }
+                }*/
             } catch (Exception e) {
                 isTure = false;
                 sendMsg = "获取设备列表失败"+e.getMessage();
