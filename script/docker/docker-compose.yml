@@ -98,50 +98,50 @@ services:
     network_mode: "host"
 
   ruoyi-server1:
-    image: ruoyi/ruoyi-server:5.3.1-BETA
-    container_name: ruoyi-server1
+    image: bateraom-cloud/bateraom-cloud-server:5.3.1-BETA
+    container_name: bateraom-cloud-server1
     environment:
       # 时区上海
       TZ: Asia/Shanghai
       SERVER_PORT: 8080
     volumes:
       # 配置文件
-      - /docker/server1/logs/:/ruoyi/server/logs/
+      - /docker/server1/logs/:/bateraom-cloud/server/logs/
       # skywalking 探针
-#      - /docker/skywalking/agent/:/ruoyi/skywalking/agent
+#      - /docker/skywalking/agent/:/bateraom-cloud/skywalking/agent
     privileged: true
     network_mode: "host"
 
   ruoyi-server2:
-    image: ruoyi/ruoyi-server:5.3.1-BETA
-    container_name: ruoyi-server2
+    image: bateraom-cloud/bateraom-cloud-server:5.3.1-BETA
+    container_name: bateraom-cloud-server2
     environment:
       # 时区上海
       TZ: Asia/Shanghai
       SERVER_PORT: 8081
     volumes:
       # 配置文件
-      - /docker/server2/logs/:/ruoyi/server/logs/
+      - /docker/server2/logs/:/bateraom-cloud/server/logs/
       # skywalking 探针
-#      - /docker/skywalking/agent/:/ruoyi/skywalking/agent
+#      - /docker/skywalking/agent/:/bateraom-cloud/skywalking/agent
     privileged: true
     network_mode: "host"
 
   ruoyi-monitor-admin:
-    image: ruoyi/ruoyi-monitor-admin:5.3.1-BETA
-    container_name: ruoyi-monitor-admin
+    image: bateraom-cloud/bateraom-cloud-monitor-admin:5.3.1-BETA
+    container_name: bateraom-cloud-monitor-admin
     environment:
       # 时区上海
       TZ: Asia/Shanghai
     volumes:
       # 配置文件
-      - /docker/monitor/logs/:/ruoyi/monitor/logs
+      - /docker/monitor/logs/:/bateraom-cloud/monitor/logs
     privileged: true
     network_mode: "host"
 
   ruoyi-snailjob-server:
-    image: ruoyi/ruoyi-snailjob-server:5.3.1-BETA
-    container_name: ruoyi-snailjob-server
+    image: bateraom-cloud/bateraom-cloud-snailjob-server:5.3.1-BETA
+    container_name: bateraom-cloud-snailjob-server
     environment:
       # 时区上海
       TZ: Asia/Shanghai
@@ -149,6 +149,6 @@ services:
       - "8800:8800"
       - "17888:17888"
     volumes:
-      - /docker/snailjob/logs/:/ruoyi/snailjob/logs
+      - /docker/snailjob/logs/:/bateraom-cloud/snailjob/logs
     privileged: true
     network_mode: "host"

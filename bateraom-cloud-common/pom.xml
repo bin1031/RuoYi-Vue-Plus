@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>bateraom-cloud</artifactId>
+        <groupId>org.dromara</groupId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <modules>
+        <module>bateraom-cloud-common-bom</module>
+        <module>bateraom-cloud-common-social</module>
+        <module>bateraom-cloud-common-core</module>
+        <module>bateraom-cloud-common-doc</module>
+        <module>bateraom-cloud-common-excel</module>
+        <module>bateraom-cloud-common-idempotent</module>
+        <module>bateraom-cloud-common-job</module>
+        <module>bateraom-cloud-common-log</module>
+        <module>bateraom-cloud-common-mail</module>
+        <module>bateraom-cloud-common-mybatis</module>
+        <module>bateraom-cloud-common-oss</module>
+        <module>bateraom-cloud-common-ratelimiter</module>
+        <module>bateraom-cloud-common-redis</module>
+        <module>bateraom-cloud-common-satoken</module>
+        <module>bateraom-cloud-common-security</module>
+        <module>bateraom-cloud-common-sms</module>
+        <module>bateraom-cloud-common-web</module>
+        <module>bateraom-cloud-common-translation</module>
+        <module>bateraom-cloud-common-sensitive</module>
+        <module>bateraom-cloud-common-json</module>
+        <module>bateraom-cloud-common-encrypt</module>
+        <module>bateraom-cloud-common-tenant</module>
+        <module>bateraom-cloud-common-websocket</module>
+        <module>bateraom-cloud-common-sse</module>
+    </modules>
+
+    <artifactId>bateraom-cloud-common</artifactId>
+    <packaging>pom</packaging>
+
+    <description>
+        common 通用模块
+    </description>
+
+</project>
