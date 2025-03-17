@@ -961,3 +961,41 @@ INSERT INTO test_tree VALUES (10, '000000', 7, 108, 3, '子节点66', 0, 103, sy
 INSERT INTO test_tree VALUES (11, '000000', 7, 108, 3, '子节点77', 0, 103, sysdate(), 1, NULL, NULL, 0);
 INSERT INTO test_tree VALUES (12, '000000', 10, 108, 3, '子节点88', 0, 103, sysdate(), 1, NULL, NULL, 0);
 INSERT INTO test_tree VALUES (13, '000000', 10, 108, 3, '子节点99', 0, 103, sysdate(), 1, NULL, NULL, 0);
+
+
+
+
+-- add
+-- 仓库
+CREATE TABLE `bc_warehouse` (
+                                `warehouse_id` bigint NOT NULL COMMENT '仓库ID',
+                                `tenant_id` varchar(20) COLLATE utf8mb4_general_ci DEFAULT '000000' COMMENT '租户编号',
+                                `warehouse_name` varchar(50) COLLATE utf8mb4_general_ci NOT NULL COMMENT '仓库名称',
+                                `warehouse_sort` int NOT NULL COMMENT '显示顺序',
+                                `status` char(1) COLLATE utf8mb4_general_ci NOT NULL COMMENT '状态（0正常 1停用）',
+                                `create_dept` bigint DEFAULT NULL COMMENT '创建部门',
+                                `create_by` bigint DEFAULT NULL COMMENT '创建者',
+                                `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+                                `update_by` bigint DEFAULT NULL COMMENT '更新者',
+                                `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+                                `remark` varchar(500) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '备注',
+                                PRIMARY KEY (`warehouse_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='仓库信息表';
+
+
+-- 货位
+CREATE TABLE `bc_cargo_location` (
+                                     `location_id` bigint NOT NULL COMMENT '货位ID',
+                                     `warehouse_id` bigint NOT NULL COMMENT '仓库ID',
+                                     `tenant_id` varchar(20) COLLATE utf8mb4_general_ci DEFAULT '000000' COMMENT '租户编号',
+                                     `location_name` varchar(50) COLLATE utf8mb4_general_ci NOT NULL COMMENT '货位名称',
+                                     `location_sort` int NOT NULL COMMENT '显示顺序',
+                                     `status` char(1) COLLATE utf8mb4_general_ci NOT NULL COMMENT '状态（0正常 1停用）',
+                                     `create_dept` bigint DEFAULT NULL COMMENT '创建部门',
+                                     `create_by` bigint DEFAULT NULL COMMENT '创建者',
+                                     `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+                                     `update_by` bigint DEFAULT NULL COMMENT '更新者',
+                                     `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+                                     `remark` varchar(500) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '备注',
+                                     PRIMARY KEY (`location_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='货位信息表';

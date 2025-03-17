@@ -93,6 +93,13 @@
             <artifactId>bateraom-cloud-workflow</artifactId>
         </dependency>
 
+        <!-- 业务模块 -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>bateraom-cloud-business</artifactId>
+            <version>${revision}</version>
+        </dependency>
+
         <dependency>
             <groupId>de.codecentric</groupId>
             <artifactId>spring-boot-admin-starter-client</artifactId>
