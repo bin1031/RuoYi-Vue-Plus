@@ -1,8 +1,8 @@
 package org.dromara.business.domain.vo;
 
-import org.dromara.system.domain.BcWarehouse;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
+import org.dromara.business.domain.BcWarehouse;
 import org.dromara.common.excel.annotation.ExcelDictFormat;
 import org.dromara.common.excel.convert.ExcelDictConvert;
 import io.github.linpeilie.annotations.AutoMapper;
