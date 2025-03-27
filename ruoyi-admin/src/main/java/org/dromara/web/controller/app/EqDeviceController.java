@@ -9,6 +9,7 @@ import com.alibaba.fastjson.JSONObject;
 import jakarta.servlet.http.HttpServletRequest;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import org.dromara.common.core.constant.Constants;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.domain.model.LoginUser;
@@ -55,6 +56,7 @@ import java.util.stream.Collectors;
  * @date 2024-07-14
  */
 @Validated
+@Log4j2
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/app/device")
@@ -131,6 +133,7 @@ public class EqDeviceController extends BaseController {
      */
     @GetMapping("/operate")
     public R<String> operate(EqDeviceCmdBo bo){
+        log.info("设备控制参数 userId：{}, equipmentCode：{}, operateType：{}",bo.getUserId(),bo.getEquipmentCode(),bo.getOperateType());
         if (bo.getEquipmentCode() == null) throw new ServiceException("设备编码不能为空");
         if (bo.getOperateType() == 0) throw new ServiceException("操作类型不能为0");
         if (bo.getUserId() == null) throw new ServiceException("用户ID不能为空");
@@ -283,6 +286,8 @@ public class EqDeviceController extends BaseController {
     public void saveDeviceLogs(@RequestBody EqEquipmentLogBo eqEquipmentLogBo){
         String equipmentName = eqEquipmentLogBo.getEquipmentName();
         Integer status = eqEquipmentLogBo.getStatus();
+        List<String> statusList = Arrays.asList("101", "102", "103", "104", "105", "106", "107", "108", "1", "2", "112", "113");
+
         //设备id查询
         DeviceByDeviceName deviceByNameDto = iotService.apiTenantDevicesByName(equipmentName);//无信息会抛异常 无需判断
         if (deviceByNameDto==null) throw new RuntimeException("设备不存在");
@@ -319,7 +324,8 @@ public class EqDeviceController extends BaseController {
         eqEquipmentLogBo.setDayOfWeek(dayOfWeek - 1);// Calendar类中星期日为1，星期一为2，依此类推
 
         //更新状态
-        if(!(status==0 ||status==108 ||status==109 ||status==110 ||status==111 ||status==112 ||status==113||status==114||status==500||status==501) )
+        if (statusList.contains(status.toString()) )
+//        if(!(status==0 ||status==108 ||status==109 ||status==110 ||status==111 ||status==112 ||status==113||status==114||status==500||status==501) )
         {
             logService.insertByBo(eqEquipmentLogBo);
         }

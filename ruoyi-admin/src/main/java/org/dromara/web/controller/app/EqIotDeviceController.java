@@ -1,49 +1,30 @@
 package org.dromara.web.controller.app;
 
 import cn.dev33.satoken.annotation.SaIgnore;
-import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.collection.CollUtil;
-import cn.hutool.http.HttpResponse;
-import cn.hutool.http.HttpUtil;
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.lock.annotation.Lock4j;
 import com.github.benmanes.caffeine.cache.Cache;
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import org.dromara.common.core.constant.Constants;
-import org.dromara.common.core.domain.R;
 import org.dromara.common.core.domain.model.LoginUser;
-import org.dromara.common.core.exception.ServiceException;
-import org.dromara.common.core.utils.MessageUtils;
-import org.dromara.common.core.utils.StringUtils;
-import org.dromara.common.mybatis.core.page.PageQuery;
-import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.redis.utils.RedisUtils;
-import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.common.web.core.BaseController;
-import org.dromara.common.websocket.dto.WebSocketMessageDto;
-import org.dromara.common.websocket.utils.WebSocketUtils;
-import org.dromara.system.service.ISysDictTypeService;
+import org.dromara.common.websocket.holder.WebSocketSessionHolder;
 import org.dromara.web.config.LastWebSocketParamDto;
 import org.dromara.web.device.iot.DeviceByDeviceName;
 import org.dromara.web.domain.bo.*;
 import org.dromara.web.domain.vo.*;
 import org.dromara.web.service.*;
 import org.dromara.web.utils.WebSocketBusinessHandler;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
-import java.text.SimpleDateFormat;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
+import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 /**
  * app iot设备业务
@@ -51,6 +32,7 @@ import java.util.stream.Collectors;
  * @author Lion Li
  * @date 2024-07-14
  */
+@Log4j2
 @Validated
 @RequiredArgsConstructor
 @RestController
@@ -141,8 +123,10 @@ public class EqIotDeviceController extends BaseController {
      */
     @SaIgnore
     @PostMapping("/sendDeviceMsg2")
-    public void sendDeviceMsg2(@RequestBody EqEquipmentLogBo eqEquipmentLogBo){
-        String status = eqEquipmentLogBo.getStatus() + "";
+    @Lock4j(keys = {"#eqEquipmentLogBo.equipmentName"}, expire = 30000, acquireTimeout = 1000)
+    public void sendDeviceMsg2(@RequestBody EqEquipmentLogBo eqEquipmentLogBo) throws InterruptedException {
+//        Thread.sleep(1000);
+        /*String status = eqEquipmentLogBo.getStatus() + "";
         String statusCache = tokenCache.getIfPresent("status");
         if (StringUtils.isEmpty(statusCache)){
             tokenCache.put("status",status);
@@ -152,7 +136,7 @@ public class EqIotDeviceController extends BaseController {
             }else{
                 return;
             }
-        }
+        }*/
         String equipmentName = eqEquipmentLogBo.getEquipmentName();
         //设备id查询
         DeviceByDeviceName deviceByNameDto = iotService.apiTenantDevicesByName(equipmentName);//无信息会抛异常 无需判断
@@ -168,12 +152,28 @@ public class EqIotDeviceController extends BaseController {
         Long userId = eqEquipmentVo.getUserId();
         LoginUser loginUser = new LoginUser();
         loginUser.setUserId(userId);
+
+        //小优化 减少不必要查询。 后续可以让设备传设备id 减少iot查询 再通过初始redis来映射userId来减少数据库查询
+        if (!WebSocketSessionHolder.existSession(Long.valueOf("5"+userId.toString().substring(1)))&&!WebSocketSessionHolder.existSession(Long.valueOf("6"+userId.toString().substring(1)))){
+            log.info("app-Socket-{} 未上线",userId);
+            return;
+        }
+
+
         LastWebSocketParamDto dto = RedisUtils.getCacheObject(Constants.WEBSOCKET_METHOD+loginUser.getUserId());
         String param = JSONObject.toJSONString(dto.getBo());
         if (Constants.METHOD_EQ_DETAIL.equals(dto.getMethod())){
-            webSocketBusinessHandler.dealWithDetailMsg(loginUser,param);
+            String redisKey = Constants.METHOD_EQ_DETAIL + userId;
+            Boolean isSent = RedisUtils.setObjectIfAbsent(redisKey, Constants.METHOD_EQ_DETAIL, Duration.ofMillis(1000));
+            if (Boolean.TRUE.equals(isSent)) {
+                webSocketBusinessHandler.dealWithDetailMsg2(loginUser,param,2);
+            }
         }else if (Constants.METHOD_EQ_LIST.equals(dto.getMethod())){
-            webSocketBusinessHandler.dealWithListMsg(loginUser,param);
+            String redisKey = Constants.METHOD_EQ_LIST + userId;
+            Boolean isSent = RedisUtils.setObjectIfAbsent(redisKey, Constants.METHOD_EQ_LIST, Duration.ofMillis(1000));
+            if (Boolean.TRUE.equals(isSent)) {
+                webSocketBusinessHandler.dealWithListMsg2(loginUser,param,2);
+            }
         }else{
             System.out.println("无设备信息最新参数");
         }
