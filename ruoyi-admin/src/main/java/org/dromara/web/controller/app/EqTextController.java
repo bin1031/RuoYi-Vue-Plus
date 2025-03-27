@@ -100,7 +100,7 @@ public class EqTextController extends BaseController {
         //《注册》register
         result.put("register",Arrays.asList(
             MessageUtils.message("register.name0"),
-            MessageUtils.message("register.name0"),
+            MessageUtils.message("register.name1"),
             MessageUtils.message("register.name2"),
             MessageUtils.message("register.name3"),
             MessageUtils.message("register.name4"),
@@ -263,7 +263,9 @@ public class EqTextController extends BaseController {
             MessageUtils.message("checkcode.name0"),
             MessageUtils.message("checkcode.name1"),
             MessageUtils.message("checkcode.name2"),
-            MessageUtils.message("checkcode.name3")
+            MessageUtils.message("checkcode.name3"),
+            MessageUtils.message("checkcode.name4"),
+            MessageUtils.message("checkcode.name5")
         ));
 
         //《清码》checkcode
@@ -274,7 +276,10 @@ public class EqTextController extends BaseController {
             MessageUtils.message("clearcode.name3"),
             MessageUtils.message("clearcode.name4"),
             MessageUtils.message("clearcode.name5"),
-            MessageUtils.message("clearcode.name6")
+            MessageUtils.message("clearcode.name6"),
+            MessageUtils.message("clearcode.name7"),
+            MessageUtils.message("clearcode.name8"),
+            MessageUtils.message("clearcode.name9")
         ));
 
         //《设备掉线详情》offDetail
@@ -317,7 +322,8 @@ public class EqTextController extends BaseController {
             MessageUtils.message("set.name29"),
             MessageUtils.message("set.name30"),
             MessageUtils.message("set.name31"),
-            MessageUtils.message("set.name32")
+            MessageUtils.message("set.name32"),
+            MessageUtils.message("set.name33")
         ));
 
         //《通用》setCommon
@@ -486,7 +492,9 @@ public class EqTextController extends BaseController {
             MessageUtils.message("devForm.name3"),
             MessageUtils.message("devForm.name4"),
             MessageUtils.message("devForm.name5"),
-            MessageUtils.message("devForm.name6")
+            MessageUtils.message("devForm.name6"),
+            MessageUtils.message("devForm.name7"),
+            MessageUtils.message("devForm.name8")
         ));
 
         //《分布管理》distribution
@@ -599,7 +607,16 @@ public class EqTextController extends BaseController {
             MessageUtils.message("ble.name70"),
             MessageUtils.message("ble.name71"),
             MessageUtils.message("ble.name72"),
-            MessageUtils.message("ble.name73")
+            MessageUtils.message("ble.name73"),
+            MessageUtils.message("ble.name74")
+        ));
+
+        //email
+        result.put("email",Arrays.asList(
+            MessageUtils.message("email.name0"),
+            MessageUtils.message("email.name1"),
+            MessageUtils.message("email.name2"),
+            MessageUtils.message("email.name3")
         ));
 
         return R.ok(result);
