@@ -131,6 +131,8 @@ public class VelocityUtils {
         templates.add("vm/ts/types.ts.vm");
         if (GenConstants.TPL_CRUD.equals(tplCategory)) {
             templates.add("vm/vue/index.vue.vm");
+        } else if (GenConstants.TPL_CRUD_SEARCH.equals(tplCategory)) {
+            templates.add("vm/vue/index-search.vue.vm");
         } else if (GenConstants.TPL_TREE.equals(tplCategory)) {
             templates.add("vm/vue/index-tree.vue.vm");
         }

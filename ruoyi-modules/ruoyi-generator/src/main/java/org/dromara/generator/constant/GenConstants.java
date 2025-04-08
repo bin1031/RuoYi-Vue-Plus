@@ -12,6 +12,11 @@ public interface GenConstants {
     String TPL_CRUD = "crud";
 
     /**
+     * 单表（增删改查-高级搜索）
+     */
+    String TPL_CRUD_SEARCH = "crudSearch";
+
+    /**
      * 树表（增删改查）
      */
     String TPL_TREE = "tree";
