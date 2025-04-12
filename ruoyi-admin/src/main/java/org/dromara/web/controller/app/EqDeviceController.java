@@ -243,7 +243,13 @@ public class EqDeviceController extends BaseController {
                 //zc 字典中数据多语言按照录入
             }
         }).toList();
-        return rowsData.stream().collect(Collectors.groupingBy(EqEquipmentLogVo::getCreatedYearDay));
+        return rowsData.stream()
+            .collect(Collectors.groupingBy(
+                EqEquipmentLogVo::getCreatedYearDay,
+                () -> new TreeMap<>(Comparator.reverseOrder()), // 提供一个倒序的TreeMap
+                Collectors.toList() // 将每个key对应的元素收集到列表中
+            ));
+//        return rowsData.stream().collect(Collectors.groupingBy(EqEquipmentLogVo::getCreatedYearDay));
     }
 
     /**

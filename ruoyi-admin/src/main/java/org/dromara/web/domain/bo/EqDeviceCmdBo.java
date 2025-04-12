@@ -41,6 +41,7 @@ public class EqDeviceCmdBo implements Serializable {
      * 8.关灯
      * 9对码
      * 10.清码
+     * 11.遥控器退出对码
      * 20.支持单独修改wifi
      */
     private int operateType;

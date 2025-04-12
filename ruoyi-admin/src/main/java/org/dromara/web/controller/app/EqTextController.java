@@ -619,6 +619,15 @@ public class EqTextController extends BaseController {
             MessageUtils.message("email.name3")
         ));
 
+        //checkCodeStatusStr
+        result.put("checkCodeStatusStr",Arrays.asList(
+            MessageUtils.message("checkCodeStatusStr.name1"),
+            MessageUtils.message("checkCodeStatusStr.name2"),
+            MessageUtils.message("checkCodeStatusStr.name3"),
+            MessageUtils.message("checkCodeStatusStr.name4"),
+            MessageUtils.message("checkCodeStatusStr.name5")
+        ));
+
         return R.ok(result);
     }
 

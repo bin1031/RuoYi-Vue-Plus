@@ -194,6 +194,7 @@ public class DeviceMsgDto {
      * 2.遥控器对码完成
      * 3.遥控器擦除中
      * 4.遥控器擦除完成
+     * 5.遥控器对码失败
      */
     private Integer checkCodeStatus;
 
@@ -202,11 +203,13 @@ public class DeviceMsgDto {
      * 2.遥控器对码完成
      * 3.遥控器擦除中
      * 4.遥控器擦除完成
+     * 5.遥控器对码失败
      */
     private String checkCodeStatusStr;
     /**
      * 已配对遥控器数量
      */
     private Integer rfcNumber;
+
 }
 

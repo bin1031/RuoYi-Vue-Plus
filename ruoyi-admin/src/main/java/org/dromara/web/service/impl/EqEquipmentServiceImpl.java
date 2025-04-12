@@ -235,6 +235,7 @@ public class EqEquipmentServiceImpl implements IEqEquipmentService {
             case 8: cmd = DeviceCtlCmd.LightSwitch_false; break;//照明灯开关 关
             case 9: cmd = DeviceCtlCmd.RFControllorPair; break;//对码
             case 10: cmd = DeviceCtlCmd.RFControllorErase; break;//清码
+            case 11: cmd = DeviceCtlCmd.RFControllorExit; break;//遥控器退出对码
             case 20: cmd = DeviceCtlCmd.wifiDefault; break;//wifi单独修改
             default:
                 return "指令类型错误";
