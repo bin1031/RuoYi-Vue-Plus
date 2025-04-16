@@ -86,4 +86,12 @@ public interface CacheNames {
      */
     String ONLINE_TOKEN = "online_tokens";
 
+    /**
+     * 菜单
+     */
+    String SYS_MENU = "sys_menu#30d";
+    /**
+     * 菜单
+     */
+    String SYS_ROLE = "sys_role#30d";
 }
