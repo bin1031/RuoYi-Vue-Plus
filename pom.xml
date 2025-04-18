@@ -22,7 +22,6 @@
         <springdoc.version>2.8.5</springdoc.version>
         <therapi-javadoc.version>0.15.0</therapi-javadoc.version>
         <fastexcel.version>1.2.0</fastexcel.version>
-        <commons-io.version>2.19.0</commons-io.version>
         <velocity.version>2.3</velocity.version>
         <satoken.version>1.42.0</satoken.version>
         <mybatis-plus.version>3.5.11</mybatis-plus.version>
@@ -320,12 +319,6 @@
                 <groupId>org.lionsoul</groupId>
                 <artifactId>ip2region</artifactId>
                 <version>${ip2region.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>commons-io</groupId>
-                <artifactId>commons-io</artifactId>
-                <version>${commons-io.version}</version>
             </dependency>
 
             <dependency>
