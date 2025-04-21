@@ -61,4 +61,5 @@ public interface TestDemoMapper extends BaseMapperPlus<TestDemo, TestDemoVo> {
     })
     int updateById(@Param(Constants.ENTITY) TestDemo entity);
 
+    TestDemo queryOne(@Param(Constants.WRAPPER) Wrapper<TestDemo> ew);
 }
