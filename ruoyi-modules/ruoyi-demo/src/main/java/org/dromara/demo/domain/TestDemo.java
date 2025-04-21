@@ -65,4 +65,16 @@ public class TestDemo extends TenantEntity {
     @TableLogic
     private Long delFlag;
 
+    /**
+     * 用户名
+     */
+    @TableField(exist = false)
+    private String userName;
+
+    /**
+     * 昵称
+     */
+    @TableField(exist = false)
+    private String nickName;
+
 }
