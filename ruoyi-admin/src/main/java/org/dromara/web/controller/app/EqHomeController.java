@@ -258,8 +258,8 @@ public class EqHomeController extends BaseController {
         }
         bo.setSharedUserId(sysUserVo.getUserId());
         bo.setSharedUserName(sysUserVo.getUserName());
-        List<EqShareVo> eqShareVos = shareService.queryList(bo);
-        if (!eqShareVos.isEmpty()) throw new RuntimeException("该成员已被分享");
+//        List<EqShareVo> eqShareVos = shareService.queryList(bo);
+//        if (!eqShareVos.isEmpty()) throw new RuntimeException("该成员已被分享");
         return toAjax(shareService.insertByBo(bo));
     }
 
