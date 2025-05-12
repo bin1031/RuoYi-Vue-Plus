@@ -1,4 +1,4 @@
-package utils;
+package org.dromara.demo.utils;
 
 import cn.hutool.core.io.IoUtil;
 import cn.hutool.core.io.resource.ResourceUtil;
