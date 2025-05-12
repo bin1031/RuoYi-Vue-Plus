@@ -202,6 +202,51 @@ create table test_leave
     PRIMARY KEY (id) USING BTREE
 ) ENGINE = InnoDB COMMENT = '请假申请表';
 
+-- 动态表单
+-- --------------------------------
+-- 表单定义表
+-- --------------------------------
+CREATE TABLE `dynamic_form_definition` (
+   `id` bigint NOT NULL COMMENT '主键',
+   `tenant_id` varchar(20) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '租户ID',
+   `form_key` varchar(50) COLLATE utf8mb4_general_ci NOT NULL COMMENT '表单唯一标识',
+   `form_name` varchar(50) COLLATE utf8mb4_general_ci NOT NULL COMMENT '表单名称',
+   `version` int DEFAULT NULL COMMENT '版本号',
+   `form_schema` json DEFAULT NULL COMMENT '表单结构',
+   `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '状态(0：未发布，1：已发布，2：已停用)',
+   `ext1` varchar(500) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '扩展字段1',
+   `ext2` varchar(500) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '扩展字段2',
+   `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '0' COMMENT '删除标志（0代表存在 1代表删除）',
+   `create_dept` bigint DEFAULT NULL COMMENT '创建部门',
+   `create_by` bigint DEFAULT NULL COMMENT '创建者',
+   `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+   `update_by` bigint DEFAULT NULL COMMENT '更新者',
+   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '备注',
+   PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='动态表单定义表';
+
+-- ----------------------------------------
+-- 表单实例表
+-- ----------------------------------------
+CREATE TABLE `dynamic_form_instance` (
+     `id` bigint NOT NULL COMMENT '主键',
+     `tenant_id` varchar(20) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '租户ID',
+     `definition_id` bigint DEFAULT NULL COMMENT '表单定义ID',
+     `form_key` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '表单KEY',
+     `form_schema` json DEFAULT NULL COMMENT '表单结构',
+     `form_data` json DEFAULT NULL COMMENT '表单数据',
+     `status` varchar(10) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '状态',
+     `create_dept` bigint DEFAULT NULL COMMENT '创建部门',
+     `create_by` bigint DEFAULT NULL COMMENT '创建者',
+     `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+     `update_by` bigint DEFAULT NULL COMMENT '更新者',
+     `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+     `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '备注',
+     PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='动态表单实例表';
+
+
 insert into sys_menu values ('11616', '工作流', '0', '6', 'workflow', '', '', '1', '0', 'M', '0', '0', '', 'workflow', 103, 1, sysdate(),NULL, NULL, '');
 insert into sys_menu values ('11618', '我的任务', '0', '7', 'task', '', '', '1', '0', 'M', '0', '0', '', 'my-task', 103, 1, sysdate(), NULL, NULL, '');
 insert into sys_menu values ('11619', '我的待办', '11618', '2', 'taskWaiting', 'workflow/task/taskWaiting', '', '1', '1', 'C', '0', '0', '', 'waiting', 103, 1, sysdate(), NULL, NULL, '');
@@ -252,3 +297,19 @@ INSERT INTO sys_dict_data VALUES (57, '000000', 10, '加签', 'sign', 'wf_task_s
 INSERT INTO sys_dict_data VALUES (58, '000000', 11, '减签', 'sign_off', 'wf_task_status', '', 'danger', 'N', 103, 1, sysdate(), NULL, NULL, '减签');
 INSERT INTO sys_dict_data VALUES (59, '000000', 11, '超时', 'timeout', 'wf_task_status', '', 'danger', 'N', 103, 1, sysdate(), NULL, NULL, '超时');
 
+INSERT INTO `sys_menu` VALUES (11711, '表单定义查询', 11710, 1, '#', '', NULL, 1, 0, 'F', '0', '0', 'workflow:formDefinition:query', '#', 103, 1, sysdate(), NULL, NULL, '');
+INSERT INTO `sys_menu` VALUES (11710, '表单定义', 11616, 10, 'formDefinition', 'workflow/formDefinition/index', NULL, 1, 0, 'C', '0', '0', 'workflow:formInstance:list', 'build', 103, 1, sysdate(), NULL, NULL, '表单定义菜单');
+INSERT INTO `sys_menu` VALUES (11712, '表单定义新增', 11710, 2, '#', '', NULL, 1, 0, 'F', '0', '0', 'workflow:formDefinition:add', '#', 103, 1, sysdate() NULL, NULL, '');
+INSERT INTO `sys_menu` VALUES (11713, '表单定义修改', 11710, 3, '#', '', NULL, 1, 0, 'F', '0', '0', 'workflow:formDefinition:edit', '#', 103, 1, sysdate(), NULL, NULL, '');
+INSERT INTO `sys_menu` VALUES (11714, '表单定义删除', 11710, 4, '#', '', NULL, 1, 0, 'F', '0', '0', 'workflow:formDefinition:remove', '#', 103, 1, sysdate(), NULL, NULL, '');
+INSERT INTO `sys_menu` VALUES (11720, '表单实例', 11616, 11, 'formInstance', 'workflow/formInstance/index', NULL, 1, 0, 'C', '0', '0', 'workflow:formInstance:list', 'nested', 103, 1, sysdate(), NULL, NULL, '表单实例菜单');
+INSERT INTO `sys_menu` VALUES (11721, '表单实例查询', 11720, 1, '#', '', NULL, 1, 0, 'F', '0', '0', 'workflow:formInstance:query', '#', 103, 1, sysdate(), NULL, NULL, '');
+INSERT INTO `sys_menu` VALUES (11722, '表单实例新增', 11720, 2, '#', '', NULL, 1, 0, 'F', '0', '0', 'workflow:formInstance:add', '#', 103, 1, sysdate(), NULL, NULL, '');
+INSERT INTO `sys_menu` VALUES (11723, '表单实例修改', 11720, 3, '#', '', NULL, 1, 0, 'F', '0', '0', 'workflow:formInstance:edit', '#', 103, 1, sysdate(), NULL, NULL, '');
+INSERT INTO `sys_menu` VALUES (11724, '表单实例删除', 11720, 4, '#', '', NULL, 1, 0, 'F', '0', '0', 'workflow:formInstance:remove', '#', 103, 1, sysdate(), NULL, NULL, '');
+INSERT INTO `sys_menu` VALUES (11725, '表单实例导出', 11720, 5, '#', '', NULL, 1, 0, 'F', '0', '0', 'workflow:formInstance:export', '#', 103, 1, sysdate(), NULL, NULL, '');
+
+INSERT INTO `sys_dict_type` VALUES (16, '000000', '表单定义状态', 'wf_form_definition_status', 103, 1, sysdate(), NULL, NULL, '');
+INSERT INTO `sys_dict_data` VALUES (61, '000000', 1, '已发布', '1', 'wf_form_definition_status', '', 'success', 'N', 103, 1, sysdate(), NULL, NULL, '');
+INSERT INTO `sys_dict_data` VALUES (62, '000000', 2, '已停用', '2', 'wf_form_definition_status', '', 'danger', 'N', 103, 1, sysdate(), NULL, NULL, '');
+INSERT INTO `sys_dict_data` VALUES (60, '000000', 0, '未发布', '0', 'wf_form_definition_status', '', 'info', 'N', 103, 1, sysdate(), NULL, NULL, '');
