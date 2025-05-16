@@ -1,7 +1,6 @@
 package org.dromara.workflow.service;
 
 import org.dromara.warm.flow.core.entity.Instance;
-import org.dromara.warm.flow.core.service.UserService;
 
 import java.util.List;
 import java.util.Map;
@@ -12,13 +11,6 @@ import java.util.Map;
  * @author LionLi
  */
 public interface IFlwCommonService {
-
-    /**
-     * 获取工作流用户service
-     *
-     * @return 工作流用户service
-     */
-    UserService getFlowUserService();
 
     /**
      * 构建工作流用户
