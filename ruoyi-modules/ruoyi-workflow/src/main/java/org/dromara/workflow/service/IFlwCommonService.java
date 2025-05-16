@@ -1,12 +1,10 @@
 package org.dromara.workflow.service;
 
 import org.dromara.warm.flow.core.entity.Instance;
-import org.dromara.warm.flow.core.entity.User;
 import org.dromara.warm.flow.core.service.UserService;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * 通用 工作流服务
@@ -25,20 +23,10 @@ public interface IFlwCommonService {
     /**
      * 构建工作流用户
      *
-     * @param userList 办理用户
-     * @param taskId   任务ID
+     * @param permissionList 办理用户
      * @return 用户
      */
-    Set<User> buildUser(List<User> userList, Long taskId);
-
-    /**
-     * 构建工作流用户
-     *
-     * @param userIdList 办理用户
-     * @param taskId     任务ID
-     * @return 用户
-     */
-    Set<User> buildFlowUser(List<String> userIdList, Long taskId);
+    List<String> buildUser(List<String> permissionList);
 
     /**
      * 发送消息
