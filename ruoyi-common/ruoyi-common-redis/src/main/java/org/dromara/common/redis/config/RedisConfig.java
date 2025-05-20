@@ -1,6 +1,5 @@
 package org.dromara.common.redis.config;
 
-import cn.hutool.core.util.ObjectUtil;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -16,12 +15,17 @@ import org.dromara.common.redis.handler.RedisExceptionHandler;
 import org.redisson.client.codec.StringCodec;
 import org.redisson.codec.CompositeCodec;
 import org.redisson.codec.TypedJsonJacksonCodec;
+import org.redisson.config.MasterSlaveServersConfig;
+import org.redisson.config.ReplicatedServersConfig;
+import org.redisson.config.SentinelServersConfig;
+import org.redisson.connection.balancer.LoadBalancer;
 import org.redisson.spring.starter.RedissonAutoConfigurationCustomizer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.task.VirtualThreadTaskExecutor;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -68,37 +72,138 @@ public class RedisConfig {
                 config.setNettyExecutor(new VirtualThreadTaskExecutor("redisson-"));
             }
             RedissonProperties.SingleServerConfig singleServerConfig = redissonProperties.getSingleServerConfig();
-            if (ObjectUtil.isNotNull(singleServerConfig)) {
-                // 使用单机模式
-                config.useSingleServer()
-                    //设置redis key前缀
-                    .setNameMapper(new KeyPrefixHandler(redissonProperties.getKeyPrefix()))
-                    .setTimeout(singleServerConfig.getTimeout())
-                    .setClientName(singleServerConfig.getClientName())
-                    .setIdleConnectionTimeout(singleServerConfig.getIdleConnectionTimeout())
-                    .setSubscriptionConnectionPoolSize(singleServerConfig.getSubscriptionConnectionPoolSize())
-                    .setConnectionMinimumIdleSize(singleServerConfig.getConnectionMinimumIdleSize())
-                    .setConnectionPoolSize(singleServerConfig.getConnectionPoolSize());
-            }
             // 集群配置方式 参考下方注释
             RedissonProperties.ClusterServersConfig clusterServersConfig = redissonProperties.getClusterServersConfig();
-            if (ObjectUtil.isNotNull(clusterServersConfig)) {
-                config.useClusterServers()
-                    //设置redis key前缀
-                    .setNameMapper(new KeyPrefixHandler(redissonProperties.getKeyPrefix()))
-                    .setTimeout(clusterServersConfig.getTimeout())
-                    .setClientName(clusterServersConfig.getClientName())
-                    .setIdleConnectionTimeout(clusterServersConfig.getIdleConnectionTimeout())
-                    .setSubscriptionConnectionPoolSize(clusterServersConfig.getSubscriptionConnectionPoolSize())
-                    .setMasterConnectionMinimumIdleSize(clusterServersConfig.getMasterConnectionMinimumIdleSize())
-                    .setMasterConnectionPoolSize(clusterServersConfig.getMasterConnectionPoolSize())
-                    .setSlaveConnectionMinimumIdleSize(clusterServersConfig.getSlaveConnectionMinimumIdleSize())
-                    .setSlaveConnectionPoolSize(clusterServersConfig.getSlaveConnectionPoolSize())
-                    .setReadMode(clusterServersConfig.getReadMode())
-                    .setSubscriptionMode(clusterServersConfig.getSubscriptionMode());
+            switch (redissonProperties.getModel()){
+                case SINGLE:
+                    // 使用单机模式
+                    config.useSingleServer()
+                        //设置redis key前缀
+                        .setNameMapper(new KeyPrefixHandler(redissonProperties.getKeyPrefix()))
+                        .setTimeout(redissonProperties.getTimeout())
+                        .setClientName(redissonProperties.getClientName())
+                        .setIdleConnectionTimeout(redissonProperties.getIdleConnectionTimeout())
+                        .setSubscriptionConnectionPoolSize(singleServerConfig.getSubscriptionConnectionPoolSize())
+                        .setConnectionMinimumIdleSize(singleServerConfig.getConnectionMinimumIdleSize())
+                        .setConnectionPoolSize(singleServerConfig.getConnectionPoolSize());
+                    break;
+                case CLUSTER:
+                    config.useClusterServers()
+                        //设置redis key前缀
+                        .setNameMapper(new KeyPrefixHandler(redissonProperties.getKeyPrefix()))
+                        .setTimeout(redissonProperties.getTimeout())
+                        .setClientName(redissonProperties.getClientName())
+                        .setIdleConnectionTimeout(redissonProperties.getIdleConnectionTimeout())
+                        .setSubscriptionConnectionPoolSize(clusterServersConfig.getSubscriptionConnectionPoolSize())
+                        .setMasterConnectionMinimumIdleSize(clusterServersConfig.getMasterConnectionMinimumIdleSize())
+                        .setMasterConnectionPoolSize(clusterServersConfig.getMasterConnectionPoolSize())
+                        .setSlaveConnectionMinimumIdleSize(clusterServersConfig.getSlaveConnectionMinimumIdleSize())
+                        .setSlaveConnectionPoolSize(clusterServersConfig.getSlaveConnectionPoolSize())
+                        .setReadMode(clusterServersConfig.getReadMode())
+                        .setSubscriptionMode(clusterServersConfig.getSubscriptionMode());
+                    break;
+                case SENTINEL:
+                    SentinelServersConfig sentinelServersConfig = config.useSentinelServers();
+                    sentinelServersConfig.setNameMapper(new KeyPrefixHandler(redissonProperties.getKeyPrefix()));
+                    sentinelServersConfig.setDatabase(clusterServersConfig.getDatabase());
+                    sentinelServersConfig.setMasterName(clusterServersConfig.getMasterName());
+                    sentinelServersConfig.setScanInterval(clusterServersConfig.getScanInterval());
+                    sentinelServersConfig.setSlaveConnectionMinimumIdleSize(clusterServersConfig.getSlaveConnectionMinimumIdleSize());
+                    sentinelServersConfig.setSlaveConnectionPoolSize(clusterServersConfig.getSlaveConnectionPoolSize());
+                    sentinelServersConfig.setFailedSlaveReconnectionInterval(clusterServersConfig.getFailedSlaveReconnectionInterval());
+                    sentinelServersConfig.setFailedSlaveCheckInterval(clusterServersConfig.getFailedSlaveCheckInterval());
+                    sentinelServersConfig.setMasterConnectionMinimumIdleSize(clusterServersConfig.getMasterConnectionMinimumIdleSize());
+                    sentinelServersConfig.setMasterConnectionPoolSize(clusterServersConfig.getMasterConnectionPoolSize());
+                    sentinelServersConfig.setReadMode(clusterServersConfig.getReadMode());
+                    sentinelServersConfig.setSubscriptionMode(clusterServersConfig.getSubscriptionMode());
+                    sentinelServersConfig.setSubscriptionConnectionMinimumIdleSize(clusterServersConfig.getSubscriptionConnectionMinimumIdleSize());
+                    sentinelServersConfig.setSubscriptionConnectionPoolSize(clusterServersConfig.getSubscriptionConnectionPoolSize());
+                    sentinelServersConfig.setDnsMonitoringInterval(clusterServersConfig.getDnsMonitoringInterval());
+                    try {
+                        sentinelServersConfig.setLoadBalancer((LoadBalancer) Class.forName(clusterServersConfig.getLoadBalancer()).newInstance());
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                    for (String nodeAddress : clusterServersConfig.getNodeAddresses()) {
+                        sentinelServersConfig.addSentinelAddress(prefixAddress(nodeAddress));
+                    }
+                    sentinelServersConfig.setClientName(redissonProperties.getClientName());
+                    sentinelServersConfig.setConnectTimeout(redissonProperties.getConnectTimeout());
+                    sentinelServersConfig.setIdleConnectionTimeout(redissonProperties.getIdleConnectionTimeout());
+                    sentinelServersConfig.setTimeout(redissonProperties.getTimeout());
+                    break;
+                case MASTER_SLAVE:
+                    MasterSlaveServersConfig masterSlaveServersConfig = config.useMasterSlaveServers();
+                    masterSlaveServersConfig.setNameMapper(new KeyPrefixHandler(redissonProperties.getKeyPrefix()));
+                    masterSlaveServersConfig.setDatabase(clusterServersConfig.getDatabase());
+                    masterSlaveServersConfig.setSlaveConnectionMinimumIdleSize(clusterServersConfig.getSlaveConnectionMinimumIdleSize());
+                    masterSlaveServersConfig.setSlaveConnectionPoolSize(clusterServersConfig.getSlaveConnectionPoolSize());
+                    masterSlaveServersConfig.setFailedSlaveReconnectionInterval(clusterServersConfig.getFailedSlaveReconnectionInterval());
+                    masterSlaveServersConfig.setFailedSlaveCheckInterval(clusterServersConfig.getFailedSlaveCheckInterval());
+                    masterSlaveServersConfig.setMasterConnectionMinimumIdleSize(clusterServersConfig.getMasterConnectionMinimumIdleSize());
+                    masterSlaveServersConfig.setMasterConnectionPoolSize(clusterServersConfig.getMasterConnectionPoolSize());
+                    masterSlaveServersConfig.setReadMode(clusterServersConfig.getReadMode());
+                    masterSlaveServersConfig.setSubscriptionMode(clusterServersConfig.getSubscriptionMode());
+                    masterSlaveServersConfig.setSubscriptionConnectionMinimumIdleSize(clusterServersConfig.getSubscriptionConnectionMinimumIdleSize());
+                    masterSlaveServersConfig.setSubscriptionConnectionPoolSize(clusterServersConfig.getSubscriptionConnectionPoolSize());
+                    masterSlaveServersConfig.setDnsMonitoringInterval(clusterServersConfig.getDnsMonitoringInterval());
+                    try {
+                        masterSlaveServersConfig.setLoadBalancer((LoadBalancer) Class.forName(clusterServersConfig.getLoadBalancer()).newInstance());
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                    int index=0;
+                    for (String nodeAddress : clusterServersConfig.getNodeAddresses()) {
+                        if(index++==0){
+                            masterSlaveServersConfig.setMasterAddress(prefixAddress(nodeAddress));
+                        }else{
+                            masterSlaveServersConfig.addSlaveAddress(prefixAddress(nodeAddress));
+                        }
+                    }
+                    masterSlaveServersConfig.setClientName(redissonProperties.getClientName());
+                    masterSlaveServersConfig.setConnectTimeout(redissonProperties.getConnectTimeout());
+                    masterSlaveServersConfig.setIdleConnectionTimeout(redissonProperties.getIdleConnectionTimeout());
+                    masterSlaveServersConfig.setTimeout(redissonProperties.getTimeout());
+                    break;
+                case REPLICATED:
+                    ReplicatedServersConfig replicatedServersConfig = config.useReplicatedServers();
+                    replicatedServersConfig.setNameMapper(new KeyPrefixHandler(redissonProperties.getKeyPrefix()));
+                    replicatedServersConfig.setDatabase(clusterServersConfig.getDatabase());
+                    replicatedServersConfig.setScanInterval(clusterServersConfig.getScanInterval());
+                    replicatedServersConfig.setSlaveConnectionMinimumIdleSize(clusterServersConfig.getSlaveConnectionMinimumIdleSize());
+                    replicatedServersConfig.setSlaveConnectionPoolSize(clusterServersConfig.getSlaveConnectionPoolSize());
+                    replicatedServersConfig.setFailedSlaveReconnectionInterval(clusterServersConfig.getFailedSlaveReconnectionInterval());
+                    replicatedServersConfig.setFailedSlaveCheckInterval(clusterServersConfig.getFailedSlaveCheckInterval());
+                    replicatedServersConfig.setMasterConnectionMinimumIdleSize(clusterServersConfig.getMasterConnectionMinimumIdleSize());
+                    replicatedServersConfig.setMasterConnectionPoolSize(clusterServersConfig.getMasterConnectionPoolSize());
+                    replicatedServersConfig.setReadMode(clusterServersConfig.getReadMode());
+                    replicatedServersConfig.setSubscriptionMode(clusterServersConfig.getSubscriptionMode());
+                    replicatedServersConfig.setSubscriptionConnectionMinimumIdleSize(clusterServersConfig.getSubscriptionConnectionMinimumIdleSize());
+                    replicatedServersConfig.setSubscriptionConnectionPoolSize(clusterServersConfig.getSubscriptionConnectionPoolSize());
+                    replicatedServersConfig.setDnsMonitoringInterval(clusterServersConfig.getDnsMonitoringInterval());
+                    try {
+                        replicatedServersConfig.setLoadBalancer((LoadBalancer) Class.forName(clusterServersConfig.getLoadBalancer()).newInstance());
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                    for (String nodeAddress : clusterServersConfig.getNodeAddresses()) {
+                        replicatedServersConfig.addNodeAddress(prefixAddress(nodeAddress));
+                    }
+                    replicatedServersConfig.setClientName(redissonProperties.getClientName());
+                    replicatedServersConfig.setConnectTimeout(redissonProperties.getConnectTimeout());
+                    replicatedServersConfig.setIdleConnectionTimeout(redissonProperties.getIdleConnectionTimeout());
+                    replicatedServersConfig.setTimeout(redissonProperties.getTimeout());
+                    break;
             }
             log.info("初始化 redis 配置");
         };
+    }
+
+    private String prefixAddress(String address){
+        if(!StringUtils.isEmpty(address)&&!address.startsWith("redis")){
+            return "redis://"+address;
+        }
+        return address;
     }
 
     /**
@@ -134,6 +239,10 @@ public class RedisConfig {
      *   nettyThreads: 32
      *   # 集群配置
      *   clusterServersConfig:
+     *      node-addresses:
+     *       - 127.0.0.1:6379
+     *       - 127.0.0.1:6380
+     *       - 127.0.0.1:6381
      *     # 客户端名称
      *     clientName: ${ruoyi.name}
      *     # master最小空闲连接数
@@ -154,6 +263,9 @@ public class RedisConfig {
      *     readMode: "SLAVE"
      *     # 订阅模式
      *     subscriptionMode: "MASTER"
+     *   #单Redis节点模式
+     *   singleServerConfig:
+     *      address: 127.0.0.1:6379
      */
 
 }
