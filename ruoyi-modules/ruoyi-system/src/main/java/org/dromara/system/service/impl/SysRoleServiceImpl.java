@@ -40,6 +40,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 角色 业务层处理
@@ -95,6 +96,18 @@ public class SysRoleServiceImpl implements ISysRoleService, RoleService {
     @Override
     public List<SysRoleVo> selectRolesByUserId(Long userId) {
         return baseMapper.selectRolesByUserId(userId);
+    }
+
+    /**
+     * 根据用户ID查询角色权限
+     *
+     * @param userId 用户ID
+     * @return 角色权限 roleKey:roleName
+     */
+    @Override
+    public Map<String, String> selectRoleKeysByUserId(Long userId) {
+        List<SysRoleVo> sysRoleVos = baseMapper.selectRolesByUserId(userId);
+        return sysRoleVos.stream().collect(Collectors.toMap(SysRoleVo::getRoleKey, SysRoleVo::getRoleName));
     }
 
     /**
