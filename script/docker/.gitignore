@@ -1,0 +1,10 @@
+mysql/
+redis/
+nginx/cert/
+nginx/html/
+nginx/log/
+minio/
+server1/
+server2/
+monitor/
+snailjob/
