@@ -3,7 +3,7 @@ package org.dromara.common.oss.core;
 import cn.hutool.core.io.IoUtil;
 import cn.hutool.core.util.IdUtil;
 import org.dromara.common.core.constant.Constants;
-import org.dromara.common.core.utils.DateUtils;
+import org.dromara.common.core.utils.Date8Utils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.core.utils.file.FileUtils;
 import org.dromara.common.oss.constant.OssConstant;
@@ -439,7 +439,7 @@ public class OssClient {
         // 生成uuid
         String uuid = IdUtil.fastSimpleUUID();
         // 生成日期路径
-        String datePath = DateUtils.datePath();
+        String datePath = Date8Utils.datePath();
         // 拼接路径
         String path = StringUtils.isNotEmpty(prefix) ?
             prefix + StringUtils.SLASH + datePath + StringUtils.SLASH + uuid : datePath + StringUtils.SLASH + uuid;

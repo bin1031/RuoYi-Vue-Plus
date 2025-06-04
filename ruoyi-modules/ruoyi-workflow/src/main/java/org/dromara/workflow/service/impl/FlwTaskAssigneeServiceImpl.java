@@ -14,7 +14,7 @@ import org.dromara.common.core.enums.FormatsType;
 import org.dromara.common.core.service.DeptService;
 import org.dromara.common.core.service.TaskAssigneeService;
 import org.dromara.common.core.service.UserService;
-import org.dromara.common.core.utils.DateUtils;
+import org.dromara.common.core.utils.Date8Utils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.warm.flow.ui.dto.HandlerFunDto;
 import org.dromara.warm.flow.ui.dto.HandlerQuery;
@@ -162,7 +162,7 @@ public class FlwTaskAssigneeServiceImpl implements IFlwTaskAssigneeService, Hand
                 Optional.ofNullable(assignee.getGroupName())
                     .map(deptService::selectDeptNameByIds)
                     .orElse(DEFAULT_GROUP_NAME), DEFAULT_GROUP_NAME))
-            .setCreateTime(assignee -> DateUtils.parseDateToStr(FormatsType.YYYY_MM_DD_HH_MM_SS, assignee.getCreateTime()));
+            .setCreateTime(assignee -> Date8Utils.parseDateToStr(FormatsType.YYYY_MM_DD_HH_MM_SS, assignee.getCreateTime()));
     }
 
     /**

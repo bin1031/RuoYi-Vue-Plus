@@ -8,7 +8,7 @@ import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.Date;
+import java.time.Instant;
 
 
 
@@ -68,6 +68,6 @@ public class SysNoticeVo implements Serializable {
     /**
      * 创建时间
      */
-    private Date createTime;
+    private Instant createTime;
 
 }

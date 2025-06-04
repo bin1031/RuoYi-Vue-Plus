@@ -34,7 +34,7 @@ import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import java.time.Instant;
 import java.util.*;
 
 /**
@@ -365,7 +365,7 @@ public class SysTenantServiceImpl implements ISysTenantService {
             return true;
         }
         // 如果当前时间在过期时间之前则通过
-        return new Date().before(tenant.getExpireTime());
+        return Instant.now().isBefore(tenant.getExpireTime());
     }
 
     /**

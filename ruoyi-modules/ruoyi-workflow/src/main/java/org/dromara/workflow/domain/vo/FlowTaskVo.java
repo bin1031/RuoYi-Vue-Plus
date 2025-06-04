@@ -9,7 +9,7 @@ import org.dromara.workflow.common.constant.FlowConstant;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.Instant;
 import java.util.List;
 
 /**
@@ -28,12 +28,12 @@ public class FlowTaskVo implements Serializable {
     /**
      * 创建时间
      */
-    private Date createTime;
+    private Instant createTime;
 
     /**
      * 更新时间
      */
-    private Date updateTime;
+    private Instant updateTime;
 
     /**
      * 租户ID

@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 import org.dromara.common.core.constant.SystemConstants;
 import org.dromara.common.tenant.core.TenantEntity;
 
-import java.util.Date;
+import java.time.Instant;
 
 /**
  * 用户对象 sys_user
@@ -96,7 +96,7 @@ public class SysUser extends TenantEntity {
     /**
      * 最后登录时间
      */
-    private Date loginDate;
+    private Instant loginDate;
 
     /**
      * 备注
