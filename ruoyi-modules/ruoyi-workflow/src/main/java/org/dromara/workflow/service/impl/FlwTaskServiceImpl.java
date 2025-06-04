@@ -244,14 +244,14 @@ public class FlwTaskServiceImpl implements IFlwTaskService {
         long taskId = identifierGenerator.nextId(null).longValue();
         task.setId(taskId);
         task.setNodeName("【抄送】" + task.getNodeName());
-        Instant updateTime = flowHisTask.getUpdateTime().toInstant().plusSeconds(-1);
+        Date updateTime = new Date(flowHisTask.getUpdateTime().getTime() - 1000);
         FlowParams flowParams = FlowParams.build()
             .skipType(SkipType.NONE.getKey())
             .hisStatus(TaskStatusEnum.COPY.getStatus())
             .message("【抄送给】" + StreamUtils.join(flowCopyList, FlowCopyBo::getUserName));
         HisTask hisTask = hisTaskService.setSkipHisTask(task, flowNode, flowParams);
-        hisTask.setCreateTime(Date.from(updateTime));
-        hisTask.setUpdateTime(Date.from(updateTime));
+        hisTask.setCreateTime(updateTime);
+        hisTask.setUpdateTime(updateTime);
         hisTaskService.save(hisTask);
         List<User> userList = flowCopyList.stream()
             .map(flowCopy -> {
