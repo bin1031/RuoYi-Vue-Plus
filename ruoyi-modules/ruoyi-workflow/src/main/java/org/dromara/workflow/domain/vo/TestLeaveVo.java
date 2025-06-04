@@ -9,7 +9,7 @@ import org.dromara.workflow.domain.TestLeave;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.Date;
+import java.time.Instant;
 
 
 /**
@@ -43,14 +43,14 @@ public class TestLeaveVo implements Serializable {
      */
     @ExcelProperty(value = "开始时间")
     @JsonFormat(pattern = "yyyy-MM-dd")
-    private Date startDate;
+    private Instant startDate;
 
     /**
      * 结束时间
      */
     @ExcelProperty(value = "结束时间")
     @JsonFormat(pattern = "yyyy-MM-dd")
-    private Date endDate;
+    private Instant endDate;
 
     /**
      * 请假天数

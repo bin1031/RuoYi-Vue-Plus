@@ -6,7 +6,7 @@ import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.Date;
+import java.time.Instant;
 
 /**
  * 操作日志记录表 oper_log
@@ -105,7 +105,7 @@ public class SysOperLog implements Serializable {
     /**
      * 操作时间
      */
-    private Date operTime;
+    private Instant operTime;
 
     /**
      * 消耗时间
