@@ -54,6 +54,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -243,14 +244,14 @@ public class FlwTaskServiceImpl implements IFlwTaskService {
         long taskId = identifierGenerator.nextId(null).longValue();
         task.setId(taskId);
         task.setNodeName("【抄送】" + task.getNodeName());
-        Date updateTime = new Date(flowHisTask.getUpdateTime().getTime() - 1000);
+        Instant updateTime = flowHisTask.getUpdateTime().toInstant().plusSeconds(-1);
         FlowParams flowParams = FlowParams.build()
             .skipType(SkipType.NONE.getKey())
             .hisStatus(TaskStatusEnum.COPY.getStatus())
             .message("【抄送给】" + StreamUtils.join(flowCopyList, FlowCopyBo::getUserName));
         HisTask hisTask = hisTaskService.setSkipHisTask(task, flowNode, flowParams);
-        hisTask.setCreateTime(updateTime);
-        hisTask.setUpdateTime(updateTime);
+        hisTask.setCreateTime(Date.from(updateTime));
+        hisTask.setUpdateTime(Date.from(updateTime));
         hisTaskService.save(hisTask);
         List<User> userList = flowCopyList.stream()
             .map(flowCopy -> {
