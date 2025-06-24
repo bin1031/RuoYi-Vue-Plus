@@ -111,7 +111,7 @@ public class RepeatSubmitAspect {
         }
         for (Object o : paramsArray) {
             if (ObjectUtil.isNotNull(o) && !isFilterObject(o)) {
-                params.add(JsonUtils.toJsonString(o));
+                params.add(JsonUtils.toSafeJsonString(o));
             }
         }
         return params.toString();
