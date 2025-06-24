@@ -25,17 +25,20 @@ import java.util.List;
 public class JsonUtils {
 
     private static final ObjectMapper OBJECT_MAPPER = SpringUtils.getBean(ObjectMapper.class);
+    private static final ObjectMapper PLUS_MAPPER = SpringUtils.getBean("plusObjectMapper", ObjectMapper.class);
 
     public static ObjectMapper getObjectMapper() {
         return OBJECT_MAPPER;
     }
 
     /**
-     * 将对象转换为JSON格式的字符串
+     * 将对象转换为 JSON 字符串（使用全局增强版 ObjectMapper，包含字段翻译、脱敏等功能）
+     * <p>
+     * 注意：此方法会触发全局 BeanSerializerModifier，例如多语言翻译或字段脱敏
+     * 建议仅用于实际响应数据或业务处理。
      *
      * @param object 要转换的对象
-     * @return JSON格式的字符串，如果对象为null，则返回null
-     * @throws RuntimeException 如果转换过程中发生JSON处理异常，则抛出运行时异常
+     * @return JSON 字符串
      */
     public static String toJsonString(Object object) {
         if (ObjectUtil.isNull(object)) {
@@ -43,6 +46,25 @@ public class JsonUtils {
         }
         try {
             return OBJECT_MAPPER.writeValueAsString(object);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    /**
+     * 将对象转换为 JSON 字符串（使用“纯净” ObjectMapper，不触发翻译、脱敏等增强逻辑）
+     * <p>
+     * 用于日志打印、幂等校验、缓存 Key 等场景，避免性能开销或逻辑副作用
+     *
+     * @param object 要转换的对象
+     * @return JSON 字符串
+     */
+    public static String toSafeJsonString(Object object) {
+        if (ObjectUtil.isNull(object)) {
+            return null;
+        }
+        try {
+            return PLUS_MAPPER.writeValueAsString(object);
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }
