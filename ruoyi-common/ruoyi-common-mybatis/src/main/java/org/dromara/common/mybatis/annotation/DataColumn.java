@@ -21,14 +21,14 @@ public @interface DataColumn {
      *
      * @return 占位符关键字数组
      */
-    String[] key() default "deptName";
+    String[] key();
 
     /**
      * 数据权限模板的占位符替换值，默认为 "dept_id"
      *
      * @return 占位符替换值数组
      */
-    String[] value() default "dept_id";
+    String[] value();
 
     /**
      * 权限标识符 用于通过菜单权限标识符来获取数据权限
