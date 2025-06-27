@@ -92,9 +92,6 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService {
     @Override
     public List<Tree<String>> selectCategoryTreeList(FlowCategoryBo category) {
         List<FlowCategoryVo> categoryList = this.queryList(category);
-        if (CollUtil.isEmpty(categoryList)) {
-            return CollUtil.newArrayList();
-        }
         return TreeBuildUtils.buildMultiRoot(
             categoryList,
             node -> String.valueOf(node.getCategoryId()),

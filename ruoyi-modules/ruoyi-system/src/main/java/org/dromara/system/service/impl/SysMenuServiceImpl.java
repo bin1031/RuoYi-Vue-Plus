@@ -248,9 +248,6 @@ public class SysMenuServiceImpl implements ISysMenuService {
      */
     @Override
     public List<Tree<Long>> buildMenuTreeSelect(List<SysMenuVo> menus) {
-        if (CollUtil.isEmpty(menus)) {
-            return CollUtil.newArrayList();
-        }
         return TreeBuildUtils.build(menus, (menu, tree) -> {
             Tree<Long> menuTree = tree.setId(menu.getMenuId())
                 .setParentId(menu.getParentId())

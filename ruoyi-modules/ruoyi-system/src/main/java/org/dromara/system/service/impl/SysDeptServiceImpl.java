@@ -128,9 +128,6 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
      */
     @Override
     public List<Tree<Long>> buildDeptTreeSelect(List<SysDeptVo> depts) {
-        if (CollUtil.isEmpty(depts)) {
-            return CollUtil.newArrayList();
-        }
         return TreeBuildUtils.buildMultiRoot(
             depts,
             SysDeptVo::getDeptId,
