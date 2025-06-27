@@ -1,5 +1,6 @@
 package org.dromara.common.mybatis.core.page;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.http.HttpStatus;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -68,6 +69,21 @@ public class TableDataInfo<T> implements Serializable {
     }
 
     /**
+     * 根据分页对象构建表格分页数据对象
+     *
+     * @param page  分页对象
+     * @param clazz 目标类型的Class，用于Bean复制
+     */
+    public static <T, R> TableDataInfo<R> build(IPage<T> page, Class<R> clazz) {
+        TableDataInfo<R> rspData = new TableDataInfo<>();
+        rspData.setCode(HttpStatus.HTTP_OK);
+        rspData.setMsg("查询成功");
+        rspData.setRows(BeanUtil.copyToList(page.getRecords(), clazz));
+        rspData.setTotal(page.getTotal());
+        return rspData;
+    }
+
+    /**
      * 根据数据列表构建表格分页数据对象
      */
     public static <T> TableDataInfo<T> build(List<T> list) {
@@ -75,6 +91,21 @@ public class TableDataInfo<T> implements Serializable {
         rspData.setCode(HttpStatus.HTTP_OK);
         rspData.setMsg("查询成功");
         rspData.setRows(list);
+        rspData.setTotal(list.size());
+        return rspData;
+    }
+
+    /**
+     * 根据数据列表构建表格分页数据对象
+     *
+     * @param list  数据列表
+     * @param clazz 目标类型的Class，用于Bean复制
+     */
+    public static <T, R> TableDataInfo<R> build(List<T> list, Class<R> clazz) {
+        TableDataInfo<R> rspData = new TableDataInfo<>();
+        rspData.setCode(HttpStatus.HTTP_OK);
+        rspData.setMsg("查询成功");
+        rspData.setRows(BeanUtil.copyToList(list, clazz));
         rspData.setTotal(list.size());
         return rspData;
     }
