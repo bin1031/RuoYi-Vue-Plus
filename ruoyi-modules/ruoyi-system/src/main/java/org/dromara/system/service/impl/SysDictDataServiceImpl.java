@@ -96,8 +96,8 @@ public class SysDictDataServiceImpl implements ISysDictDataService {
     @Override
     public void deleteDictDataByIds(List<Long> dictCodes) {
         List<SysDictData> list = baseMapper.selectByIds(dictCodes);
-        list.forEach(x -> CacheUtils.evict(CacheNames.SYS_DICT, x.getDictType()));
         baseMapper.deleteByIds(dictCodes);
+        list.forEach(x -> CacheUtils.evict(CacheNames.SYS_DICT, x.getDictType()));
     }
 
     /**

@@ -138,10 +138,12 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService, DictService 
             if (assigned) {
                 throw new ServiceException(String.format("%1$s已分配,不能删除", x.getDictName()));
             }
+        });
+        baseMapper.deleteByIds(dictIds);
+        list.forEach(x -> {
             CacheUtils.evict(CacheNames.SYS_DICT, x.getDictType());
             CacheUtils.evict(CacheNames.SYS_DICT_TYPE, x.getDictType());
         });
-        baseMapper.deleteByIds(dictIds);
     }
 
     /**
