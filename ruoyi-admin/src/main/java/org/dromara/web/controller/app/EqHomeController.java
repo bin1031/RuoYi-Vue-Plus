@@ -270,6 +270,7 @@ public class EqHomeController extends BaseController {
             if (sharedEquipmentIds.contains(bo.getSharedEquipmentIds())) throw new RuntimeException("该设备已经分享到该成员");
             sharedEquipmentIds = sharedEquipmentIds + "," + bo.getSharedEquipmentIds();
             eqShareVo.setSharedEquipmentIds(sharedEquipmentIds);
+            BeanUtil.copyProperties(eqShareVo,bo);
             return toAjax(shareService.updateByBo(bo));
         }
     }
