@@ -79,7 +79,7 @@ public interface SysDeptMapper extends BaseMapperPlus<SysDept, SysDeptVo> {
      * @param parentId 父部门ID
      * @return 部门ID集合
      */
-    default List<Long> getAllDeptIds(Long parentId) {
+    default List<Long> selectDeptAndChildById(Long parentId) {
         List<SysDept> deptList = this.selectListByParentId(parentId);
         List<Long> deptIds = StreamUtils.toList(deptList, SysDept::getDeptId);
         deptIds.add(parentId);
