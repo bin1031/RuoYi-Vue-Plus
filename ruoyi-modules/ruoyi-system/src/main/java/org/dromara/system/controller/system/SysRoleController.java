@@ -5,6 +5,7 @@ import cn.hutool.core.lang.tree.Tree;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.domain.R;
+import org.dromara.common.excel.core.ExcelResult;
 import org.dromara.common.excel.utils.ExcelUtil;
 import org.dromara.common.log.annotation.Log;
 import org.dromara.common.log.enums.BusinessType;
@@ -16,13 +17,18 @@ import org.dromara.system.domain.bo.SysDeptBo;
 import org.dromara.system.domain.bo.SysRoleBo;
 import org.dromara.system.domain.bo.SysUserBo;
 import org.dromara.system.domain.vo.SysRoleVo;
+import org.dromara.system.domain.vo.SysUserRoleImportVo;
 import org.dromara.system.domain.vo.SysUserVo;
+import org.dromara.system.listener.SysUserRoleImportListener;
 import org.dromara.system.service.ISysDeptService;
 import org.dromara.system.service.ISysRoleService;
 import org.dromara.system.service.ISysUserService;
+import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -58,6 +64,28 @@ public class SysRoleController extends BaseController {
     public void export(SysRoleBo role, HttpServletResponse response) {
         List<SysRoleVo> list = roleService.selectRoleList(role);
         ExcelUtil.exportExcel(list, "角色数据", SysRoleVo.class, response);
+    }
+
+    /**
+     * 导入用户角色数据（分配或取消授权）
+     *
+     * @param file   导入文件
+     * @param assign true = 分配用户，false = 取消授权
+     */
+    @Log(title = "角色管理", businessType = BusinessType.IMPORT)
+    @SaCheckPermission("system:role:import")
+    @PostMapping(value = "/importData", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public R<Void> importData(@RequestPart("file") MultipartFile file, @RequestParam(value = "assign", required = true) boolean assign) throws Exception {
+        ExcelResult<SysUserRoleImportVo> result = ExcelUtil.importExcel(file.getInputStream(), SysUserRoleImportVo.class, new SysUserRoleImportListener(assign));
+        return R.ok(result.getAnalysis());
+    }
+
+    /**
+     * 获取角色导入模板
+     */
+    @PostMapping("/importTemplate")
+    public void importTemplate(HttpServletResponse response) {
+        ExcelUtil.exportExcel(new ArrayList<>(), "角色数据", SysUserRoleImportVo.class, response);
     }
 
     /**
