@@ -23,10 +23,10 @@ public class SpelRuleComponent {
     private final DeptService deptService;
 
     /**
-     * 通过部门id获取部门负责人
+     * 通过发起人部门id获取部门负责人
      */
-    public Long selectDeptLeaderById(Long deptId) {
-        Long leaderId = deptService.selectDeptLeaderById(deptId);
+    public Long selectDeptLeaderById(Long initiatorDeptId) {
+        Long leaderId = deptService.selectDeptLeaderById(initiatorDeptId);
         if (ObjectUtil.isNull(leaderId)) {
             throw new ServiceException("当前部门未设置负责人，请联系管理员操作。");
         }

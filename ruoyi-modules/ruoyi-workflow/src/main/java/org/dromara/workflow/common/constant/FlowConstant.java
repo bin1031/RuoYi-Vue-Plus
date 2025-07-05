@@ -21,7 +21,7 @@ public interface FlowConstant {
     /**
      * 部门id
      */
-    String INITIATOR_DEPT_ID = "deptId";
+    String INITIATOR_DEPT_ID = "initiatorDeptId";
 
     /**
      * 委托
