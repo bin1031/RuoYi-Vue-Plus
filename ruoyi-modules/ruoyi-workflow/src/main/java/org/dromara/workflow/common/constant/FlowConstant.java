@@ -19,6 +19,11 @@ public interface FlowConstant {
     String BUSINESS_ID = "businessId";
 
     /**
+     * 部门id
+     */
+    String INITIATOR_DEPT_ID = "deptId";
+
+    /**
      * 委托
      */
     String DELEGATE_TASK = "delegateTask";
