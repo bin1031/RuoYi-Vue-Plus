@@ -6,8 +6,10 @@ import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.reflect.MethodSignature;
 import org.dromara.common.mybatis.annotation.DataPermission;
 import org.dromara.common.mybatis.helper.DataPermissionHelper;
+import org.springframework.core.annotation.AnnotationUtils;
 
 /**
  * 数据权限处理
@@ -21,8 +23,22 @@ public class DataPermissionAspect {
     /**
      * 处理请求前执行
      */
-    @Before(value = "@annotation(dataPermission)")
-    public void doBefore(JoinPoint joinPoint, DataPermission dataPermission) {
+    @Before(value = "@annotation(org.dromara.common.mybatis.annotation.DataPermission) || @within(org.dromara.common.mybatis.annotation.DataPermission)")
+    public void doBefore(JoinPoint joinPoint) {
+        DataPermission dataPermission = null;
+        // 优先获取方法上的注解
+        if (joinPoint.getSignature() instanceof MethodSignature signature) {
+            dataPermission = AnnotationUtils.findAnnotation(signature.getMethod(), DataPermission.class);
+//            log.info("数据权限处理器拦截方法: {}\t方法是否具有数据权限注解：{}", signature.getMethod().getName(),dataPermission != null);
+        }
+
+        // 如果方法上不存在，则获取类上的注解
+        if (dataPermission == null) {
+            dataPermission = AnnotationUtils.findAnnotation(joinPoint.getTarget().getClass(), DataPermission.class);
+//            log.info("数据权限处理器拦截类: {}\t类是否具有数据权限注解：{}", joinPoint.getTarget().getClass().getCanonicalName(),dataPermission != null);
+        }
+//        log.info("数据权限注解：{}",dataPermission);
+        // 因为处理条件是 @annotation(DataPermission) || @within(DataPermission) ，所以方法上的注解或者类上的注解必然会一个不为空，否则不会进入到此代理方法
         DataPermissionHelper.setPermission(dataPermission);
     }
 
