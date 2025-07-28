@@ -64,8 +64,6 @@ public class MybatisPlusConfig {
      * 数据权限切面处理器
      */
     @Bean
-    @ConditionalOnMissingBean
-    @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
     public DataPermissionPointcutAdvisor dataPermissionPointcutAdvisor() {
         return new DataPermissionPointcutAdvisor();
     }
