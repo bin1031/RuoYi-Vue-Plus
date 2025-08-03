@@ -59,16 +59,8 @@ public class BatchResultHandler<T> implements ResultHandler<T> {
      *
      * @param batchConsumer 批量消费函数，不能为null
      * @param batchSize     批量大小，必须大于0
-     * @throws NullPointerException     batchConsumer为null时抛出
-     * @throws IllegalArgumentException batchSize小于等于0时抛出
      */
     public BatchResultHandler(Consumer<List<T>> batchConsumer, int batchSize) {
-        if (batchConsumer == null) {
-            throw new NullPointerException("batchConsumer不能为null");
-        }
-        if (batchSize <= 0) {
-            throw new IllegalArgumentException("batchSize必须大于0");
-        }
         this.batchConsumer = batchConsumer;
         this.batchSize = batchSize;
         this.buffer = new ArrayList<>(batchSize);

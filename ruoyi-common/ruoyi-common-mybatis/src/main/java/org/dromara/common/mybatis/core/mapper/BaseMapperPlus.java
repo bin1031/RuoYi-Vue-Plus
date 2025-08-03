@@ -15,12 +15,15 @@ import org.apache.ibatis.logging.Log;
 import org.apache.ibatis.logging.LogFactory;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StreamUtils;
+import org.dromara.common.mybatis.handler.FilterResultHandler;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.function.Predicate;
 
 /**
  * 自定义 Mapper 接口, 实现 自定义扩展
@@ -355,4 +358,34 @@ public interface BaseMapperPlus<T, V> extends BaseMapper<T> {
         return StreamUtils.toList(this.selectObjs(wrapper), mapper);
     }
 
+    /**
+     * 根据查询条件和过滤条件查询数据，并将结果转换为指定的VO类型列表
+     *
+     * @param wrapper 查询条件Wrapper
+     * @param filter  结果过滤条件
+     * @return 查询到的符合条件的对象列表，经过转换为指定类型的对象后返回
+     */
+    default List<V> selectFilterVoList(Wrapper<T> wrapper, Predicate<T> filter) {
+        return this.selectFilterVoList(wrapper, filter, this.currentVoClass());
+    }
+
+    /**
+     * 根据查询条件和过滤条件查询数据，并将结果转换为指定的VO类型列表
+     *
+     * @param wrapper 查询条件Wrapper
+     * @param filter  结果过滤条件
+     * @param voClass 要转换的VO类的Class对象
+     * @param <C>     VO类的类型
+     * @return 查询到的符合条件的对象列表，经过转换为指定类型的对象后返回
+     */
+    default <C> List<C> selectFilterVoList(Wrapper<T> wrapper, Predicate<T> filter, Class<C> voClass) {
+        List<T> list = new ArrayList<>();
+        // 使用过滤处理器过滤数据，并将符合条件的结果加入 list
+        this.selectList(wrapper, new FilterResultHandler<>(filter, list::add));
+
+        if (CollUtil.isEmpty(list)) {
+            return CollUtil.newArrayList();
+        }
+        return MapstructUtils.convert(list, voClass);
+    }
 }

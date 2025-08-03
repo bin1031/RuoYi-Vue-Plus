@@ -25,12 +25,8 @@ public class SimpleResultHandler<T> implements ResultHandler<T> {
      * 构造 SimpleResultHandler 实例
      *
      * @param consumer 处理单条查询结果的消费函数，不能为空
-     * @throws NullPointerException 如果 consumer 为 null 抛出
      */
     public SimpleResultHandler(Consumer<T> consumer) {
-        if (consumer == null) {
-            throw new NullPointerException("consumer不能为null");
-        }
         this.consumer = consumer;
     }
 

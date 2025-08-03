@@ -35,15 +35,8 @@ public class FilterResultHandler<T> implements ResultHandler<T> {
      *
      * @param filter   过滤条件
      * @param consumer 满足过滤条件时的处理函数
-     * @throws NullPointerException 如果 filter 或 consumer 为 null
      */
     public FilterResultHandler(Predicate<T> filter, Consumer<T> consumer) {
-        if (filter == null) {
-            throw new NullPointerException("过滤条件，不能为空");
-        }
-        if (consumer == null) {
-            throw new NullPointerException("处理函数，不能为空");
-        }
         this.filter = filter;
         this.consumer = consumer;
     }
