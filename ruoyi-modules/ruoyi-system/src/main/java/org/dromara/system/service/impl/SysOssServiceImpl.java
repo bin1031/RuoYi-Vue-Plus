@@ -21,6 +21,7 @@ import org.dromara.common.json.utils.JsonUtils;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.oss.core.OssClient;
+import org.dromara.common.oss.core.WriteOutSubscriber;
 import org.dromara.common.oss.entity.UploadResult;
 import org.dromara.common.oss.enums.AccessPolicyType;
 import org.dromara.common.oss.factory.OssFactory;
@@ -32,12 +33,16 @@ import org.dromara.system.mapper.SysOssMapper;
 import org.dromara.system.service.ISysOssService;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -184,6 +189,33 @@ public class SysOssServiceImpl implements ISysOssService, OssService {
     }
 
     /**
+     * 非阻塞流下载方法
+     *
+     * @param ossId OSS对象ID
+     */
+    @Override
+    public ResponseEntity<StreamingResponseBody> streamingDownload(Long ossId) {
+        SysOssVo sysOss = SpringUtils.getAopProxy(this).getById(ossId);
+        if (ObjectUtil.isNull(sysOss)) {
+            throw new ServiceException("文件数据不存在!");
+        }
+        OssClient storage = OssFactory.instance(sysOss.getService());
+
+        // 构建响应体
+        String percentEncodedFileName = FileUtils.percentEncode(sysOss.getOriginalName());
+        String contentDispositionValue = "attachment; filename=%s;filename*=utf-8''%s".formatted(percentEncodedFileName, percentEncodedFileName);
+        ResponseEntity.BodyBuilder bodyBuilder = ResponseEntity.ok()
+            .header(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, "Content-Disposition,download-filename")
+            .header(HttpHeaders.CONTENT_DISPOSITION, contentDispositionValue)
+            .header("download-filename", percentEncodedFileName)
+            .contentType(MediaType.APPLICATION_OCTET_STREAM);
+        // 获取写出流订阅器
+        WriteOutSubscriber<OutputStream> subscriber = storage.download(sysOss.getFileName(), bodyBuilder::contentLength);
+        return bodyBuilder.body(subscriber::writeTo);
+
+    }
+
+    /**
      * 上传 MultipartFile 到对象存储服务，并保存文件信息到数据库
      *
      * @param file 要上传的 MultipartFile 对象
@@ -197,7 +229,7 @@ public class SysOssServiceImpl implements ISysOssService, OssService {
         OssClient storage = OssFactory.instance();
         UploadResult uploadResult;
         try {
-            uploadResult = storage.uploadSuffix(file.getBytes(), suffix, file.getContentType());
+            uploadResult = storage.uploadSuffix(file.getInputStream(), suffix, file.getSize(), file.getContentType());
         } catch (IOException e) {
             throw new ServiceException(e.getMessage());
         }

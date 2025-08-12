@@ -2,6 +2,8 @@ package org.dromara.system.controller.system;
 
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.annotation.SaIgnore;
+import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.util.ObjectUtil;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.validate.QueryGroup;
@@ -18,9 +20,11 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -90,6 +94,19 @@ public class SysOssController extends BaseController {
     @GetMapping("/download/{ossId}")
     public void download(@PathVariable Long ossId, HttpServletResponse response) throws IOException {
         ossService.download(ossId, response);
+    }
+
+    /**
+     * 下载OSS对象（使用非阻塞流方式）
+     *
+     * @param ossId OSS对象ID
+     */
+    @SaIgnore
+    @GetMapping("/streaming/download/{ossId}")
+    public ResponseEntity<StreamingResponseBody> download(@PathVariable Long ossId) {
+        // 该方法是异步处理方法 SaToken 的权限注解不支持异步与同步混用，会报异常，但不影响正常的下载，此处手动校验即可
+        StpUtil.checkPermission("system:oss:download");
+        return ossService.streamingDownload(ossId);
     }
 
     /**

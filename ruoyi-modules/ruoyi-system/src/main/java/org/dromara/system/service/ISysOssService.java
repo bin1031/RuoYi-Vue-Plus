@@ -5,7 +5,9 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.system.domain.bo.SysOssBo;
 import org.dromara.system.domain.vo.SysOssVo;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
 import java.io.File;
 import java.io.IOException;
@@ -67,6 +69,13 @@ public interface ISysOssService {
      * @param response HttpServletResponse对象，用于设置响应头和向客户端发送文件内容
      */
     void download(Long ossId, HttpServletResponse response) throws IOException;
+
+    /**
+     * 非阻塞流下载方法
+     *
+     * @param ossId OSS对象ID
+     */
+    ResponseEntity<StreamingResponseBody> streamingDownload(Long ossId);
 
     /**
      * 删除OSS对象存储
