@@ -34,6 +34,7 @@ public class TenantConfig {
 
     @ConditionalOnClass(TenantLineInnerInterceptor.class)
     @AutoConfiguration
+    @ConditionalOnProperty(value = "tenant.enable", havingValue = "true")
     static class MybatisPlusConfiguration {
 
         /**
