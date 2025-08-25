@@ -1,4 +1,4 @@
-package org.dromara.system.domain;
+package org.dromara.common.oss.entity;
 
 import lombok.Data;
 
@@ -23,12 +23,12 @@ public class SysOssExt implements Serializable {
     private String bizType;
 
     /**
-     * 文件大小（单位：字节）
+     * 文件大小（单位：字节），如果为空会在上传时自动填充
      */
     private Long fileSize;
 
     /**
-     * 文件类型（MIME类型，如 image/png）
+     * 文件类型（MIME类型，如 image/png），如果为空会在上传时自动填充
      */
     private String contentType;
 

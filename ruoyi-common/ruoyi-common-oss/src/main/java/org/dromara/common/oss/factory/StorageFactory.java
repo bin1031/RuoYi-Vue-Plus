@@ -5,9 +5,10 @@ import org.dromara.common.core.constant.CacheNames;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.json.utils.JsonUtils;
 import org.dromara.common.oss.constant.OssConstant;
-import org.dromara.common.oss.core.OssClient;
 import org.dromara.common.oss.exception.OssException;
 import org.dromara.common.oss.properties.OssProperties;
+import org.dromara.common.oss.service.StorageService;
+import org.dromara.common.oss.service.impl.OssStorageServiceImpl;
 import org.dromara.common.redis.utils.CacheUtils;
 import org.dromara.common.redis.utils.RedisUtils;
 
@@ -21,15 +22,15 @@ import java.util.concurrent.locks.ReentrantLock;
  * @author Lion Li
  */
 @Slf4j
-public class OssFactory {
+public class StorageFactory {
 
-    private static final Map<String, OssClient> CLIENT_CACHE = new ConcurrentHashMap<>();
+    private static final Map<String, StorageService> CLIENT_CACHE = new ConcurrentHashMap<>();
     private static final ReentrantLock LOCK = new ReentrantLock();
 
     /**
      * 获取默认实例
      */
-    public static OssClient instance() {
+    public static StorageService instance() {
         // 获取redis 默认类型
         String configKey = RedisUtils.getCacheObject(OssConstant.DEFAULT_CONFIG_KEY);
         if (StringUtils.isEmpty(configKey)) {
@@ -41,7 +42,7 @@ public class OssFactory {
     /**
      * 根据类型获取实例
      */
-    public static OssClient instance(String configKey) {
+    public static StorageService instance(String configKey) {
         String json = CacheUtils.get(CacheNames.SYS_OSS_CONFIG, configKey);
         if (json == null) {
             throw new OssException("系统异常, '" + configKey + "'配置信息不存在!");
@@ -52,16 +53,17 @@ public class OssFactory {
         if (StringUtils.isNotBlank(properties.getTenantId())) {
             key = properties.getTenantId() + ":" + configKey;
         }
-        OssClient client = CLIENT_CACHE.get(key);
-        // 客户端不存在或配置不相同则重新构建
+        StorageService client = CLIENT_CACHE.get(key);
+        // 客户端不存在或配置不一致，需要重新创建
         if (client == null || !client.checkPropertiesSame(properties)) {
             LOCK.lock();
             try {
                 client = CLIENT_CACHE.get(key);
                 if (client == null || !client.checkPropertiesSame(properties)) {
-                    CLIENT_CACHE.put(key, new OssClient(configKey, properties));
+                    client = new OssStorageServiceImpl(configKey, properties);
+                    CLIENT_CACHE.put(key, client);
                     log.info("创建OSS实例 key => {}", configKey);
-                    return CLIENT_CACHE.get(key);
+                    return client;
                 }
             } finally {
                 LOCK.unlock();

@@ -13,6 +13,11 @@ import lombok.Data;
 public class UploadResult {
 
     /**
+     * 对象存储主键
+     */
+    private Long ossId;
+
+    /**
      * 文件路径
      */
     private String url;
@@ -21,6 +26,16 @@ public class UploadResult {
      * 文件名
      */
     private String filename;
+
+    /**
+     * 原名
+     */
+    private String originalName;
+
+    /**
+     * 文件后缀名
+     */
+    private String fileSuffix;
 
     /**
      * 已上传对象的实体标记（用来校验文件）
