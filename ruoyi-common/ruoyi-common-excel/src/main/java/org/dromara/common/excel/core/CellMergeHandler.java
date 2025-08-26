@@ -79,7 +79,6 @@ public class CellMergeHandler {
                     map.put(field, new RepeatCell(val, i));
                 } else {
                     RepeatCell repeatCell = map.get(field);
-                    cellValue = repeatCell.value();
                     if (isEmpty(cellValue)) {
                         // 空值跳过不合并
                         continue;
