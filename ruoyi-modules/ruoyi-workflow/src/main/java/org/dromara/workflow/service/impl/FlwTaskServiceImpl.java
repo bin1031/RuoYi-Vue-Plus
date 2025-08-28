@@ -16,7 +16,6 @@ import org.dromara.common.core.domain.dto.StartProcessReturnDTO;
 import org.dromara.common.core.domain.dto.UserDTO;
 import org.dromara.common.core.enums.BusinessStatusEnum;
 import org.dromara.common.core.exception.ServiceException;
-import org.dromara.common.core.service.UserService;
 import org.dromara.common.core.utils.StreamUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.core.utils.ValidatorUtils;
@@ -52,10 +51,10 @@ import org.dromara.workflow.domain.vo.NodeExtVo;
 import org.dromara.workflow.mapper.FlwCategoryMapper;
 import org.dromara.workflow.mapper.FlwInstanceBizExtMapper;
 import org.dromara.workflow.mapper.FlwTaskMapper;
-import org.dromara.workflow.service.IFlwCommonService;
 import org.dromara.workflow.service.IFlwNodeExtService;
 import org.dromara.workflow.service.IFlwTaskAssigneeService;
 import org.dromara.workflow.service.IFlwTaskService;
+import org.dromara.workflow.utils.FlwCommonUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -84,12 +83,10 @@ public class FlwTaskServiceImpl implements IFlwTaskService {
     private final FlowTaskMapper flowTaskMapper;
     private final FlowHisTaskMapper flowHisTaskMapper;
     private final IdentifierGenerator identifierGenerator;
-    private final UserService userService;
     private final FlwTaskMapper flwTaskMapper;
     private final FlwCategoryMapper flwCategoryMapper;
     private final FlowNodeMapper flowNodeMapper;
     private final IFlwTaskAssigneeService flwTaskAssigneeService;
-    private final IFlwCommonService flwCommonService;
     private final IFlwNodeExtService flwNodeExtService;
     private final FlwInstanceBizExtMapper flwInstanceBizExtMapper;
 
@@ -480,7 +477,7 @@ public class FlwTaskServiceImpl implements IFlwTaskService {
             Instance inst = insService.getById(task.getInstanceId());
             BusinessStatusEnum.checkBackStatus(inst.getFlowStatus());
             Long definitionId = task.getDefinitionId();
-            String applyNodeCode = flwCommonService.applyNodeCode(definitionId);
+            String applyNodeCode = FlwCommonUtils.applyNodeCode(definitionId);
 
             Map<String, Object> variable = new HashMap<>();
             // 消息类型
@@ -602,7 +599,7 @@ public class FlwTaskServiceImpl implements IFlwTaskService {
         //设置按钮权限
         flowTaskVo.setButtonList(nodeExtVo.getButtonPermissions());
         flowTaskVo.setNodeRatio(flowNode.getNodeRatio());
-        flowTaskVo.setApplyNode(flowNode.getNodeCode().equals(flwCommonService.applyNodeCode(task.getDefinitionId())));
+        flowTaskVo.setApplyNode(flowNode.getNodeCode().equals(FlwCommonUtils.applyNodeCode(task.getDefinitionId())));
         return flowTaskVo;
     }
 
@@ -791,21 +788,6 @@ public class FlwTaskServiceImpl implements IFlwTaskService {
     }
 
     /**
-     * 获取当前任务的所有办理人
-     *
-     * @param taskIds 任务id
-     */
-    @Override
-    public List<UserDTO> currentTaskAllUser(List<Long> taskIds) {
-        // 获取与当前任务关联的用户列表
-        List<User> userList = FlowEngine.userService().getByAssociateds(taskIds);
-        if (CollUtil.isEmpty(userList)) {
-            return Collections.emptyList();
-        }
-        return userService.selectListByIds(StreamUtils.toList(userList, e -> Convert.toLong(e.getProcessedBy())));
-    }
-
-    /**
      * 按照节点编码查询节点
      *
      * @param nodeCode     节点编码
@@ -829,13 +811,13 @@ public class FlwTaskServiceImpl implements IFlwTaskService {
             if (CollUtil.isEmpty(bo.getTaskIdList())) {
                 return false;
             }
-            List<UserDTO> userList = this.currentTaskAllUser(bo.getTaskIdList());
+            List<UserDTO> userList = FlwCommonUtils.currentTaskAllUser(bo.getTaskIdList());
             if (CollUtil.isEmpty(userList)) {
                 return false;
             }
             List<String> messageType = bo.getMessageType();
             String message = bo.getMessage();
-            flwCommonService.sendMessage(messageType, message, "单据审批提醒", userList);
+            FlwCommonUtils.sendMessage(messageType, message, "单据审批提醒", userList);
         } catch (Exception e) {
             log.error(e.getMessage(), e);
             throw new ServiceException(e.getMessage());
