@@ -1,6 +1,8 @@
 package org.dromara.system.domain.vo;
 
 import cn.idev.excel.annotation.ExcelIgnore;
+import cn.idev.excel.annotation.format.DateTimeFormat;
+import org.dromara.common.excel.annotation.ExcelRequired;
 import org.dromara.common.translation.annotation.Translation;
 
 import java.math.BigDecimal;
@@ -60,6 +62,7 @@ public class OrderVo implements Serializable {
     /**
      * 顾客电话
      */
+    @ExcelIgnore
     @ExcelProperty(value = "顾客电话")
     private String customerPhone;
 
@@ -73,6 +76,7 @@ public class OrderVo implements Serializable {
     /**
      * 产品名称
      */
+    @ExcelIgnore
     @ExcelProperty(value = "产品名称")
     private String productName;
 
@@ -93,12 +97,6 @@ public class OrderVo implements Serializable {
      */
     @ExcelProperty(value = "销售价格")
     private BigDecimal sellingPrice;
-
-    /**
-     * 邮费
-     */
-    @ExcelProperty(value = "邮费")
-    private BigDecimal mailPrice;
     /**
      * 结账金额
      */
@@ -109,15 +107,16 @@ public class OrderVo implements Serializable {
      */
     @ExcelProperty(value = "收益额")
     private BigDecimal revenueMoney;
+
     /**
-     * 实收价格
+     * 邮费付款
      */
-    @ExcelProperty(value = "实收价格")
-    private BigDecimal actualPrice;
+    @ExcelProperty(value = "邮费付款")
+    private BigDecimal mailPrice;
     /**
-     * 邮费实收
+     * 邮费收款
      */
-    @ExcelProperty(value = "邮费实收")
+    @ExcelProperty(value = "邮费收款")
     private BigDecimal actualMailPrice;
     /**
      *     邮费收益
@@ -125,20 +124,24 @@ public class OrderVo implements Serializable {
     @ExcelProperty(value = "邮费收益")
     private BigDecimal mailRevenueMoney;
     /**
-     * 总收益
-     */
-    @ExcelProperty(value = "总收益")
-    private BigDecimal totalRevenueMoney;
-    /**
      * 订单总额
      */
     @ExcelProperty(value = "订单总额")
     private BigDecimal totalPrice;
 
     /**
+     * 实收价格
+     */
+    @ExcelProperty(value = "实收价格")
+    private BigDecimal actualPrice;
+    /**
+     * 总收益
+     */
+    @ExcelProperty(value = "总收益")
+    private BigDecimal totalRevenueMoney;
+    /**
      * 退款金额
      */
-    @ExcelProperty(value = "退款金额")
     private BigDecimal refundMoney;
 
     /**
@@ -153,6 +156,12 @@ public class OrderVo implements Serializable {
      */
     @ExcelProperty(value = "购买日期")
     private String buyData;
+    /**
+     * 购买时间
+     */
+    @ExcelProperty(value = "购买时间")
+    @DateTimeFormat("yyyy-MM-dd HH:mm:ss")
+    private Date createTime;
 
     /**
      * 支付时间

@@ -67,7 +67,9 @@ public class OrderController extends BaseController {
         totalData.setRevenueMoney(new BigDecimal(0));
         totalData.setSettlementAmount(new BigDecimal(0));
         totalData.setTotalPrice(new BigDecimal(0));
-        totalData.setRefundMoney(new BigDecimal(0));
+        totalData.setActualMailPrice(new BigDecimal(0));
+        totalData.setMailRevenueMoney(new BigDecimal(0));
+        totalData.setTotalRevenueMoney(new BigDecimal(0));
         for (OrderVo vo : list) {
             totalData.setSellingPrice(totalData.getSellingPrice().add(vo.getSellingPrice()));
             totalData.setMailPrice(totalData.getMailPrice().add(vo.getMailPrice()));
@@ -75,7 +77,9 @@ public class OrderController extends BaseController {
             totalData.setRevenueMoney(totalData.getRevenueMoney().add(vo.getRevenueMoney()));
             totalData.setSettlementAmount(totalData.getSettlementAmount().add(vo.getSettlementAmount()));
             totalData.setTotalPrice(totalData.getTotalPrice().add(vo.getTotalPrice()));
-            totalData.setRefundMoney(totalData.getRefundMoney().add(vo.getRefundMoney()));
+            totalData.setActualMailPrice(totalData.getActualMailPrice().add(vo.getActualMailPrice()));
+            totalData.setMailRevenueMoney(totalData.getMailRevenueMoney().add(vo.getMailRevenueMoney()));
+            totalData.setTotalRevenueMoney(totalData.getTotalRevenueMoney().add(vo.getTotalRevenueMoney()));
 
         }
         list.add(totalData);
