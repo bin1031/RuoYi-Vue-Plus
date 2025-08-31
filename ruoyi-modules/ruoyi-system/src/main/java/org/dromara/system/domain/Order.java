@@ -1,5 +1,6 @@
 package org.dromara.system.domain;
 
+import cn.idev.excel.annotation.ExcelProperty;
 import org.dromara.common.tenant.core.TenantEntity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
@@ -32,7 +33,10 @@ public class Order extends TenantEntity {
      */
     @TableId(value = "id")
     private Long id;
-
+    /**
+     * 订单编号
+     */
+    private String orderNo;
     /**
      * 顾客姓名
      */
@@ -64,6 +68,23 @@ public class Order extends TenantEntity {
     private BigDecimal sellingPrice;
 
     /**
+     * 邮费实收
+     */
+    private BigDecimal actualMailPrice;
+    /**
+     *     邮费收益
+     */
+    private BigDecimal mailRevenueMoney;
+    /**
+     * 总收益
+     */
+    private BigDecimal totalRevenueMoney;
+    /**
+     * 收益额
+     */
+    private BigDecimal revenueMoney;
+
+    /**
      * 邮费
      */
     private BigDecimal mailPrice;
@@ -77,7 +98,10 @@ public class Order extends TenantEntity {
      * 订单总额
      */
     private BigDecimal totalPrice;
-
+    /**
+     * 结账金额
+     */
+    private BigDecimal settlementAmount;
     /**
      * 退款金额
      */
@@ -123,6 +147,14 @@ public class Order extends TenantEntity {
      * 备注
      */
     private String remark;
+    /**
+     * 宝主名称
+     */
 
+    private String baozhuName;
+    /**
+     * 宝主id
+     */
+    private String baozhuId;
 
 }

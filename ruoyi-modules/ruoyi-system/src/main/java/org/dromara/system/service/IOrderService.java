@@ -7,6 +7,7 @@ import org.dromara.common.mybatis.core.page.PageQuery;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 订单明细Service接口
@@ -23,6 +24,13 @@ public interface IOrderService {
      * @return 订单明细
      */
     OrderVo queryById(Long id);
+    /**
+     * 查询订单明细
+     *
+     * @param bo 主键
+     * @return 订单明细
+     */
+    Map<String,Double> queryPageListTotelData(OrderBo bo);
 
     /**
      * 分页查询订单明细列表

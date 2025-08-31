@@ -1,5 +1,6 @@
 package org.dromara.system.service.impl;
 
+import org.dromara.common.core.utils.DateUtils;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -9,6 +10,8 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.common.redis.utils.RedisUtils;
+import org.slf4j.Logger;
 import org.springframework.stereotype.Service;
 import org.dromara.system.domain.bo.OrderBo;
 import org.dromara.system.domain.vo.OrderVo;
@@ -16,6 +19,11 @@ import org.dromara.system.domain.Order;
 import org.dromara.system.mapper.OrderMapper;
 import org.dromara.system.service.IOrderService;
 
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Collection;
@@ -42,6 +50,13 @@ public class OrderServiceImpl implements IOrderService {
     @Override
     public OrderVo queryById(Long id){
         return baseMapper.selectVoById(id);
+    }
+
+    @Override
+    public Map<String, Double> queryPageListTotelData(OrderBo bo) {
+        LambdaQueryWrapper<Order> lqw = buildQueryWrapper(bo);
+        lqw.eq( Order::getDelFlag, "0");
+        return baseMapper.queryPageListTotelData(lqw);
     }
 
     /**
@@ -75,6 +90,8 @@ public class OrderServiceImpl implements IOrderService {
         LambdaQueryWrapper<Order> lqw = Wrappers.lambdaQuery();
         lqw.orderByAsc(Order::getId);
         lqw.like(StringUtils.isNotBlank(bo.getCustomerName()), Order::getCustomerName, bo.getCustomerName());
+        lqw.like(StringUtils.isNotBlank(bo.getBaozhuName()), Order::getBaozhuName, bo.getBaozhuName());
+        lqw.like(StringUtils.isNotBlank(bo.getOrderNo()), Order::getOrderNo, bo.getOrderNo());
         lqw.eq(StringUtils.isNotBlank(bo.getCustomerPhone()), Order::getCustomerPhone, bo.getCustomerPhone());
         lqw.eq(bo.getCustomerId() != null, Order::getCustomerId, bo.getCustomerId());
         lqw.like(StringUtils.isNotBlank(bo.getProductName()), Order::getProductName, bo.getProductName());
@@ -103,6 +120,16 @@ public class OrderServiceImpl implements IOrderService {
     public Boolean insertByBo(OrderBo bo) {
         Order add = MapstructUtils.convert(bo, Order.class);
         validEntityBeforeSave(add);
+        if (add != null) {
+            add.setActualPrice(add.getSellingPrice().add(add.getActualMailPrice()));
+            add.setOrderNo(getOrderNo());
+            add.setSettlementAmount(add.getSellingPrice().multiply(new BigDecimal("0.9")));
+            add.setRevenueMoney(add.getSellingPrice().subtract(add.getSettlementAmount()));
+            add.setTotalPrice(add.getSellingPrice().add(add.getActualMailPrice()));
+            add.setMailRevenueMoney(add.getActualMailPrice().subtract(add.getMailPrice()));
+            add.setTotalRevenueMoney(add.getRevenueMoney().add(add.getMailRevenueMoney()));
+            add.setRefundMoney(new BigDecimal("0.00"));
+        }
         boolean flag = baseMapper.insert(add) > 0;
         if (flag) {
             bo.setId(add.getId());
@@ -120,6 +147,14 @@ public class OrderServiceImpl implements IOrderService {
     public Boolean updateByBo(OrderBo bo) {
         Order update = MapstructUtils.convert(bo, Order.class);
         validEntityBeforeSave(update);
+        if (update != null) {
+            update.setActualPrice(update.getSellingPrice().add(update.getActualMailPrice()));
+            update.setSettlementAmount(update.getSellingPrice().multiply(new BigDecimal("0.9")));
+            update.setRevenueMoney(update.getSellingPrice().subtract(update.getSettlementAmount()));
+            update.setTotalPrice(update.getSellingPrice().add(update.getActualMailPrice()));
+            update.setMailRevenueMoney(update.getActualMailPrice().subtract(update.getMailPrice()));
+            update.setTotalRevenueMoney(update.getRevenueMoney().add(update.getMailRevenueMoney()));
+        }
         return baseMapper.updateById(update) > 0;
     }
 
@@ -143,5 +178,25 @@ public class OrderServiceImpl implements IOrderService {
             //TODO 做一些业务上的校验,判断是否需要校验
         }
         return baseMapper.deleteByIds(ids) > 0;
+    }
+
+    public  String getOrderNo() {
+        long orderNoDes=0;
+        if(!RedisUtils.hasKey("orderNo")){
+            RedisUtils.setAtomicValue("orderNo",0);
+            orderNoDes= RedisUtils.incrAtomicValue("orderNo");
+            // 获取当前日期和时间
+            LocalDateTime now = LocalDateTime.now();
+            // 获取当天的结束时间（23:59:59）
+            LocalDateTime endOfDay = LocalDateTime.of(LocalDate.now(), LocalTime.MAX);
+
+            // 计算剩余时间
+            Duration remainingDuration = Duration.between(now, endOfDay);
+            long remainingMillis = remainingDuration.toMillis();
+            RedisUtils.expire("orderNo",Duration.ofMillis(remainingMillis));
+        }else{
+            orderNoDes=RedisUtils.incrAtomicValue("orderNo");
+        }
+        return "DJ"+DateUtils.getCurrentDate()+String.format("%04d",orderNoDes);
     }
 }

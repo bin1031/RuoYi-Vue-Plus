@@ -1,5 +1,6 @@
 package org.dromara.system.domain.vo;
 
+import cn.idev.excel.annotation.ExcelIgnore;
 import org.dromara.common.translation.annotation.Translation;
 
 import java.math.BigDecimal;
@@ -37,9 +38,19 @@ public class OrderVo implements Serializable {
     /**
      *
      */
+    @ExcelIgnore
     @ExcelProperty(value = "")
     private Long id;
-
+    /**
+     * 订单编号
+     */
+    @ExcelProperty(value = "订单编号")
+    private String orderNo;
+    /**
+     * 宝主名称
+     */
+    @ExcelProperty(value = "宝主名称")
+    private String baozhuName;
     /**
      * 顾客姓名
      */
@@ -55,6 +66,7 @@ public class OrderVo implements Serializable {
     /**
      * 顾客id
      */
+    @ExcelIgnore
     @ExcelProperty(value = "顾客id")
     private Long customerId;
 
@@ -67,6 +79,7 @@ public class OrderVo implements Serializable {
     /**
      * 产品图片
      */
+    @ExcelIgnore
     @ExcelProperty(value = "产品图片")
     private String productImage;
 
@@ -86,13 +99,36 @@ public class OrderVo implements Serializable {
      */
     @ExcelProperty(value = "邮费")
     private BigDecimal mailPrice;
-
+    /**
+     * 结账金额
+     */
+    @ExcelProperty(value = "结账金额")
+    private BigDecimal settlementAmount;
+    /**
+     * 收益额
+     */
+    @ExcelProperty(value = "收益额")
+    private BigDecimal revenueMoney;
     /**
      * 实收价格
      */
     @ExcelProperty(value = "实收价格")
     private BigDecimal actualPrice;
-
+    /**
+     * 邮费实收
+     */
+    @ExcelProperty(value = "邮费实收")
+    private BigDecimal actualMailPrice;
+    /**
+     *     邮费收益
+     */
+    @ExcelProperty(value = "邮费收益")
+    private BigDecimal mailRevenueMoney;
+    /**
+     * 总收益
+     */
+    @ExcelProperty(value = "总收益")
+    private BigDecimal totalRevenueMoney;
     /**
      * 订单总额
      */
@@ -108,7 +144,7 @@ public class OrderVo implements Serializable {
     /**
      * 订单状态（0未收款，1已收款，2已发货，3已签收，4已完成,5已取消，6申请退款，7申请退货，8退货已发货，9退货已签收，10退货成功）
      */
-    @ExcelProperty(value = "订单状态", converter = ExcelDictConvert.class)
+    @ExcelProperty(value = "订单状态", converter = ExcelDictConvert.class )
     @ExcelDictFormat(dictType = "order_status")
     private String orderStatus;
 
@@ -153,5 +189,9 @@ public class OrderVo implements Serializable {
     @ExcelProperty(value = "备注")
     private String remark;
 
+    /**
+     * 宝主id
+     */
+    private String baozhuId;
 
 }

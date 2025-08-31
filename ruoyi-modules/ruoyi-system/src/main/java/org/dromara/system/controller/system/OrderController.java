@@ -1,6 +1,9 @@
 package org.dromara.system.controller.system;
 
+import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
@@ -41,8 +44,12 @@ public class OrderController extends BaseController {
      */
     @SaCheckPermission("system:order:list")
     @GetMapping("/list")
-    public TableDataInfo<OrderVo> list(OrderBo bo, PageQuery pageQuery) {
-        return orderService.queryPageList(bo, pageQuery);
+    public R<Map<String,Object>> list(OrderBo bo, PageQuery pageQuery) {
+        Map<String,Object> map = new HashMap<>();
+        map.put("page",orderService.queryPageList(bo, pageQuery));
+        Map<String,Double> totalData=orderService.queryPageListTotelData(bo);
+        map.put("totalData",totalData);
+        return R.ok(map);
     }
 
     /**
@@ -53,6 +60,25 @@ public class OrderController extends BaseController {
     @PostMapping("/export")
     public void export(OrderBo bo, HttpServletResponse response) {
         List<OrderVo> list = orderService.queryList(bo);
+        OrderVo totalData = new OrderVo();
+        totalData.setSellingPrice(new BigDecimal(0));
+        totalData.setMailPrice(new BigDecimal(0));
+        totalData.setActualPrice(new BigDecimal(0));
+        totalData.setRevenueMoney(new BigDecimal(0));
+        totalData.setSettlementAmount(new BigDecimal(0));
+        totalData.setTotalPrice(new BigDecimal(0));
+        totalData.setRefundMoney(new BigDecimal(0));
+        for (OrderVo vo : list) {
+            totalData.setSellingPrice(totalData.getSellingPrice().add(vo.getSellingPrice()));
+            totalData.setMailPrice(totalData.getMailPrice().add(vo.getMailPrice()));
+            totalData.setActualPrice(totalData.getActualPrice().add(vo.getActualPrice()));
+            totalData.setRevenueMoney(totalData.getRevenueMoney().add(vo.getRevenueMoney()));
+            totalData.setSettlementAmount(totalData.getSettlementAmount().add(vo.getSettlementAmount()));
+            totalData.setTotalPrice(totalData.getTotalPrice().add(vo.getTotalPrice()));
+            totalData.setRefundMoney(totalData.getRefundMoney().add(vo.getRefundMoney()));
+
+        }
+        list.add(totalData);
         ExcelUtil.exportExcel(list, "订单明细", OrderVo.class, response);
     }
 
@@ -92,7 +118,6 @@ public class OrderController extends BaseController {
 
     /**
      * 删除订单明细
-     *
      * @param ids 主键串
      */
     @SaCheckPermission("system:order:remove")

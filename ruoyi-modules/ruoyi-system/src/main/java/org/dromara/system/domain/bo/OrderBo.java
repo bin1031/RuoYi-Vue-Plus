@@ -36,7 +36,10 @@ public class OrderBo extends BaseEntity {
      */
     @NotBlank(message = "顾客姓名不能为空", groups = { AddGroup.class, EditGroup.class })
     private String customerName;
-
+    /**
+     * 订单编号
+     */
+    private String orderNo;
     /**
      * 顾客电话
      */
@@ -57,7 +60,10 @@ public class OrderBo extends BaseEntity {
      */
     @NotBlank(message = "产品图片不能为空", groups = { AddGroup.class, EditGroup.class })
     private String productImage;
-
+    /**
+     * 结账金额
+     */
+    private BigDecimal settlementAmount;
     /**
      * 销售价格
      */
@@ -73,6 +79,19 @@ public class OrderBo extends BaseEntity {
      * 实收价格
      */
     private BigDecimal actualPrice;
+
+    /**
+     * 邮费实收
+     */
+    private BigDecimal actualMailPrice;
+    /**
+     *     邮费收益
+     */
+    private BigDecimal mailRevenueMoney;
+    /**
+     * 总收益
+     */
+    private BigDecimal totalRevenueMoney;
 
     /**
      * 订单总额
@@ -104,7 +123,10 @@ public class OrderBo extends BaseEntity {
      * 发货时间
      */
     private Date shipmentTime;
-
+    /**
+     * 收益额
+     */
+    private BigDecimal revenueMoney;
     /**
      * 发货图片
      */
@@ -114,6 +136,15 @@ public class OrderBo extends BaseEntity {
      * 快递单号
      */
     private String trackingNumber;
+    /**
+     * 宝主名称
+     */
+
+    private String baozhuName;
+    /**
+     * 宝主id
+     */
+    private String baozhuId;
 
     /**
      * 备注
