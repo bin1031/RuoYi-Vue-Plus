@@ -121,6 +121,10 @@ public class Order extends TenantEntity {
      * 支付时间
      */
     private Date payTime;
+    /**
+     * 取消时间
+     */
+    private Date cancelTime;
 
     /**
      * 发货时间

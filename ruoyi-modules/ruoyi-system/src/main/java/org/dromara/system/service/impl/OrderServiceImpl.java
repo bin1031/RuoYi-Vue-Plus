@@ -1,5 +1,6 @@
 package org.dromara.system.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import org.dromara.common.core.utils.DateUtils;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
@@ -167,6 +168,25 @@ public class OrderServiceImpl implements IOrderService {
             update.setTotalRevenueMoney(update.getRevenueMoney().add(update.getMailRevenueMoney()));
         }
         return baseMapper.updateById(update) > 0;
+    }
+
+    @Override
+    public Boolean updateOrderStatus(OrderBo bo) {
+        UpdateWrapper<Order> orderUpdateWrapper = new UpdateWrapper<Order>();
+        orderUpdateWrapper.eq("id", bo.getId());
+        orderUpdateWrapper.set("order_status",bo.getOrderStatus());
+              if(bo.getOrderStatus().equals("1")){
+                  orderUpdateWrapper.set("pay_time",DateUtils.getNowDate());
+              }
+              if(bo.getOrderStatus().equals("0")){
+                  orderUpdateWrapper.set("pay_time",null);
+              }
+              if(bo.getOrderStatus().equals("6")){
+                  orderUpdateWrapper.set("cancel_time",DateUtils.getNowDate());
+              }else{
+                  orderUpdateWrapper.set("cancel_time",null);
+              }
+          return baseMapper.update(orderUpdateWrapper) > 0;
     }
 
     /**

@@ -64,6 +64,13 @@ public interface IOrderService {
      * @return 是否修改成功
      */
     Boolean updateByBo(OrderBo bo);
+    /**
+     * 修改订单明细
+     *
+     * @param bo 订单明细
+     * @return 是否修改成功
+     */
+    Boolean updateOrderStatus(OrderBo bo);
 
     /**
      * 校验并批量删除订单明细信息

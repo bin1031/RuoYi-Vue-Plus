@@ -167,13 +167,21 @@ public class OrderVo implements Serializable {
      * 支付时间
      */
     @ExcelProperty(value = "支付时间")
+    @DateTimeFormat("yyyy-MM-dd HH:mm:ss")
     private Date payTime;
 
     /**
      * 发货时间
      */
     @ExcelProperty(value = "发货时间")
+    @DateTimeFormat("yyyy-MM-dd HH:mm:ss")
     private Date shipmentTime;
+    /**
+     * 取消时间
+     */
+    @ExcelProperty(value = "取消时间")
+    @DateTimeFormat("yyyy-MM-dd HH:mm:ss")
+    private Date cancelTime;
 
     /**
      * 发货图片

@@ -118,6 +118,15 @@ public class OrderController extends BaseController {
     @PutMapping()
     public R<Void> edit(@Validated(EditGroup.class) @RequestBody OrderBo bo) {
         return toAjax(orderService.updateByBo(bo));
+    }  /**
+     * 修改订单明细
+     */
+    @SaCheckPermission("system:order:edit")
+    @Log(title = "订单明细", businessType = BusinessType.UPDATE)
+    @RepeatSubmit()
+    @PutMapping("/updateOrderStatus")
+    public R<Void> updateOrderStatus(@Validated(EditGroup.class) @RequestBody OrderBo bo) {
+        return toAjax(orderService.updateOrderStatus(bo));
     }
 
     /**

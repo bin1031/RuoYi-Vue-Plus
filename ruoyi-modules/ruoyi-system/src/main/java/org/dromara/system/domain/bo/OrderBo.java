@@ -1,5 +1,6 @@
 package org.dromara.system.domain.bo;
 
+import cn.idev.excel.annotation.ExcelProperty;
 import org.dromara.system.domain.Order;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.common.core.validate.AddGroup;
@@ -150,6 +151,9 @@ public class OrderBo extends BaseEntity {
      * 备注
      */
     private String remark;
-
+    /**
+     * 取消时间
+     */
+    private Date cancelTime;
 
 }
