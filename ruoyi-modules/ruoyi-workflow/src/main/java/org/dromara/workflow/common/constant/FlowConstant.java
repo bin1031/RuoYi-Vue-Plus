@@ -83,4 +83,13 @@ public interface FlowConstant {
      */
     String WF_TASK_STATUS = "wf_task_status";
 
+    /**
+     * 自动通过
+     */
+    String AUTO_PASS = "autoPass";
+
+    /**
+     * 业务编码
+     */
+    String BUSINESS_CODE = "businessCode";
 }
