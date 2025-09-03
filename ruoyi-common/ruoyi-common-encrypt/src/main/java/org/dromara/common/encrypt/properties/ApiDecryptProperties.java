@@ -22,6 +22,11 @@ public class ApiDecryptProperties {
     private String headerFlag;
 
     /**
+     * 响应加密私钥
+     */
+    private String privateKeyResponse;
+
+    /**
      * 响应加密公钥
      */
     private String publicKey;
@@ -30,5 +35,10 @@ public class ApiDecryptProperties {
      * 请求解密私钥
      */
     private String privateKey;
+
+    /**
+     * 请求解密公钥
+     */
+    private String publicKeyRequest;
 
 }
