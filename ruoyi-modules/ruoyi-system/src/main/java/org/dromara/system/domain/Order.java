@@ -115,7 +115,7 @@ public class Order extends TenantEntity {
     /**
      * 购买日期
      */
-    private String buyData;
+    private Date buyData;
 
     /**
      * 支付时间

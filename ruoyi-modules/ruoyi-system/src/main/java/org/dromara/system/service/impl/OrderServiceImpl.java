@@ -103,7 +103,7 @@ public class OrderServiceImpl implements IOrderService {
         lqw.eq(bo.getTotalPrice() != null, Order::getTotalPrice, bo.getTotalPrice());
         lqw.eq(bo.getRefundMoney() != null, Order::getRefundMoney, bo.getRefundMoney());
         lqw.eq(StringUtils.isNotBlank(bo.getOrderStatus()), Order::getOrderStatus, bo.getOrderStatus());
-        lqw.eq(StringUtils.isNotBlank(bo.getBuyData()), Order::getBuyData, bo.getBuyData());
+        lqw.eq(bo.getBuyData()!=null, Order::getBuyData, bo.getBuyData());
         lqw.eq(bo.getPayTime() != null, Order::getPayTime, bo.getPayTime());
         lqw.eq(bo.getShipmentTime() != null, Order::getShipmentTime, bo.getShipmentTime());
         lqw.eq(StringUtils.isNotBlank(bo.getShipmentImage()), Order::getShipmentImage, bo.getShipmentImage());

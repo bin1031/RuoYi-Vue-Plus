@@ -155,7 +155,8 @@ public class OrderVo implements Serializable {
      * 购买日期
      */
     @ExcelProperty(value = "购买日期")
-    private String buyData;
+    @DateTimeFormat("yyyy-MM-dd")
+    private Date buyData;
     /**
      * 购买时间
      */

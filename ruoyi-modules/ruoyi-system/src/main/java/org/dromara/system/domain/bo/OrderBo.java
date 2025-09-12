@@ -113,7 +113,7 @@ public class OrderBo extends BaseEntity {
      * 购买日期
      */
     @NotBlank(message = "购买日期不能为空", groups = { AddGroup.class, EditGroup.class })
-    private String buyData;
+    private Date buyData;
 
     /**
      * 支付时间
