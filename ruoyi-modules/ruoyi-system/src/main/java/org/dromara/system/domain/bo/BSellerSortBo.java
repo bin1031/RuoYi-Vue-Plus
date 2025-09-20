@@ -23,26 +23,32 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 public class BSellerSortBo extends BaseEntity {
 
     /**
-     * 
+     *
      */
     private Long id;
 
     /**
      * 卖家id
      */
-    @NotNull(message = "卖家id不能为空", groups = { AddGroup.class, EditGroup.class })
     private Long sellerId;
+    /**
+     * 卖家的ids信息
+     */
+    private String sellerIds;
+
+    /**
+     * 卖家名称
+     */
+    private String sellerNickName;
 
     /**
      * 上麦时间
      */
-    @NotNull(message = "上麦时间不能为空", groups = { AddGroup.class, EditGroup.class })
     private Date payDate;
 
     /**
      * 顺序
      */
-    @NotNull(message = "顺序不能为空", groups = { AddGroup.class, EditGroup.class })
     private Long sort;
 
 

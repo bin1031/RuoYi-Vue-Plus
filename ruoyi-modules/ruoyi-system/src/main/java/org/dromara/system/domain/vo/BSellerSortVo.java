@@ -1,18 +1,17 @@
 package org.dromara.system.domain.vo;
 
 import java.util.Date;
+
+import cn.idev.excel.annotation.format.DateTimeFormat;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import org.dromara.system.domain.BSellerSort;
 import cn.idev.excel.annotation.ExcelIgnoreUnannotated;
 import cn.idev.excel.annotation.ExcelProperty;
-import org.dromara.common.excel.annotation.ExcelDictFormat;
-import org.dromara.common.excel.convert.ExcelDictConvert;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.Date;
 
 
 
@@ -31,7 +30,7 @@ public class BSellerSortVo implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 
+     *
      */
     @ExcelProperty(value = "")
     private Long id;
@@ -41,11 +40,22 @@ public class BSellerSortVo implements Serializable {
      */
     @ExcelProperty(value = "卖家id")
     private Long sellerId;
+    /**
+     * 卖家id
+     */
+    private String sellerIds;
+
+    /**
+     * 卖家名称
+     */
+    @ExcelProperty(value = "卖家名称")
+    private String sellerNickName;
 
     /**
      * 上麦时间
      */
     @ExcelProperty(value = "上麦时间")
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private Date payDate;
 
     /**

@@ -4,6 +4,7 @@ import org.dromara.system.domain.vo.BSellerSortVo;
 import org.dromara.system.domain.bo.BSellerSortBo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
+import org.dromara.system.domain.vo.BSellerVo;
 
 import java.util.Collection;
 import java.util.List;
@@ -23,6 +24,13 @@ public interface IBSellerSortService {
      * @return 上麦顺序
      */
     BSellerSortVo queryById(Long id);
+    /**
+     * 查询上麦顺序
+     *
+     * @param payDate 售卖日期
+     * @return 上麦顺序
+     */
+    BSellerSortVo queryByPayDate(String payDate);
 
     /**
      * 分页查询上麦顺序列表
@@ -40,7 +48,12 @@ public interface IBSellerSortService {
      * @return 上麦顺序列表
      */
     List<BSellerSortVo> queryList(BSellerSortBo bo);
-
+    /**
+     * 查询所有卖家信息
+     *
+     * @return 卖家信息列表
+     */
+    List<BSellerVo> querySellerList();
     /**
      * 新增上麦顺序
      *

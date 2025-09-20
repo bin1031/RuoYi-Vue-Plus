@@ -156,6 +156,7 @@ public class OrderVo implements Serializable {
      */
     @ExcelProperty(value = "购买日期")
     @DateTimeFormat("yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private Date buyData;
     /**
      * 购买时间

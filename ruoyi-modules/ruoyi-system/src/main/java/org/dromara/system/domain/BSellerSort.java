@@ -35,6 +35,11 @@ public class BSellerSort extends TenantEntity {
     private Long sellerId;
 
     /**
+     * 卖家名称
+     */
+    private String sellerNickName;
+
+    /**
      * 上麦时间
      */
     private Date payDate;

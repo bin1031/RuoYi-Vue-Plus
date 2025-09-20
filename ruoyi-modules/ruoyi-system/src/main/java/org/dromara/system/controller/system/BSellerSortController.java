@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.system.domain.vo.BSellerVo;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -67,6 +68,17 @@ public class BSellerSortController extends BaseController {
                                      @PathVariable Long id) {
         return R.ok(bSellerSortService.queryById(id));
     }
+    /**
+     * 获取上麦顺序详细信息
+     *
+     * @param payDate 上麦日期
+     */
+    @SaCheckPermission("system:sellerSort:query")
+    @GetMapping("/queryByPayDate/{payDate}")
+    public R<BSellerSortVo> queryByPayDate(@NotNull(message = "日期不能为空")
+                                     @PathVariable String payDate) {
+        return R.ok(bSellerSortService.queryByPayDate(payDate));
+    }
 
     /**
      * 新增上麦顺序
@@ -101,5 +113,14 @@ public class BSellerSortController extends BaseController {
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable Long[] ids) {
         return toAjax(bSellerSortService.deleteWithValidByIds(List.of(ids), true));
+    }
+
+    /**
+     * 查询上麦顺序列表
+     */
+    @SaCheckPermission("system:seller:list")
+    @GetMapping("/sellerList")
+    public R<List<BSellerVo>>  sellerList() {
+        return R.ok(bSellerSortService.querySellerList()) ;
     }
 }
