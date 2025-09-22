@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.system.mapper.OrderMapper">
+    <select id="queryPageListTotelData" resultType="java.util.Map">
+        SELECT
+            sum(revenue_money) as totalShouYi,
+            sum(actual_price) as totalShiShou,
+            sum(actual_mail_price) as totalYouFeiShiShou,
+            sum(mail_revenue_money) as totalYouFeiShouYi,
+            sum(selling_price) as totalXiaoShou,
+            sum(total_price) as totalLiuShui,
+            sum(mail_price) as totalYouFei,
+            sum(settlement_amount+mail_price) as totalFuKuan,
+            sum(total_revenue_money) as totalRevenueMoney,
+            sum(settlement_amount) as totalYingFu
+        FROM `b_order`
+        ${ew.getCustomSqlSegment}
+    </select>
+</mapper>
