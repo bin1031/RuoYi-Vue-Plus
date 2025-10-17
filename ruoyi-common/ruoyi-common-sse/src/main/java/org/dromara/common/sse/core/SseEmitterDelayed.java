@@ -41,7 +41,7 @@ public class SseEmitterDelayed implements Delayed {
     /**
      * 该连接的过期时间戳（毫秒），到达该时间后可视为超时
      */
-    private final long expireAt;
+    private volatile long expireAt;
 
     /**
      * 构造函数
@@ -58,6 +58,10 @@ public class SseEmitterDelayed implements Delayed {
         this.emitterRef = new WeakReference<>(emitter);
         // expireAt = 当前时间 + 延迟时间
         this.expireAt = Instant.now().toEpochMilli() + unit.toMillis(delay);
+    }
+
+    public void renew(long delay, TimeUnit unit) {
+        this.expireAt = System.currentTimeMillis() + unit.toMillis(delay);
     }
 
     /**
