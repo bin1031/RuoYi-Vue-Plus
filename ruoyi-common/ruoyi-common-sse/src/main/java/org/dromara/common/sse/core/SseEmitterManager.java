@@ -30,9 +30,9 @@ public class SseEmitterManager {
     private final static Map<Long, Map<String, SseEmitter>> USER_TOKEN_EMITTERS = new ConcurrentHashMap<>();
 
     public SseEmitterManager() {
-        // 定时执行 SSE 心跳检测，每分钟执行一次
+        // 定时执行 SSE 心跳检测
         SpringUtils.getBean(ScheduledExecutorService.class)
-            .scheduleAtFixedRate(this::sseMonitor, 60L, 60L, TimeUnit.SECONDS);
+            .scheduleWithFixedDelay(this::sseMonitor, 60L, 60L, TimeUnit.SECONDS);
     }
 
     /**
