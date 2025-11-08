@@ -127,7 +127,7 @@ public class ExcelDownHandler implements SheetWriteHandler {
                     throw new ServiceException("使用ExcelDynamicOptions注解，必须给providerClass赋予ExcelOptionsProvider的实现类" +
                         "，字段：{}", field.getName());
                 }
-                // 通过反射获取提供者实例
+                // 获取提供者实例
                 ExcelOptionsProvider provider = (ExcelOptionsProvider) SpringUtils.getBean(providerClass);
                 Set<String> optionSets = provider.getOptions();
                 options = new ArrayList<>(CollUtil.isNotEmpty(optionSets) ? new ArrayList<>(optionSets) : Collections.emptyList());
