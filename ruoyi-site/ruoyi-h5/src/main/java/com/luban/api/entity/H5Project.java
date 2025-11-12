@@ -1,0 +1,91 @@
+package com.luban.api.entity;
+
+import com.baomidou.mybatisplus.annotation.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.experimental.Accessors;
+
+import java.io.Serializable;
+
+/**
+ * H5项目实体类
+ *
+ * @author your-name
+ */
+@Data
+@EqualsAndHashCode
+@Accessors(chain = true)
+@TableName("h5_projects")
+@Schema(title = "H5项目对象")
+public class H5Project implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * 主键ID
+     */
+    @TableId(value = "id", type = IdType.AUTO)
+    private Long id;
+
+    /**
+     * 类型
+     */
+    private String type;
+
+    /**
+     * 标题
+     */
+    private String title;
+
+    /**
+     * 内容在MongoDB中的ID
+     */
+    private String contentId;
+
+    /**
+     * 内容更新时间戳
+     */
+    private Long contentUpdatedAt;
+
+    /**
+     * 描述
+     */
+    private String description;
+
+    /**
+     * 预览图URL
+     */
+    private String previewUrl;
+
+    /**
+     * 水印预览图URL
+     */
+    private String previewUrlWatermark;
+
+    /**
+     * 预览图宽度
+     */
+    private Integer previewWidth;
+
+    /**
+     * 预览图高度
+     */
+    private Integer previewHeight;
+
+    /**
+     * 状态
+     */
+    private Integer status;
+
+    /**
+     * 创建时间戳
+     */
+    private Long createTime;
+
+    /**
+     * 更新时间戳
+     */
+    private Long updateTime;
+
+}

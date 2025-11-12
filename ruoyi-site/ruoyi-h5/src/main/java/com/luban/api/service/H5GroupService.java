@@ -1,0 +1,15 @@
+package com.luban.api.service;
+
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.luban.api.entity.H5Group;
+
+/**
+ * <p>
+ * H5分组 服务类
+ * </p>
+ *
+ * @author your-name
+ */
+public interface H5GroupService extends IService<H5Group> {
+
+}

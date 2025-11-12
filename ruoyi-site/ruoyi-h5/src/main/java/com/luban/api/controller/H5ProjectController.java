@@ -1,0 +1,173 @@
+package com.luban.api.controller;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.luban.api.entity.H5Project;
+import com.luban.api.service.H5ProjectService;
+import com.luban.api.vo.H5ProjectDetailVO;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+/**
+ * <p>
+ * H5项目 前端控制器
+ * </p>
+ *
+ * @author your-name
+ */
+@RestController
+@RequestMapping("/h5-projects")
+@Tag(name = "H5项目管理", description = "H5项目管理")
+@Slf4j
+public class H5ProjectController {
+
+    @Autowired
+    private H5ProjectService h5ProjectService;
+
+    /**
+     * 查询所有H5项目
+     *
+     * @return H5项目列表
+     */
+    @Operation(summary = "查询所有H5项目")
+    @GetMapping
+    public List<H5Project> listAllH5Projects() {
+        return h5ProjectService.list();
+    }
+
+    /**
+     * 分页查询H5项目
+     *
+     * @param pageNum  页码
+     * @param pageSize 每页大小
+     * @return H5项目分页数据
+     */
+    @Operation(summary = "分页查询H5项目")
+    @GetMapping("/page")
+    public IPage<H5Project> listH5ProjectsByPage(@RequestParam(defaultValue = "1") Integer pageNum,
+                                                 @RequestParam(defaultValue = "10") Integer pageSize) {
+        IPage<H5Project> page = new Page<>(pageNum, pageSize);
+        return h5ProjectService.page(page);
+    }
+
+    /**
+     * 根据ID查询H5项目
+     *
+     * @param id H5项目ID
+     * @return H5项目信息
+     */
+    @Operation(summary = "根据ID查询H5项目")
+    @GetMapping("/{id}")
+    public H5ProjectDetailVO getH5ProjectById(@PathVariable Long id) {
+        H5Project h5Project = h5ProjectService.getH5ProjectWithContent(id);
+
+        H5ProjectDetailVO detailVO = new H5ProjectDetailVO();
+        detailVO.setProject(h5Project);
+
+        // 获取项目内容
+        if (h5Project != null && h5Project.getContentId() != null) {
+            String content = h5ProjectService.getProjectContent(h5Project.getContentId());
+            detailVO.setContent(content);
+        }
+
+        // 获取项目关联的分组ID列表
+        List<Long> groupIds = h5ProjectService.getProjectGroupIds(id);
+        detailVO.setGroupIds(groupIds);
+
+        return detailVO;
+    }
+
+    /**
+     * 创建H5项目
+     *
+     * @param request 包含H5项目信息和内容的请求
+     * @return 项目ID
+     */
+    @Operation(summary = "创建H5项目")
+    @PostMapping
+    public Long createH5Project(@RequestBody CreateH5ProjectRequest request) {
+        H5Project h5Project = new H5Project();
+        h5Project.setType(request.getType());
+        h5Project.setTitle(request.getTitle());
+        h5Project.setContentUpdatedAt(request.getContentUpdatedAt());
+        h5Project.setDescription(request.getDescription());
+        h5Project.setPreviewUrl(request.getPreviewUrl());
+        h5Project.setPreviewUrlWatermark(request.getPreviewUrlWatermark());
+        h5Project.setPreviewWidth(request.getPreviewWidth());
+        h5Project.setPreviewHeight(request.getPreviewHeight());
+        h5Project.setStatus(request.getStatus());
+
+        boolean success = h5ProjectService.saveH5ProjectWithContent(h5Project, request.getContent(), request.getGroupIds());
+        if (success) {
+            return h5Project.getId();
+        } else {
+            throw new RuntimeException("创建项目失败");
+        }
+    }
+
+    /**
+     * 更新H5项目
+     *
+     * @param id      H5项目ID
+     * @param request 包含H5项目信息和内容的请求
+     * @return 是否更新成功
+     */
+    @Operation(summary = "更新H5项目")
+    @PutMapping("/{id}")
+    public Boolean updateH5Project(@PathVariable Long id, @RequestBody CreateH5ProjectRequest request) {
+        H5Project h5Project = h5ProjectService.getById(id);
+        if (h5Project == null) {
+            throw new RuntimeException("项目不存在");
+        }
+
+        h5Project.setType(request.getType());
+        h5Project.setTitle(request.getTitle());
+        h5Project.setContentUpdatedAt(request.getContentUpdatedAt());
+        h5Project.setDescription(request.getDescription());
+        h5Project.setPreviewUrl(request.getPreviewUrl());
+        h5Project.setPreviewUrlWatermark(request.getPreviewUrlWatermark());
+        h5Project.setPreviewWidth(request.getPreviewWidth());
+        h5Project.setPreviewHeight(request.getPreviewHeight());
+        h5Project.setStatus(request.getStatus());
+
+        return h5ProjectService.updateH5ProjectWithContent(h5Project, request.getContent(), request.getGroupIds());
+    }
+
+    /**
+     * 删除H5项目
+     *
+     * @param id H5项目ID
+     * @return 是否删除成功
+     */
+    @Operation(summary = "删除H5项目")
+    @DeleteMapping("/{id}")
+    public Boolean deleteH5Project(@PathVariable Long id) {
+        return h5ProjectService.removeH5ProjectWithContent(id);
+    }
+
+    /**
+     * 创建H5项目请求类
+     */
+    @Getter
+    @Setter
+    public static class CreateH5ProjectRequest {
+        private String type;
+        private String title;
+        private String content;
+        private Long contentUpdatedAt;
+        private String description;
+        private String previewUrl;
+        private String previewUrlWatermark;
+        private Integer previewWidth;
+        private Integer previewHeight;
+        private Integer status;
+        private List<Long> groupIds;
+    }
+}
