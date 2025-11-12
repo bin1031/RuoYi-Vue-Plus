@@ -15,11 +15,6 @@ spring:
   servlet:
     multipart:
       max-file-size: 10MB
-  thymeleaf:
-    cache: false
-    prefix: classpath:/templates/
-    check-template-location: true
-    mode: HTML
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
     # 动态数据源文档 https://www.kancloud.cn/tracy5546/dynamic-datasource/content
