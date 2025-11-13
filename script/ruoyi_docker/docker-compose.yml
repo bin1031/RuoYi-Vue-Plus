@@ -1,0 +1,9 @@
+version: '3'
+services:
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    volumes:
+      - /d/Program Files/docker/path/mall-swarm/mongo/db:/data/db #数据文件挂载
+    ports:
+      - 27017:27017
