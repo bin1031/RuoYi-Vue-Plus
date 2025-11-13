@@ -16,7 +16,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode
 @Accessors(chain = true)
-@TableName("h5_projects")
+@TableName("h5_project")
 @Schema(title = "H5项目对象")
 public class H5Project implements Serializable {
 

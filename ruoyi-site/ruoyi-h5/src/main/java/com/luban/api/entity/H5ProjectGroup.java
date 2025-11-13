@@ -16,7 +16,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode
 @Accessors(chain = true)
-@TableName("h5_project_groups")
+@TableName("h5_project_group")
 @Schema(title = "H5项目与分组关联对象")
 public class H5ProjectGroup implements Serializable {
 
