@@ -72,8 +72,8 @@ public class H5ProjectController {
         detailVO.setProject(h5Project);
 
         // 获取项目内容
-        if (h5Project != null && h5Project.getContentId() != null) {
-            String content = h5ProjectService.getProjectContent(h5Project.getContentId());
+        if (h5Project != null) {
+            String content = h5ProjectService.getProjectContent(h5Project.getId());
             detailVO.setContent(content);
         }
 

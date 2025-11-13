@@ -3,9 +3,9 @@ package com.luban.api.service.impl;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.luban.api.dao.H5ProjectDao;
 import com.luban.api.dao.H5ProjectGroupDao;
-import com.luban.api.mongo.dao.H5ProjectContentRepository;
 import com.luban.api.entity.H5Project;
 import com.luban.api.entity.H5ProjectGroup;
+import com.luban.api.mongo.dao.H5ProjectContentRepository;
 import com.luban.api.mongo.entity.H5ProjectContent;
 import com.luban.api.service.H5ProjectService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +14,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import java.util.List;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
@@ -37,7 +36,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
     @Transactional(rollbackFor = Exception.class)
     public boolean saveH5ProjectWithContent(H5Project h5Project, String content, List<Long> groupIds) {
         // 设置创建和更新时间戳
-        long currentTime = System.currentTimeMillis() / 1000;
+        long currentTime = System.currentTimeMillis();
         h5Project.setCreateTime(currentTime);
         h5Project.setUpdateTime(currentTime);
 
@@ -45,15 +44,9 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
         boolean saved = this.save(h5Project);
 
         if (saved && StringUtils.hasText(content)) {
-            // 生成contentId
-            String contentId = UUID.randomUUID().toString();
-            h5Project.setContentId(contentId);
-            h5Project.setUpdateTime(System.currentTimeMillis() / 1000);
-            this.updateById(h5Project);
-
-            // 创建H5ProjectContent并保存到MongoDB
+            // 保存H5ProjectContent到MongoDB
             H5ProjectContent h5ProjectContent = new H5ProjectContent();
-            h5ProjectContent.setId(contentId);
+            h5ProjectContent.setId(h5Project.getId());
             h5ProjectContent.setContent(content);
             h5ProjectContent.setCreateTime(currentTime);
             h5ProjectContent.setUpdateTime(currentTime);
@@ -73,7 +66,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
     @Transactional(rollbackFor = Exception.class)
     public boolean updateH5ProjectWithContent(H5Project h5Project, String content, List<Long> groupIds) {
         // 设置更新时间戳
-        long currentTime = System.currentTimeMillis() / 1000;
+        long currentTime = System.currentTimeMillis();
         h5Project.setUpdateTime(currentTime);
 
         // 更新H5Project基本信息到MySQL
@@ -81,16 +74,8 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
         if (updated && StringUtils.hasText(content)) {
             // 更新或创建H5ProjectContent到MongoDB
-            String contentId = h5Project.getContentId();
-            if (contentId == null) {
-                contentId = UUID.randomUUID().toString();
-                h5Project.setContentId(contentId);
-                h5Project.setUpdateTime(System.currentTimeMillis() / 1000);
-                this.updateById(h5Project);
-            }
-
-            H5ProjectContent h5ProjectContent = h5ProjectContentRepository.findById(contentId).orElse(new H5ProjectContent());
-            h5ProjectContent.setId(contentId);
+            H5ProjectContent h5ProjectContent = h5ProjectContentRepository.findById(h5Project.getId()).orElse(new H5ProjectContent());
+            h5ProjectContent.setId(h5Project.getId());
             h5ProjectContent.setContent(content);
             h5ProjectContent.setUpdateTime(currentTime);
 
@@ -115,9 +100,9 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
         // 获取MySQL中的H5Project基本信息
         H5Project h5Project = this.getById(id);
 
-        if (h5Project != null && h5Project.getContentId() != null) {
+        if (h5Project != null) {
             // 获取MongoDB中的内容
-            H5ProjectContent h5ProjectContent = h5ProjectContentRepository.findById(h5Project.getContentId()).orElse(null);
+            H5ProjectContent h5ProjectContent = h5ProjectContentRepository.findById(id).orElse(null);
             // 可以在这里将content设置到h5Project的某个属性中，如果需要的话
         }
 
@@ -125,10 +110,15 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
     }
 
     @Override
-    public String getProjectContent(String contentId) {
+    public String getProjectContent(Long contentId) {
         if (contentId != null) {
-            H5ProjectContent content = h5ProjectContentRepository.findById(contentId).orElse(null);
-            return content != null ? content.getContent() : null;
+            try {
+                Long id = Long.valueOf(contentId);
+                H5ProjectContent content = h5ProjectContentRepository.findById(id).orElse(null);
+                return content != null ? content.getContent() : null;
+            } catch (NumberFormatException e) {
+                return null;
+            }
         }
         return null;
     }
@@ -139,9 +129,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
         H5Project h5Project = this.getById(id);
         if (h5Project != null) {
             // 先删除MongoDB中的内容
-            if (h5Project.getContentId() != null) {
-                h5ProjectContentRepository.deleteById(h5Project.getContentId());
-            }
+            h5ProjectContentRepository.deleteById(id);
 
             // 删除项目与分组的关联关系
             h5ProjectGroupDao.delete(new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<H5ProjectGroup>()
@@ -155,8 +143,9 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
     /**
      * 保存项目与分组的关联关系
-     * @param projectId 项目ID
-     * @param groupIds 分组ID列表
+     *
+     * @param projectId   项目ID
+     * @param groupIds    分组ID列表
      * @param currentTime 当前时间戳
      */
     private void saveProjectGroups(Long projectId, List<Long> groupIds, long currentTime) {
@@ -172,7 +161,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
     @Override
     public List<Long> getProjectGroupIds(Long projectId) {
         return h5ProjectGroupDao.selectList(new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<H5ProjectGroup>()
-            .eq(H5ProjectGroup::getProjectId, projectId))
+                .eq(H5ProjectGroup::getProjectId, projectId))
             .stream()
             .map(H5ProjectGroup::getGroupId)
             .collect(Collectors.toList());

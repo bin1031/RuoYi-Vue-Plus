@@ -8,5 +8,5 @@ import org.springframework.data.mongodb.repository.MongoRepository;
  *
  * @author your-name
  */
-public interface H5ProjectContentRepository extends MongoRepository<H5ProjectContent, String> {
+public interface H5ProjectContentRepository extends MongoRepository<H5ProjectContent, Long> {
 }

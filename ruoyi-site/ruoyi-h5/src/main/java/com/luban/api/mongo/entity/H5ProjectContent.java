@@ -14,10 +14,10 @@ import org.springframework.data.mongodb.core.mapping.Document;
 public class H5ProjectContent {
 
     /**
-     * 主键ID，与MySQL中H5Project的contentId对应
+     * 主键ID，与MySQL中H5Project的ID对应
      */
     @Id
-    private String id;
+    private Long id;
 
     /**
      * 内容

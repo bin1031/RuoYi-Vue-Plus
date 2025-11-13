@@ -26,7 +26,6 @@ CREATE TABLE `h5_project`
     `id`                    bigint PRIMARY KEY                                            NOT NULL AUTO_INCREMENT COMMENT '主键ID',
     `type`                  varchar(10)                                                   NOT NULL COMMENT '类型',
     `title`                 varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '标题',
-    `content_id`            varchar(255)                                                  NOT NULL COMMENT '内容在MongoDB中的ID',
     `content_updated_at`    bigint                                                        NULL DEFAULT NULL COMMENT '内容更新时间戳',
     `description`           varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '描述',
     `preview_url`           varchar(500)                                                  NULL DEFAULT NULL COMMENT '预览图URL',
