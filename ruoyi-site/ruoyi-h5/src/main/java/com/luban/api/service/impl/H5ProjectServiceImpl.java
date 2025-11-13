@@ -3,10 +3,10 @@ package com.luban.api.service.impl;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.luban.api.dao.H5ProjectDao;
 import com.luban.api.dao.H5ProjectGroupDao;
-import com.luban.api.dao.mongo.H5ProjectContentRepository;
+import com.luban.api.mongo.dao.H5ProjectContentRepository;
 import com.luban.api.entity.H5Project;
 import com.luban.api.entity.H5ProjectGroup;
-import com.luban.api.entity.mongo.H5ProjectContent;
+import com.luban.api.mongo.entity.H5ProjectContent;
 import com.luban.api.service.H5ProjectService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -29,7 +29,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
     @Autowired
     private H5ProjectContentRepository h5ProjectContentRepository;
-    
+
     @Autowired
     private H5ProjectGroupDao h5ProjectGroupDao;
 
@@ -40,7 +40,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
         long currentTime = System.currentTimeMillis() / 1000;
         h5Project.setCreateTime(currentTime);
         h5Project.setUpdateTime(currentTime);
-        
+
         // 先保存H5Project基本信息到MySQL
         boolean saved = this.save(h5Project);
 
@@ -60,7 +60,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
             h5ProjectContentRepository.save(h5ProjectContent);
         }
-        
+
         // 保存项目与分组的关联关系
         if (saved && groupIds != null && !groupIds.isEmpty()) {
             saveProjectGroups(h5Project.getId(), groupIds, currentTime);
@@ -75,7 +75,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
         // 设置更新时间戳
         long currentTime = System.currentTimeMillis() / 1000;
         h5Project.setUpdateTime(currentTime);
-        
+
         // 更新H5Project基本信息到MySQL
         boolean updated = this.updateById(h5Project);
 
@@ -96,12 +96,12 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
             h5ProjectContentRepository.save(h5ProjectContent);
         }
-        
+
         // 更新项目与分组的关联关系
         if (updated && groupIds != null) {
             h5ProjectGroupDao.delete(new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<H5ProjectGroup>()
                 .eq(H5ProjectGroup::getProjectId, h5Project.getId()));
-            
+
             if (!groupIds.isEmpty()) {
                 saveProjectGroups(h5Project.getId(), groupIds, currentTime);
             }
@@ -142,7 +142,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
             if (h5Project.getContentId() != null) {
                 h5ProjectContentRepository.deleteById(h5Project.getContentId());
             }
-            
+
             // 删除项目与分组的关联关系
             h5ProjectGroupDao.delete(new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<H5ProjectGroup>()
                 .eq(H5ProjectGroup::getProjectId, id));
@@ -152,7 +152,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
         }
         return false;
     }
-    
+
     /**
      * 保存项目与分组的关联关系
      * @param projectId 项目ID
@@ -168,7 +168,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
             h5ProjectGroupDao.insert(projectGroup);
         }
     }
-    
+
     @Override
     public List<Long> getProjectGroupIds(Long projectId) {
         return h5ProjectGroupDao.selectList(new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<H5ProjectGroup>()

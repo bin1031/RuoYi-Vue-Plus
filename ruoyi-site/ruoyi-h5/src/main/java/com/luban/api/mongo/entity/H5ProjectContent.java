@@ -1,4 +1,4 @@
-package com.luban.api.entity.mongo;
+package com.luban.api.mongo.entity;
 
 import lombok.Data;
 import org.springframework.data.annotation.Id;
