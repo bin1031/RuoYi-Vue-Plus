@@ -8,7 +8,6 @@ import com.luban.api.entity.H5ProjectGroup;
 import com.luban.api.mongo.dao.H5ProjectContentRepository;
 import com.luban.api.mongo.entity.H5ProjectContent;
 import com.luban.api.service.H5ProjectService;
-import com.luban.api.vo.H5ProjectContentVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,7 +33,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean saveH5ProjectWithContent(H5Project h5Project, H5ProjectContentVO content, List<Long> groupIds) {
+    public boolean saveH5ProjectWithContent(H5Project h5Project, H5ProjectContent content, List<Long> groupIds) {
         // 设置创建和更新时间戳
         long currentTime = System.currentTimeMillis();
         h5Project.setCreateTime(currentTime);
@@ -45,13 +44,11 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
         if (saved && content != null) {
             // 保存H5ProjectContent到MongoDB
-            H5ProjectContent h5ProjectContent = new H5ProjectContent();
-            h5ProjectContent.setId(h5Project.getId());
-            h5ProjectContent.setContent(content);
-            h5ProjectContent.setCreateTime(currentTime);
-            h5ProjectContent.setUpdateTime(currentTime);
-
-            h5ProjectContentRepository.save(h5ProjectContent);
+            content.setId(h5Project.getId());
+            content.setCreateTime(currentTime);
+            content.setUpdateTime(currentTime);
+            
+            h5ProjectContentRepository.save(content);
         }
 
         // 保存项目与分组的关联关系
@@ -64,7 +61,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean updateH5ProjectWithContent(H5Project h5Project, H5ProjectContentVO content, List<Long> groupIds) {
+    public boolean updateH5ProjectWithContent(H5Project h5Project, H5ProjectContent content, List<Long> groupIds) {
         // 设置更新时间戳
         long currentTime = System.currentTimeMillis();
         h5Project.setUpdateTime(currentTime);
@@ -74,12 +71,10 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
         if (updated && content != null) {
             // 更新或创建H5ProjectContent到MongoDB
-            H5ProjectContent h5ProjectContent = h5ProjectContentRepository.findById(h5Project.getId()).orElse(new H5ProjectContent());
-            h5ProjectContent.setId(h5Project.getId());
-            h5ProjectContent.setContent(content);
-            h5ProjectContent.setUpdateTime(currentTime);
+            content.setId(h5Project.getId());
+            content.setUpdateTime(currentTime);
 
-            h5ProjectContentRepository.save(h5ProjectContent);
+            h5ProjectContentRepository.save(content);
         }
 
         // 更新项目与分组的关联关系
@@ -110,10 +105,9 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
     }
 
     @Override
-    public H5ProjectContentVO getProjectContent(Long contentId) {
+    public H5ProjectContent getProjectContent(Long contentId) {
         if (contentId != null) {
-            H5ProjectContent content = h5ProjectContentRepository.findById(contentId).orElse(null);
-            return content != null ? content.getContent() : null;
+            return h5ProjectContentRepository.findById(contentId).orElse(null);
         }
         return null;
     }
