@@ -1,6 +1,11 @@
 package com.luban.api.mongo.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -159,11 +164,56 @@ public class H5ProjectContent {
     }
 
     /**
-     * 元素类
+     * 元素类型枚举
+     */
+    @Getter
+    public enum ElementType {
+        IMAGE("image"),
+        TEXT("text"),
+        SVG("svg"),
+        GROUP("group"),
+        FORM("form"),
+        MAP("map");
+
+        private final String value;
+
+        ElementType(String value) {
+            this.value = value;
+        }
+
+        public static ElementType fromValue(String value) {
+            for (ElementType type : ElementType.values()) {
+                if (type.getValue().equals(value)) {
+                    return type;
+                }
+            }
+            throw new IllegalArgumentException("Unknown element type: " + value);
+        }
+    }
+
+    /**
+     * 元素基类
      */
     @Data
+    @JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.PROPERTY,
+        property = "type",
+        defaultImpl = Element.class
+    )
+    @JsonSubTypes({
+        @JsonSubTypes.Type(value = ImageElement.class, name = "image"),
+        @JsonSubTypes.Type(value = TextElement.class, name = "text"),
+        @JsonSubTypes.Type(value = SvgElement.class, name = "svg"),
+        @JsonSubTypes.Type(value = GroupElement.class, name = "group"),
+        @JsonSubTypes.Type(value = FormElement.class, name = "form"),
+        @JsonSubTypes.Type(value = MapElement.class, name = "map")
+    })
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Element {
-        private String type;
+        private String uuid;
+        private ElementType type;
+        private String title;
         private String category;
         private Double opacity;
         private List<Integer> padding;
@@ -186,6 +236,24 @@ public class H5ProjectContent {
         private Map<String, Object> metaInfo;
         private String linkId;
         private Boolean groupable;
+        private Object flex;
+        private Object backgroundColor;
+        private Object backgroundEffect;
+        private Object border;
+        private Object blendMode;
+        private MaskInfo maskInfo;
+        private Suspension suspension;
+        private String version;
+        private List<Animation> animations;
+        private List<Object> events;
+    }
+
+    /**
+     * 图片元素类
+     */
+    @Data
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class ImageElement extends Element {
         private String url;
         private String imageUrl;
         private Integer effectedImageWidth;
@@ -200,19 +268,275 @@ public class H5ProjectContent {
         private FilterInfo filterInfo;
         private Integer naturalWidth;
         private Integer naturalHeight;
-        private String version;
-        private List<Animation> animations;
+        private String resourceType;
+        private Integer naturalDuration;
+        private Boolean enableDragToMask;
+        private Boolean loop;
+        private Boolean canDownload;
+
+        public ImageElement() {
+            this.setType(ElementType.IMAGE);
+        }
+    }
+
+    /**
+     * 文本元素类
+     */
+    @Data
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class TextElement extends Element {
+        private String color;
+        private String fontFamily;
+        private String fontStyle;
+        private Integer fontWeight;
+        private Integer fontSize;
+        private Double lineHeight;
+        private Integer letterSpacing;
+        private Object textDecoration;
+        private String writingMode;
+        private String textAlign;
+        private String verticalAlign;
         private String content;
         private List<Object> contents;
         private Boolean autoScale;
         private List<Object> textEffects;
         private String listStyle;
         private Integer autoAdaptive;
+        private Boolean adjustsFontSize;
+        private Object textShadow;
+        private String bindDataKey;
+
+        public TextElement() {
+            this.setType(ElementType.TEXT);
+        }
+    }
+
+    /**
+     * SVG元素类
+     */
+    @Data
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class SvgElement extends Element {
+        private String url;
+        private String content;
+        private List<String> colors;
+        private Object containerTransform;
+
+        public SvgElement() {
+            this.setType(ElementType.SVG);
+        }
+    }
+
+    /**
+     * 组元素类
+     */
+    @Data
+    @EqualsAndHashCode(callSuper = true)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class GroupElement extends Element {
+        private List<Element> elements;
+        private Boolean splitenable;
+        private Boolean autoGrow;
+
+        public GroupElement() {
+            this.setType(ElementType.GROUP);
+        }
+    }
+
+    /**
+     * 表单元素类
+     */
+    @Data
+    @EqualsAndHashCode(callSuper = true)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class FormElement extends Element {
+        private Map<String, Object> formData;
+        private FormOptions formOptions;
+        private FormSchema formSchema;
+        private FormTheme formTheme;
+        private List<FormItem> formItems;
+        private String fontFamily;
+        private String fontStyle;
+        private Integer fontWeight;
+        private Integer fontSize;
         private Object textDecoration;
-        private String writingMode;
-        private String textAlign;
-        private String verticalAlign;
-        private List<Object> parents;
+        private String content;
+        private List<Object> contents;
+        private Integer minWidth;
+        private Integer maxWidth;
+        private Integer minHeight;
+        private Integer maxHeight;
+
+        public FormElement() {
+            this.setType(ElementType.FORM);
+        }
+    }
+
+    /**
+     * 地图元素类
+     */
+    @Data
+    @EqualsAndHashCode(callSuper = true)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class MapElement extends Element {
+        // Map类型的具体字段可以根据需要添加
+
+        public MapElement() {
+            this.setType(ElementType.MAP);
+        }
+    }
+
+    /**
+     * 遮罩信息类
+     */
+    @Data
+    public static class MaskInfo {
+        private Boolean enable;
+        private Boolean showSelf;
+        private String imageUrl;
+        private EffectedResult effectedResult;
+    }
+
+    /**
+     * 生效结果类
+     */
+    @Data
+    public static class EffectedResult {
+        private Integer width;
+        private Integer height;
+        private Integer left;
+        private Integer top;
+        private Integer right;
+    }
+
+    /**
+     * 悬浮设置类
+     */
+    @Data
+    public static class Suspension {
+        private Boolean enable;
+        private Object top;
+        private Object left;
+        private Object right;
+        private Object bottom;
+    }
+
+    /**
+     * 表单选项类
+     */
+    @Data
+    public static class FormOptions {
+        private String id;
+        private String started_at;
+        private String finished_at;
+        private Auth auth;
+    }
+
+    /**
+     * 认证类
+     */
+    @Data
+    public static class Auth {
+        private Boolean wechat;
+    }
+
+    /**
+     * 表单结构类
+     */
+    @Data
+    public static class FormSchema {
+        private String type;
+        private List<String> required;
+        private Map<String, Property> properties;
+    }
+
+    /**
+     * 属性类
+     */
+    @Data
+    public static class Property {
+        private String type;
+        private String title;
+        private String format;
+        private String pattern;
+        private String description;
+        private String defaultValue;
+    }
+
+    /**
+     * 表单主题类
+     */
+    @Data
+    public static class FormTheme {
+        private List<String> colors;
+        private Common common;
+        private Question question;
+        private Image image;
+        private Border border;
+        private List<String> hintColors;
+        private Text text;
+    }
+
+    /**
+     * 通用设置类
+     */
+    @Data
+    public static class Common {
+        private Integer verticalPadding;
+    }
+
+    /**
+     * 问题设置类
+     */
+    @Data
+    public static class Question {
+        private Integer space;
+    }
+
+    /**
+     * 图片设置类
+     */
+    @Data
+    public static class Image {
+        private Integer column;
+        private Integer width;
+        private Integer height;
+    }
+
+    /**
+     * 边框设置类
+     */
+    @Data
+    public static class Border {
+        private Integer width;
+        private Integer radius;
+    }
+
+    /**
+     * 文本设置类
+     */
+    @Data
+    public static class Text {
+        private String submitText;
+    }
+
+    /**
+     * 表单项类
+     */
+    @Data
+    public static class FormItem {
+        private String prop;
+        private String widget;
+        private Verify verify;
+    }
+
+    /**
+     * 验证类
+     */
+    @Data
+    public static class Verify {
+        private Boolean enable;
+        private String hint;
     }
 
     /**
@@ -234,15 +558,11 @@ public class H5ProjectContent {
         private String type;
         private Integer order;
         private Map<String, Object> keyframes;
-        private List<String> easing;
-        private List<Double> offset;
         private Integer delay;
         private Integer duration;
         private String fill;
         private String name;
-        private Object customValues;
+        private String easing;
         private Integer groupOrder;
-        private List<Object> excludeScale;
-        private String method;
     }
 }
