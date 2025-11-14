@@ -1,5 +1,6 @@
 package com.luban.api.mongo.entity;
 
+import com.luban.api.vo.H5ProjectContentVO;
 import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -22,7 +23,7 @@ public class H5ProjectContent {
     /**
      * 内容
      */
-    private String content;
+    private H5ProjectContentVO content;
 
     /**
      * 创建时间戳

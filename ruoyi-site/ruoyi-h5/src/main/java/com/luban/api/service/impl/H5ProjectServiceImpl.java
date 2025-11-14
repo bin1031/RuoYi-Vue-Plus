@@ -8,10 +8,10 @@ import com.luban.api.entity.H5ProjectGroup;
 import com.luban.api.mongo.dao.H5ProjectContentRepository;
 import com.luban.api.mongo.entity.H5ProjectContent;
 import com.luban.api.service.H5ProjectService;
+import com.luban.api.vo.H5ProjectContentVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.StringUtils;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -34,7 +34,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean saveH5ProjectWithContent(H5Project h5Project, String content, List<Long> groupIds) {
+    public boolean saveH5ProjectWithContent(H5Project h5Project, H5ProjectContentVO content, List<Long> groupIds) {
         // 设置创建和更新时间戳
         long currentTime = System.currentTimeMillis();
         h5Project.setCreateTime(currentTime);
@@ -43,7 +43,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
         // 先保存H5Project基本信息到MySQL
         boolean saved = this.save(h5Project);
 
-        if (saved && StringUtils.hasText(content)) {
+        if (saved && content != null) {
             // 保存H5ProjectContent到MongoDB
             H5ProjectContent h5ProjectContent = new H5ProjectContent();
             h5ProjectContent.setId(h5Project.getId());
@@ -64,7 +64,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean updateH5ProjectWithContent(H5Project h5Project, String content, List<Long> groupIds) {
+    public boolean updateH5ProjectWithContent(H5Project h5Project, H5ProjectContentVO content, List<Long> groupIds) {
         // 设置更新时间戳
         long currentTime = System.currentTimeMillis();
         h5Project.setUpdateTime(currentTime);
@@ -72,7 +72,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
         // 更新H5Project基本信息到MySQL
         boolean updated = this.updateById(h5Project);
 
-        if (updated && StringUtils.hasText(content)) {
+        if (updated && content != null) {
             // 更新或创建H5ProjectContent到MongoDB
             H5ProjectContent h5ProjectContent = h5ProjectContentRepository.findById(h5Project.getId()).orElse(new H5ProjectContent());
             h5ProjectContent.setId(h5Project.getId());
@@ -110,15 +110,10 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
     }
 
     @Override
-    public String getProjectContent(Long contentId) {
+    public H5ProjectContentVO getProjectContent(Long contentId) {
         if (contentId != null) {
-            try {
-                Long id = Long.valueOf(contentId);
-                H5ProjectContent content = h5ProjectContentRepository.findById(id).orElse(null);
-                return content != null ? content.getContent() : null;
-            } catch (NumberFormatException e) {
-                return null;
-            }
+            H5ProjectContent content = h5ProjectContentRepository.findById(contentId).orElse(null);
+            return content != null ? content.getContent() : null;
         }
         return null;
     }

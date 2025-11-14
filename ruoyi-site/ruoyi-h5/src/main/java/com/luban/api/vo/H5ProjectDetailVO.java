@@ -27,7 +27,7 @@ public class H5ProjectDetailVO {
      * 项目内容
      */
     @Schema(title = "项目内容")
-    private String content;
+    private H5ProjectContentVO content;
 
     /**
      * 项目关联的分组ID列表

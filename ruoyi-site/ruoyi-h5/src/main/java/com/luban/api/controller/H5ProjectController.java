@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.luban.api.entity.H5Project;
 import com.luban.api.service.H5ProjectService;
+import com.luban.api.vo.H5ProjectContentVO;
 import com.luban.api.vo.H5ProjectDetailVO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -73,7 +74,7 @@ public class H5ProjectController {
 
         // 获取项目内容
         if (h5Project != null) {
-            String content = h5ProjectService.getProjectContent(h5Project.getId());
+            H5ProjectContentVO content = h5ProjectService.getProjectContent(h5Project.getId());
             detailVO.setContent(content);
         }
 
@@ -160,7 +161,7 @@ public class H5ProjectController {
     public static class CreateH5ProjectRequest {
         private String type;
         private String title;
-        private String content;
+        private H5ProjectContentVO content;
         private Long contentUpdatedAt;
         private String description;
         private String previewUrl;
