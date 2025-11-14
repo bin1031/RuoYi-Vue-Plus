@@ -162,7 +162,7 @@ public class FormController {
         private String formId;
 
         /**
-         * 表单数据
+         * 表单数据 ，key为字段id，value为字段值
          */
         private Map<String, Object> formData;
 

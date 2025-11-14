@@ -36,7 +36,7 @@ public class FormServiceImpl extends ServiceImpl<FormSubmissionDao, FormSubmissi
         FormSubmission formSubmission = new FormSubmission();
         formSubmission.setTemplateFormId(templateFormId);
         formSubmission.setFormId(formId);
-        long currentTime = System.currentTimeMillis() / 1000;
+        long currentTime = System.currentTimeMillis();
         formSubmission.setSubmitTime(currentTime);
         formSubmission.setIpAddress(ipAddress);
         formSubmission.setUserAgent(userAgent);

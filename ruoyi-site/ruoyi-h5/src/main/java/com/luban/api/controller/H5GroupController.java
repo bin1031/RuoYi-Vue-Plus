@@ -90,7 +90,7 @@ public class H5GroupController {
     @Operation(summary = "创建H5分组")
     @PostMapping
     public boolean createH5Group(@RequestBody H5Group h5Group) {
-        long currentTime = System.currentTimeMillis() / 1000;
+        long currentTime = System.currentTimeMillis();
         h5Group.setCreateTime(currentTime);
         h5Group.setUpdateTime(currentTime);
         return h5GroupService.save(h5Group);
@@ -107,7 +107,7 @@ public class H5GroupController {
     @PutMapping("/{id}")
     public boolean updateH5Group(@PathVariable Long id, @RequestBody H5Group h5Group) {
         h5Group.setId(id);
-        h5Group.setUpdateTime(System.currentTimeMillis() / 1000);
+        h5Group.setUpdateTime(System.currentTimeMillis());
         return h5GroupService.updateById(h5Group);
     }
 

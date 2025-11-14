@@ -40,7 +40,7 @@ public class FontServiceImpl extends ServiceImpl<FontDao, Font> implements FontS
         }
 
         // 获取当前时间戳（秒）
-        long currentTime = System.currentTimeMillis() / 1000;
+        long currentTime = System.currentTimeMillis();
         for (FontContent fontContent : fontContents) {
             // 保存到MongoDB
             fontContent.setCreateTime(currentTime);
@@ -71,19 +71,19 @@ public class FontServiceImpl extends ServiceImpl<FontDao, Font> implements FontS
     @Override
     public IPage<Font> pageFonts(String type, String name, Integer pageNum, Integer pageSize) {
         LambdaQueryWrapper<Font> queryWrapper = new LambdaQueryWrapper<>();
-        
+
         // 根据语言类型查询
         if (StringUtils.hasText(type)) {
             queryWrapper.eq(Font::getLang, type);
         }
-        
+
         // 根据名称模糊查询
         if (StringUtils.hasText(name)) {
             queryWrapper.like(Font::getName, name);
         }
-        
+
         queryWrapper.orderByDesc(Font::getCreateTime);
-        
+
         IPage<Font> page = new Page<>(pageNum, pageSize);
         return this.page(page, queryWrapper);
     }
@@ -97,11 +97,11 @@ public class FontServiceImpl extends ServiceImpl<FontDao, Font> implements FontS
         // 先从MySQL查询ID列表
         List<Font> fonts = this.list(new LambdaQueryWrapper<Font>()
                 .in(Font::getFontFamily, fontFamilyList));
-        
+
         if (CollectionUtils.isEmpty(fonts)) {
             return null;
         }
-        
+
         // 根据ID列表从MongoDB查询详细信息
         List<FontContent> fontContents = new ArrayList<>();
         for (Font font : fonts) {
@@ -110,7 +110,7 @@ public class FontServiceImpl extends ServiceImpl<FontDao, Font> implements FontS
                 fontContents.add(fontContent);
             }
         }
-        
+
         return fontContents;
     }
 
