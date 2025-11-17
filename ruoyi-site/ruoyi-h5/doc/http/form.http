@@ -15,7 +15,12 @@ Content-Type: application/json
 GET {{host}}/h5/form/page/project/1?pageNum=1&pageSize=10
 
 ### 根据项目ID分页查询表单提交记录(带过滤条件)
-GET {{host}}/h5/form/page/project/1?pageNum=1&pageSize=10&name=张三
+POST {{host}}/h5/form/page/project/1?pageNum=1&pageSize=10
+Content-Type: application/json
+
+{
+  "name": "张三1"
+}
 
 ### 根据提交记录ID获取表单数据详情
 GET {{host}}/h5/form/detail/1
