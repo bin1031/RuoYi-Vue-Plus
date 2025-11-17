@@ -31,27 +31,38 @@ public class FormSubmission implements Serializable {
     private Long id;
 
     /**
-     * 模板表单ID（对应H5Project的ID）
+     * H5Project的ID
      */
-    private Long templateFormId;
-
-    /**
-     * 表单ID（实例ID）
-     */
-    private String formId;
-
-    /**
-     * 提交时间戳
-     */
-    private Long submitTime;
+    @TableField("project_id")
+    private Long projectId;
 
     /**
      * 提交者IP地址
      */
-    private String ipAddress;
+    @TableField("ip_address")
+    private Long ipAddress;
 
     /**
      * 用户代理信息
      */
+    @TableField("user_agent")
     private String userAgent;
+
+    /**
+     * 表单数据（JSON格式存储）
+     */
+    @TableField("form_data")
+    private String formData;
+    
+    /**
+     * 创建时间戳
+     */
+    @TableField("create_time")
+    private Long createTime;
+    
+    /**
+     * 更新时间戳
+     */
+    @TableField("update_time")
+    private Long updateTime;
 }

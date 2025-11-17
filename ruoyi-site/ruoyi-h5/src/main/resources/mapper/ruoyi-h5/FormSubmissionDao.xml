@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.luban.api.dao.FormSubmissionDao">
+
+    <select id="selectByProjectIdWithFieldFilters" resultType="com.luban.api.entity.FormSubmission">
+        SELECT * FROM h5_form_submission
+        <where>
+            project_id = #{projectId}
+            <if test="fieldFilters != null and !fieldFilters.empty">
+                <foreach collection="fieldFilters.entrySet()" index="key" item="value">
+                    AND JSON_UNQUOTE(JSON_EXTRACT(form_data, CONCAT('$.', #{key}))) = #{value}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+</mapper>

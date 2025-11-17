@@ -1,15 +1,13 @@
 package com.luban.api.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.luban.api.convert.FormSubmissionConvert;
 import com.luban.api.dao.FormSubmissionDao;
+import com.luban.api.dto.H5FormSubmissionDTO;
 import com.luban.api.entity.FormSubmission;
-import com.luban.api.mongo.dao.FormDataRepository;
-import com.luban.api.mongo.entity.FormData;
 import com.luban.api.service.FormService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,68 +24,43 @@ import java.util.Map;
 @Service
 public class FormServiceImpl extends ServiceImpl<FormSubmissionDao, FormSubmission> implements FormService {
 
-    @Autowired
-    private FormDataRepository formDataRepository;
+    private final FormSubmissionDao formSubmissionDao;
+
+    public FormServiceImpl(FormSubmissionDao formSubmissionDao) {
+        this.formSubmissionDao = formSubmissionDao;
+    }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean submitFormData(Long templateFormId, String formId, Map<String, Object> formData, String ipAddress, String userAgent) {
-        // 保存到MySQL
-        FormSubmission formSubmission = new FormSubmission();
-        formSubmission.setTemplateFormId(templateFormId);
-        formSubmission.setFormId(formId);
+    public boolean submitFormData(H5FormSubmissionDTO dto) {
+        // 转换DTO为实体并保存到MySQL
+        FormSubmission entity = FormSubmissionConvert.toEntity(dto);
+        // 设置创建和更新时间
         long currentTime = System.currentTimeMillis();
-        formSubmission.setSubmitTime(currentTime);
-        formSubmission.setIpAddress(ipAddress);
-        formSubmission.setUserAgent(userAgent);
-        this.save(formSubmission);
-
-        // 保存到MongoDB
-        FormData formDataEntity = new FormData();
-        formDataEntity.setSubmissionId(formSubmission.getId());
-        formDataEntity.setTemplateFormId(templateFormId);
-        formDataEntity.setFormId(formId);
-        formDataEntity.setFormData(formData);
-        formDataEntity.setSubmitTime(currentTime);
-        formDataEntity.setIpAddress(ipAddress);
-        formDataEntity.setUserAgent(userAgent);
-        formDataRepository.save(formDataEntity);
-
-        return true;
+        entity.setId(null);
+        entity.setCreateTime(currentTime);
+        entity.setUpdateTime(currentTime);
+        return this.save(entity);
     }
 
     @Override
-    public IPage<FormSubmission> pageFormSubmissionsByTemplateFormId(Long templateFormId, Integer pageNum, Integer pageSize) {
-        LambdaQueryWrapper<FormSubmission> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.eq(FormSubmission::getTemplateFormId, templateFormId);
-        queryWrapper.orderByDesc(FormSubmission::getSubmitTime);
-
+    public IPage<FormSubmission> pageFormSubmissionsByProjectId(Long projectId, Map<String, Object> fieldFilters, Integer pageNum, Integer pageSize) {
         IPage<FormSubmission> page = new Page<>(pageNum, pageSize);
-        return this.page(page, queryWrapper);
+        return formSubmissionDao.selectByProjectIdWithFieldFilters(page, projectId, fieldFilters);
     }
 
     @Override
-    public IPage<FormSubmission> pageFormSubmissionsByFormId(String formId, Integer pageNum, Integer pageSize) {
-        LambdaQueryWrapper<FormSubmission> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.eq(FormSubmission::getFormId, formId);
-        queryWrapper.orderByDesc(FormSubmission::getSubmitTime);
-
-        IPage<FormSubmission> page = new Page<>(pageNum, pageSize);
-        return this.page(page, queryWrapper);
+    public H5FormSubmissionDTO getFormDataDetail(Long submissionId) {
+        FormSubmission formSubmission = this.getById(submissionId);
+        return FormSubmissionConvert.toDTO(formSubmission);
     }
 
     @Override
-    public FormData getFormDataDetail(Long submissionId) {
-        return formDataRepository.findById(submissionId).orElse(null);
+    public List<H5FormSubmissionDTO> listFormDataByProjectId(Long projectId) {
+        List<FormSubmission> formSubmissions = this.lambdaQuery()
+            .eq(FormSubmission::getProjectId, projectId)
+            .list();
+        return FormSubmissionConvert.toDTO(formSubmissions);
     }
 
-    @Override
-    public List<FormData> listFormDataByTemplateFormId(Long templateFormId) {
-        return formDataRepository.findByTemplateFormId(templateFormId);
-    }
-
-    @Override
-    public List<FormData> listFormDataByFormId(String formId) {
-        return formDataRepository.findByFormId(formId);
-    }
 }

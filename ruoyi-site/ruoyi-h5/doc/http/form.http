@@ -1,0 +1,24 @@
+### 提交表单数据
+POST {{host}}/h5/form/submit
+Content-Type: application/json
+
+{
+  "projectId": 1,
+  "formData": {
+    "name": "张三",
+    "age": 18,
+    "email": "zhangsan@example.com"
+  }
+}
+
+### 根据项目ID分页查询表单提交记录
+GET {{host}}/h5/form/page/project/1?pageNum=1&pageSize=10
+
+### 根据项目ID分页查询表单提交记录(带过滤条件)
+GET {{host}}/h5/form/page/project/1?pageNum=1&pageSize=10&name=张三
+
+### 根据提交记录ID获取表单数据详情
+GET {{host}}/h5/form/detail/1
+
+### 根据项目ID获取所有表单数据
+GET {{host}}/h5/form/list/project/1

@@ -1,9 +1,10 @@
 package com.luban.api.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.luban.api.dto.H5FormSubmissionDTO;
 import com.luban.api.entity.FormSubmission;
-import com.luban.api.mongo.entity.FormData;
 import com.luban.api.service.FormService;
+import com.luban.api.util.JSON;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -32,6 +33,9 @@ public class FormController {
     @Autowired
     private FormService formService;
 
+    @Autowired
+    private JSON json;
+
     /**
      * 提交表单数据
      *
@@ -46,47 +50,31 @@ public class FormController {
         // 获取User-Agent
         String userAgent = httpRequest.getHeader("User-Agent");
 
-        return formService.submitFormData(
-                request.getTemplateFormId(),
-                request.getFormId(),
-                request.getFormData(),
-                ipAddress,
-                userAgent
-        );
+        H5FormSubmissionDTO dto = new H5FormSubmissionDTO();
+        dto.setProjectId(request.getProjectId());
+        dto.setFormData(json.toJSON(request.getFormData()));
+        dto.setIpAddress(JSON.ipToLong(ipAddress));
+        dto.setUserAgent(userAgent);
+        return formService.submitFormData(dto);
     }
 
     /**
-     * 根据模板表单ID分页查询表单提交记录
+     * 根据项目ID分页查询表单提交记录
      *
-     * @param templateFormId 模板表单ID
+     * @param projectId 项目ID
+     * @param fieldFilters   字段过滤条件
      * @param pageNum        页码
      * @param pageSize       每页大小
      * @return 表单提交记录分页数据
      */
-    @Operation(summary = "根据模板表单ID分页查询表单提交记录")
-    @GetMapping("/page/template/{templateFormId}")
-    public IPage<FormSubmission> pageByTemplateFormId(
-            @PathVariable Long templateFormId,
-            @RequestParam(defaultValue = "1") Integer pageNum,
-            @RequestParam(defaultValue = "10") Integer pageSize) {
-        return formService.pageFormSubmissionsByTemplateFormId(templateFormId, pageNum, pageSize);
-    }
-
-    /**
-     * 根据表单ID分页查询表单提交记录
-     *
-     * @param formId   表单ID
-     * @param pageNum  页码
-     * @param pageSize 每页大小
-     * @return 表单提交记录分页数据
-     */
-    @Operation(summary = "根据表单ID分页查询表单提交记录")
-    @GetMapping("/page/form/{formId}")
-    public IPage<FormSubmission> pageByFormId(
-            @PathVariable String formId,
-            @RequestParam(defaultValue = "1") Integer pageNum,
-            @RequestParam(defaultValue = "10") Integer pageSize) {
-        return formService.pageFormSubmissionsByFormId(formId, pageNum, pageSize);
+    @Operation(summary = "根据项目ID分页查询表单提交记录")
+    @PostMapping("/page/project/{projectId}")
+    public IPage<FormSubmission> pageByProjectId(
+        @PathVariable Long projectId,
+        @RequestBody(required = false) Map<String, Object> fieldFilters,
+        @RequestParam(defaultValue = "1") Integer pageNum,
+        @RequestParam(defaultValue = "10") Integer pageSize) {
+        return formService.pageFormSubmissionsByProjectId(projectId, fieldFilters, pageNum, pageSize);
     }
 
     /**
@@ -97,38 +85,26 @@ public class FormController {
      */
     @Operation(summary = "根据提交记录ID获取表单数据详情")
     @GetMapping("/detail/{submissionId}")
-    public FormData getFormDataDetail(@PathVariable Long submissionId) {
+    public H5FormSubmissionDTO getFormDataDetail(@PathVariable Long submissionId) {
         return formService.getFormDataDetail(submissionId);
     }
 
     /**
-     * 根据模板表单ID获取所有表单数据
+     * 根据项目ID获取所有表单数据
      *
-     * @param templateFormId 模板表单ID
+     * @param projectId 项目ID
      * @return 表单数据列表
      */
-    @Operation(summary = "根据模板表单ID获取所有表单数据")
-    @GetMapping("/list/template/{templateFormId}")
-    public List<FormData> listByTemplateFormId(@PathVariable Long templateFormId) {
-        return formService.listFormDataByTemplateFormId(templateFormId);
-    }
-
-    /**
-     * 根据表单ID获取所有表单数据
-     *
-     * @param formId 表单ID
-     * @return 表单数据列表
-     */
-    @Operation(summary = "根据表单ID获取所有表单数据")
-    @GetMapping("/list/form/{formId}")
-    public List<FormData> listByFormId(@PathVariable String formId) {
-        return formService.listFormDataByFormId(formId);
+    @Operation(summary = "根据项目ID获取所有表单数据")
+    @GetMapping("/list/project/{projectId}")
+    public List<H5FormSubmissionDTO> listByProjectId(@PathVariable Long projectId) {
+        return formService.listFormDataByProjectId(projectId);
     }
 
     /**
      * 获取客户端IP地址
      *
-     * @param request HTTP请求
+     * @param request HttpServletRequest对象
      * @return 客户端IP地址
      */
     private String getClientIpAddress(HttpServletRequest request) {
@@ -145,26 +121,10 @@ public class FormController {
         return ipAddress;
     }
 
-    /**
-     * 提交表单请求类
-     */
-    @Setter
     @Getter
+    @Setter
     public static class SubmitFormRequest {
-        /**
-         * 模板表单ID
-         */
-        private Long templateFormId;
-
-        /**
-         * 表单ID
-         */
-        private String formId;
-
-        /**
-         * 表单数据 ，key为字段id，value为字段值
-         */
+        private Long projectId;
         private Map<String, Object> formData;
-
     }
 }
