@@ -1,21 +1,21 @@
 package com.luban.api.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.luban.api.dao.FontDao;
 import com.luban.api.entity.Font;
-import com.luban.api.mongo.dao.FontContentRepository;
-import com.luban.api.mongo.entity.FontContent;
+// Removed MongoDB imports
+import com.luban.api.dto.FontDTO;
 import com.luban.api.service.FontService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -29,43 +29,25 @@ import java.util.stream.Collectors;
 @Service
 public class FontServiceImpl extends ServiceImpl<FontDao, Font> implements FontService {
 
-    @Autowired
-    private FontContentRepository fontContentRepository;
-
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean batchSaveFonts(List<FontContent> fontContents) {
-        if (CollectionUtils.isEmpty(fontContents)) {
+    public boolean batchSaveFonts(List<FontDTO> fontDTOS) {
+        if (CollectionUtils.isEmpty(fontDTOS)) {
             return false;
         }
-
-        // 获取当前时间戳（秒）
-        long currentTime = System.currentTimeMillis();
-        for (FontContent fontContent : fontContents) {
-            // 保存到MongoDB
-            fontContent.setCreateTime(currentTime);
-            fontContent.setUpdateTime(currentTime);
-            fontContentRepository.save(fontContent);
-
-            // 保存基本信息到MySQL
+        List<Font> fonts = fontDTOS.stream().map(dto -> {
             Font font = new Font();
-            font.setId(fontContent.getId());
-            font.setSource(fontContent.getSourceId());
-            font.setName(fontContent.getName());
-            font.setFontFamily(fontContent.getContent().getFamily());
-            font.setLang(fontContent.getContent().getLang());
-            font.setAlias(fontContent.getContent().getAlias());
-            font.setAuthorizationId(fontContent.getAuthorizationId());
-            font.setUserOverRole(fontContent.getUserOverRole());
-            font.setSaleType(fontContent.getSaleType());
-            font.setCreateTime(currentTime);
-            font.setUpdateTime(currentTime);
+            BeanUtil.copyProperties(dto, font);
 
-            // 使用insertOrUpdate避免重复插入
-            this.saveOrUpdate(font);
-        }
-
-        return true;
+            if (dto.getPreview() != null) {
+                font.setPreview(JSONUtil.toJsonStr(dto.getPreview()));
+            }
+            if (dto.getContent() != null ) {
+                font.setContent(JSONUtil.toJsonStr(dto.getContent()));
+            }
+            return font;
+        }).collect(Collectors.toList());
+        return this.saveOrUpdateBatch(fonts);
     }
 
     @Override
@@ -89,33 +71,29 @@ public class FontServiceImpl extends ServiceImpl<FontDao, Font> implements FontS
     }
 
     @Override
-    public List<FontContent> listFontsByFamilyNames(List<String> fontFamilyList) {
-        if (CollectionUtils.isEmpty(fontFamilyList)) {
+    public List<String> listFontsByNames(List<String> fontNameList) {
+        if (CollectionUtils.isEmpty(fontNameList)) {
             return null;
         }
 
-        // 先从MySQL查询ID列表
+        // 从MySQL查询字体内容
         List<Font> fonts = this.list(new LambdaQueryWrapper<Font>()
-                .in(Font::getFontFamily, fontFamilyList));
+                .in(Font::getName, fontNameList)
+                .isNotNull(Font::getContent));
 
         if (CollectionUtils.isEmpty(fonts)) {
             return null;
         }
 
-        // 根据ID列表从MongoDB查询详细信息
-        List<FontContent> fontContents = new ArrayList<>();
-        for (Font font : fonts) {
-            FontContent fontContent = fontContentRepository.findById(font.getId()).orElse(null);
-            if (fontContent != null) {
-                fontContents.add(fontContent);
-            }
-        }
-
-        return fontContents;
+        // 提取JSON内容
+        return fonts.stream()
+                .map(Font::getContent)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public FontContent getFontDetail(Long id) {
-        return fontContentRepository.findById(id).orElse(null);
+    public String getFontDetail(Long id) {
+        Font font = this.getById(id);
+        return font != null ? font.getContent() : null;
     }
 }

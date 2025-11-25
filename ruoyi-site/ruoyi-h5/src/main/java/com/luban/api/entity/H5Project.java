@@ -9,6 +9,7 @@ import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 /**
  * H5项目实体类
@@ -40,6 +41,10 @@ public class H5Project implements Serializable {
      */
     private String title;
 
+    /**
+     * 项目内容（JSON格式）
+     */
+    private String content;
 
     /**
      * 内容更新时间戳
@@ -79,11 +84,11 @@ public class H5Project implements Serializable {
     /**
      * 创建时间戳
      */
-    private Long createTime;
+    private LocalDateTime createTime;
 
     /**
      * 更新时间戳
      */
-    private Long updateTime;
+    private LocalDateTime updateTime;
 
 }

@@ -8,6 +8,7 @@ import lombok.experimental.Accessors;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 /**
  * 表单提交记录实体类
@@ -53,16 +54,16 @@ public class FormSubmission implements Serializable {
      */
     @TableField("form_data")
     private String formData;
-    
+
     /**
      * 创建时间戳
      */
     @TableField("create_time")
-    private Long createTime;
-    
+    private LocalDateTime createTime;
+
     /**
      * 更新时间戳
      */
     @TableField("update_time")
-    private Long updateTime;
+    private LocalDateTime updateTime;
 }

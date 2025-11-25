@@ -29,8 +29,8 @@ CREATE TABLE `h5_group`
     `type`        int                                                           NOT NULL COMMENT '分组类型：1-物料 2-用途 3-行业',
     `sort`        int                                                           NOT NULL DEFAULT 0 COMMENT '排序',
     `status`      int                                                           NOT NULL DEFAULT 1 COMMENT '状态：0-禁用 1-启用',
-    `create_time` bigint                                                        NOT NULL COMMENT '创建时间戳',
-    `update_time` bigint                                                        NULL     DEFAULT NULL COMMENT '更新时间戳',
+    `create_time` DATETIME                                                      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间戳',
+    `update_time` DATETIME ON UPDATE CURRENT_TIMESTAMP                          NULL COMMENT '更新时间戳',
     INDEX `idx_parent_id` (`parent_id`) USING BTREE,
     INDEX `idx_type` (`type`) USING BTREE
 ) ENGINE = InnoDB
@@ -43,34 +43,34 @@ CREATE TABLE `h5_group`
 -- 插入默认分组数据
 -- ----------------------------
 INSERT INTO `h5_group`
-VALUES (1, '物料', 0, 1, 1, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
+VALUES (1, '物料', 0, 1, 1, 1, CURRENT_TIMESTAMP(), null);
 INSERT INTO `h5_group`
-VALUES (2, '用途', 0, 2, 2, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
+VALUES (2, '用途', 0, 2, 2, 1, CURRENT_TIMESTAMP(), null);
 INSERT INTO `h5_group`
-VALUES (3, '行业', 0, 3, 3, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
+VALUES (3, '行业', 0, 3, 3, 1, CURRENT_TIMESTAMP(), null);
 
 -- ----------------------------
 -- 插入二级分组数据 - 物料
 -- ----------------------------
 INSERT INTO `h5_group`
-VALUES (4, '长页', 1, 1, 1, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
+VALUES (4, '长页', 1, 1, 1, 1, CURRENT_TIMESTAMP(), null);
 INSERT INTO `h5_group`
-VALUES (5, '翻页', 1, 1, 2, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
+VALUES (5, '翻页', 1, 1, 2, 1, CURRENT_TIMESTAMP(), null);
 
 -- ----------------------------
 -- 插入二级分组数据 - 用途
 -- ----------------------------
 INSERT INTO `h5_group`
-VALUES (6, '通用', 2, 2, 1, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
+VALUES (6, '通用', 2, 2, 1, 1, CURRENT_TIMESTAMP(), null);
 INSERT INTO `h5_group`
-VALUES (7, '祝福问候', 2, 2, 2, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
+VALUES (7, '祝福问候', 2, 2, 2, 1, CURRENT_TIMESTAMP(), null);
 
 -- ----------------------------
 -- 插入二级分组数据 - 行业
 -- ----------------------------
 INSERT INTO `h5_group`
-VALUES (8, '金融', 3, 3, 1, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
+VALUES (8, '金融', 3, 3, 1, 1, CURRENT_TIMESTAMP(), null);
 INSERT INTO `h5_group`
-VALUES (9, '医疗', 3, 3, 2, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
+VALUES (9, '医疗', 3, 3, 2, 1, CURRENT_TIMESTAMP(), null);
 
 SET FOREIGN_KEY_CHECKS = 1;

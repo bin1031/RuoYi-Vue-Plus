@@ -24,9 +24,9 @@ DROP TABLE IF EXISTS `h5_project_group`;
 CREATE TABLE `h5_project_group`
 (
     `id`          bigint PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
-    `project_id`  bigint NOT NULL COMMENT '项目ID',
-    `group_id`    bigint NOT NULL COMMENT '分组ID',
-    `create_time` bigint NOT NULL COMMENT '创建时间戳',
+    `project_id`  bigint   NOT NULL COMMENT '项目ID',
+    `group_id`    bigint   NOT NULL COMMENT '分组ID',
+    `create_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间戳',
     INDEX `idx_project_id` (`project_id`) USING BTREE,
     INDEX `idx_group_id` (`group_id`) USING BTREE
 ) ENGINE = InnoDB

@@ -3,7 +3,7 @@ package com.luban.api.controller;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.luban.api.entity.H5Project;
-import com.luban.api.mongo.entity.H5ProjectContent;
+import com.luban.api.dto.H5ProjectContentDTO;
 import com.luban.api.service.H5ProjectService;
 import com.luban.api.vo.H5ProjectDetailVO;
 import io.swagger.v3.oas.annotations.Operation;
@@ -72,16 +72,9 @@ public class H5ProjectController {
         H5ProjectDetailVO detailVO = new H5ProjectDetailVO();
         detailVO.setProject(h5Project);
 
-        // 获取项目内容
-        if (h5Project != null) {
-            H5ProjectContent content = h5ProjectService.getProjectContent(h5Project.getId());
-            detailVO.setContent(content);
-        }
-
         // 获取项目关联的分组ID列表
         List<Long> groupIds = h5ProjectService.getProjectGroupIds(id);
         detailVO.setGroupIds(groupIds);
-
         return detailVO;
     }
 
@@ -161,7 +154,7 @@ public class H5ProjectController {
     public static class CreateH5ProjectRequest {
         private String type;
         private String title;
-        private H5ProjectContent content;
+        private H5ProjectContentDTO content;
         private Long contentUpdatedAt;
         private String description;
         private String previewUrl;

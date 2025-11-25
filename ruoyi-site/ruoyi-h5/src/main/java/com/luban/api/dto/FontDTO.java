@@ -1,11 +1,10 @@
-package com.luban.api.mongo.entity;
+package com.luban.api.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.luban.api.util.TimestampToLocalDateTimeDeserializer;
 import lombok.Data;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
 
-import java.util.List;
-import java.util.Map;
+import java.time.LocalDateTime;
 
 /**
  * 字体内容实体类 (存储在MongoDB中)
@@ -13,17 +12,14 @@ import java.util.Map;
  * @author your-name
  */
 @Data
-@Document(collection = "h5_font_content")
-public class FontContent {
-
+public class FontDTO {
     /**
-     * 主键ID，与MySQL中Font的ID对应
+     * 主键ID
      */
-    @Id
     private Long id;
 
     /**
-     * 字体来源ID
+     * 字体来源
      */
     private String sourceId;
 
@@ -33,69 +29,36 @@ public class FontContent {
     private String name;
 
     /**
-     * 预览信息
+     * 预览（JSON格式）
      */
     private Preview preview;
 
     /**
-     * 价格
-     */
-    private Object price;
-
-    /**
-     * 项目列表
-     */
-    private List<Object> items;
-
-    /**
-     * 字体内容详情
-     */
-    private Content content;
-
-    /**
-     * 内容ID
-     */
-    private Object contentId;
-
-    /**
-     * 内容URL
-     */
-    private String contentUrl;
-
-    /**
-     * 语言
+     * 字体语言类型：zh-中文，en-英文
      */
     private String lang;
 
     /**
-     * 别名
+     * 字体别名
      */
     private String alias;
 
     /**
-     * 授权ID
+     * 字体内容（JSON格式）
      */
-    private Long authorizationId;
-
-    /**
-     * 用户角色
-     */
-    private Integer userOverRole;
-
-    /**
-     * 销售类型
-     */
-    private Integer saleType;
+    private Content content;
 
     /**
      * 创建时间戳
      */
-    private Long createTime;
+    @JsonDeserialize(using = TimestampToLocalDateTimeDeserializer.class)
+    private LocalDateTime createTime;
 
     /**
      * 更新时间戳
      */
-    private Long updateTime;
+    @JsonDeserialize(using = TimestampToLocalDateTimeDeserializer.class)
+    private LocalDateTime updateTime;
 
     /**
      * 预览信息类

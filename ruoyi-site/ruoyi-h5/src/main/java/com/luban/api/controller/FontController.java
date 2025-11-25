@@ -2,7 +2,7 @@ package com.luban.api.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.luban.api.entity.Font;
-import com.luban.api.mongo.entity.FontContent;
+import com.luban.api.dto.FontDTO;
 import com.luban.api.service.FontService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -24,8 +24,8 @@ public class FontController {
 
     @Operation(summary = "批量上传字体")
     @PostMapping("create")
-    public Boolean create(@RequestBody List<FontContent> fontContents) {
-        return fontService.batchSaveFonts(fontContents);
+    public Boolean create(@RequestBody List<FontDTO> fontDTOS) {
+        return fontService.batchSaveFonts(fontDTOS);
     }
 
     @Operation(summary = "分页查询字体")
@@ -39,8 +39,8 @@ public class FontController {
 
     @Operation(summary = "根据字体族名称列表查询字体")
     @PostMapping("list")
-    public List<FontContent> list(@RequestBody List<String> fontFamilyNames) {
-        List<FontContent> fontContents = fontService.listFontsByFamilyNames(fontFamilyNames);
+    public List<String> list(@RequestBody List<String> names) {
+        List<String> fontContents = fontService.listFontsByNames(names);
         if (fontContents == null) {
             return new ArrayList<>();
         }
@@ -49,7 +49,7 @@ public class FontController {
 
     @Operation(summary = "根据ID获取字体详情")
     @GetMapping("/{id}")
-    public FontContent getFontById(@PathVariable Long id) {
+    public String getFontById(@PathVariable Long id) {
         return fontService.getFontDetail(id);
     }
 }

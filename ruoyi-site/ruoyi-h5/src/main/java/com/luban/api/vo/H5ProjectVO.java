@@ -5,6 +5,8 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
+import java.time.LocalDateTime;
+
 /**
  * H5项目视图对象
  *
@@ -84,11 +86,11 @@ public class H5ProjectVO {
     /**
      * 创建时间戳
      */
-    private Long createTime;
+    private LocalDateTime createTime;
 
     /**
      * 更新时间戳
      */
-    private Long updateTime;
+    private LocalDateTime updateTime;
 
 }

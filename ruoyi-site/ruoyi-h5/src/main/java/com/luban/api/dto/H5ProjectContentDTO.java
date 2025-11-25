@@ -1,14 +1,15 @@
-package com.luban.api.mongo.entity;
+package com.luban.api.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.luban.api.util.TimestampToLocalDateTimeDeserializer;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
@@ -18,13 +19,11 @@ import java.util.Map;
  * @author your-name
  */
 @Data
-@Document(collection = "h5_project_content")
-public class H5ProjectContent {
+public class H5ProjectContentDTO {
 
     /**
      * 主键ID，与MySQL中H5Project的ID对应
      */
-    @Id
     private Long id;
 
     /**
@@ -50,12 +49,14 @@ public class H5ProjectContent {
     /**
      * 创建时间戳
      */
-    private Long createTime;
+    @JsonDeserialize(using = TimestampToLocalDateTimeDeserializer.class)
+    private LocalDateTime createTime;
 
     /**
      * 更新时间戳
      */
-    private Long updateTime;
+    @JsonDeserialize(using = TimestampToLocalDateTimeDeserializer.class)
+    private LocalDateTime updateTime;
 
     /**
      * 全局配置类

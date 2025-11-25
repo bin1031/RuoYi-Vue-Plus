@@ -7,6 +7,7 @@ import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 /**
  * 字体实体类
@@ -31,7 +32,7 @@ public class Font implements Serializable {
     /**
      * 字体来源
      */
-    private String source;
+    private String sourceId;
 
     /**
      * 字体名称
@@ -39,9 +40,9 @@ public class Font implements Serializable {
     private String name;
 
     /**
-     * 字体族名称（唯一标识）
+     * 预览（JSON格式）
      */
-    private String fontFamily;
+    private String preview;
 
     /**
      * 字体语言类型：zh-中文，en-英文
@@ -54,27 +55,17 @@ public class Font implements Serializable {
     private String alias;
 
     /**
-     * 授权ID
+     * 字体内容（JSON格式）
      */
-    private Long authorizationId;
-
-    /**
-     * 用户角色
-     */
-    private Integer userOverRole;
-
-    /**
-     * 销售类型
-     */
-    private Integer saleType;
+    private String content;
 
     /**
      * 创建时间戳
      */
-    private Long createTime;
+    private LocalDateTime createTime;
 
     /**
      * 更新时间戳
      */
-    private Long updateTime;
+    private LocalDateTime updateTime;
 }

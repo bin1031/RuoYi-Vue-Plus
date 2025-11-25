@@ -3,7 +3,8 @@ package com.luban.api.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.luban.api.entity.Font;
-import com.luban.api.mongo.entity.FontContent;
+import com.luban.api.dto.FontDTO;
+// Removed MongoDB import
 
 import java.util.List;
 
@@ -19,10 +20,10 @@ public interface FontService extends IService<Font> {
     /**
      * 批量上传字体
      *
-     * @param fontContents 字体内容列表
+     * @param fontJsonList 字体内容列表（JSON字符串）
      * @return 是否保存成功
      */
-    boolean batchSaveFonts(List<FontContent> fontContents);
+    boolean batchSaveFonts(List<FontDTO> fontJsonList);
 
     /**
      * 分页查询字体
@@ -38,10 +39,10 @@ public interface FontService extends IService<Font> {
     /**
      * 根据字体族名称批量查询字体
      *
-     * @param fontFamilyList 字体族名称列表
+     * @param fontNameList 字体族名称列表
      * @return 字体列表
      */
-    List<FontContent> listFontsByFamilyNames(List<String> fontFamilyList);
+    List<String> listFontsByNames(List<String> fontNameList);
 
     /**
      * 根据ID获取字体详情
@@ -49,5 +50,5 @@ public interface FontService extends IService<Font> {
      * @param id 字体ID
      * @return 字体详情
      */
-    FontContent getFontDetail(Long id);
+    String getFontDetail(Long id);
 }

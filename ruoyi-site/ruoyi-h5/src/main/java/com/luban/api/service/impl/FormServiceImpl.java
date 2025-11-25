@@ -33,13 +33,8 @@ public class FormServiceImpl extends ServiceImpl<FormSubmissionDao, FormSubmissi
     @Override
     @Transactional(rollbackFor = Exception.class)
     public boolean submitFormData(H5FormSubmissionDTO dto) {
-        // 转换DTO为实体并保存到MySQL
         FormSubmission entity = FormSubmissionConvert.toEntity(dto);
-        // 设置创建和更新时间
-        long currentTime = System.currentTimeMillis();
         entity.setId(null);
-        entity.setCreateTime(currentTime);
-        entity.setUpdateTime(currentTime);
         return this.save(entity);
     }
 

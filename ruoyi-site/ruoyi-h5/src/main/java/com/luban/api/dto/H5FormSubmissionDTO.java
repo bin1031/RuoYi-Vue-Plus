@@ -2,6 +2,8 @@ package com.luban.api.dto;
 
 import lombok.Data;
 
+import java.time.LocalDateTime;
+
 /**
  * 表单数据传输对象
  *
@@ -34,14 +36,14 @@ public class H5FormSubmissionDTO {
      * 表单数据（JSON格式存储）
      */
     private String formData;
-    
+
     /**
      * 创建时间戳
      */
-    private Long createTime;
-    
+    private LocalDateTime createTime;
+
     /**
      * 更新时间戳
      */
-    private Long updateTime;
+    private LocalDateTime updateTime;
 }

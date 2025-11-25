@@ -7,6 +7,7 @@ import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 /**
  * H5分组实体类
@@ -56,11 +57,11 @@ public class H5Group implements Serializable {
     /**
      * 创建时间戳
      */
-    private Long createTime;
+    private LocalDateTime createTime;
 
     /**
      * 更新时间戳
      */
-    private Long updateTime;
+    private LocalDateTime updateTime;
 
 }

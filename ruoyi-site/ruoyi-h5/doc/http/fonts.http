@@ -11,13 +11,11 @@ Content-Type: application/json
       "url": "https://st0.dancf.com/csc/49/fonts/0/20200809-105104-c105.svg",
       "width": 490,
       "height": 80,
-      "partial_video": "",
+      "partialVideo": "",
       "video": "",
       "hex": "",
       "duration": 0
     },
-    "price": null,
-    "items": [],
     "content": {
       "family": "Open Sans",
       "alias": "Open Sans Bold",
@@ -26,13 +24,13 @@ Content-Type: application/json
       "woff": "https://gd-filems.dancf.com/gaoding/editor/20240116-211715-jaeea.woff",
       "ttf": "https://gd-filems.dancf.com/gaoding/editor/20240116-211715-kiige.ttf",
       "lang": "en",
-      "origin_file": {
+      "originFile": {
         "size": 104120,
         "url": "https://st0.dancf.com/csc/49/fonts/0/20200809-105059-cc06.ttf"
       },
-      "woff_size": 56092,
-      "ttf_size": 92500,
-      "meta_data": {
+      "woffSize": 56092,
+      "ttfSize": 92500,
+      "metaData": {
         "ascent": 2189,
         "descent": -600,
         "emSize": 2048,
@@ -51,13 +49,11 @@ Content-Type: application/json
         "xheight": 1118
       }
     },
-    "content_id": null,
-    "content_url": "https://gd-filems.dancf.com/xi19e5/xi19e5/0/32d51454-451e-4b80-a8b2-138fa5d185e750.json?auth_key=1763092800-10a7b6d1071b4787b7225660db3f71a1-0-8c6b2cbd6b9aae7a0943fd4190e16094",
     "lang": "en",
     "alias": "Open Sans Bold",
-    "authorization_id": 26,
-    "user_over_role": 0,
-    "sale_type": 0,
+    "authorizationId": 26,
+    "userOverRole": 0,
+    "saleType": 0,
     "createTime": 1602230400,
     "updateTime": 1602230400
   }
