@@ -11,9 +11,6 @@ Content-Type: application/json
   }
 }
 
-### 根据项目ID分页查询表单提交记录
-GET {{host}}/h5/form/page/project/1?pageNum=1&pageSize=10
-
 ### 根据项目ID分页查询表单提交记录(带过滤条件)
 POST {{host}}/h5/form/page/project/1?pageNum=1&pageSize=10
 Content-Type: application/json

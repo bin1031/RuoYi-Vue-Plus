@@ -7,7 +7,7 @@ GET http://localhost:19200/h5/h5-projects/page?pageNum=1&pageSize=10
 Accept: application/json
 
 ### 根据ID查询H5项目
-GET http://localhost:19200/h5/h5-projects/5
+GET http://localhost:19200/h5/h5-projects/1
 Accept: application/json
 
 ### 创建H5项目
