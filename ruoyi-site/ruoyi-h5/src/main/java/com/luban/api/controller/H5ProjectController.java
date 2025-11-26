@@ -63,16 +63,8 @@ public class H5ProjectController {
      */
     @Operation(summary = "根据ID查询H5项目")
     @GetMapping("/{id}")
-    public H5ProjectDetailVO getH5ProjectById(@PathVariable Long id) {
-        H5Project h5Project = h5ProjectService.getH5ProjectWithContent(id);
-
-        H5ProjectDetailVO detailVO = new H5ProjectDetailVO();
-        detailVO.setProject(h5Project);
-
-        // 获取项目关联的分组ID列表
-        List<Long> groupIds = h5ProjectService.getProjectGroupIds(id);
-        detailVO.setGroupIds(groupIds);
-        return detailVO;
+    public H5Project getH5ProjectById(@PathVariable Long id) {
+        return h5ProjectService.getH5ProjectWithContent(id);
     }
 
     /**
