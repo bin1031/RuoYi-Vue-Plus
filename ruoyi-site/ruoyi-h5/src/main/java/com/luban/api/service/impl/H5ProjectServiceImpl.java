@@ -50,6 +50,12 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
     @Override
     @Transactional(rollbackFor = Exception.class)
+    public boolean saveBatchH5ProjectsWithContent(List<H5Project> projects) {
+        return this.saveBatch(projects);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
     public boolean updateH5ProjectWithContent(H5Project h5Project, H5ProjectContentDTO content, List<Long> groupIds) {
         // 设置更新时间戳
         h5Project.setContent(JSONUtil.toJsonStr(content));
@@ -123,7 +129,10 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
     @Override
     public IPage<H5Project> pageH5Projects(H5ProjectQueryDTO queryDTO) {
+        // 创建分页对象
         IPage<H5Project> page = new Page<>(queryDTO.getCurrent(), queryDTO.getSize());
+
+        // 执行分页查询
         return baseMapper.selectH5ProjectPage(page, queryDTO);
     }
 }

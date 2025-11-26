@@ -28,6 +28,14 @@ public interface H5ProjectService extends IService<H5Project> {
     boolean saveH5ProjectWithContent(H5Project h5Project, H5ProjectContentDTO content, List<Long> groupIds);
 
     /**
+     * 批量保存H5项目及其内容
+     *
+     * @param projects 项目信息列表
+     * @return 是否保存成功
+     */
+    boolean saveBatchH5ProjectsWithContent(List<H5Project> projects);
+
+    /**
      * 更新H5项目及其内容
      *
      * @param h5Project H5项目信息
