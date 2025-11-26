@@ -1,8 +1,10 @@
 package com.luban.api.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.luban.api.entity.H5Project;
 import com.luban.api.dto.H5ProjectContentDTO;
+import com.luban.api.dto.query.H5ProjectQueryDTO;
 
 import java.util.List;
 
@@ -66,4 +68,12 @@ public interface H5ProjectService extends IService<H5Project> {
      * @return 项目内容
      */
     String getProjectContent(Long projectId);
+
+    /**
+     * 根据条件分页查询H5项目
+     *
+     * @param queryDTO 查询条件
+     * @return 分页结果
+     */
+    IPage<H5Project> pageH5Projects(H5ProjectQueryDTO queryDTO);
 }

@@ -3,7 +3,7 @@ GET http://localhost:19200/h5/h5-projects
 Accept: application/json
 
 ### 分页查询H5项目
-GET http://localhost:19200/h5/h5-projects/page?pageNum=1&pageSize=10
+GET http://localhost:19200/h5/h5-projects/page?pageNum=1&pageSize=10&groupIds=1&title=红色
 Accept: application/json
 
 ### 根据ID查询H5项目

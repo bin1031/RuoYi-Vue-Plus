@@ -35,7 +35,8 @@ CREATE TABLE `h5_project`
     `preview_height`        int                                                           NOT NULL COMMENT '预览图高度',
     `status`                tinyint                                                       NOT NULL COMMENT '状态',
     `create_time`           DATETIME                                                      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间戳',
-    `update_time`           DATETIME ON UPDATE CURRENT_TIMESTAMP                          NULL COMMENT '更新时间戳'
+    `update_time`           DATETIME ON UPDATE CURRENT_TIMESTAMP                          NULL COMMENT '更新时间戳',
+    `deleted`               tinyint(1)                                                    NOT NULL DEFAULT 0 COMMENT '是否删除'
 ) ENGINE = InnoDB
   AUTO_INCREMENT = 1
   CHARACTER SET = utf8mb4
@@ -43,3 +44,6 @@ CREATE TABLE `h5_project`
   ROW_FORMAT = Dynamic;
 
 SET FOREIGN_KEY_CHECKS = 1;
+
+CREATE FULLTEXT index ft_title
+    on h5_project (title) WITH PARSER NGRAM;

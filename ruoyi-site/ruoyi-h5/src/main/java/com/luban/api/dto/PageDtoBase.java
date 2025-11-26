@@ -1,14 +1,16 @@
 package com.luban.api.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * 分页基类
  *
  * @author admin
  */
-@Data
+@Getter
+@Setter
 public class PageDtoBase {
     /**
      * 每页行数

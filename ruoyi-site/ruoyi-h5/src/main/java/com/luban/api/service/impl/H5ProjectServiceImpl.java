@@ -1,12 +1,15 @@
 package com.luban.api.service.impl;
 
 import cn.hutool.json.JSONUtil;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.luban.api.dao.H5ProjectDao;
 import com.luban.api.dao.H5ProjectGroupDao;
 import com.luban.api.entity.H5Project;
 import com.luban.api.entity.H5ProjectGroup;
 import com.luban.api.dto.H5ProjectContentDTO;
+import com.luban.api.dto.query.H5ProjectQueryDTO;
 import com.luban.api.service.H5ProjectService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -116,5 +119,11 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
             .stream()
             .map(H5ProjectGroup::getGroupId)
             .collect(Collectors.toList());
+    }
+
+    @Override
+    public IPage<H5Project> pageH5Projects(H5ProjectQueryDTO queryDTO) {
+        IPage<H5Project> page = new Page<>(queryDTO.getCurrent(), queryDTO.getSize());
+        return baseMapper.selectH5ProjectPage(page, queryDTO);
     }
 }
