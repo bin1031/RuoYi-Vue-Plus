@@ -1,12 +1,12 @@
 package com.luban.api.entity;
 
-import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.experimental.Accessors;
+import lombok.Getter;
+import lombok.Setter;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
@@ -14,15 +14,11 @@ import java.time.LocalDateTime;
  *
  * @author your-name
  */
-@Data
-@EqualsAndHashCode
-@Accessors(chain = true)
+@Getter
+@Setter
 @TableName("h5_font")
 @Schema(title = "字体对象")
-public class Font implements Serializable {
-
-    private static final long serialVersionUID = 1L;
-
+public class Font {
     /**
      * 主键ID
      */
@@ -32,7 +28,7 @@ public class Font implements Serializable {
     /**
      * 字体来源
      */
-    private String sourceId;
+    private String source;
 
     /**
      * 字体名称

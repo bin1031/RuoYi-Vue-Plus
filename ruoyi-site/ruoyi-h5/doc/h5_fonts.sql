@@ -24,7 +24,7 @@ DROP TABLE IF EXISTS `h5_font`;
 CREATE TABLE `h5_font`
 (
     `id`          bigint                                                        NOT NULL AUTO_INCREMENT COMMENT '主键ID',
-    `source_id`   varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '字体来源',
+    `source`      varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '字体来源',
     `name`        varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '字体名称',
     `preview`     json                                                          NOT NULL COMMENT '预览（JSON格式）',
     `lang`        varchar(10)                                                   NOT NULL COMMENT '字体语言类型：zh-中文，en-英文',

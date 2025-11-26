@@ -1,5 +1,6 @@
 package com.luban.api.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.luban.api.util.TimestampToLocalDateTimeDeserializer;
 import lombok.Data;
@@ -21,7 +22,7 @@ public class FontDTO {
     /**
      * 字体来源
      */
-    private String sourceId;
+    private String source;
 
     /**
      * 字体名称
@@ -68,6 +69,7 @@ public class FontDTO {
         private String url;
         private Integer width;
         private Integer height;
+        @JsonProperty("partial_video")
         private String partialVideo;
         private String video;
         private String hex;
@@ -86,9 +88,13 @@ public class FontDTO {
         private String woff;
         private String ttf;
         private String lang;
+        @JsonProperty("origin_file")
         private OriginFile originFile;
+        @JsonProperty("woff_size")
         private Integer woffSize;
+        @JsonProperty("ttf_size")
         private Integer ttfSize;
+        @JsonProperty("meta_data")
         private MetaData metaData;
     }
 
