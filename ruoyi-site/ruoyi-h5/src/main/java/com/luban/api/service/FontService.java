@@ -42,7 +42,7 @@ public interface FontService extends IService<Font> {
      * @param fontNameList 字体族名称列表
      * @return 字体列表
      */
-    List<String> listFontsByNames(List<String> fontNameList);
+    List<Font> listFontsByNames(List<String> fontNameList);
 
     /**
      * 根据ID获取字体详情

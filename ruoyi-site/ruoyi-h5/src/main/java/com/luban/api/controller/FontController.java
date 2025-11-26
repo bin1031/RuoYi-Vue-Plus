@@ -39,12 +39,8 @@ public class FontController {
 
     @Operation(summary = "根据字体族名称列表查询字体")
     @PostMapping("list")
-    public List<String> list(@RequestBody List<String> names) {
-        List<String> fontContents = fontService.listFontsByNames(names);
-        if (fontContents == null) {
-            return new ArrayList<>();
-        }
-        return fontContents;
+    public List<Font> list(@RequestBody List<String> names) {
+        return fontService.listFontsByNames(names);
     }
 
     @Operation(summary = "根据ID获取字体详情")

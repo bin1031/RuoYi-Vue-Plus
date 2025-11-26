@@ -71,24 +71,18 @@ public class FontServiceImpl extends ServiceImpl<FontDao, Font> implements FontS
     }
 
     @Override
-    public List<String> listFontsByNames(List<String> fontNameList) {
+    public List<Font> listFontsByNames(List<String> fontNameList) {
         if (CollectionUtils.isEmpty(fontNameList)) {
             return null;
         }
 
-        // 从MySQL查询字体内容
         List<Font> fonts = this.list(new LambdaQueryWrapper<Font>()
-                .in(Font::getName, fontNameList)
-                .isNotNull(Font::getContent));
-
+            .in(Font::getName, fontNameList)
+            .isNotNull(Font::getContent));
         if (CollectionUtils.isEmpty(fonts)) {
             return null;
         }
-
-        // 提取JSON内容
-        return fonts.stream()
-                .map(Font::getContent)
-                .collect(Collectors.toList());
+        return fonts;
     }
 
     @Override
