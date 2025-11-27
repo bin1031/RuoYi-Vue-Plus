@@ -186,6 +186,11 @@ sms:
       sdk-app-id: 您的sdkAppId
 
 
+# nextdoc4j 配置 - dev 启动 prod不配置默认不启动
+nextdoc4j:
+  # 是否启用
+  enabled: true
+
 --- # 三方授权
 justauth:
   # 前端外网访问地址
