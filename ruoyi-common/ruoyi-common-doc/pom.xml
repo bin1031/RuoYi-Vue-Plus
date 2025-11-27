@@ -21,9 +21,10 @@
             <artifactId>ruoyi-common-core</artifactId>
         </dependency>
 
+        <!-- Nextdoc4j 集成 -->
         <dependency>
-            <groupId>org.springdoc</groupId>
-            <artifactId>springdoc-openapi-starter-webmvc-api</artifactId>
+            <groupId>top.nextdoc4j</groupId>
+            <artifactId>nextdoc4j-springboot3-starter</artifactId>
         </dependency>
 
         <dependency>
