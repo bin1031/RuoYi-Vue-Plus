@@ -1,6 +1,7 @@
 package org.dromara.common.redis.config;
 
-import cn.hutool.core.util.ObjectUtil;
+import  cn.hutool.core.util.ObjectUtil;
+import cn.hutool.extra.spring.SpringUtil;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -9,18 +10,18 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import lombok.extern.slf4j.Slf4j;
-import org.dromara.common.core.utils.SpringUtils;
 import org.dromara.common.redis.config.properties.RedissonProperties;
 import org.dromara.common.redis.handler.KeyPrefixHandler;
-import org.dromara.common.redis.handler.RedisExceptionHandler;
 import org.redisson.client.codec.StringCodec;
 import org.redisson.codec.CompositeCodec;
 import org.redisson.codec.TypedJsonJacksonCodec;
 import org.redisson.spring.starter.RedissonAutoConfigurationCustomizer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.thread.Threading;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
+import org.springframework.core.env.Environment;
 import org.springframework.core.task.VirtualThreadTaskExecutor;
 
 import java.time.LocalDateTime;
@@ -61,7 +62,7 @@ public class RedisConfig {
                 // 缓存 Lua 脚本 减少网络传输(redisson 大部分的功能都是基于 Lua 脚本实现)
                 .setUseScriptCache(true)
                 .setCodec(codec);
-            if (SpringUtils.isVirtual()) {
+            if (Threading.VIRTUAL.isActive(SpringUtil.getBean(Environment.class))) {
                 config.setNettyExecutor(new VirtualThreadTaskExecutor("redisson-"));
             }
             RedissonProperties.SingleServerConfig singleServerConfig = redissonProperties.getSingleServerConfig();
@@ -98,13 +99,14 @@ public class RedisConfig {
         };
     }
 
-    /**
-     * 异常处理器
-     */
-    @Bean
-    public RedisExceptionHandler redisExceptionHandler() {
-        return new RedisExceptionHandler();
-    }
+    //TODO 异常处理应该放在业务代码包里面
+//    /**
+//     * 异常处理器
+//     */
+//    @Bean
+//    public RedisExceptionHandler redisExceptionHandler() {
+//        return new RedisExceptionHandler();
+//    }
 
     /**
      * redis集群配置 yml

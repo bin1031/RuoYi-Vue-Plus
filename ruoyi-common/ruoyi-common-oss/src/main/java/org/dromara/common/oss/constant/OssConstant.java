@@ -1,7 +1,5 @@
 package org.dromara.common.oss.constant;
 
-import org.dromara.common.core.constant.GlobalConstants;
-
 import java.util.Arrays;
 import java.util.List;
 
@@ -11,11 +9,19 @@ import java.util.List;
  * @author Lion Li
  */
 public interface OssConstant {
+    /**
+     * OSS配置 key 全局 redis key (业务无关的key)
+     */
+    String GLOBAL_REDIS_KEY = "global:";
+    /**
+     * OSS配置 key
+     */
+    String SYS_OSS_CONFIG = GLOBAL_REDIS_KEY + "sys_oss_config";
 
     /**
      * 默认配置KEY
      */
-    String DEFAULT_CONFIG_KEY = GlobalConstants.GLOBAL_REDIS_KEY + "sys_oss:default_config";
+    String DEFAULT_CONFIG_KEY = GLOBAL_REDIS_KEY + "sys_oss:default_config";
 
     /**
      * 预览列表资源开关Key

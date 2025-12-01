@@ -1,6 +1,6 @@
 package org.dromara.common.redis.manager;
 
-import org.dromara.common.core.utils.SpringUtils;
+import cn.hutool.extra.spring.SpringUtil;
 import org.springframework.cache.Cache;
 
 import java.util.concurrent.Callable;
@@ -13,7 +13,7 @@ import java.util.concurrent.Callable;
 public class CaffeineCacheDecorator implements Cache {
 
     private static final com.github.benmanes.caffeine.cache.Cache<Object, Object>
-        CAFFEINE = SpringUtils.getBean("caffeine");
+        CAFFEINE = SpringUtil.getBean("caffeine");
 
     private final String name;
     private final Cache cache;

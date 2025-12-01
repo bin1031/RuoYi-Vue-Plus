@@ -1,8 +1,8 @@
 package org.dromara.common.redis.utils;
 
+import cn.hutool.extra.spring.SpringUtil;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-import org.dromara.common.core.utils.SpringUtils;
 import org.redisson.api.*;
 
 import java.util.concurrent.CompletionStage;
@@ -20,7 +20,7 @@ import java.util.function.Function;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class QueueUtils {
 
-    private static final RedissonClient CLIENT = SpringUtils.getBean(RedissonClient.class);
+    private static final RedissonClient CLIENT = SpringUtil.getBean(RedissonClient.class);
 
 
     /**

@@ -1,11 +1,11 @@
 package org.dromara.common.oss.core;
 
+import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.io.IoUtil;
 import cn.hutool.core.util.IdUtil;
-import org.dromara.common.core.constant.Constants;
-import org.dromara.common.core.utils.DateUtils;
-import org.dromara.common.core.utils.StringUtils;
-import org.dromara.common.core.utils.file.FileUtils;
+import cn.hutool.core.util.StrUtil;
+import org.dromara.common.oss.constant.Constants;
 import org.dromara.common.oss.constant.OssConstant;
 import org.dromara.common.oss.entity.UploadResult;
 import org.dromara.common.oss.enumd.AccessPolicyType;
@@ -35,6 +35,7 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.Date;
 
 /**
  * S3 存储协议 所有兼容S3协议的云厂商均支持
@@ -84,7 +85,7 @@ public class OssClient {
                 AwsBasicCredentials.create(properties.getAccessKey(), properties.getSecretKey()));
 
             //MinIO 使用 HTTPS 限制使用域名访问，站点填域名。需要启用路径样式访问
-            boolean isStyle = !StringUtils.containsAny(properties.getEndpoint(), OssConstant.CLOUD_SERVICE);
+            boolean isStyle = !StrUtil.containsAny(properties.getEndpoint(), OssConstant.CLOUD_SERVICE);
 
             //创建AWS基于 CRT 的 S3 客户端
             this.client = S3AsyncClient.crtBuilder()
@@ -176,7 +177,7 @@ public class OssClient {
                 x -> x.putObjectRequest(
                         y -> y.bucket(properties.getBucketName())
                             .key(key)
-                            .contentMD5(StringUtils.isNotEmpty(md5Digest) ? md5Digest : null)
+                            .contentMD5(StrUtil.isNotEmpty(md5Digest) ? md5Digest : null)
                             .contentType(contentType)
                             .acl(getAccessPolicy().getObjectCannedACL())
                             .build())
@@ -188,13 +189,13 @@ public class OssClient {
             String eTag = uploadResult.response().eTag();
 
             // 提取上传结果中的 ETag，并构建一个自定义的 UploadResult 对象
-            return UploadResult.builder().url(getUrl() + StringUtils.SLASH + key).filename(key).eTag(eTag).build();
+            return UploadResult.builder().url(getUrl() + StrUtil.SLASH + key).filename(key).eTag(eTag).build();
         } catch (Exception e) {
             // 捕获异常并抛出自定义异常
             throw new OssException("上传文件失败，请检查配置信息:[" + e.getMessage() + "]");
         } finally {
             // 无论上传是否成功，最终都会删除临时文件
-            FileUtils.del(filePath);
+            FileUtil.del(filePath);
         }
     }
 
@@ -236,7 +237,7 @@ public class OssClient {
             String eTag = uploadResult.response().eTag();
 
             // 提取上传结果中的 ETag，并构建一个自定义的 UploadResult 对象
-            return UploadResult.builder().url(getUrl() + StringUtils.SLASH + key).filename(key).eTag(eTag).build();
+            return UploadResult.builder().url(getUrl() + StrUtil.SLASH + key).filename(key).eTag(eTag).build();
         } catch (Exception e) {
             throw new OssException("上传文件失败，请检查配置信息:[" + e.getMessage() + "]");
         }
@@ -251,7 +252,7 @@ public class OssClient {
      */
     public Path fileDownload(String path) {
         // 构建临时文件
-        Path tempFilePath = FileUtils.createTempFile().toPath();
+        Path tempFilePath = FileUtil.createTempFile().toPath();
         // 使用 S3TransferManager 下载文件
         FileDownload downloadFile = transferManager.downloadFile(
             x -> x.getObjectRequest(
@@ -341,7 +342,7 @@ public class OssClient {
      * @throws OssException 如果上传失败，抛出自定义异常
      */
     public UploadResult uploadSuffix(byte[] data, String suffix) {
-        return upload(new ByteArrayInputStream(data), getPath(properties.getPrefix(), suffix), Long.valueOf(data.length), FileUtils.getMimeType(suffix));
+        return upload(new ByteArrayInputStream(data), getPath(properties.getPrefix(), suffix), Long.valueOf(data.length), FileUtil.getMimeType(suffix));
     }
 
     /**
@@ -354,7 +355,7 @@ public class OssClient {
      * @throws OssException 如果上传失败，抛出自定义异常
      */
     public UploadResult uploadSuffix(InputStream inputStream, String suffix, Long length) {
-        return upload(inputStream, getPath(properties.getPrefix(), suffix), length, FileUtils.getMimeType(suffix));
+        return upload(inputStream, getPath(properties.getPrefix(), suffix), length, FileUtil.getMimeType(suffix));
     }
 
     /**
@@ -366,7 +367,7 @@ public class OssClient {
      * @throws OssException 如果上传失败，抛出自定义异常
      */
     public UploadResult uploadSuffix(File file, String suffix) {
-        return upload(file.toPath(), getPath(properties.getPrefix(), suffix), null, FileUtils.getMimeType(suffix));
+        return upload(file.toPath(), getPath(properties.getPrefix(), suffix), null, FileUtil.getMimeType(suffix));
     }
 
     /**
@@ -381,7 +382,7 @@ public class OssClient {
         // 创建输入流
         InputStream inputStream = Files.newInputStream(tempFilePath);
         // 删除临时文件
-        FileUtils.del(tempFilePath);
+        FileUtil.del(tempFilePath);
         // 返回对象内容的输入流
         return inputStream;
     }
@@ -410,12 +411,12 @@ public class OssClient {
         String header = getIsHttps();
 
         // 如果是云服务商，直接返回域名或终端点
-        if (StringUtils.containsAny(endpoint, OssConstant.CLOUD_SERVICE)) {
-            return StringUtils.isNotEmpty(domain) ? header + domain : header + endpoint;
+        if (StrUtil.containsAny(endpoint, OssConstant.CLOUD_SERVICE)) {
+            return StrUtil.isNotEmpty(domain) ? header + domain : header + endpoint;
         }
 
         // 如果是 MinIO，处理域名并返回
-        if (StringUtils.isNotEmpty(domain)) {
+        if (StrUtil.isNotEmpty(domain)) {
             return domain.startsWith(Constants.HTTPS) || domain.startsWith(Constants.HTTP) ? domain : header + domain;
         }
 
@@ -434,7 +435,7 @@ public class OssClient {
         //AWS 区域字符串
         String region = properties.getRegion();
         // 如果 region 参数非空，使用 Region.of 方法创建对应的 AWS 区域对象，否则返回默认区域
-        return StringUtils.isNotEmpty(region) ? Region.of(region) : Region.US_EAST_1;
+        return StrUtil.isNotEmpty(region) ? Region.of(region) : Region.US_EAST_1;
     }
 
     /**
@@ -447,16 +448,16 @@ public class OssClient {
         String endpoint = properties.getEndpoint();
         String header = getIsHttps();
         // 云服务商直接返回
-        if (StringUtils.containsAny(endpoint, OssConstant.CLOUD_SERVICE)) {
-            return header + (StringUtils.isNotEmpty(domain) ? domain : properties.getBucketName() + "." + endpoint);
+        if (StrUtil.containsAny(endpoint, OssConstant.CLOUD_SERVICE)) {
+            return header + (StrUtil.isNotEmpty(domain) ? domain : properties.getBucketName() + "." + endpoint);
         }
         // MinIO 单独处理
-        if (StringUtils.isNotEmpty(domain)) {
+        if (StrUtil.isNotEmpty(domain)) {
             // 如果 domain 以 "https://" 或 "http://" 开头
             return (domain.startsWith(Constants.HTTPS) || domain.startsWith(Constants.HTTP)) ?
-                domain + StringUtils.SLASH + properties.getBucketName() : header + domain + StringUtils.SLASH + properties.getBucketName();
+                domain + StrUtil.SLASH + properties.getBucketName() : header + domain + StrUtil.SLASH + properties.getBucketName();
         }
-        return header + endpoint + StringUtils.SLASH + properties.getBucketName();
+        return header + endpoint + StrUtil.SLASH + properties.getBucketName();
     }
 
     /**
@@ -470,10 +471,10 @@ public class OssClient {
         // 生成uuid
         String uuid = IdUtil.fastSimpleUUID();
         // 生成日期路径
-        String datePath = DateUtils.datePath();
+        String datePath = DateUtil.format(new Date(), "yyyy/MM/dd");
         // 拼接路径
-        String path = StringUtils.isNotEmpty(prefix) ?
-            prefix + StringUtils.SLASH + datePath + StringUtils.SLASH + uuid : datePath + StringUtils.SLASH + uuid;
+        String path = StrUtil.isNotEmpty(prefix) ?
+            prefix + StrUtil.SLASH + datePath + StrUtil.SLASH + uuid : datePath + StrUtil.SLASH + uuid;
         return path + suffix;
     }
 
@@ -484,7 +485,7 @@ public class OssClient {
      * @return 去除基础URL后的相对路径
      */
     public String removeBaseUrl(String path) {
-        return path.replace(getUrl() + StringUtils.SLASH, "");
+        return path.replace(getUrl() + StrUtil.SLASH, "");
     }
 
     /**

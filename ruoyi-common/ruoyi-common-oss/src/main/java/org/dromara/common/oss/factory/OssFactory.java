@@ -1,8 +1,7 @@
 package org.dromara.common.oss.factory;
 
+import cn.hutool.core.util.StrUtil;
 import lombok.extern.slf4j.Slf4j;
-import org.dromara.common.core.constant.CacheNames;
-import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.json.utils.JsonUtils;
 import org.dromara.common.oss.constant.OssConstant;
 import org.dromara.common.oss.core.OssClient;
@@ -32,7 +31,7 @@ public class OssFactory {
     public static OssClient instance() {
         // 获取redis 默认类型
         String configKey = RedisUtils.getCacheObject(OssConstant.DEFAULT_CONFIG_KEY);
-        if (StringUtils.isEmpty(configKey)) {
+        if (StrUtil.isEmpty(configKey)) {
             throw new OssException("文件存储服务类型无法找到!");
         }
         return instance(configKey);
@@ -42,14 +41,14 @@ public class OssFactory {
      * 根据类型获取实例
      */
     public static OssClient instance(String configKey) {
-        String json = CacheUtils.get(CacheNames.SYS_OSS_CONFIG, configKey);
+        String json = CacheUtils.get(OssConstant.SYS_OSS_CONFIG, configKey);
         if (json == null) {
             throw new OssException("系统异常, '" + configKey + "'配置信息不存在!");
         }
         OssProperties properties = JsonUtils.parseObject(json, OssProperties.class);
         // 使用租户标识避免多个租户相同key实例覆盖
         String key = configKey;
-        if (StringUtils.isNotBlank(properties.getTenantId())) {
+        if (StrUtil.isNotBlank(properties.getTenantId())) {
             key = properties.getTenantId() + ":" + configKey;
         }
         OssClient client = CLIENT_CACHE.get(key);

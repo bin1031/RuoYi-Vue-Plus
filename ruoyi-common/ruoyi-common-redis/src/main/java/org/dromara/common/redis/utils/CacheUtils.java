@@ -1,6 +1,6 @@
 package org.dromara.common.redis.utils;
 
-import org.dromara.common.core.utils.SpringUtils;
+import cn.hutool.extra.spring.SpringUtil;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import org.redisson.api.RMap;
@@ -19,7 +19,7 @@ import java.util.Set;
 @SuppressWarnings(value = {"unchecked"})
 public class CacheUtils {
 
-    private static final CacheManager CACHE_MANAGER = SpringUtils.getBean(CacheManager.class);
+    private static final CacheManager CACHE_MANAGER = SpringUtil.getBean(CacheManager.class);
 
     /**
      * 获取缓存组内所有的KEY
