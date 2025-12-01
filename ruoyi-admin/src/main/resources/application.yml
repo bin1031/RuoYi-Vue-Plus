@@ -218,6 +218,11 @@ xss:
   excludeUrls:
     - /system/notice
 
+info:
+  name: @project.artifactId@
+  description: @project.description@
+  version: @project.parent.version@_@build.timestamp@
+
 --- # 分布式锁 lock4j 全局配置
 lock4j:
   # 获取分布式锁超时时间，默认为 3000 毫秒
