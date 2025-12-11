@@ -37,7 +37,7 @@ public class AddressUtils {
             return LOCAL_ADDRESS;
         }
         // Tips：Ip2Region 提供了精简的IPv6地址库，精简的IPv6地址库并不能完全支持IPv6地址的查询，且准确度上可能会存在问题，如需要准确的IPv6地址查询，建议自行实现
-        return Ip2RegionHelper.getRegion(ip);
+        return RegionUtils.getRegion(ip);
     }
 
 }
