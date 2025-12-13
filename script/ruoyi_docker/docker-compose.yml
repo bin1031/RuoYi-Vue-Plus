@@ -16,8 +16,8 @@ services:
     volumes:
       - rustfs_data_volume:/data
     environment:
-      - RUSTFS_ROOT_USER=admin
-      - RUSTFS_ROOT_PASSWORD=admin123
+      - RUSTFS_ACCESS_KEY=admin
+      - RUSTFS_SECRET_KEY=admin123
     restart: unless-stopped
 
 volumes:

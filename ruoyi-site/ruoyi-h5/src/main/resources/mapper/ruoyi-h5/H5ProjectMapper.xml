@@ -27,6 +27,7 @@
             preview_height
         FROM h5_project
         <where>
+            type = 'web_page'
             <if test="queryDTO.title != null and queryDTO.title != ''">
                 AND MATCH(title) AGAINST(#{queryDTO.title} IN NATURAL LANGUAGE MODE)
             </if>
