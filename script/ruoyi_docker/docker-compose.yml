@@ -11,8 +11,8 @@ services:
     image: registry.cn-shanghai.aliyuncs.com/study-03/rustfs:latest
     container_name: rustfs
     ports:
-      - "19000:9000"  # 管理控制台
-      - "9090:9090"  # API服务端口
+      - "19000:9000"  # API服务端口
+      - "19001:9001"  # 管理控制台
     volumes:
       - rustfs_data_volume:/data
     environment:
