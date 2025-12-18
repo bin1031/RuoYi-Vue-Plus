@@ -6,6 +6,7 @@ import org.dromara.common.core.constant.GlobalConstants;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.redis.handler.KeyPrefixHandler;
 import org.dromara.common.tenant.helper.TenantHelper;
+import org.redisson.config.NameMapper;
 
 /**
  * 多租户redis缓存key前缀处理
@@ -13,10 +14,15 @@ import org.dromara.common.tenant.helper.TenantHelper;
  * @author Lion Li
  */
 @Slf4j
-public class TenantKeyPrefixHandler extends KeyPrefixHandler {
+public class TenantKeyPrefixHandler implements NameMapper {
 
-    public TenantKeyPrefixHandler(String keyPrefix) {
-        super(keyPrefix);
+    /**
+     * Key前缀处理器
+     */
+    private final KeyPrefixHandler handler;
+
+    public TenantKeyPrefixHandler(KeyPrefixHandler handler) {
+        this.handler = handler;
     }
 
     /**
@@ -25,28 +31,24 @@ public class TenantKeyPrefixHandler extends KeyPrefixHandler {
     @Override
     public String map(String name) {
         if (StringUtils.isBlank(name)) {
-            return null;
+            return name;
         }
-        try {
-            if (InterceptorIgnoreHelper.willIgnoreTenantLine("")) {
-                return super.map(name);
-            }
-        } catch (NoClassDefFoundError ignore) {
-            // 有些服务不需要mp导致类不存在 忽略即可
+        // 租户忽略和全局键检查
+        if (shouldSkipTenantProcessing() || StringUtils.contains(name, GlobalConstants.GLOBAL_REDIS_KEY)) {
+            return handler.map(name);
         }
-        if (StringUtils.contains(name, GlobalConstants.GLOBAL_REDIS_KEY)) {
-            return super.map(name);
-        }
+        // 拼接租户前缀
         String tenantId = TenantHelper.getTenantId();
         if (StringUtils.isBlank(tenantId)) {
             log.debug("无法获取有效的租户id -> Null");
-            return super.map(name);
+            return handler.map(name);
         }
-        if (StringUtils.startsWith(name, tenantId + "")) {
+        String tenantPrefix = tenantId + ":";
+        if (StringUtils.startsWith(name, tenantPrefix)) {
             // 如果存在则直接返回
-            return super.map(name);
+            return handler.map(name);
         }
-        return super.map(tenantId + ":" + name);
+        return handler.map(tenantPrefix + name);
     }
 
     /**
@@ -54,30 +56,35 @@ public class TenantKeyPrefixHandler extends KeyPrefixHandler {
      */
     @Override
     public String unmap(String name) {
-        String unmap = super.unmap(name);
+        String unmap = handler.unmap(name);
         if (StringUtils.isBlank(unmap)) {
-            return null;
-        }
-        try {
-            if (InterceptorIgnoreHelper.willIgnoreTenantLine("")) {
-                return unmap;
-            }
-        } catch (NoClassDefFoundError ignore) {
-            // 有些服务不需要mp导致类不存在 忽略即可
-        }
-        if (StringUtils.contains(name, GlobalConstants.GLOBAL_REDIS_KEY)) {
             return unmap;
         }
+        // 租户忽略和全局键检查
+        if (shouldSkipTenantProcessing() || StringUtils.contains(name, GlobalConstants.GLOBAL_REDIS_KEY)) {
+            return unmap;
+        }
+        // 拼接租户前缀
         String tenantId = TenantHelper.getTenantId();
         if (StringUtils.isBlank(tenantId)) {
             log.debug("无法获取有效的租户id -> Null");
             return unmap;
         }
-        if (StringUtils.startsWith(unmap, tenantId + "")) {
+        String tenantPrefix = tenantId + ":";
+        if (StringUtils.startsWith(unmap, tenantPrefix)) {
             // 如果存在则删除
-            return unmap.substring((tenantId + ":").length());
+            return unmap.substring(tenantPrefix.length());
         }
         return unmap;
+    }
+
+    private boolean shouldSkipTenantProcessing() {
+        try {
+            return InterceptorIgnoreHelper.willIgnoreTenantLine("");
+        } catch (NoClassDefFoundError ignore) {
+            // 有些服务不需要mp导致类不存在 忽略即可
+            return false;
+        }
     }
 
 }
