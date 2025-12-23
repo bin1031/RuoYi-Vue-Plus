@@ -75,10 +75,15 @@ mybatis-plus:
       idType: ASSIGN_ID
 minioplus:
   # rustfs 部署地址
-  backend: http://localhost:19000
+  backend: http://localhost:9000
   # rustfs 存储桶
   bucketPrefix: ruoyih5
   # 授权key
-  key: NvcaRhUKFy3fuQpxs7S9
+  key: admin
   # 密钥
-  secret: EmyxRXpZba42370A5Oj9YDqUPLCdMiK6WVkSsgoh
+  secret: admin123
+
+
+# 日志配置
+logging:
+  config: classpath:logback-plus.xml
