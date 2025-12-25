@@ -8,8 +8,12 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @author wdhcr
  */
 @Data
-@ConfigurationProperties(prefix = "api-decrypt")
+@ConfigurationProperties(prefix = ApiDecryptProperties.PREFIX)
 public class ApiDecryptProperties {
+
+    public static final String PREFIX = "api-decrypt";
+
+    public static final String PREFIX_ENABLED = PREFIX + ".enabled";
 
     /**
      * 加密开关
