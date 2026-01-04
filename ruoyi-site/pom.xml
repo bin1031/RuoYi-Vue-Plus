@@ -12,6 +12,7 @@
     <modules>
         <module>ruoyi-sso-server</module>
         <module>ruoyi-h5</module>
+        <module>ruoyi-tpl</module>
         <module>ruoyi-gateway</module>
         <module>ruoyi-tams</module>
     </modules>
