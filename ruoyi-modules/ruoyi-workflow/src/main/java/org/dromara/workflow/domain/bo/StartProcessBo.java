@@ -1,7 +1,6 @@
 package org.dromara.workflow.domain.bo;
 
 
-import cn.hutool.core.util.ObjectUtil;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import org.dromara.common.core.validate.AddGroup;
@@ -11,7 +10,6 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * 启动流程对象
@@ -44,25 +42,11 @@ public class StartProcessBo implements Serializable {
     /**
      * 流程变量，前端会提交一个元素{'entity': {业务详情数据对象}}
      */
-    private Map<String, Object> variables;
+    private Map<String, Object> variables = new HashMap<>();
 
     /**
      * 流程业务扩展信息
      */
-    private FlowInstanceBizExt bizExt;
+    private FlowInstanceBizExt bizExt = new FlowInstanceBizExt();
 
-    public Map<String, Object> getVariables() {
-        if (variables == null) {
-            return new HashMap<>(16);
-        }
-        variables.entrySet().removeIf(entry -> Objects.isNull(entry.getValue()));
-        return variables;
-    }
-
-    public FlowInstanceBizExt getBizExt() {
-        if (ObjectUtil.isNull(bizExt)) {
-            bizExt = new FlowInstanceBizExt();
-        }
-        return bizExt;
-    }
 }

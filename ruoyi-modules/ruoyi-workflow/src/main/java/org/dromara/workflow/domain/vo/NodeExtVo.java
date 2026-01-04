@@ -4,6 +4,7 @@ import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -40,6 +41,6 @@ public class NodeExtVo implements Serializable {
      * <p>
      * 根据扩展属性中 VariablesEnum 类型的数据生成，存储 key=value 格式的自定义参数
      */
-    private Map<String, String> variables;
+    private Map<String, String> variables = new HashMap<>();
 
 }
