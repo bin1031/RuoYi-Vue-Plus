@@ -1,5 +1,6 @@
 package com.lizhw.tpl.module.docx.ttt;
 
+import java.io.IOException;
 import java.net.URLDecoder;
 import java.util.*;
 
@@ -15,8 +16,6 @@ public class TestTemplate {
      * 测试示例模板生成word
      */
     public static void buildTestDocx() {
-        //测试示例模板生成word
-        NiceDoc docx = new NiceDoc(path + "test.docx");
 
         Map<String, Object> labels = new HashMap<>();
         //值标签
@@ -45,7 +44,6 @@ public class TestTemplate {
         //添加头像
         labels.put("headImg", path + "head.png");
 
-        docx.pushLabels(labels);
 
         //表格
         List<Map<String, Object>> books = new ArrayList<>();
@@ -57,11 +55,15 @@ public class TestTemplate {
         book2.put("name", "中国小说史略");
         book2.put("time", "1923年12月，上册；1924年6月，下册");
         books.add(book2);
-        docx.pushTable("books", books);
-
-
-        //生成文档
-        docx.save(path, UUID.randomUUID() + ".docx");
+        //测试示例模板生成word
+        try (NiceDoc docx = new NiceDoc(path + "test.docx")){
+            docx.pushLabels(labels);
+            docx.pushTable("books", books);
+            //生成文档
+            docx.save(path, UUID.randomUUID() + ".docx");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**

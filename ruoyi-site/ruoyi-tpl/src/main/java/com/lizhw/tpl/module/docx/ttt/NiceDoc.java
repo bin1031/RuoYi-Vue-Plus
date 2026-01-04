@@ -1,5 +1,7 @@
 package com.lizhw.tpl.module.docx.ttt;
 
+import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.poifs.crypt.HashAlgorithm;
 import org.apache.poi.util.Units;
 import org.apache.poi.xwpf.usermodel.*;
@@ -9,7 +11,10 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 
 /**
@@ -18,11 +23,12 @@ import java.util.regex.Matcher;
  * <p>
  * by miracleren@gmail.com
  */
-
-public class NiceDoc {
-    //private HWPFDocument doc;
-    private XWPFDocument docx;
+@Slf4j
+public class NiceDoc implements Closeable {
     private int status = 0;
+    @Getter
+    private XWPFDocument docx = null;
+
     private final List<XWPFTable> allTables = new ArrayList<>();
 
     /**
@@ -30,23 +36,25 @@ public class NiceDoc {
      *
      * @param path
      */
-    public NiceDoc(String path) {
-        if (!path.endsWith(".docx")) System.out.println("无效文档后缀，当前只支持docx格式word文档模板。");
+    public NiceDoc(String path) throws IOException {
+        if (!path.endsWith(".docx")) log.error("无效文档后缀，当前只支持docx格式word文档模板。");
 
-        FileInputStream in;
-        try {
-            in = new FileInputStream(path);
-            docx = new XWPFDocument(in);
-
+        try (FileInputStream in = new FileInputStream(path)) {
+            this.docx = new XWPFDocument(in);
             //遍历段落生加载表格列表
-            this.allTables.addAll(docx.getTables());
+            this.allTables.addAll(this.docx.getTables());
             pushLabels(new HashMap<>());
             status = 1;
-        } catch (Exception e) {
-            e.printStackTrace();
-        } finally {
-            if (docx == null) docx = new XWPFDocument();
         }
+    }
+
+    public NiceDoc(FileInputStream in) throws IOException {
+        if (in == null) throw new RuntimeException("请传入文件流");
+        this.docx = new XWPFDocument(in);
+        //遍历段落生加载表格列表
+        this.allTables.addAll(docx.getTables());
+        pushLabels(new HashMap<>());
+        status = 1;
     }
 
     /**
@@ -534,21 +542,18 @@ public class NiceDoc {
      * @param name
      */
     public void save(String path, String name) {
-        try {
+        try (FileOutputStream outStream = new FileOutputStream(path + name)) {
             //removeNullParagraphs();
-            FileOutputStream outStream = new FileOutputStream(path + name);
             docx.write(outStream);
-            outStream.close();
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("保存文件失败！", e);
         }
     }
 
-    /**
-     * 获取docx实体
-     */
-    public XWPFDocument getDocx() {
-        return this.docx;
+    @Override
+    public void close() throws IOException {
+        if (docx != null) {
+            docx.close();
+        }
     }
-
 }
