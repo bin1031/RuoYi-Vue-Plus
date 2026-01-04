@@ -9,7 +9,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * 办理任务请求对象
@@ -61,7 +60,7 @@ public class CompleteTaskBo implements Serializable {
     /**
      * 流程变量
      */
-    private Map<String, Object> variables;
+    private Map<String, Object> variables = new HashMap<>();
 
     /**
      * 弹窗选择的办理人
@@ -72,14 +71,5 @@ public class CompleteTaskBo implements Serializable {
      * 扩展变量(此处为逗号分隔的ossId)
      */
     private String ext;
-
-    public Map<String, Object> getVariables() {
-        if (variables == null) {
-            variables = new HashMap<>(16);
-            return variables;
-        }
-        variables.entrySet().removeIf(entry -> Objects.isNull(entry.getValue()));
-        return variables;
-    }
 
 }

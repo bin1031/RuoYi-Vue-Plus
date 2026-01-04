@@ -6,7 +6,6 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * 下一节点信息
@@ -26,13 +25,6 @@ public class FlowNextNodeBo implements Serializable {
     /**
      * 流程变量
      */
-    private Map<String, Object> variables;
+    private Map<String, Object> variables = new HashMap<>();
 
-    public Map<String, Object> getVariables() {
-        if (variables == null) {
-            return new HashMap<>(16);
-        }
-        variables.entrySet().removeIf(entry -> Objects.isNull(entry.getValue()));
-        return variables;
-    }
 }
