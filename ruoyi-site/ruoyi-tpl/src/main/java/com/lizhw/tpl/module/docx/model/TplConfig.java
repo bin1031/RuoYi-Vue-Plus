@@ -5,9 +5,8 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Getter;
 import lombok.Setter;
-import org.dromara.common.tenant.core.TenantEntity;
 
-import java.time.LocalDateTime;
+import java.util.Date;
 
 /**
  * 模板配置实体
@@ -15,13 +14,18 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @TableName("tpl_config")
-public class TplConfig extends TenantEntity {
+public class TplConfig {
 
     /**
      * 主键
      */
     @TableId(value = "id")
     private Long id;
+
+    /**
+     * 租户编号
+     */
+    private String tenantId;
 
     /**
      * 模板名称
@@ -37,10 +41,9 @@ public class TplConfig extends TenantEntity {
      */
     private String tplUrl;
 
-    private LocalDateTime createTime;
+    private Date createTime;
 
-    private LocalDateTime updateTime;
-
+    private Date updateTime;
     /**
      * 状态
      */

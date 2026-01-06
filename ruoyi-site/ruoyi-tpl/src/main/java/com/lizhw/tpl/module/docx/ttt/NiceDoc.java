@@ -11,10 +11,7 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.regex.Matcher;
 
 /**
@@ -115,11 +112,10 @@ public class NiceDoc implements Closeable {
      * {{tableName:colName}}
      *
      * @param tableName
-     * @param list
+     * @param collection
      */
-    public void pushTable(String tableName, List<Map<String, Object>> list) {
-        List<XWPFTable> tables = this.allTables;
-        for (XWPFTable table : tables) {
+    public void pushTable(String tableName, Collection<Map<String, Object>> collection) {
+        for (XWPFTable table : this.allTables) {
             boolean isFind = false;
             XWPFTableRow baseRow = null;
 
@@ -153,7 +149,7 @@ public class NiceDoc implements Closeable {
                 //已知数据行，开始填充数据
                 if (baseRow != null) {
                     int addRowIndex = 1;
-                    for (Map<String, Object> listRow : list) {
+                    for (Map<String, Object> listRow : collection) {
                         CTRow ctRow = table.getCTTbl().insertNewTr(i + addRowIndex);
                         XWPFTableRow newRow = new XWPFTableRow(ctRow, table);
                         copyRowAndPushLabels(newRow, baseRow, listRow);
@@ -541,12 +537,10 @@ public class NiceDoc implements Closeable {
      * @param path
      * @param name
      */
-    public void save(String path, String name) {
+    public void save(String path, String name) throws IOException {
         try (FileOutputStream outStream = new FileOutputStream(path + name)) {
             //removeNullParagraphs();
             docx.write(outStream);
-        } catch (Exception e) {
-            log.error("保存文件失败！", e);
         }
     }
 

@@ -10,6 +10,7 @@ import com.lizhw.tpl.module.docx.dao.TplConfigMapper;
 import com.lizhw.tpl.module.docx.model.TplConfig;
 import com.lizhw.tpl.module.docx.service.ITplConfigService;
 import com.lizhw.tpl.module.docx.ttt.NiceDoc;
+import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.PageQuery;
@@ -19,10 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * 模板配置服务层实现
@@ -65,13 +63,8 @@ public class TplConfigServiceImpl implements ITplConfigService {
 
 
     private LambdaQueryWrapper<TplConfig> buildQueryWrapper(TplConfig tplConfig) {
-        Map<String, Object> params = tplConfig.getParams();
         LambdaQueryWrapper<TplConfig> lqw = Wrappers.lambdaQuery();
-        lqw.like(StringUtils.isNotBlank(tplConfig.getTplName()), TplConfig::getTplName, tplConfig.getTplName());
-        lqw.like(StringUtils.isNotBlank(tplConfig.getDescription()), TplConfig::getDescription, tplConfig.getDescription());
-        lqw.eq(StringUtils.isNotBlank(tplConfig.getStatus()), TplConfig::getStatus, tplConfig.getStatus());
-        lqw.between(params.get("beginTime") != null && params.get("endTime") != null,
-            TplConfig::getCreateTime, params.get("beginTime"), params.get("endTime"));
+        lqw.likeRight(StringUtils.isNotBlank(tplConfig.getTplName()), TplConfig::getTplName, tplConfig.getTplName());
         lqw.orderByAsc(TplConfig::getId);
         return lqw;
     }
@@ -138,15 +131,54 @@ public class TplConfigServiceImpl implements ITplConfigService {
 
         TplConfig tplConfig = selectTplConfigById(req.getTplId());
         String tplUrl = tplConfig.getTplUrl();
-        //下载文件
-        NiceDoc niceDoc = null;
-        try {
-            niceDoc = new NiceDoc(tplUrl);
+
+
+        Map<String, Object> labels = new HashMap<>();
+        //值标签
+        labels.put("startTime", "1881年9月25日");
+        labels.put("endTime", "1936年10月19日");
+        labels.put("title", "精选作品目录");
+        labels.put("press", "鲁迅同学出版社");
+
+        //枚举标签
+        labels.put("likeBook", 2);
+        //布尔标签
+        labels.put("isQ", true);
+        //等于
+        labels.put("isNew", 2);
+        //多选二进制值
+        labels.put("look", 3);
+        //if语句
+        labels.put("showContent", 2);
+        //日期格式标签
+        labels.put("printDate", new Date());
+
+        labels.put("fileReceiveBy", "陈先生");
+        labels.put("fileRelation", 2);
+        labels.put("fileDate", new Date());
+
+        //添加头像
+        labels.put("headImg", "D:\\project\\java\\lizhw\\RuoYi-Vue-Plus\\ruoyi-site\\ruoyi-tpl\\src\\main\\resources\\static\\head.png");
+
+        //表格
+        List<Map<String, Object>> books = new ArrayList<>();
+        Map<String, Object> book1 = new HashMap<>();
+        book1.put("name", "汉文学史纲要");
+        book1.put("time", "1938年，鲁迅全集出版社");
+        books.add(book1);
+        Map<String, Object> book2 = new HashMap<>();
+        book2.put("name", "中国小说史略");
+        book2.put("time", "1923年12月，上册；1924年6月，下册");
+        books.add(book2);
+
+        try (NiceDoc niceDoc = new NiceDoc(tplUrl)) {
+            niceDoc.pushLabels(req.getParams());
+            niceDoc.pushTable("books", books);
+            XWPFDocument docx = niceDoc.getDocx();
+            niceDoc.save("D:\\project\\", UUID.randomUUID() + ".docx");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        niceDoc.pushLabels(req.getParams());
-        niceDoc.save("", UUID.randomUUID() + ".docx");
         return "";
     }
 
