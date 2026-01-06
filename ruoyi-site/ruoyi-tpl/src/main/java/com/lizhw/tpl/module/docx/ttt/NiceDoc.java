@@ -102,7 +102,7 @@ public class NiceDoc implements Closeable {
      *
      * @param entity
      */
-    public void pushLabels(Object entity) {
+    public void pushLabels(Object entity) throws IllegalAccessException {
         pushLabels(NiceUtils.entityToMap(entity));
     }
 
