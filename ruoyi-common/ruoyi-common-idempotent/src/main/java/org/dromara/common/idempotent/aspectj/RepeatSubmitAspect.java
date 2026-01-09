@@ -15,6 +15,7 @@ import org.dromara.common.core.constant.GlobalConstants;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MessageUtils;
+import org.dromara.common.core.utils.MultipartFileCheckUtils;
 import org.dromara.common.core.utils.ServletUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -111,7 +112,10 @@ public class RepeatSubmitAspect {
         }
         for (Object o : paramsArray) {
             if (ObjectUtil.isNotNull(o) && !isFilterObject(o)) {
-                params.add(JsonUtils.toJsonString(o));
+                // 校验对象属性为文件的情况  前端FormData 包含一般属性及文件属性  无法序列化
+                if(!MultipartFileCheckUtils.containsMultipartFile(o.getClass()) ){
+                    params.add(JsonUtils.toJsonString(o));
+                }
             }
         }
         return params.toString();
