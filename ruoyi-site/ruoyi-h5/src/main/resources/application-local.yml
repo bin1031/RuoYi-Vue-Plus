@@ -113,3 +113,9 @@ dubbo:
     retries: 0
     # 初始化检查
     check: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
