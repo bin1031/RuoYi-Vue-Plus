@@ -1,5 +1,6 @@
 package com.luban.api.convert;
 
+import cn.hutool.json.JSONUtil;
 import com.luban.api.dto.H5FormSubmissionDTO;
 import com.luban.api.entity.FormSubmission;
 import org.springframework.beans.BeanUtils;
@@ -27,7 +28,11 @@ public class FormSubmissionConvert {
 
         H5FormSubmissionDTO dto = new H5FormSubmissionDTO();
         BeanUtils.copyProperties(entity, dto);
-        // 将数字形式的IP地址转换为字符串
+        // 将JSON格式的formData转换为Map
+        if (entity.getFormData() != null) {
+            dto.setFormData(JSONUtil.toBean(entity.getFormData(), java.util.Map.class));
+        }
+        // 将IP地址转换为字符串
         dto.setIpAddress(entity.getIpAddress());
         return dto;
     }
@@ -62,6 +67,10 @@ public class FormSubmissionConvert {
         }
         FormSubmission entity = new FormSubmission();
         BeanUtils.copyProperties(dto, entity);
+        // 将formData Map转换为JSON字符串
+        if (dto.getFormData() != null) {
+            entity.setFormData(JSONUtil.toJsonStr(dto.getFormData()));
+        }
         return entity;
     }
 }

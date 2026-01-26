@@ -38,10 +38,22 @@ public class FormSubmission implements Serializable {
     private Long projectId;
 
     /**
+     * 模板表单ID
+     */
+    @TableField("templet_form_id")
+    private Long templetFormId;
+
+    /**
+     * 表单ID
+     */
+    @TableField("form_id")
+    private String formId;
+
+    /**
      * 提交者IP地址
      */
     @TableField("ip_address")
-    private Long ipAddress;
+    private String ipAddress;
 
     /**
      * 用户代理信息

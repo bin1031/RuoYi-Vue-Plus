@@ -36,6 +36,19 @@ public class FormController {
     @Autowired
     private JSON json;
 
+
+    /**
+     * save表单版本+1
+     *
+     */
+    @Operation(summary = "save表单版本+1")
+    @PostMapping("/saveForm")
+    public Boolean saveForm(@RequestBody SubmitFormRequest request, HttpServletRequest httpRequest) {
+        //TODO待完成
+        return null;
+    }
+
+
     /**
      * 提交表单数据
      *
@@ -52,8 +65,10 @@ public class FormController {
 
         H5FormSubmissionDTO dto = new H5FormSubmissionDTO();
         dto.setProjectId(request.getProjectId());
-        dto.setFormData(json.toJSON(request.getFormData()));
-        dto.setIpAddress(JSON.ipToLong(ipAddress));
+        //TODO TODO待完成 formId
+        dto.setFormId(null);
+        dto.setFormData(request.getFormData());
+        dto.setIpAddress(ipAddress);
         dto.setUserAgent(userAgent);
         return formService.submitFormData(dto);
     }
