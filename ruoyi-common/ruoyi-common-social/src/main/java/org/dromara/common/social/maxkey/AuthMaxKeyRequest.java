@@ -1,6 +1,7 @@
 package org.dromara.common.social.maxkey;
 
 import cn.hutool.core.lang.Dict;
+import cn.hutool.extra.spring.SpringUtil;
 import me.zhyd.oauth.cache.AuthStateCache;
 import me.zhyd.oauth.config.AuthConfig;
 import me.zhyd.oauth.exception.AuthException;
@@ -8,7 +9,6 @@ import me.zhyd.oauth.model.AuthCallback;
 import me.zhyd.oauth.model.AuthToken;
 import me.zhyd.oauth.model.AuthUser;
 import me.zhyd.oauth.request.AuthDefaultRequest;
-import org.dromara.common.core.utils.SpringUtils;
 import org.dromara.common.json.utils.JsonUtils;
 
 /**
@@ -16,7 +16,7 @@ import org.dromara.common.json.utils.JsonUtils;
  */
 public class AuthMaxKeyRequest extends AuthDefaultRequest {
 
-    public static final String SERVER_URL = SpringUtils.getProperty("justauth.type.maxkey.server-url");
+    public static final String SERVER_URL = SpringUtil.getProperty("justauth.type.maxkey.server-url");
 
     /**
      * 设定归属域

@@ -25,6 +25,12 @@
                 <artifactId>ruoyi-common-core</artifactId>
                 <version>${revision}</version>
             </dependency>
+            <!-- 核心模块 -->
+            <dependency>
+                <groupId>org.dromara</groupId>
+                <artifactId>ruoyi-common-core-api</artifactId>
+                <version>${revision}</version>
+            </dependency>
 
             <!-- 接口模块 -->
             <dependency>

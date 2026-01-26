@@ -2,6 +2,7 @@ package org.dromara.common.core.utils;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
 import org.springframework.context.NoSuchMessageException;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -12,6 +13,7 @@ import org.springframework.context.i18n.LocaleContextHolder;
  * @author Lion Li
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
+@Slf4j
 public class MessageUtils {
 
     private static final MessageSource MESSAGE_SOURCE = SpringUtils.getBean(MessageSource.class);
@@ -27,6 +29,7 @@ public class MessageUtils {
         try {
             return MESSAGE_SOURCE.getMessage(code, args, LocaleContextHolder.getLocale());
         } catch (NoSuchMessageException e) {
+            log.warn("获取国际化失败，code：{}", code, e);
             return code;
         }
     }

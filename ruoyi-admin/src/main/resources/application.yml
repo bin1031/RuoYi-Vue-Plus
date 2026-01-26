@@ -3,6 +3,9 @@ spring:
     active: ${profiles.active}
   application:
     name: ruoyi-admin
+  config:
+    import:
+      - optional:nacos:${spring.application.name}.yaml
 
 # 开发环境配置
 server:
