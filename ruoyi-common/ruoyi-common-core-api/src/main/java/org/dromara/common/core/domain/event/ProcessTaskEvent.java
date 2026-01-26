@@ -1,4 +1,4 @@
-package org.dromara.common.core.domain;
+package org.dromara.common.core.domain.event;
 
 import lombok.Data;
 
