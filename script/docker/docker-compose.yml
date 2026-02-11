@@ -92,12 +92,11 @@ services:
       MINIO_COMPRESS_MIME_TYPES: ""
     volumes:
       # 映射当前目录下的data目录至容器内/data目录
-      - /docker/minio/data:/data
+      - minio_data_volume:/data
       # 映射配置目录
-      - /docker/minio/config:/root/.minio/
+      - minio_config_volume:/root/.minio/
     command: server --address ':9000' --console-address ':9001' /data  # 指定容器中的目录 /data
     privileged: true
-    network_mode: "host"
 
   ruoyi-server1:
     image: ruoyi/ruoyi-server:5.2.2
@@ -168,3 +167,7 @@ services:
       - /docker/snailjob/logs/:/ruoyi/snailjob/logs
     privileged: true
     network_mode: "host"
+
+volumes:
+  minio_data_volume:
+  minio_config_volume:
