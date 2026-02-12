@@ -91,4 +91,6 @@ public class H5Project implements Serializable {
      */
     private LocalDateTime updateTime;
 
+    private Long createdBy;
+
 }

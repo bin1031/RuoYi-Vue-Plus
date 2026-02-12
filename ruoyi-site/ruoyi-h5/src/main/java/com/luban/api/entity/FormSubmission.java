@@ -78,4 +78,7 @@ public class FormSubmission implements Serializable {
      */
     @TableField("update_time")
     private LocalDateTime updateTime;
+
+    private Long createdBy;
+
 }

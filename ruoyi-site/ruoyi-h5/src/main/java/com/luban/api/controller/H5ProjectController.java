@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -85,7 +86,7 @@ public class H5ProjectController {
         h5Project.setPreviewWidth(request.getPreviewWidth());
         h5Project.setPreviewHeight(request.getPreviewHeight());
         h5Project.setStatus(request.getStatus());
-
+        h5Project.setCreatedBy(LoginHelper.getUserId());
         boolean success = h5ProjectService.saveH5ProjectWithContent(h5Project, request.getContent(), request.getGroupIds());
         if (success) {
             return h5Project.getId();
