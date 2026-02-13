@@ -3,7 +3,7 @@
 ##
 spring:
   application:
-    name: booksflow-form-service
+    name: ruoyi-md-form-service
   profiles:
     active: dev
   main:

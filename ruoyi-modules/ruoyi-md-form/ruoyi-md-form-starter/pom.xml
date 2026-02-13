@@ -14,17 +14,17 @@
     <dependencies>
         <dependency>
             <groupId>org.dromara</groupId>
-            <artifactId>booksflow-form-api</artifactId>
+            <artifactId>ruoyi-md-form-api</artifactId>
             <version>${revision}</version>
         </dependency>
         <dependency>
             <groupId>org.dromara</groupId>
-            <artifactId>booksflow-form-mapper</artifactId>
+            <artifactId>ruoyi-md-form-mapper</artifactId>
             <version>${revision}</version>
         </dependency>
         <dependency>
             <groupId>org.dromara</groupId>
-            <artifactId>booksflow-form-service</artifactId>
+            <artifactId>ruoyi-md-form-service</artifactId>
             <version>${revision}</version>
         </dependency>
 

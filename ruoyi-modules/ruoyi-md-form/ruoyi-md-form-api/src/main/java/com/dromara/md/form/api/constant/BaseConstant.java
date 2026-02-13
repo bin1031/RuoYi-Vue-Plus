@@ -9,7 +9,7 @@ public interface BaseConstant {
     /**
      * 微服务名称
      */
-    String ServiceName = "booksflow-form-service";
+    String ServiceName = "ruoyi-md-form-service";
 
     /**
      * 模板租户ID

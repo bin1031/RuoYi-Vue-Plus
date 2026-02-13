@@ -12,7 +12,7 @@
     <dependencies>
         <dependency>
             <groupId>org.dromara</groupId>
-            <artifactId>booksflow-form-api</artifactId>
+            <artifactId>ruoyi-md-form-api</artifactId>
             <version>${revision}</version>
         </dependency>
         <dependency>
