@@ -1,0 +1,41 @@
+### 创建表单
+POST {{baseUrl}}form/create
+Content-Type: application/json
+Token: {{token}}
+
+{
+  "code": "xtsb2",
+  "name": "选题申报2"
+}
+
+### 根据ID获取表单
+GET {{baseUrl}}form/get?id=3
+Token: {{token}}
+
+### 更新表单信息
+POST {{baseUrl}}form/update/1
+Content-Type: application/json
+
+{
+  "name": "选题申报更新"
+}
+
+### 删除表单
+POST {{baseUrl}}form/delete/1
+
+### 获取表单列表
+GET {{baseUrl}}form/list?name=选题申报
+
+### 初始化表单db数据
+POST {{baseUrl}}form/initialize?tenantId=53
+Content-Type: application/json
+Token: {{token}}
+
+### 初始化表单 copy
+POST {{baseUrl}}form/copy?sourceTenantId=5&targetTenantId=-1
+Token: {{token}}
+
+### 重置表单 reset
+GET {{baseUrl}}form/reset?formId=7
+Token: {{token}}
+

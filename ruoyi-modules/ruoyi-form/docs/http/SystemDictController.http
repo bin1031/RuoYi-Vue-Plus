@@ -1,0 +1,12 @@
+
+### dict get
+POST {{baseUrl}}form/not-agent/field-dict/get
+Content-Type: application/json
+Token: {{token}}
+
+{
+  "code2": {
+    "parentId": null,
+    "level": null
+  }
+}

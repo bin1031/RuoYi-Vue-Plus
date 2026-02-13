@@ -12,10 +12,11 @@
     <modules>
 <!--        <module>ruoyi-demo</module>-->
         <module>ruoyi-generator</module>
-<!--        <module>ruoyi-job</module>-->
+        <module>ruoyi-job</module>
         <module>ruoyi-system</module>
         <module>ruoyi-system-saas</module>
-<!--        <module>ruoyi-workflow</module>-->
+        <module>ruoyi-workflow</module>
+        <module>ruoyi-form</module>
     </modules>
 
     <artifactId>ruoyi-modules</artifactId>

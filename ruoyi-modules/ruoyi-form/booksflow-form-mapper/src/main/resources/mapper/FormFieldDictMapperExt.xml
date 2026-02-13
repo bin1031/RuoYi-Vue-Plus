@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcloud.booksflow.form.mybatis.mapper.FormFieldDictMapperExt" >
+    <sql id="Example_Where_Clause_Not_Where">
+        <foreach collection="example.oredCriteria" item="criteria" separator="or">
+            <if test="criteria.valid">
+                <trim prefix="(" prefixOverrides="and" suffix=")">
+                    <foreach collection="criteria.criteria" item="criterion">
+                        <choose>
+                            <when test="criterion.noValue">
+                                and ${criterion.condition}
+                            </when>
+                            <when test="criterion.singleValue">
+                                and ${criterion.condition} #{criterion.value}
+                            </when>
+                            <when test="criterion.betweenValue">
+                                and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                            </when>
+                            <when test="criterion.listValue">
+                                and ${criterion.condition}
+                                <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                                    #{listItem}
+                                </foreach>
+                            </when>
+                        </choose>
+                    </foreach>
+                </trim>
+            </if>
+        </foreach>
+    </sql>
+
+    <select id="selectByExampleWithPagingBLOBs" resultMap="ResultMapWithBLOBs">
+        select
+        <if test="example.distinct">
+            distinct
+        </if>
+        <include refid="Base_Column_List" />
+        ,
+        <include refid="Blob_Column_List" />
+        from form_field_dict
+        <where>
+            <if test="example != null">
+                <include refid="Example_Where_Clause_Not_Where" />
+            </if>
+            <if test="queryStr != null and queryStr != ''">
+                and (name like concat(#{queryStr}, '%') or code like concat(#{queryStr}, '%'))
+            </if>
+        </where>
+        <if test="example.orderByClause != null">
+            order by ${example.orderByClause}
+        </if>
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByExampleExt" resultType="java.lang.Long">
+        select count(id) from form_field_dict
+        <where>
+            <if test="example != null">
+                <include refid="Example_Where_Clause_Not_Where"/>
+            </if>
+            <if test="queryStr != null and queryStr != ''">
+                and (name like concat(#{queryStr}, '%') or code like concat(#{queryStr}, '%'))
+            </if>
+        </where>
+    </select>
+    <select id="getByCodes" resultMap="ResultMapWithBLOBs">
+        select
+        <include refid="Base_Column_List"/>
+        ,
+        <include refid="Blob_Column_List"/>
+        from form_field_dict
+        <where>
+            deleted = 0 and
+            <foreach item="item" index="index" collection="list" open="(" separator="or" close=")">
+                config_type = #{item.configType}
+                AND code in
+                <foreach item="item2" index="index" collection="item.codes" open="(" separator="," close=")">
+                    #{item2}
+                </foreach>
+            </foreach>
+        </where>
+    </select>
+
+</mapper>
