@@ -7,14 +7,15 @@ import com.pcloud.booksflow.form.mybatis.entity.FormDict;
 import com.pcloud.booksflow.form.mybatis.entity.FormTemplate;
 import com.pcloud.booksflow.form.mybatis.entity.FormTemplateField;
 import com.pcloud.booksflow.form.utils.TenantHelper;
-import com.pcloud.common.utils.cache.redis.JedisClusterUtils;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.common.redis.utils.RedisUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
 
+import java.time.Duration;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -48,7 +49,7 @@ public class TenantInitializationService {
     private final static String TenantInitializationKey = "init_tenant_uuid:%s";
 
     //TODO 后续改到动态配置那里
-    public final static List<String> TplConfigTypes = new ArrayList<>(Arrays.asList("expenseSubject", "contactUnit", "writingType","warehouse"));
+    public final static List<String> TplConfigTypes = new ArrayList<>(Arrays.asList("expenseSubject", "contactUnit", "writingType", "warehouse"));
 
     /**
      * 检查并初始化租户数据
@@ -70,7 +71,7 @@ public class TenantInitializationService {
             log.info("租户 {} db中已初始化，无需重复初始化", tenantId);
             return false;
         }
-        boolean set = JedisClusterUtils.set(String.format(TenantInitializationKey, tenantId), "1", 60 * 10);
+        boolean set = RedisUtils.setObjectIfAbsent(String.format(TenantInitializationKey, tenantId), "", Duration.ofSeconds(20L));
         if (!set) {
             log.warn("租户 {} 初始化中，redis有key，无需重复初始化", tenantId);
             return false;
@@ -86,7 +87,7 @@ public class TenantInitializationService {
             TenantHelper.dynamic(tenantId + "", () -> tenantInitializationService.dbInitForm(tenantId, forms, formTemplates, formTemplateFields, dicts));
         } finally {
             //TODO 删除时候判断是不是同uuid的 key
-            JedisClusterUtils.del(String.format(TenantInitializationKey, tenantId));
+            RedisUtils.deleteObject(String.format(TenantInitializationKey, tenantId));
         }
         return true;
     }
@@ -129,13 +130,13 @@ public class TenantInitializationService {
         Map<Long, Long> templateIdMapping = new HashMap<>();
         // 按formId分组，获取每个formId下版本最大的模板
         Map<Long, List<FormTemplate>> formTemplatesGroupedByFormId = formTemplates.stream()
-                .collect(Collectors.groupingBy(FormTemplate::getFormId));
+            .collect(Collectors.groupingBy(FormTemplate::getFormId));
 
         for (Map.Entry<Long, List<FormTemplate>> entry : formTemplatesGroupedByFormId.entrySet()) {
             // 获取当前formId下版本最大的模板
             FormTemplate maxVersionTemplate = entry.getValue().stream()
-                    .max(Comparator.comparingInt(FormTemplate::getVersion))
-                    .orElse(null);
+                .max(Comparator.comparingInt(FormTemplate::getVersion))
+                .orElse(null);
 
             if (maxVersionTemplate != null) {
                 Long newFormId = formIdMapping.get(maxVersionTemplate.getFormId());

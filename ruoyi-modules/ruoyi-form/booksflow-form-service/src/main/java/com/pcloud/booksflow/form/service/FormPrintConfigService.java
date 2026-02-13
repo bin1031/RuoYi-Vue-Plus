@@ -20,6 +20,8 @@ import org.dromara.common.json.utils.JsonUtils;
 import org.dromara.common.oss.core.OssClient;
 import org.dromara.common.oss.entity.UploadResult;
 import org.dromara.common.oss.factory.OssFactory;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -74,11 +76,10 @@ public class FormPrintConfigService extends ServiceImpl<FormPrintConfigMapper, F
      * @return 表单打印配置对象
      */
     public FormPrintConfigVO getByFormId(Long formId) {
-        FormPrintConfigExample example = new FormPrintConfigExample();
-        example.createCriteria()
-                .andFormIdEqualTo(formId);
-        example.setOrderByClause("id desc");
-        List<FormPrintConfig> formPrintConfigs = formPrintConfigMapperExt.selectByExampleWithBLOBs(example);
+        LambdaQueryWrapper<FormPrintConfig> queryWrapper = new LambdaQueryWrapper<FormPrintConfig>()
+            .eq(FormPrintConfig::getFormId, formId)
+            .orderByDesc(FormPrintConfig::getId);
+        List<FormPrintConfig> formPrintConfigs = baseMapper.selectList(queryWrapper);
         if (!formPrintConfigs.isEmpty()) {
             return BeanUtil.copyProperties(formPrintConfigs.get(0), FormPrintConfigVO.class);
         } else {
@@ -87,11 +88,10 @@ public class FormPrintConfigService extends ServiceImpl<FormPrintConfigMapper, F
     }
 
     public FormPrintConfig getEntityByFormId(Long formId) {
-        FormPrintConfigExample example = new FormPrintConfigExample();
-        example.createCriteria()
-                .andFormIdEqualTo(formId);
-        example.setOrderByClause("id desc");
-        List<FormPrintConfig> formPrintConfigs = formPrintConfigMapperExt.selectByExampleWithBLOBs(example);
+        LambdaQueryWrapper<FormPrintConfig> queryWrapper = new LambdaQueryWrapper<FormPrintConfig>()
+            .eq(FormPrintConfig::getFormId, formId)
+            .orderByDesc(FormPrintConfig::getId);
+        List<FormPrintConfig> formPrintConfigs = baseMapper.selectList(queryWrapper);
         if (!formPrintConfigs.isEmpty()) {
             return formPrintConfigs.get(0);
         } else {
@@ -127,12 +127,12 @@ public class FormPrintConfigService extends ServiceImpl<FormPrintConfigMapper, F
         if (config != null) {
             entity.setId(config.getId());
             entity.setMode(dto.getMode());
-            return baseMapper.updateByPrimaryKeySelective(entity);
+            return baseMapper.updateById(entity);
         } else {
             entity.setMode(dto.getMode());
             entity.setCreatedBy(UserUtils.getUserId());
             entity.setCreateTime(new Date());
-            return formPrintConfigMapperExt.insertSelective(entity);
+            return baseMapper.insert(entity);
         }
     }
 

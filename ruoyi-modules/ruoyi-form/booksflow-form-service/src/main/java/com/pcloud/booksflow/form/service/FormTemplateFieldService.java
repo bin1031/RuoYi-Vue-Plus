@@ -6,10 +6,11 @@ import cn.hutool.core.util.StrUtil;
 import com.pcloud.booksflow.form.api.constant.FormTemplateFieldType;
 import com.pcloud.booksflow.form.api.dto.FormTemplateDTO;
 import com.pcloud.booksflow.form.mybatis.entity.FormTemplateField;
-import com.pcloud.booksflow.form.mybatis.entity.FormTemplateFieldExample;
-import com.pcloud.booksflow.form.mybatis.mapper.FormTemplateFieldMapperExt;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.pcloud.booksflow.form.mybatis.mapper.FormTemplateFieldMapper;
 import com.pcloud.booksflow.form.utils.UserUtils;
-import com.pcloud.universe.commons.utils.JsonUtils;
+import org.dromara.common.json.utils.JsonUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,10 +27,9 @@ import java.util.stream.Collectors;
  */
 @Service
 @Slf4j
-public class FormTemplateFieldService {
+public class FormTemplateFieldService extends ServiceImpl<FormTemplateFieldMapper, FormTemplateField> {
 
-    @Autowired
-    private FormTemplateFieldMapperExt formTemplateFieldMapperExt;
+
 
     /**
      * 创建新的表单模板字段
@@ -38,7 +38,7 @@ public class FormTemplateFieldService {
      * @return 创建后的表单模板字段对象
      */
     public FormTemplateField create(FormTemplateField formTemplateField) {
-        formTemplateFieldMapperExt.insertSelective(formTemplateField);
+        baseMapper.insert(formTemplateField);
         return formTemplateField;
     }
 
@@ -58,7 +58,7 @@ public class FormTemplateFieldService {
             if (isGroup(item.getType())) {
                 FormTemplateField fieldGroup = dto2Entity(templateId, item, userId, date);
                 //保存分组
-                formTemplateFieldMapperExt.insert(fieldGroup);
+                baseMapper.insert(fieldGroup);
                 if (CollUtil.isNotEmpty(item.getChildren())) {
                     List<FormTemplateField> _fields = item.getChildren().stream()
                             .map(item1 -> {
@@ -68,7 +68,7 @@ public class FormTemplateFieldService {
                             })
                             .collect(Collectors.toList());
                     //保存分组下字段
-                    formTemplateFieldMapperExt.batchInsert(_fields);
+                    this.saveBatch(_fields);
                 }
             } else {
                 fields.add(dto2Entity(templateId, item, userId, date));
@@ -76,7 +76,7 @@ public class FormTemplateFieldService {
         }
 
         if (!fields.isEmpty()) {
-            formTemplateFieldMapperExt.batchInsert(fields);
+            this.saveBatch(fields);
         }
     }
 
@@ -88,7 +88,7 @@ public class FormTemplateFieldService {
         FormTemplateField field = BeanUtil.copyProperties(item, FormTemplateField.class, "ext");
         field.setId(null);
         field.setTemplateId(templateId);
-        String ext = JsonUtils.serialize(item.getExt());
+        String ext = JsonUtils.toJsonString(item.getExt());
         if (ext == null) {
             field.setExt("{}");
         } else {
@@ -109,7 +109,7 @@ public class FormTemplateFieldService {
      * @return 表单模板字段对象
      */
     public FormTemplateField getById(Long id) {
-        return formTemplateFieldMapperExt.selectByPrimaryKey(id);
+        return baseMapper.selectById(id);
     }
 
     /**
@@ -120,13 +120,13 @@ public class FormTemplateFieldService {
      * @return 表单模板字段列表
      */
     public List<FormTemplateField> getByTemplateId(Long templateId, Boolean show) {
-        FormTemplateFieldExample example = new FormTemplateFieldExample();
-        FormTemplateFieldExample.Criteria criteria = example.createCriteria().andTemplateIdEqualTo(templateId);
+        LambdaQueryWrapper<FormTemplateField> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(FormTemplateField::getTemplateId, templateId);
         if (show != null) {
-            criteria.andShowEqualTo(show);
+            wrapper.eq(FormTemplateField::getShow, show);
         }
-        example.setOrderByClause("sort_order asc,id asc");
-        return formTemplateFieldMapperExt.selectByExampleWithBLOBs(example);
+        wrapper.orderByAsc(FormTemplateField::getSortOrder, FormTemplateField::getId);
+        return baseMapper.selectList(wrapper);
     }
 
     /**
@@ -139,8 +139,8 @@ public class FormTemplateFieldService {
     public int update(Long id, FormTemplateField formTemplateField) {
         formTemplateField.setId(id);
         formTemplateField.setUpdatedBy(UserUtils.getUserId());
-        formTemplateField.setCreateTime(new Date());
-        return formTemplateFieldMapperExt.updateByPrimaryKeySelective(formTemplateField);
+        formTemplateField.setUpdateTime(new Date());
+        return baseMapper.updateById(formTemplateField);
     }
 
     /**
@@ -150,13 +150,13 @@ public class FormTemplateFieldService {
      * @return 删除结果
      */
     public int delete(Long id) {
-        return formTemplateFieldMapperExt.deleteByPrimaryKey(id);
+        return baseMapper.deleteById(id);
     }
 
 
     public List<FormTemplateField> list() {
-        FormTemplateFieldExample example = new FormTemplateFieldExample();
-        return formTemplateFieldMapperExt.selectByExampleWithBLOBs(example);
+        LambdaQueryWrapper<FormTemplateField> wrapper = new LambdaQueryWrapper<>();
+        return baseMapper.selectList(wrapper);
     }
 
     @Transactional
@@ -172,7 +172,7 @@ public class FormTemplateFieldService {
     private FormTemplateDTO.FieldDTO entity2Dto(FormTemplateField item) {
         FormTemplateDTO.FieldDTO dto = BeanUtil.copyProperties(item, FormTemplateDTO.FieldDTO.class, "ext");
         if (StrUtil.isNotBlank(item.getExt())) {
-            dto.setExt(JsonUtils.parse(item.getExt(), FormTemplateDTO.ExtDTO.class));
+            dto.setExt(JsonUtils.parseObject(item.getExt(), FormTemplateDTO.ExtDTO.class));
         }
         // 初始化children列表以避免空指针异常
         dto.setChildren(new ArrayList<>());

@@ -3,24 +3,19 @@ package com.pcloud.booksflow.form.service;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
-import cn.hutool.crypto.digest.DigestUtil;
-import com.pcloud.aistudio.api.feign.DataPermissionFeignClient;
-import com.pcloud.booksflow.form.api.constant.FormTemplateFieldType;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.EncryptUtils;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.pcloud.booksflow.form.api.dto.FormTemplateDTO;
 import com.pcloud.booksflow.form.api.vo.FormTemplateVO;
 import com.pcloud.booksflow.form.mybatis.entity.Form;
 import com.pcloud.booksflow.form.mybatis.entity.FormTemplate;
-import com.pcloud.booksflow.form.mybatis.entity.FormTemplateExample;
 import com.pcloud.booksflow.form.mybatis.entity.FormTemplateField;
-import com.pcloud.booksflow.form.mybatis.mapper.FormTemplateMapperExt;
+import com.pcloud.booksflow.form.mybatis.mapper.FormTemplateMapper;
 import com.pcloud.booksflow.form.utils.UserUtils;
-import com.pcloud.booksflow.workflow.api.domain.request.SyncFormFieldRequest;
-import com.pcloud.booksflow.workflow.api.domain.request.SyncFormRequest;
-import com.pcloud.booksflow.workflow.api.service.BooksFlowWorkflowService;
-import com.pcloud.common.dto.ResponseDto;
-import com.pcloud.common.exceptions.BizException;
-import com.pcloud.universe.commons.utils.JsonUtils;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.common.core.exception.ServiceException;
+import org.dromara.common.json.utils.JsonUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,18 +28,12 @@ import java.util.stream.Collectors;
  */
 @Slf4j
 @Service
-public class FormTemplateService {
+public class FormTemplateService extends ServiceImpl<FormTemplateMapper, FormTemplate> {
 
-    @Autowired
-    private FormTemplateMapperExt formTemplateMapperExt;
     @Autowired
     private FormTemplateFieldService formTemplateFieldService;
     @Autowired
     private FormService formService;
-    @Autowired
-    private BooksFlowWorkflowService booksFlowWorkflowService;
-    @Autowired(required = false)
-    private DataPermissionFeignClient dataPermissionFeignClient;
 
     /**
      * save表单模板信息
@@ -83,7 +72,7 @@ public class FormTemplateService {
         FormTemplate maxVersionEntity = getMaxVersion(dto.getFormId());
 
         //***** 检验内容是否和最新版一致
-        String md5 = DigestUtil.md5Hex(JsonUtils.serialize(dto));
+        String md5 = EncryptUtils.md5Base64(JsonUtils.toJsonString(dto));
         if (StrUtil.isBlank(md5)) {
             throw new ServiceException("md5生成错误！");
         }
@@ -96,17 +85,6 @@ public class FormTemplateService {
         FormTemplate entity = create(dto.getFormId(), md5);
         // 保存模板字段配置
         formTemplateFieldService.saveTemplateFields(dto.getTemplateFields(), entity.getId());
-
-        try {
-            feignWorkFlowSyncForm(dto, entity);
-        } catch (Exception e) {
-            log.error("feignWorkFlowSyncForm 同步用户表单信息失败：{}", e.getMessage(), e);
-        }
-        try {
-            feignUserSyncForm(dto.getFormId());
-        } catch (Exception e) {
-            log.error("feignUserSyncForm 同步用户表单信息失败：{}", e.getMessage(), e);
-        }
         return entity;
     }
 
@@ -171,10 +149,9 @@ public class FormTemplateService {
         entity.setCreatedBy(UserUtils.getUserId());
         entity.setId(null);
         // 保存
-        formTemplateMapperExt.insertSelective(entity);
+        baseMapper.insert(entity);
         return entity;
     }
-
 
     /**
      * 根据ID获取表单模板
@@ -183,7 +160,7 @@ public class FormTemplateService {
      * @return 表单模板对象
      */
     public FormTemplateVO getVOById(Long id, Boolean show, Boolean tree) {
-        FormTemplate template = formTemplateMapperExt.selectByPrimaryKey(id);
+        FormTemplate template = baseMapper.selectById(id);
         return entity2VO(template, show, tree);
     }
 
@@ -206,12 +183,11 @@ public class FormTemplateService {
     }
 
     public FormTemplate getMaxVersion(Long formId) {
-        FormTemplateExample example = new FormTemplateExample();
-        example.createCriteria().andFormIdEqualTo(formId);
-        example.setOrderByClause("version DESC");
+        LambdaQueryWrapper<FormTemplate> queryWrapper = new LambdaQueryWrapper<FormTemplate>()
+            .eq(FormTemplate::getFormId, formId)
+            .orderByDesc(FormTemplate::getVersion);
 
-        // 只查询第一条记录（最大版本号）
-        List<FormTemplate> templates = formTemplateMapperExt.selectByExampleWithPaging(example, 0, 1);
+        List<FormTemplate> templates = baseMapper.selectList(queryWrapper);
         if (templates.isEmpty()) {
             return null;
         } else {
@@ -226,11 +202,11 @@ public class FormTemplateService {
      * @return 表单
      */
     public FormTemplate getMinVersion(Long formId) {
-        FormTemplateExample example = new FormTemplateExample();
-        example.createCriteria().andFormIdEqualTo(formId);
-        example.setOrderByClause("version asc");
+        LambdaQueryWrapper<FormTemplate> queryWrapper = new LambdaQueryWrapper<FormTemplate>()
+            .eq(FormTemplate::getFormId, formId)
+            .orderByAsc(FormTemplate::getVersion);
 
-        List<FormTemplate> templates = formTemplateMapperExt.selectByExampleWithPaging(example, 0, 1);
+        List<FormTemplate> templates = baseMapper.selectList(queryWrapper);
         if (templates.isEmpty()) {
             return null;
         } else {
@@ -264,7 +240,7 @@ public class FormTemplateService {
         List<FormTemplateVO.FieldVO> templateFields = fields.stream().map(field -> {
             FormTemplateVO.FieldVO fvo = new FormTemplateVO.FieldVO();
             BeanUtil.copyProperties(field, fvo, "ext");
-            fvo.setExt(JsonUtils.parse(field.getExt(), FormTemplateVO.ExtVO.class));
+            fvo.setExt(JsonUtils.parseObject(field.getExt(), FormTemplateVO.ExtVO.class));
             return fvo;
         }).collect(Collectors.toList());
 
@@ -282,8 +258,7 @@ public class FormTemplateService {
     }
 
     public List<FormTemplate> list() {
-        FormTemplateExample example = new FormTemplateExample();
-        return formTemplateMapperExt.selectByExample(example);
+        return baseMapper.selectList(null);
     }
 
     private List<FormTemplateVO.FieldVO> buildTree(List<FormTemplateVO.FieldVO> list) {
@@ -291,7 +266,7 @@ public class FormTemplateService {
             return new ArrayList<>();
         }
         Map<Long, FormTemplateVO.FieldVO> map = list.stream()
-                .collect(Collectors.toMap(FormTemplateVO.FieldVO::getId, v -> v));
+            .collect(Collectors.toMap(FormTemplateVO.FieldVO::getId, v -> v));
 
         List<FormTemplateVO.FieldVO> tree = new ArrayList<>();
         for (FormTemplateVO.FieldVO node : list) {
@@ -355,7 +330,7 @@ public class FormTemplateService {
      * @param dto    dto
      * @param entity entity
      */
-    private void feignWorkFlowSyncForm(FormTemplateDTO dto, FormTemplate entity) {
+    /*private void feignWorkFlowSyncForm(FormTemplateDTO dto, FormTemplate entity) {
         log.info("feignWorkFlowSyncForm 开始同步表单信息：{}", dto.getFormId());
         Long tenantId = UserUtils.getTenantId();
         Form form = formService.getById(dto.getFormId());
@@ -373,7 +348,7 @@ public class FormTemplateService {
         log.info("feignWorkFlowSyncForm 请求参数：{}", JsonUtils.serialize(data));
         ResponseDto<?> responseDto = booksFlowWorkflowService.syncFormFields(data);
         log.info("feignWorkFlowSyncForm 结束同步表单信息：{}，{}", form.getCode(), responseDto);
-    }
+    }*/
 
     /**
      * 递归转换表单字段为同步请求对象，支持多层级结构
@@ -382,15 +357,15 @@ public class FormTemplateService {
      * @param fields 表单字段列表
      * @return 同步请求对象列表
      */
-    private List<SyncFormFieldRequest> convertToSyncFormFieldRequests(List<FormTemplateDTO.FieldDTO> fields) {
+    private List<Object> convertToSyncFormFieldRequests(List<FormTemplateDTO.FieldDTO> fields) {
         if (fields == null || fields.isEmpty()) {
             return new ArrayList<>();
         }
 
         return fields.stream()
-                .map(this::convertToSyncFormFieldRequest)
-                .filter(Objects::nonNull)
-                .collect(Collectors.toList());
+            .map(this::convertToSyncFormFieldRequest)
+            .filter(Objects::nonNull)
+            .collect(Collectors.toList());
     }
 
     /**
@@ -399,7 +374,7 @@ public class FormTemplateService {
      * @param field 表单字段
      * @return 同步请求对象
      */
-    private SyncFormFieldRequest convertToSyncFormFieldRequest(FormTemplateDTO.FieldDTO field) {
+    private Object convertToSyncFormFieldRequest(FormTemplateDTO.FieldDTO field) {
         if (field == null) {
             return null;
         }
@@ -407,17 +382,18 @@ public class FormTemplateService {
         if (field.getShow() != null && !field.getShow()) {
             return null;
         }
-        return SyncFormFieldRequest.builder()
-                .show(field.getShow())
-                .edit(field.getEdit())
-                .fieldCode(field.getCode())
-                .fieldName(field.getShowTitle())
-                .sortOrder(field.getSortOrder())
-                .children(convertToSyncFormFieldRequests(field.getChildren()))
-                .build();
+        // 简化返回对象，避免依赖外部类
+        Map<String, Object> result = new HashMap<>();
+        result.put("show", field.getShow());
+        result.put("edit", field.getEdit());
+        result.put("fieldCode", field.getCode());
+        result.put("fieldName", field.getShowTitle());
+        result.put("sortOrder", field.getSortOrder());
+        result.put("children", convertToSyncFormFieldRequests(field.getChildren()));
+        return result;
     }
 
-    private void feignUserSyncForm(Long formId) {
+    /*private void feignUserSyncForm(Long formId) {
         if (formId == null) {
             return;
         }
@@ -430,7 +406,5 @@ public class FormTemplateService {
         Form form = formService.getById(formId);
         Boolean b = dataPermissionFeignClient.syncUserDataPermissions(form.getCode(), "booksflow", tenantId);
         log.info("feignUserSyncForm 结束同步表单信息：{}，{}", form.getCode(), b);
-    }
-
-
+    }*/
 }

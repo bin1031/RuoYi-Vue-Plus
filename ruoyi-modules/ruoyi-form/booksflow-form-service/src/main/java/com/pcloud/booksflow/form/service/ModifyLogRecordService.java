@@ -2,14 +2,15 @@ package com.pcloud.booksflow.form.service;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.pcloud.booksflow.form.api.dto.ModifyLogRecordDTO;
 import com.pcloud.booksflow.form.mybatis.entity.ModifyLogRecord;
-import com.pcloud.booksflow.form.mybatis.entity.ModifyLogRecordExample;
-import com.pcloud.booksflow.form.mybatis.mapper.ModifyLogRecordMapperExt;
-import com.pcloud.common.exceptions.BizException;
-import com.pcloud.common.page.PageBeanNew;
+import com.pcloud.booksflow.form.mybatis.mapper.ModifyLogRecordMapper;
+import org.dromara.common.core.exception.ServiceException;
 import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
@@ -20,10 +21,7 @@ import java.util.stream.Collectors;
  * ModifyLogRecord Service 实现增删改查业务逻辑
  */
 @Service
-public class ModifyLogRecordService {
-
-    @Autowired
-    private ModifyLogRecordMapperExt modifyLogRecordMapperExt;
+public class ModifyLogRecordService extends ServiceImpl<ModifyLogRecordMapper, ModifyLogRecord> {
 
     /**
      * 批量创建修改日志记录
@@ -58,7 +56,7 @@ public class ModifyLogRecordService {
                 })
                 .collect(Collectors.toList());
 
-        return modifyLogRecordMapperExt.batchInsert(modifyLogRecords);
+        return saveBatch(modifyLogRecords) ? modifyLogRecords.size() : 0;
     }
 
     /**
@@ -68,19 +66,19 @@ public class ModifyLogRecordService {
      * @param formCode   formCode
      * @return 修改日志记录列表
      */
-    public PageBeanNew<ModifyLogRecord> listByEntityType(String entityType, String entityId, String formCode, Integer currentPage, Integer numPerPage) {
-        ModifyLogRecordExample example = new ModifyLogRecordExample();
-        ModifyLogRecordExample.Criteria criteria = example.createCriteria()
-                .andEntityTypeEqualTo(entityType)
-                .andEntityIdEqualTo(entityId)
-                .andDeletedEqualTo(0);
+    public IPage<ModifyLogRecord> listByEntityType(String entityType, String entityId, String formCode, Integer currentPage, Integer numPerPage) {
+        LambdaQueryWrapper<ModifyLogRecord> queryWrapper = new LambdaQueryWrapper<ModifyLogRecord>()
+            .eq(ModifyLogRecord::getEntityType, entityType)
+            .eq(ModifyLogRecord::getEntityId, entityId)
+            .eq(ModifyLogRecord::getDeleted, 0)
+            .orderByDesc(ModifyLogRecord::getId);
+        
         if (StrUtil.isNotBlank(formCode)) {
-            criteria.andFormCodeEqualTo(formCode);
+            queryWrapper.eq(ModifyLogRecord::getFormCode, formCode);
         }
-        example.setOrderByClause("id desc");
-        int count = (int) modifyLogRecordMapperExt.countByExample(example);
-        List<ModifyLogRecord> records = modifyLogRecordMapperExt.selectByExampleWithPaging(example, currentPage * numPerPage, numPerPage);
-        return new PageBeanNew<>(currentPage, numPerPage, count, records);
+        
+        Page<ModifyLogRecord> page = new Page<>(currentPage, numPerPage);
+        return baseMapper.selectPage(page, queryWrapper);
     }
 
 }

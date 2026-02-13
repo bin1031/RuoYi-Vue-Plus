@@ -7,13 +7,13 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.pcloud.booksflow.form.api.dto.FormDictDTO;
 import com.pcloud.booksflow.form.mybatis.entity.FormDict;
-import com.pcloud.booksflow.form.mybatis.entity.FormDictExample;
+
 import com.pcloud.booksflow.form.mybatis.entity.FormFieldDict;
 import com.pcloud.booksflow.form.mybatis.mapper.FormDictMapper;
 import com.pcloud.booksflow.form.mybatis.mapper.FormFieldDictMapper;
 import com.pcloud.booksflow.form.utils.UserUtils;
-import com.pcloud.common.exceptions.BizException;
-import com.pcloud.common.page.PageBeanNew;
+import org.dromara.common.core.exception.ServiceException;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -54,7 +54,7 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
             entity.setDeleted(0);
             entity.setCreatedBy(UserUtils.getUserId());
             entity.setCreateTime(new Date());
-            baseMapper.insertSelective(entity);
+            baseMapper.insert(entity);
             return entity.getId();
         } else {
             // 更新现有的表单字典
@@ -63,7 +63,7 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
             entity.setId(dto.getId());
             entity.setUpdatedBy(UserUtils.getUserId());
             entity.setUpdateTime(new Date());
-            baseMapper.updateByPrimaryKeySelective(entity);
+            baseMapper.updateById(entity);
             return entity.getId();
         }
     }
@@ -126,7 +126,7 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
      * @param numPerPage  每页数量
      * @return 分页结果
      */
-    public PageBeanNew<FormDict> listByNameAndCode(String name, String code, Integer currentPage, Integer numPerPage) {
+    public IPage<FormDict> listByNameAndCode(String name, String code, Integer currentPage, Integer numPerPage) {
         LambdaQueryWrapper<FormDict> queryWrapper = new LambdaQueryWrapper<FormDict>()
             .eq(FormDict::getDeleted, 0)
             .orderByDesc(FormDict::getId);
@@ -141,7 +141,7 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
 
         Page<FormDict> page = new Page<>(currentPage, numPerPage);
         Page<FormDict> result = baseMapper.selectPage(page, queryWrapper);
-        return new PageBeanNew<>(currentPage, numPerPage, (int) result.getTotal(), result.getRecords());
+        return result;
     }
 
     /**
@@ -183,7 +183,7 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
         for (FormDict dict : dicts) {
             dict.setId(null);
         }
-        return baseMapper.insertBatchSomeColumn(dicts);
+        return saveBatch(dicts) ? dicts.size() : 0;
     }
 
     /**

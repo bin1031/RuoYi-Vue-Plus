@@ -3,10 +3,11 @@ package com.pcloud.booksflow.form.service;
 import cn.hutool.core.util.StrUtil;
 import com.pcloud.booksflow.form.api.constant.BaseConstant;
 import com.pcloud.booksflow.form.mybatis.entity.*;
-import com.pcloud.booksflow.form.mybatis.mapper.FormMapperExt;
+import com.pcloud.booksflow.form.mybatis.mapper.FormMapper;
 import com.pcloud.booksflow.form.utils.TenantHelper;
 import org.dromara.common.core.exception.ServiceException;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,10 +18,9 @@ import java.util.List;
  * Form Service 实现增删改查业务逻辑
  */
 @Service
-public class FormService {
+public class FormService extends ServiceImpl<FormMapper, Form> {
 
-    @Autowired
-    private FormMapperExt formMapperExt;
+
 
     /**
      * 创建表单
@@ -37,7 +37,7 @@ public class FormService {
             throw new ServiceException("名称已存在: " + form.getName());
         }
         form.setId(null);
-        formMapper.insert(form);
+        baseMapper.insert(form);
         return form;
     }
 
@@ -48,7 +48,7 @@ public class FormService {
      * @return 表单对象
      */
     public Form getById(Long id) {
-        return formMapperExt.selectByPrimaryKey(id);
+        return baseMapper.selectById(id);
     }
 
     /**
@@ -67,7 +67,7 @@ public class FormService {
             throw new ServiceException("名称已存在: " + form.getName());
         }
         form.setId(id);
-        formMapperExt.updateByPrimaryKeySelective(form);
+        baseMapper.updateById(form);
         return form;
     }
 
@@ -78,7 +78,7 @@ public class FormService {
      * @return 删除结果
      */
     public int delete(Long id) {
-        return formMapperExt.deleteByPrimaryKey(id);
+        return baseMapper.deleteById(id);
     }
 
     /**
@@ -88,18 +88,17 @@ public class FormService {
      * @return 表单列表
      */
     public List<Form> listByName(String name) {
-        FormExample example = new FormExample();
+        LambdaQueryWrapper<Form> queryWrapper = new LambdaQueryWrapper<>();
         if (StrUtil.isNotBlank(name)) {
-            example.createCriteria()
-                    .andNameLike("%" + name + "%");
+            queryWrapper.like(Form::getName, name);
         }
-        return formMapperExt.selectByExample(example);
+        return baseMapper.selectList(queryWrapper);
     }
 
     public Form getByCode(String formCode) {
-        FormExample example = new FormExample();
-        example.createCriteria().andCodeEqualTo(formCode);
-        return formMapperExt.selectOneByExample(example);
+        LambdaQueryWrapper<Form> queryWrapper = new LambdaQueryWrapper<Form>()
+            .eq(Form::getCode, formCode);
+        return baseMapper.selectOne(queryWrapper);
     }
 
     /**
@@ -108,28 +107,25 @@ public class FormService {
      * @return 表单对象
      */
     public List<Form> list() {
-        FormExample example = new FormExample();
-        return formMapperExt.selectByExample(example);
+        return baseMapper.selectList(null);
     }
 
     private long countByCode(String code, Long notId) {
-        FormExample example = new FormExample();
-        FormExample.Criteria criteria = example.createCriteria()
-                .andCodeEqualTo(code);
+        LambdaQueryWrapper<Form> queryWrapper = new LambdaQueryWrapper<Form>()
+            .eq(Form::getCode, code);
         if (notId != null) {
-            criteria.andIdNotEqualTo(notId);
+            queryWrapper.ne(Form::getId, notId);
         }
-        return formMapperExt.countByExample(example);
+        return baseMapper.selectCount(queryWrapper);
     }
 
     private long countByName(String name, Long notId) {
-        FormExample example = new FormExample();
-        FormExample.Criteria criteria = example.createCriteria()
-                .andNameEqualTo(name);
+        LambdaQueryWrapper<Form> queryWrapper = new LambdaQueryWrapper<Form>()
+            .eq(Form::getName, name);
         if (notId != null) {
-            criteria.andIdNotEqualTo(notId);
+            queryWrapper.ne(Form::getId, notId);
         }
-        return formMapperExt.countByExample(example);
+        return baseMapper.selectCount(queryWrapper);
     }
 
 }

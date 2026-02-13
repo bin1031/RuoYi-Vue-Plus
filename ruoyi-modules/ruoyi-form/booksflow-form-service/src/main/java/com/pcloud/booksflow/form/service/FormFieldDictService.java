@@ -1,7 +1,11 @@
 package com.pcloud.booksflow.form.service;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.pcloud.booksflow.form.api.constant.FormFieldDictType;
 import com.pcloud.booksflow.form.api.dto.DictCodesDTO;
@@ -86,16 +90,16 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
      * @return 表单字段配置对象
      */
     public List<FormFieldDict> getByConfigType(String configType, Long parentId, Integer status, Integer level) {
-        FormFieldDictExample example = new FormFieldDictExample();
-        FormFieldDictExample.Criteria criteria = example.createCriteria().andConfigTypeEqualTo(configType).andDeletedEqualTo(0);
-        if (parentId != null) {
-            criteria.andParentIdEqualTo(parentId);
-        }
-        if (status != null) {
-            criteria.andStatusEqualTo(status);
-        }
-        example.setOrderByClause("sort_order asc,name asc");
-        List<FormFieldDict> dicts = baseMapper.selectByExampleWithBLOBs(example);
+        LambdaQueryWrapper<FormFieldDict> queryWrapper = new LambdaQueryWrapper<FormFieldDict>()
+            .eq(FormFieldDict::getConfigType, configType)
+            .eq(FormFieldDict::getDeleted, 0)
+            .eq(parentId != null, FormFieldDict::getParentId, parentId)
+            .isNull(parentId == null, FormFieldDict::getParentId)
+            .eq(status != null, FormFieldDict::getStatus, status)
+            .orderByAsc(FormFieldDict::getSortOrder, FormFieldDict::getName);
+
+        List<FormFieldDict> dicts = baseMapper.selectList(queryWrapper);
+
         //level参数过滤
         if (level != null) {
             final int _l;
@@ -116,27 +120,48 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
      *
      * @return
      */
-    public PageBeanNew<FormFieldDictVO> page(String configType, String queryStr, Integer status, Integer currentPage, Integer numPerPage) {
-        //查询 顶级节点
-        FormFieldDictExample example = getTopExample(configType, status);
-        int count = (int) baseMapper.countByExampleExt(example, queryStr);
-        if (count == 0) {
-            return new PageBeanNew<>(currentPage, numPerPage, 0, new ArrayList<>());
-        }
-        List<FormFieldDict> records = baseMapper.selectByExampleWithPagingBLOBs(example, currentPage * numPerPage, numPerPage, queryStr);
-        if (CollUtil.isEmpty(records)) {
-            return new PageBeanNew<>(currentPage, numPerPage, 0, new ArrayList<>());
-        }
-        List<FormFieldDict> all = new ArrayList<>(records);
+    public IPage<FormFieldDictVO> page(String configType, String queryStr, Integer status, Integer currentPage, Integer numPerPage) {
+        //使用MyBatis-Plus分页
+        Page<FormFieldDict> page = new Page<>(currentPage, numPerPage);
+        LambdaQueryWrapper<FormFieldDict> queryWrapper = new LambdaQueryWrapper<FormFieldDict>()
+            .eq(FormFieldDict::getConfigType, configType)
+            .isNull(FormFieldDict::getParentId)
+            .eq(FormFieldDict::getDeleted, 0)
+            .eq(status != null, FormFieldDict::getStatus, status)
+            .and(StrUtil.isNotBlank(queryStr), wrapper ->
+                wrapper.like(FormFieldDict::getName, queryStr)
+                    .or()
+                    .like(FormFieldDict::getCode, queryStr)
+            )
+            .orderByAsc(FormFieldDict::getSortOrder, FormFieldDict::getName);
 
-        //查询 子节点
-        List<Long> pIds = records.stream().map(FormFieldDict::getId).collect(Collectors.toList());
-        if (!CollUtil.isEmpty(pIds)) {
-            all.addAll(findAllChildren(configType, pIds, status, 10));
+        IPage<FormFieldDict> result = baseMapper.selectPage(page, queryWrapper);
+
+        if (result.getRecords().isEmpty()) {
+            Page<FormFieldDictVO> emptyPage = new Page<>(currentPage, numPerPage, 0);
+            emptyPage.setRecords(new ArrayList<>());
+            return emptyPage;
         }
-        //to vo
-        List<FormFieldDictVO> vos = BeanUtil.copyToList(all, FormFieldDictVO.class);
-        return new PageBeanNew<>(currentPage, numPerPage, count, buildTree(vos));
+
+        List<FormFieldDict> allRecords = new ArrayList<>(result.getRecords());
+
+        //查询子节点
+        List<Long> pIds = result.getRecords().stream()
+            .map(FormFieldDict::getId)
+            .collect(Collectors.toList());
+
+        if (!CollUtil.isEmpty(pIds)) {
+            allRecords.addAll(findAllChildren(configType, pIds, status, 10));
+        }
+
+        //转换为VO并构建树形结构
+        List<FormFieldDictVO> vos = BeanUtil.copyToList(allRecords, FormFieldDictVO.class);
+        List<FormFieldDictVO> treeVos = buildTree(vos);
+
+        //手动构建返回的IPage
+        Page<FormFieldDictVO> voPage = new Page<>(currentPage, numPerPage, result.getTotal());
+        voPage.setRecords(treeVos);
+        return voPage;
     }
 
     /**
@@ -147,7 +172,18 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
             return new ArrayList<>();
         }
         List<FormFieldDict> allChildren = new ArrayList<>();
-        List<FormFieldDict> directChildren = baseMapper.selectByExampleWithBLOBs(getFormFieldDictExample(configType, status, parentIds));
+
+        LambdaQueryWrapper<FormFieldDict> queryWrapper = new LambdaQueryWrapper<FormFieldDict>()
+            .eq(FormFieldDict::getConfigType, configType)
+            .eq(FormFieldDict::getDeleted, 0);
+
+        if (status != null) {
+            queryWrapper.eq(FormFieldDict::getStatus, status);
+        }
+        queryWrapper.in(FormFieldDict::getParentId, parentIds)
+                   .orderByAsc(FormFieldDict::getSortOrder, FormFieldDict::getName);
+
+        List<FormFieldDict> directChildren = baseMapper.selectList(queryWrapper);
 
         if (!directChildren.isEmpty()) {
             allChildren.addAll(directChildren);
@@ -164,34 +200,6 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         return allChildren;
     }
 
-    private FormFieldDictExample getTopExample(String configType, Integer status) {
-        FormFieldDictExample example = new FormFieldDictExample();
-        FormFieldDictExample.Criteria criteria = example.createCriteria()
-                .andConfigTypeEqualTo(configType)
-                .andParentIdIsNull()
-                .andDeletedEqualTo(0);
-        if (status != null) {
-            criteria.andStatusEqualTo(status);
-        }
-        example.setOrderByClause("sort_order asc,name asc");
-        return example;
-    }
-
-    private FormFieldDictExample getFormFieldDictExample(String configType, Integer status, List<Long> parentIds) {
-        FormFieldDictExample example = new FormFieldDictExample();
-        FormFieldDictExample.Criteria criteria = example.createCriteria()
-                .andConfigTypeEqualTo(configType)
-                .andDeletedEqualTo(0);
-        if (status != null) {
-            criteria.andStatusEqualTo(status);
-        }
-        if (parentIds != null) {
-            criteria.andParentIdIn(parentIds);
-        }
-        example.setOrderByClause("sort_order asc,name asc");
-        return example;
-    }
-
     /**
      * 删除表单字段配置
      *
@@ -205,7 +213,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         entity.setDeleted(1);
         entity.setUpdateTime(new Date());
         entity.setUpdatedBy(UserUtils.getUserId());
-        return baseMapper.updateByPrimaryKeySelective(entity);
+        return baseMapper.updateById(entity);
     }
 
     /**
@@ -220,9 +228,12 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         entity.setDeleted(1);
         entity.setUpdateTime(new Date());
         entity.setUpdatedBy(UserUtils.getUserId());
-        FormFieldDictExample example = new FormFieldDictExample();
-        example.createCriteria().andConfigTypeEqualTo(configType).andDeletedEqualTo(0);
-        return baseMapper.updateByExampleSelective(entity, example);
+
+        LambdaQueryWrapper<FormFieldDict> queryWrapper = new LambdaQueryWrapper<FormFieldDict>()
+            .eq(FormFieldDict::getConfigType, configType)
+            .eq(FormFieldDict::getDeleted, 0);
+
+        return baseMapper.update(entity, queryWrapper);
     }
 
     /**
@@ -238,14 +249,13 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         entity.setSortOrder(sortOrder);
         entity.setUpdateTime(new Date());
         entity.setUpdatedBy(UserUtils.getUserId());
-        return baseMapper.updateByPrimaryKeySelective(entity);
+        return baseMapper.updateById(entity);
     }
-
 
     @Transactional
     public Integer updateStatus(Long id, Integer status) {
         Long userId = UserUtils.getUserId();
-        FormFieldDict item = baseMapper.selectByPrimaryKey(id);
+        FormFieldDict item = baseMapper.selectById(id);
         if (item == null) {
             return 0;
         }
@@ -260,7 +270,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         entity.setStatus(status);
         entity.setUpdateTime(new Date());
         entity.setUpdatedBy(userId);
-        return baseMapper.updateByPrimaryKeySelective(entity);
+        return baseMapper.updateById(entity);
     }
 
     private void updateStatusChildren(String configType, List<Long> pids, Integer status, int depth, Long userId) {
@@ -270,13 +280,12 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         }
 
         // 查找所有直接子节点
-        FormFieldDictExample example = new FormFieldDictExample();
-        example.createCriteria()
-                .andConfigTypeEqualTo(configType)
-                .andParentIdIn(pids)
-                .andStatusEqualTo(status == 0 ? 1 : 0)
-                .andDeletedEqualTo(0);
-        List<FormFieldDict> children = baseMapper.selectByExample(example);
+        LambdaQueryWrapper<FormFieldDict> queryWrapper = new LambdaQueryWrapper<FormFieldDict>()
+            .eq(FormFieldDict::getConfigType, configType)
+            .in(FormFieldDict::getParentId, pids)
+            .eq(FormFieldDict::getStatus, status == 0 ? 1 : 0)
+            .eq(FormFieldDict::getDeleted, 0);
+        List<FormFieldDict> children = baseMapper.selectList(queryWrapper);
         if (children.isEmpty()) {
             log.debug("没有找到子节点，结束递归");
             return;
@@ -288,11 +297,11 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         updateEntity.setStatus(status);
         updateEntity.setUpdateTime(new Date());
         updateEntity.setUpdatedBy(userId);
-        FormFieldDictExample _example = new FormFieldDictExample();
-        _example.createCriteria()
-                .andConfigTypeEqualTo(configType)
-                .andIdIn(_ids);
-        int i = baseMapper.updateByExampleSelective(updateEntity, _example);
+
+        LambdaQueryWrapper<FormFieldDict> updateWrapper = new LambdaQueryWrapper<FormFieldDict>()
+            .eq(FormFieldDict::getConfigType, configType)
+            .in(FormFieldDict::getId, _ids);
+        int i = baseMapper.update(updateEntity, updateWrapper);
         log.debug("更新表单字段配置【{}】结果：{}", _ids, i);
         updateStatusChildren(configType, _ids, status, depth + 1, userId);
     }
@@ -303,9 +312,10 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
      * @param id
      */
     private void checkDependent(Long id) {
-        FormFieldDictExample example = new FormFieldDictExample();
-        example.createCriteria().andParentIdEqualTo(id).andDeletedEqualTo(0);
-        List<FormFieldDict> dependentDicts = baseMapper.selectByExample(example);
+        LambdaQueryWrapper<FormFieldDict> queryWrapper = new LambdaQueryWrapper<FormFieldDict>()
+            .eq(FormFieldDict::getParentId, id)
+            .eq(FormFieldDict::getDeleted, 0);
+        List<FormFieldDict> dependentDicts = baseMapper.selectList(queryWrapper);
         if (!dependentDicts.isEmpty()) {
             String sss = "";
             for (FormFieldDict item : dependentDicts) {
@@ -321,32 +331,27 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
     }
 
     public List<FormFieldDictDifyVo> getByCodesByLevel(Long agentId, String configType, List<Long> parentIds) {
-        if (StringUtil.isEmpty(configType)) {
+        if (StrUtil.isEmpty(configType)) {
             return new ArrayList<>();
         }
-        FormFieldDictExample example = new FormFieldDictExample();
-        FormFieldDictExample.Criteria criteria = example.createCriteria();
-        criteria.andStatusEqualTo(1)
-                .andConfigTypeEqualTo(configType)
-                .andDeletedEqualTo(0);
 
-
+        LambdaQueryWrapper<FormFieldDict> queryWrapper = new LambdaQueryWrapper<FormFieldDict>()
+            .eq(FormFieldDict::getStatus, 1)
+            .eq(FormFieldDict::getConfigType, configType)
+            .eq(FormFieldDict::getDeleted, 0);
         if (CollUtil.isNotEmpty(parentIds)) {
-
-            criteria.andParentIdIn(parentIds);
-
-        }else {
-            criteria.andParentIdIsNull();
+            queryWrapper.in(FormFieldDict::getParentId, parentIds);
+        } else {
+            queryWrapper.isNull(FormFieldDict::getParentId);
         }
 
-
-        example.setOrderByClause("sort_order asc,name asc");
-        List<FormFieldDict> dicts = baseMapper.selectByExampleWithBLOBs(example);
+        queryWrapper.orderByAsc(FormFieldDict::getSortOrder, FormFieldDict::getName);
+        List<FormFieldDict> dicts = baseMapper.selectList(queryWrapper);
 
         if (dicts == null) {
             return new ArrayList<>();
         }
-        List<FormFieldDictDifyVo> vos =  dicts.stream().map(o->{
+        List<FormFieldDictDifyVo> vos = dicts.stream().map(o -> {
             FormFieldDictDifyVo formFieldDictDifyVo = new FormFieldDictDifyVo();
             formFieldDictDifyVo.setId(o.getId());
             formFieldDictDifyVo.setName(o.getName());
@@ -356,18 +361,18 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         return vos;
     }
 
-
     public Map<String, List<FormFieldDictVO>> get(Map<String, FormFieldDictQ> qs) {
         if (qs == null || qs.isEmpty()) {
             return Collections.emptyMap();
         }
         Set<String> configTypes = qs.keySet();
-        FormFieldDictExample example = new FormFieldDictExample();
-        example.createCriteria()
-                .andConfigTypeIn(new ArrayList<>(configTypes))
-                .andDeletedEqualTo(0);
-        example.setOrderByClause("sort_order asc,name asc");
-        List<FormFieldDict> dicts = baseMapper.selectByExampleWithBLOBs(example);
+
+        LambdaQueryWrapper<FormFieldDict> queryWrapper = new LambdaQueryWrapper<FormFieldDict>()
+            .in(FormFieldDict::getConfigType, new ArrayList<>(configTypes))
+            .eq(FormFieldDict::getDeleted, 0)
+            .orderByAsc(FormFieldDict::getSortOrder, FormFieldDict::getName);
+
+        List<FormFieldDict> dicts = baseMapper.selectList(queryWrapper);
 
         Map<String, List<FormFieldDict>> result = dicts.stream()
                 .collect(
@@ -418,13 +423,6 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
                             configTypeDicts = Collections.emptyList();
                         }
                     }
-//
-//                    //fieldCodes 过滤
-//                    if (CollUtil.isNotEmpty(query.getFieldCodes())) {
-//                        configTypeDicts = configTypeDicts.stream()
-//                                .filter(item -> query.getFieldCodes().contains(item.getCode()))
-//                                .collect(Collectors.toList());
-//                    }
 
                     //parentId 过滤
                     if (query.getParentId() != null) {
@@ -530,14 +528,15 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
 
     public List<FormFieldDictVO> getByIds(List<Long> ids, Integer deleted) {
         Assert.notEmpty(ids, "ids cannot be empty");
-        FormFieldDictExample example = new FormFieldDictExample();
-        FormFieldDictExample.Criteria criteria = example.createCriteria()
-                .andIdIn(ids);
-        if (deleted != null) {
-            criteria.andDeletedEqualTo(deleted);
-        }
-        List<FormFieldDict> dicts = baseMapper.selectByExampleWithBLOBs(example);
 
+        LambdaQueryWrapper<FormFieldDict> queryWrapper = new LambdaQueryWrapper<FormFieldDict>()
+            .in(FormFieldDict::getId, ids);
+
+        if (deleted != null) {
+            queryWrapper.eq(FormFieldDict::getDeleted, deleted);
+        }
+
+        List<FormFieldDict> dicts = baseMapper.selectList(queryWrapper);
         return BeanUtil.copyToList(dicts, FormFieldDictVO.class);
     }
 
@@ -582,27 +581,27 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
     }
 
     private long countByCode(String configType, String code, Long notId) {
-        FormFieldDictExample example = new FormFieldDictExample();
-        FormFieldDictExample.Criteria ca = example.createCriteria()
-                .andConfigTypeEqualTo(configType)
-                .andCodeEqualTo(code)
-                .andDeletedEqualTo(0);
+        LambdaQueryWrapper<FormFieldDict> queryWrapper = new LambdaQueryWrapper<FormFieldDict>()
+            .eq(FormFieldDict::getConfigType, configType)
+            .eq(FormFieldDict::getCode, code)
+            .eq(FormFieldDict::getDeleted, 0);
+
         if (notId != null) {
-            ca.andIdNotEqualTo(notId);
+            queryWrapper.ne(FormFieldDict::getId, notId);
         }
-        return baseMapper.countByExample(example);
+        return baseMapper.selectCount(queryWrapper);
     }
 
     private long countByName(String configType, String name, Long notId) {
-        FormFieldDictExample example = new FormFieldDictExample();
-        FormFieldDictExample.Criteria ca = example.createCriteria()
-                .andConfigTypeEqualTo(configType)
-                .andNameEqualTo(name)
-                .andDeletedEqualTo(0);
+        LambdaQueryWrapper<FormFieldDict> queryWrapper = new LambdaQueryWrapper<FormFieldDict>()
+            .eq(FormFieldDict::getConfigType, configType)
+            .eq(FormFieldDict::getName, name)
+            .eq(FormFieldDict::getDeleted, 0);
+
         if (notId != null) {
-            ca.andIdNotEqualTo(notId);
+            queryWrapper.ne(FormFieldDict::getId, notId);
         }
-        return baseMapper.countByExample(example);
+        return baseMapper.selectCount(queryWrapper);
     }
 
 }

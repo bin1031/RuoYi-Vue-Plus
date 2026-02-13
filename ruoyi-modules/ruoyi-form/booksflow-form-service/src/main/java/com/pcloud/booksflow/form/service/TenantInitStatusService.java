@@ -1,9 +1,9 @@
 package com.pcloud.booksflow.form.service;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.pcloud.booksflow.form.mybatis.entity.TenantInitStatus;
-import com.pcloud.booksflow.form.mybatis.entity.TenantInitStatusExample;
-import com.pcloud.booksflow.form.mybatis.mapper.TenantInitStatusMapperExt;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.pcloud.booksflow.form.mybatis.mapper.TenantInitStatusMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
@@ -14,10 +14,7 @@ import java.util.List;
  * 管理租户初始化状态的增删改查操作
  */
 @Service
-public class TenantInitStatusService {
-
-    @Autowired
-    private TenantInitStatusMapperExt tenantInitStatusMapperExt;
+public class TenantInitStatusService extends ServiceImpl<TenantInitStatusMapper, TenantInitStatus> {
 
     /**
      * 根据租户ID获取初始化状态
@@ -26,9 +23,9 @@ public class TenantInitStatusService {
      * @return 租户初始化状态，如果不存在则返回null
      */
     public TenantInitStatus getByTenantId(Long tenantId) {
-        TenantInitStatusExample example = new TenantInitStatusExample();
-        example.createCriteria().andAgentIdEqualTo(tenantId);
-        List<TenantInitStatus> list = tenantInitStatusMapperExt.selectByExample(example);
+        LambdaQueryWrapper<TenantInitStatus> queryWrapper = new LambdaQueryWrapper<TenantInitStatus>()
+            .eq(TenantInitStatus::getAgentId, tenantId);
+        List<TenantInitStatus> list = baseMapper.selectList(queryWrapper);
         return list.isEmpty() ? null : list.get(0);
     }
 
@@ -56,7 +53,7 @@ public class TenantInitStatusService {
         status.setInitialized(initialized);
         status.setCreateTime(new Date());
         status.setUpdateTime(new Date());
-        tenantInitStatusMapperExt.insertSelective(status);
+        baseMapper.insert(status);
         return status;
     }
 
