@@ -14,7 +14,7 @@ import com.pcloud.booksflow.form.api.vo.FormPrintConfigVO;
 import com.pcloud.booksflow.form.mybatis.entity.Form;
 import com.pcloud.booksflow.form.mybatis.entity.FormPrintConfig;
 import com.pcloud.booksflow.form.mybatis.entity.FormPrintConfigExample;
-import com.pcloud.booksflow.form.mybatis.entity.FormPrintConfigWithBLOBs;
+import com.pcloud.booksflow.form.mybatis.entity.FormPrintConfigTpl;
 import com.pcloud.booksflow.form.mybatis.mapper.FormPrintConfigMapperExt;
 import com.pcloud.booksflow.form.utils.UserUtils;
 import com.pcloud.booksflow.form.utils.poi.WordTemplateProcessor;
@@ -62,10 +62,10 @@ public class FormPrintConfigService {
      * @param dto 表单打印配置对象
      * @return 创建或更新后的表单打印配置对象
      */
-    public FormPrintConfigWithBLOBs createOrUpdate(FormPrintConfigDTO dto) {
+    public FormPrintConfigTpl createOrUpdate(FormPrintConfigDTO dto) {
         // 创建操作
         FormPrintConfig config = getEntityByFormId(dto.getFormId());
-        FormPrintConfigWithBLOBs entity = new FormPrintConfigWithBLOBs();
+        FormPrintConfigTpl entity = new FormPrintConfigTpl();
         if (config != null) {
             // 更新操作
             BeanUtil.copyProperties(dto, entity, "printFields");
@@ -102,7 +102,7 @@ public class FormPrintConfigService {
         example.createCriteria()
                 .andFormIdEqualTo(formId);
         example.setOrderByClause("id desc");
-        List<FormPrintConfigWithBLOBs> formPrintConfigs = formPrintConfigMapperExt.selectByExampleWithBLOBs(example);
+        List<FormPrintConfigTpl> formPrintConfigs = formPrintConfigMapperExt.selectByExampleWithBLOBs(example);
         if (!formPrintConfigs.isEmpty()) {
             return BeanUtil.copyProperties(formPrintConfigs.get(0), FormPrintConfigVO.class);
         } else {
@@ -110,12 +110,12 @@ public class FormPrintConfigService {
         }
     }
 
-    public FormPrintConfigWithBLOBs getEntityByFormId(Long formId) {
+    public FormPrintConfigTpl getEntityByFormId(Long formId) {
         FormPrintConfigExample example = new FormPrintConfigExample();
         example.createCriteria()
                 .andFormIdEqualTo(formId);
         example.setOrderByClause("id desc");
-        List<FormPrintConfigWithBLOBs> formPrintConfigs = formPrintConfigMapperExt.selectByExampleWithBLOBs(example);
+        List<FormPrintConfigTpl> formPrintConfigs = formPrintConfigMapperExt.selectByExampleWithBLOBs(example);
         if (!formPrintConfigs.isEmpty()) {
             return formPrintConfigs.get(0);
         } else {
@@ -137,7 +137,7 @@ public class FormPrintConfigService {
         return getByFormId(form.getId());
     }
 
-    public FormPrintConfigWithBLOBs getEntityByFormCode(String formCode) {
+    public FormPrintConfigTpl getEntityByFormCode(String formCode) {
         Form form = formService.getByCode(formCode);
         if (form == null) {
             return null;
@@ -146,8 +146,8 @@ public class FormPrintConfigService {
     }
 
     public int updateMode(FormPrintConfigModeDTO dto) {
-        FormPrintConfigWithBLOBs entity = new FormPrintConfigWithBLOBs();
-        FormPrintConfigWithBLOBs config = getEntityByFormId(dto.getFormId());
+        FormPrintConfigTpl entity = new FormPrintConfigTpl();
+        FormPrintConfigTpl config = getEntityByFormId(dto.getFormId());
         if (config != null) {
             entity.setId(config.getId());
             entity.setMode(dto.getMode());
@@ -163,8 +163,8 @@ public class FormPrintConfigService {
     public void createOrUpdate(FormPrintConfigUploadDTO dto) {
         // 创建操作
         Long userId = UserUtils.getUserId();
-        FormPrintConfigWithBLOBs upEntity = new FormPrintConfigWithBLOBs();
-        FormPrintConfigWithBLOBs _config = getEntityByFormId(dto.getFormId());
+        FormPrintConfigTpl upEntity = new FormPrintConfigTpl();
+        FormPrintConfigTpl _config = getEntityByFormId(dto.getFormId());
         if (_config != null) {
             // 更新操作
             BeanUtil.copyProperties(dto, upEntity);
@@ -209,7 +209,7 @@ public class FormPrintConfigService {
         log.info("dify response: {}", response);
 
         //更新
-        FormPrintConfigWithBLOBs upEntity = new FormPrintConfigWithBLOBs();
+        FormPrintConfigTpl upEntity = new FormPrintConfigTpl();
         upEntity.setId(entity.getId());
         upEntity.setFileWpsId(fileId);
         return formPrintConfigMapperExt.updateByPrimaryKeySelective(upEntity);
@@ -227,7 +227,7 @@ public class FormPrintConfigService {
         String fileId = fileRecord.getFileId();
 
         //更新
-        FormPrintConfigWithBLOBs upEntity = new FormPrintConfigWithBLOBs();
+        FormPrintConfigTpl upEntity = new FormPrintConfigTpl();
         upEntity.setId(_entity.getId());
         upEntity.setFileWpsId(fileId);
         return formPrintConfigMapperExt.updateByPrimaryKeySelective(upEntity);

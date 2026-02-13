@@ -6,7 +6,7 @@ import com.pcloud.booksflow.form.api.dto.FormPrintConfigModeDTO;
 import com.pcloud.booksflow.form.api.dto.FormPrintConfigUploadDTO;
 import com.pcloud.booksflow.form.api.dto.FormPrintDTO;
 import com.pcloud.booksflow.form.api.vo.FormPrintConfigVO;
-import com.pcloud.booksflow.form.mybatis.entity.FormPrintConfigWithBLOBs;
+import com.pcloud.booksflow.form.mybatis.entity.FormPrintConfigTpl;
 import com.pcloud.booksflow.form.service.FormPrintConfigService;
 import com.pcloud.common.dto.ResponseDto;
 import com.pcloud.common.entity.UploadResultInfo;
@@ -39,7 +39,7 @@ public class FormPrintConfigController {
      */
     @ApiOperation("创建或更新表单打印配置")
     @PostMapping("/createOrUpdate")
-    public ResponseDto<FormPrintConfigWithBLOBs> createOrUpdate(@Validated @RequestBody FormPrintConfigDTO dto) {
+    public ResponseDto<FormPrintConfigTpl> createOrUpdate(@Validated @RequestBody FormPrintConfigDTO dto) {
         return new ResponseDto<>(formPrintConfigService.createOrUpdate(dto));
     }
 
