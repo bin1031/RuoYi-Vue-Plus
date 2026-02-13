@@ -99,16 +99,6 @@ public class FormPrintConfig implements Serializable {
     private String fileType;
 
     /**
-     * file_wps_id
-     */
-    private String fileWpsId;
-
-    /**
-     * AI模板文件url
-     */
-    private String fileUrlAi;
-
-    /**
      * 模板文件url
      */
     private String fileUrl;

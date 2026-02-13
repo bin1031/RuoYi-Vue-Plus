@@ -22,8 +22,6 @@
     <result column="file_size" jdbcType="INTEGER" property="fileSize" />
     <result column="file_name" jdbcType="VARCHAR" property="fileName" />
     <result column="file_type" jdbcType="VARCHAR" property="fileType" />
-    <result column="file_wps_id" jdbcType="VARCHAR" property="fileWpsId" />
-    <result column="file_url_ai" jdbcType="VARCHAR" property="fileUrlAi" />
     <result column="file_url" jdbcType="VARCHAR" property="fileUrl" />
     <result column="mode" jdbcType="INTEGER" property="mode" />
     <result column="created_by" jdbcType="BIGINT" property="createdBy" />

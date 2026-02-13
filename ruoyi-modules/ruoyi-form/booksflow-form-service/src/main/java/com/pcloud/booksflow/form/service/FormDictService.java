@@ -2,13 +2,14 @@ package com.pcloud.booksflow.form.service;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.pcloud.booksflow.form.api.dto.FormDictDTO;
 import com.pcloud.booksflow.form.mybatis.entity.FormDict;
 import com.pcloud.booksflow.form.mybatis.entity.FormDictExample;
 import com.pcloud.booksflow.form.mybatis.entity.FormFieldDict;
 import com.pcloud.booksflow.form.mybatis.mapper.FormDictMapper;
-import com.pcloud.booksflow.form.mybatis.mapper.FormDictMapperExt;
 import com.pcloud.booksflow.form.mybatis.mapper.FormFieldDictMapper;
 import com.pcloud.booksflow.form.utils.UserUtils;
 import com.pcloud.common.exceptions.BizException;
@@ -74,7 +75,7 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
      * @return 表单字典对象
      */
     public FormDict getById(Long id) {
-        return baseMapper.selectByPrimaryKey(id);
+        return baseMapper.selectById(id);
     }
 
     /**
@@ -98,7 +99,7 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
         entity.setDeleted(1);
         entity.setUpdatedBy(UserUtils.getUserId());
         entity.setUpdateTime(new Date());
-        return baseMapper.updateByPrimaryKeySelective(entity);
+        return baseMapper.updateById(entity);
     }
 
     /**
@@ -108,12 +109,12 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
      * @return 表单字典列表
      */
     public List<FormDict> listByName(String name) {
-        FormDictExample example = new FormDictExample();
-        FormDictExample.Criteria criteria = example.createCriteria().andDeletedEqualTo(0);
+        LambdaQueryWrapper<FormDict> queryWrapper = new LambdaQueryWrapper<FormDict>()
+            .eq(FormDict::getDeleted, 0);
         if (name != null && !name.isEmpty()) {
-            criteria.andNameLike(name + "%");
+            queryWrapper.likeRight(FormDict::getName, name);
         }
-        return baseMapper.selectByExample(example);
+        return baseMapper.selectList(queryWrapper);
     }
 
     /**
@@ -126,21 +127,21 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
      * @return 分页结果
      */
     public PageBeanNew<FormDict> listByNameAndCode(String name, String code, Integer currentPage, Integer numPerPage) {
-        FormDictExample example = new FormDictExample();
-        FormDictExample.Criteria criteria = example.createCriteria().andDeletedEqualTo(0);
+        LambdaQueryWrapper<FormDict> queryWrapper = new LambdaQueryWrapper<FormDict>()
+            .eq(FormDict::getDeleted, 0)
+            .orderByDesc(FormDict::getId);
 
         if (StrUtil.isNotBlank(name)) {
-            criteria.andNameLike("%" + name + "%");
+            queryWrapper.like(FormDict::getName, name);
         }
 
         if (StrUtil.isNotBlank(code)) {
-            criteria.andCodeLike("%" + code + "%");
+            queryWrapper.like(FormDict::getCode, code);
         }
 
-        example.setOrderByClause("id desc");
-        int count = (int) baseMapper.countByExample(example);
-        List<FormDict> records = baseMapper.selectByExampleWithPaging(example, currentPage * numPerPage, numPerPage);
-        return new PageBeanNew<>(currentPage, numPerPage, count, records);
+        Page<FormDict> page = new Page<>(currentPage, numPerPage);
+        Page<FormDict> result = baseMapper.selectPage(page, queryWrapper);
+        return new PageBeanNew<>(currentPage, numPerPage, (int) result.getTotal(), result.getRecords());
     }
 
     /**
@@ -151,33 +152,30 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
      * @return 表单字典对象
      */
     private long countByCode(String code, Long notId) {
-        FormDictExample example = new FormDictExample();
-        FormDictExample.Criteria criteria = example.createCriteria()
-                .andCodeEqualTo(code)
-                .andDeletedEqualTo(0);
+        LambdaQueryWrapper<FormDict> queryWrapper = new LambdaQueryWrapper<FormDict>()
+            .eq(FormDict::getCode, code)
+            .eq(FormDict::getDeleted, 0);
         if (notId != null) {
-            criteria.andIdNotEqualTo(notId);
+            queryWrapper.ne(FormDict::getId, notId);
         }
-        return baseMapper.countByExample(example);
+        return baseMapper.selectCount(queryWrapper);
     }
 
     private long countByName(String name, Long notId) {
-        FormDictExample example = new FormDictExample();
-        FormDictExample.Criteria criteria = example.createCriteria()
-                .andNameEqualTo(name)
-                .andDeletedEqualTo(0);
+        LambdaQueryWrapper<FormDict> queryWrapper = new LambdaQueryWrapper<FormDict>()
+            .eq(FormDict::getName, name)
+            .eq(FormDict::getDeleted, 0);
         if (notId != null) {
-            criteria.andIdNotEqualTo(notId);
+            queryWrapper.ne(FormDict::getId, notId);
         }
-        return baseMapper.countByExample(example);
+        return baseMapper.selectCount(queryWrapper);
     }
 
     public List<FormDict> list(List<String> configTypes) {
-        FormDictExample example = new FormDictExample();
-        example.createCriteria()
-                .andCodeIn(configTypes)
-                .andDeletedEqualTo(0);
-        return baseMapper.selectByExample(example);
+        LambdaQueryWrapper<FormDict> queryWrapper = new LambdaQueryWrapper<FormDict>()
+            .in(FormDict::getCode, configTypes)
+            .eq(FormDict::getDeleted, 0);
+        return baseMapper.selectList(queryWrapper);
     }
 
     @Transactional
@@ -185,7 +183,7 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
         for (FormDict dict : dicts) {
             dict.setId(null);
         }
-        return baseMapper.batchInsert(dicts);
+        return baseMapper.insertBatchSomeColumn(dicts);
     }
 
     /**
@@ -197,11 +195,10 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
         if(codes == null || codes.isEmpty()){
             return new HashSet<>();
         }
-        FormDictExample example = new FormDictExample();
-        example.createCriteria()
-                .andCodeIn(new ArrayList<>(codes))
-                .andDeletedEqualTo(0);
-        List<FormDict> list = baseMapper.selectByExample(example);
+        LambdaQueryWrapper<FormDict> queryWrapper = new LambdaQueryWrapper<FormDict>()
+            .in(FormDict::getCode, new ArrayList<>(codes))
+            .eq(FormDict::getDeleted, 0);
+        List<FormDict> list = baseMapper.selectList(queryWrapper);
         if (list.isEmpty()) {
             return codes;
         }

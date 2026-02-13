@@ -38,10 +38,6 @@ GET {{baseUrl}}/form-print-config/get?formId=1
 Token: {{token}}
 
 
-### updateTplFileWpsId
-GET {{baseUrl}}form-print-config/updateTplFileWpsId?formPrintConfigTplId=1
-Token: {{token}}
-
 
 ### form-print-config/print
 POST {{baseUrl}}form-print-config/print

@@ -95,7 +95,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
             criteria.andStatusEqualTo(status);
         }
         example.setOrderByClause("sort_order asc,name asc");
-        List<FormFieldDict> dicts = formFieldDictMapperExt.selectByExampleWithBLOBs(example);
+        List<FormFieldDict> dicts = baseMapper.selectByExampleWithBLOBs(example);
         //level参数过滤
         if (level != null) {
             final int _l;
@@ -119,11 +119,11 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
     public PageBeanNew<FormFieldDictVO> page(String configType, String queryStr, Integer status, Integer currentPage, Integer numPerPage) {
         //查询 顶级节点
         FormFieldDictExample example = getTopExample(configType, status);
-        int count = (int) formFieldDictMapperExt.countByExampleExt(example, queryStr);
+        int count = (int) baseMapper.countByExampleExt(example, queryStr);
         if (count == 0) {
             return new PageBeanNew<>(currentPage, numPerPage, 0, new ArrayList<>());
         }
-        List<FormFieldDict> records = formFieldDictMapperExt.selectByExampleWithPagingBLOBs(example, currentPage * numPerPage, numPerPage, queryStr);
+        List<FormFieldDict> records = baseMapper.selectByExampleWithPagingBLOBs(example, currentPage * numPerPage, numPerPage, queryStr);
         if (CollUtil.isEmpty(records)) {
             return new PageBeanNew<>(currentPage, numPerPage, 0, new ArrayList<>());
         }
@@ -147,7 +147,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
             return new ArrayList<>();
         }
         List<FormFieldDict> allChildren = new ArrayList<>();
-        List<FormFieldDict> directChildren = formFieldDictMapperExt.selectByExampleWithBLOBs(getFormFieldDictExample(configType, status, parentIds));
+        List<FormFieldDict> directChildren = baseMapper.selectByExampleWithBLOBs(getFormFieldDictExample(configType, status, parentIds));
 
         if (!directChildren.isEmpty()) {
             allChildren.addAll(directChildren);
@@ -205,7 +205,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         entity.setDeleted(1);
         entity.setUpdateTime(new Date());
         entity.setUpdatedBy(UserUtils.getUserId());
-        return formFieldDictMapperExt.updateByPrimaryKeySelective(entity);
+        return baseMapper.updateByPrimaryKeySelective(entity);
     }
 
     /**
@@ -222,7 +222,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         entity.setUpdatedBy(UserUtils.getUserId());
         FormFieldDictExample example = new FormFieldDictExample();
         example.createCriteria().andConfigTypeEqualTo(configType).andDeletedEqualTo(0);
-        return formFieldDictMapperExt.updateByExampleSelective(entity, example);
+        return baseMapper.updateByExampleSelective(entity, example);
     }
 
     /**
@@ -238,14 +238,14 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         entity.setSortOrder(sortOrder);
         entity.setUpdateTime(new Date());
         entity.setUpdatedBy(UserUtils.getUserId());
-        return formFieldDictMapperExt.updateByPrimaryKeySelective(entity);
+        return baseMapper.updateByPrimaryKeySelective(entity);
     }
 
 
     @Transactional
     public Integer updateStatus(Long id, Integer status) {
         Long userId = UserUtils.getUserId();
-        FormFieldDict item = formFieldDictMapperExt.selectByPrimaryKey(id);
+        FormFieldDict item = baseMapper.selectByPrimaryKey(id);
         if (item == null) {
             return 0;
         }
@@ -260,7 +260,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         entity.setStatus(status);
         entity.setUpdateTime(new Date());
         entity.setUpdatedBy(userId);
-        return formFieldDictMapperExt.updateByPrimaryKeySelective(entity);
+        return baseMapper.updateByPrimaryKeySelective(entity);
     }
 
     private void updateStatusChildren(String configType, List<Long> pids, Integer status, int depth, Long userId) {
@@ -276,7 +276,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
                 .andParentIdIn(pids)
                 .andStatusEqualTo(status == 0 ? 1 : 0)
                 .andDeletedEqualTo(0);
-        List<FormFieldDict> children = formFieldDictMapperExt.selectByExample(example);
+        List<FormFieldDict> children = baseMapper.selectByExample(example);
         if (children.isEmpty()) {
             log.debug("没有找到子节点，结束递归");
             return;
@@ -292,7 +292,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         _example.createCriteria()
                 .andConfigTypeEqualTo(configType)
                 .andIdIn(_ids);
-        int i = formFieldDictMapperExt.updateByExampleSelective(updateEntity, _example);
+        int i = baseMapper.updateByExampleSelective(updateEntity, _example);
         log.debug("更新表单字段配置【{}】结果：{}", _ids, i);
         updateStatusChildren(configType, _ids, status, depth + 1, userId);
     }
@@ -305,7 +305,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
     private void checkDependent(Long id) {
         FormFieldDictExample example = new FormFieldDictExample();
         example.createCriteria().andParentIdEqualTo(id).andDeletedEqualTo(0);
-        List<FormFieldDict> dependentDicts = formFieldDictMapperExt.selectByExample(example);
+        List<FormFieldDict> dependentDicts = baseMapper.selectByExample(example);
         if (!dependentDicts.isEmpty()) {
             String sss = "";
             for (FormFieldDict item : dependentDicts) {
@@ -341,7 +341,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
 
 
         example.setOrderByClause("sort_order asc,name asc");
-        List<FormFieldDict> dicts = formFieldDictMapperExt.selectByExampleWithBLOBs(example);
+        List<FormFieldDict> dicts = baseMapper.selectByExampleWithBLOBs(example);
 
         if (dicts == null) {
             return new ArrayList<>();
@@ -367,7 +367,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
                 .andConfigTypeIn(new ArrayList<>(configTypes))
                 .andDeletedEqualTo(0);
         example.setOrderByClause("sort_order asc,name asc");
-        List<FormFieldDict> dicts = formFieldDictMapperExt.selectByExampleWithBLOBs(example);
+        List<FormFieldDict> dicts = baseMapper.selectByExampleWithBLOBs(example);
 
         Map<String, List<FormFieldDict>> result = dicts.stream()
                 .collect(
@@ -536,7 +536,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         if (deleted != null) {
             criteria.andDeletedEqualTo(deleted);
         }
-        List<FormFieldDict> dicts = formFieldDictMapperExt.selectByExampleWithBLOBs(example);
+        List<FormFieldDict> dicts = baseMapper.selectByExampleWithBLOBs(example);
 
         return BeanUtil.copyToList(dicts, FormFieldDictVO.class);
     }
@@ -555,7 +555,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
             }
             list.add(new DictCodesDTO(configType, itemCodes));
         });
-        List<FormFieldDict> data = formFieldDictMapperExt.getByCodes(list);
+        List<FormFieldDict> data = baseMapper.getByCodes(list);
         if (CollUtil.isEmpty(data)) {
             return new HashMap<>();
         }
@@ -590,7 +590,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         if (notId != null) {
             ca.andIdNotEqualTo(notId);
         }
-        return formFieldDictMapperExt.countByExample(example);
+        return baseMapper.countByExample(example);
     }
 
     private long countByName(String configType, String name, Long notId) {
@@ -602,7 +602,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         if (notId != null) {
             ca.andIdNotEqualTo(notId);
         }
-        return formFieldDictMapperExt.countByExample(example);
+        return baseMapper.countByExample(example);
     }
 
 }

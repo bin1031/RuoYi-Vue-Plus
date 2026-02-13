@@ -47,12 +47,6 @@ public class FormPrintConfigVO implements Serializable {
     @ApiModelProperty(value = "fileType")
     private String fileType;
 
-    @ApiModelProperty(value = "fileUrlAi")
-    private String fileUrlAi;
-
-    @ApiModelProperty(value = "fileWpsId")
-    private String fileWpsId;
-
     private Long createdBy;
 
     private Long updatedBy;

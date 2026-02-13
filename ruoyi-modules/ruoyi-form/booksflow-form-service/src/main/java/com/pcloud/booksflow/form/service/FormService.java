@@ -5,7 +5,7 @@ import com.pcloud.booksflow.form.api.constant.BaseConstant;
 import com.pcloud.booksflow.form.mybatis.entity.*;
 import com.pcloud.booksflow.form.mybatis.mapper.FormMapperExt;
 import com.pcloud.booksflow.form.utils.TenantHelper;
-import com.pcloud.common.exceptions.BizException;
+import org.dromara.common.core.exception.ServiceException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
@@ -37,7 +37,7 @@ public class FormService {
             throw new ServiceException("名称已存在: " + form.getName());
         }
         form.setId(null);
-        formMapperExt.insertSelective(form);
+        formMapper.insert(form);
         return form;
     }
 
