@@ -17,7 +17,7 @@
         <module>ruoyi-system</module>
         <module>ruoyi-system-saas</module>
         <module>ruoyi-workflow</module>
-        <module>ruoyi-form</module>
+        <module>ruoyi-md-form</module>
     </modules>
 
     <artifactId>ruoyi-modules</artifactId>

@@ -63,7 +63,7 @@
 
         <dependency>
             <groupId>org.dromara</groupId>
-            <artifactId>booksflow-form-service</artifactId>
+            <artifactId>ruoyi-md-form-service</artifactId>
         </dependency>
 
         <!-- SpringCloud Alibaba Nacos -->
