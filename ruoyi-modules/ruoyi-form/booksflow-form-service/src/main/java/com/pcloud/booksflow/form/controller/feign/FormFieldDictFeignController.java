@@ -6,12 +6,10 @@ import com.pcloud.booksflow.form.api.dto.FormFieldDictQ;
 import com.pcloud.booksflow.form.api.vo.FormFieldDictDifyVo;
 import com.pcloud.booksflow.form.api.vo.FormFieldDictVO;
 import com.pcloud.booksflow.form.feign.FormFieldDictFeignClient;
-import com.pcloud.booksflow.form.mybatis.entity.FormFieldDict;
-import com.pcloud.booksflow.form.mybatis.entity.FormFieldDictExample;
 import com.pcloud.booksflow.form.service.FormDictService;
 import com.pcloud.booksflow.form.service.FormFieldDictService;
 import com.pcloud.booksflow.form.utils.TenantHelper;
-import com.pcloud.common.utils.string.StringUtil;
+import jodd.util.StringUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -89,7 +87,7 @@ public class FormFieldDictFeignController implements FormFieldDictFeignClient {
         if (StringUtil.isEmpty(configType)) {
             return new ArrayList<>();
         }
-        return TenantHelper.dynamic(BaseConstant.TplTenantId,()->formFieldDictService.getByCodesByLevel(agentId,configType,parentIds));
+        return TenantHelper.dynamic(BaseConstant.TplTenantId, () -> formFieldDictService.getByCodesByLevel(agentId, configType, parentIds));
     }
 
     @Override

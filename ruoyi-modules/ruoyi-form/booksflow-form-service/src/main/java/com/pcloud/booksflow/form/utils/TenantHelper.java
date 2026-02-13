@@ -1,11 +1,12 @@
 package com.pcloud.booksflow.form.utils;
 
 import cn.hutool.core.util.StrUtil;
-import com.pcloud.mybatis.Interceptor.tenant.plugins.IgnoreStrategy;
-import com.pcloud.mybatis.Interceptor.tenant.plugins.InterceptorIgnoreHelper;
+import com.baomidou.mybatisplus.core.plugins.IgnoreStrategy;
+import com.baomidou.mybatisplus.core.plugins.InterceptorIgnoreHelper;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.common.tenant.helper.LoginHelper;
 
 import java.util.Stack;
 import java.util.function.Supplier;
@@ -152,7 +153,7 @@ public class TenantHelper {
     public static Long getTenantId() {
         String dynamic = getDynamic();
         if (StrUtil.isBlank(dynamic)) {
-            Long tenantId = UserUtils.getTenantId();
+            Long tenantId = Long.valueOf(LoginHelper.getTenantId());
             log.info("获取 token 租户id: {}", tenantId);
             return tenantId;
         } else {

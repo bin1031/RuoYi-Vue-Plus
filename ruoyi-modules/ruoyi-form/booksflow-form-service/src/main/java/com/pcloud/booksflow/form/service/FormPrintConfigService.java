@@ -1,7 +1,7 @@
 package com.pcloud.booksflow.form.service;
 
 import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.convert.Convert;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.pcloud.booksflow.form.api.dto.FormPrintConfigDTO;
 import com.pcloud.booksflow.form.api.dto.FormPrintConfigModeDTO;
@@ -11,27 +11,19 @@ import com.pcloud.booksflow.form.api.vo.FormPrintConfigVO;
 import com.pcloud.booksflow.form.mybatis.entity.Form;
 import com.pcloud.booksflow.form.mybatis.entity.FormPrintConfig;
 import com.pcloud.booksflow.form.mybatis.mapper.FormPrintConfigMapper;
-import com.pcloud.booksflow.form.utils.UserUtils;
-import com.pcloud.booksflow.form.utils.poi.WordTemplateProcessor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.StringUtils;
-import org.dromara.common.json.utils.JsonUtils;
 import org.dromara.common.oss.core.OssClient;
 import org.dromara.common.oss.entity.UploadResult;
 import org.dromara.common.oss.factory.OssFactory;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.dromara.common.tenant.helper.LoginHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * FormPrintConfig Service 实现增删改查业务逻辑
@@ -55,14 +47,14 @@ public class FormPrintConfigService extends ServiceImpl<FormPrintConfigMapper, F
         if (entity != null) {
             // 更新操作
             BeanUtil.copyProperties(dto, entity, "printFields");
-            entity.setUpdatedBy(UserUtils.getUserId());
+            entity.setUpdatedBy(LoginHelper.getUserId());
             entity.setUpdateTime(new Date());
             entity.setId(entity.getId());
             baseMapper.updateById(entity);
         } else {
             entity = new FormPrintConfig();
             BeanUtil.copyProperties(dto, entity, "printFields");
-            entity.setCreatedBy(UserUtils.getUserId());
+            entity.setCreatedBy(LoginHelper.getUserId());
             entity.setCreateTime(new Date());
             baseMapper.insert(entity);
         }
@@ -130,7 +122,7 @@ public class FormPrintConfigService extends ServiceImpl<FormPrintConfigMapper, F
             return baseMapper.updateById(entity);
         } else {
             entity.setMode(dto.getMode());
-            entity.setCreatedBy(UserUtils.getUserId());
+            entity.setCreatedBy(LoginHelper.getUserId());
             entity.setCreateTime(new Date());
             return baseMapper.insert(entity);
         }
@@ -138,7 +130,7 @@ public class FormPrintConfigService extends ServiceImpl<FormPrintConfigMapper, F
 
     public Long createOrUpdate(FormPrintConfigUploadDTO dto) {
         // 创建操作
-        Long userId = UserUtils.getUserId();
+        Long userId = LoginHelper.getUserId();
         FormPrintConfig upEntity = new FormPrintConfig();
         FormPrintConfig _config = getEntityByFormId(dto.getFormId());
         if (_config != null) {

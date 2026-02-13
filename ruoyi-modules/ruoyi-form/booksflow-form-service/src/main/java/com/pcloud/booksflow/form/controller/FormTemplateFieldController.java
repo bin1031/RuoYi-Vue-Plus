@@ -3,7 +3,7 @@ package com.pcloud.booksflow.form.controller;
 import com.pcloud.booksflow.form.api.constant.BaseConstant;
 import com.pcloud.booksflow.form.mybatis.entity.FormTemplateField;
 import com.pcloud.booksflow.form.service.FormTemplateFieldService;
-import com.pcloud.common.dto.ResponseDto;
+
 import io.swagger.annotations.Api;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -28,8 +28,8 @@ public class FormTemplateFieldController {
      * @return 创建后的表单模板字段对象
      */
     @PostMapping("/create")
-    public ResponseDto<FormTemplateField> create(@RequestBody FormTemplateField formTemplateField) {
-        return new ResponseDto<>(formTemplateFieldService.create(formTemplateField));
+    public FormTemplateField create(@RequestBody FormTemplateField formTemplateField) {
+        return formTemplateFieldService.create(formTemplateField);
     }
 
     /**
@@ -39,8 +39,8 @@ public class FormTemplateFieldController {
      * @return 表单模板字段对象
      */
     @GetMapping("/get")
-    public ResponseDto<FormTemplateField> getById(@RequestParam Long id) {
-        return new ResponseDto<>(formTemplateFieldService.getById(id));
+    public FormTemplateField getById(@RequestParam Long id) {
+        return formTemplateFieldService.getById(id);
     }
 
     /**
@@ -51,8 +51,8 @@ public class FormTemplateFieldController {
      * @return 更新后的表单模板字段对象
      */
     @PostMapping("/update")
-    public ResponseDto<Integer> update(@RequestParam Long id, @RequestBody FormTemplateField formTemplateField) {
-        return new ResponseDto<>(formTemplateFieldService.update(id, formTemplateField));
+    public Integer update(@RequestParam Long id, @RequestBody FormTemplateField formTemplateField) {
+        return formTemplateFieldService.update(id, formTemplateField);
     }
 
     /**
@@ -62,7 +62,7 @@ public class FormTemplateFieldController {
      * @return 删除结果
      */
     @PostMapping("/delete")
-    public ResponseDto<Integer> delete(@RequestParam Long id) {
-        return new ResponseDto<>(formTemplateFieldService.delete(id));
+    public Integer delete(@RequestParam Long id) {
+        return formTemplateFieldService.delete(id);
     }
 }

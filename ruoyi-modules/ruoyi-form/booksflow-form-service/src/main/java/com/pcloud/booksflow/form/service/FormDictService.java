@@ -3,18 +3,15 @@ package com.pcloud.booksflow.form.service;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.pcloud.booksflow.form.api.dto.FormDictDTO;
 import com.pcloud.booksflow.form.mybatis.entity.FormDict;
-
-import com.pcloud.booksflow.form.mybatis.entity.FormFieldDict;
 import com.pcloud.booksflow.form.mybatis.mapper.FormDictMapper;
-import com.pcloud.booksflow.form.mybatis.mapper.FormFieldDictMapper;
-import com.pcloud.booksflow.form.utils.UserUtils;
-import org.dromara.common.core.exception.ServiceException;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.common.core.exception.ServiceException;
+import org.dromara.common.tenant.helper.LoginHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -52,7 +49,7 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
             FormDict entity = new FormDict();
             BeanUtil.copyProperties(dto, entity);
             entity.setDeleted(0);
-            entity.setCreatedBy(UserUtils.getUserId());
+            entity.setCreatedBy(LoginHelper.getUserId());
             entity.setCreateTime(new Date());
             baseMapper.insert(entity);
             return entity.getId();
@@ -61,7 +58,7 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
             FormDict entity = new FormDict();
             BeanUtil.copyProperties(dto, entity);
             entity.setId(dto.getId());
-            entity.setUpdatedBy(UserUtils.getUserId());
+            entity.setUpdatedBy(LoginHelper.getUserId());
             entity.setUpdateTime(new Date());
             baseMapper.updateById(entity);
             return entity.getId();
@@ -97,7 +94,7 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
         FormDict entity = new FormDict();
         entity.setId(id);
         entity.setDeleted(1);
-        entity.setUpdatedBy(UserUtils.getUserId());
+        entity.setUpdatedBy(LoginHelper.getUserId());
         entity.setUpdateTime(new Date());
         return baseMapper.updateById(entity);
     }
@@ -188,11 +185,12 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
 
     /**
      * 获取 codes 中，不在当前租户中表单字典中的 code
+     *
      * @param codes codes
      * @return code
      */
     public Set<String> getNotExistConfigCode(Set<String> codes) {
-        if(codes == null || codes.isEmpty()){
+        if (codes == null || codes.isEmpty()) {
             return new HashSet<>();
         }
         LambdaQueryWrapper<FormDict> queryWrapper = new LambdaQueryWrapper<FormDict>()

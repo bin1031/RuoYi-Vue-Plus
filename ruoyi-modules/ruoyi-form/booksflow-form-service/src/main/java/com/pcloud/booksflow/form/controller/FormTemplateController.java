@@ -4,11 +4,10 @@ import com.pcloud.booksflow.form.api.constant.BaseConstant;
 import com.pcloud.booksflow.form.api.dto.FormTemplateDTO;
 import com.pcloud.booksflow.form.api.vo.FormTemplateVO;
 import com.pcloud.booksflow.form.service.FormTemplateService;
-import com.pcloud.common.dto.ResponseDto;
-import com.pcloud.common.exceptions.BizException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
+import org.dromara.common.core.exception.ServiceException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -33,8 +32,8 @@ public class FormTemplateController {
      * @return 更新后的表单模板对象
      */
     @PostMapping("/saveByVersion")
-    public ResponseDto<Long> saveByVersion(@Validated @RequestBody FormTemplateDTO dto) {
-        return new ResponseDto<>(formTemplateService.saveUpVersion(dto).getId());
+    public Long saveByVersion(@Validated @RequestBody FormTemplateDTO dto) {
+        return formTemplateService.saveUpVersion(dto).getId();
     }
 
     /**
@@ -44,10 +43,10 @@ public class FormTemplateController {
      * @return 表单模板对象
      */
     @GetMapping("/get")
-    public ResponseDto<FormTemplateVO> getById(@RequestParam Long id,
-                                               @RequestParam(required = false) Boolean show,
-                                               @RequestParam(required = false) Boolean tree) {
-        return new ResponseDto<>(formTemplateService.getVOById(id, show, tree));
+    public FormTemplateVO getById(@RequestParam Long id,
+                                  @RequestParam(required = false) Boolean show,
+                                  @RequestParam(required = false) Boolean tree) {
+        return formTemplateService.getVOById(id, show, tree);
     }
 
     /**
@@ -57,21 +56,21 @@ public class FormTemplateController {
      */
     @ApiOperation(value = "获取最新版本表单模板", notes = "根据formId或formCode 获取最新版本的表单模板")
     @GetMapping("/get/maxVersion")
-    public ResponseDto<FormTemplateVO> getMaxVersion(@ApiParam(value = "表单编码，参数二选一")
-                                                     @RequestParam(required = false) String formCode,
-                                                     @ApiParam(value = "表单id，参数二选一")
-                                                     @RequestParam(required = false) Long formId,
-                                                     @ApiParam(value = "是否显示")
-                                                     @RequestParam(required = false) Boolean show,
-                                                     @ApiParam(value = "tree")
-                                                     @RequestParam(required = false) Boolean tree) {
+    public FormTemplateVO getMaxVersion(@ApiParam(value = "表单编码，参数二选一")
+                                        @RequestParam(required = false) String formCode,
+                                        @ApiParam(value = "表单id，参数二选一")
+                                        @RequestParam(required = false) Long formId,
+                                        @ApiParam(value = "是否显示")
+                                        @RequestParam(required = false) Boolean show,
+                                        @ApiParam(value = "tree")
+                                        @RequestParam(required = false) Boolean tree) {
         if (formId == null && formCode == null) {
             throw new ServiceException("formId or formCode is required");
         }
         if (formCode != null) {
-            return new ResponseDto<>(formTemplateService.getVOMaxVersion(formCode, show, tree));
+            return formTemplateService.getVOMaxVersion(formCode, show, tree);
         } else {
-            return new ResponseDto<>(formTemplateService.getVOMaxVersion(formId, show, tree));
+            return formTemplateService.getVOMaxVersion(formId, show, tree);
         }
     }
 

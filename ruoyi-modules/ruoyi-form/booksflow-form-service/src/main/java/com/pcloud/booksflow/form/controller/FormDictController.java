@@ -1,5 +1,6 @@
 package com.pcloud.booksflow.form.controller;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.pcloud.booksflow.form.api.constant.BaseConstant;
 import com.pcloud.booksflow.form.api.dto.FormDictDTO;
 import com.pcloud.booksflow.form.api.dto.FormFieldDictDTO;
@@ -10,12 +11,10 @@ import com.pcloud.booksflow.form.mybatis.entity.FormDict;
 import com.pcloud.booksflow.form.service.FormDictService;
 import com.pcloud.booksflow.form.service.FormFieldDictService;
 import com.pcloud.booksflow.form.service.TenantInitializationService;
-import com.pcloud.booksflow.form.utils.UserUtils;
-import com.pcloud.common.dto.ResponseDto;
-import com.pcloud.common.page.PageBeanNew;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.common.tenant.helper.LoginHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -46,7 +45,7 @@ public class FormDictController {
      */
     @ApiOperation(value = "后端自用-勿动！！！-设置成模板")
     @PostMapping("/copy")
-    public ResponseDto<Boolean> copy(@RequestParam Long sourceTenantId, @RequestParam(required = false) Long targetTenantId,
+    public Boolean copy(@RequestParam Long sourceTenantId, @RequestParam(required = false) Long targetTenantId,
                                      @RequestBody List<String> configTypes) {
         Long targetId;
         if (targetTenantId == null) {
@@ -54,7 +53,7 @@ public class FormDictController {
         } else {
             targetId = targetTenantId;
         }
-        return new ResponseDto<>(tenantInitializationService.copyDict(sourceTenantId, targetId, configTypes));
+        return tenantInitializationService.copyDict(sourceTenantId, targetId, configTypes);
     }
 
     /**
@@ -65,8 +64,8 @@ public class FormDictController {
      */
     @ApiOperation("创建或更新表单字典")
     @PostMapping("/createOrUpdate")
-    public ResponseDto<Long> createOrUpdate(@Validated @RequestBody FormDictDTO dto) {
-        return new ResponseDto<>(formDictService.createOrUpdate(dto));
+    public Long createOrUpdate(@Validated @RequestBody FormDictDTO dto) {
+        return formDictService.createOrUpdate(dto);
     }
 
     /**
@@ -77,8 +76,8 @@ public class FormDictController {
      */
     @ApiOperation("根据ID获取表单字典")
     @GetMapping("/get")
-    public ResponseDto<FormDict> getById(@RequestParam Long id) {
-        return new ResponseDto<>(formDictService.getById(id));
+    public FormDict getById(@RequestParam Long id) {
+        return formDictService.getById(id);
     }
 
     /**
@@ -89,8 +88,8 @@ public class FormDictController {
      */
     @ApiOperation("删除表单字典")
     @PostMapping("/delete")
-    public ResponseDto<Integer> delete(@RequestParam Long id) {
-        return new ResponseDto<>(formDictService.delete(id));
+    public Integer delete(@RequestParam Long id) {
+        return formDictService.delete(id);
     }
 
     /**
@@ -104,15 +103,15 @@ public class FormDictController {
      */
     @ApiOperation("获取表单字典列表")
     @GetMapping("/list")
-    public ResponseDto<PageBeanNew<FormDict>> listByNameAndCode(@RequestParam(required = false) String name,
-                                                                @RequestParam(required = false) String code,
-                                                                @RequestParam(value = "currentPage", defaultValue = "0") Integer currentPage,
-                                                                @RequestParam(value = "numPerPage", defaultValue = "10") Integer numPerPage) {
-        Long tenantId = UserUtils.getTenantId();
+    public IPage<FormDict> listByNameAndCode(@RequestParam(required = false) String name,
+                                             @RequestParam(required = false) String code,
+                                             @RequestParam(value = "currentPage", defaultValue = "0") Integer currentPage,
+                                             @RequestParam(value = "numPerPage", defaultValue = "10") Integer numPerPage) {
+        Long tenantId = Long.valueOf(LoginHelper.getTenantId());
         boolean b = tenantInitializationService.initializeTenant(tenantId);
         log.info("初始化结果：{} {}", tenantId, b);
 
-        return new ResponseDto<>(formDictService.listByNameAndCode(name, code, currentPage, numPerPage));
+        return formDictService.listByNameAndCode(name, code, currentPage, numPerPage);
     }
 
     /**
@@ -123,9 +122,9 @@ public class FormDictController {
      */
     @ApiOperation(value = "导出字典数据")
     @PostMapping("/exportDicts")
-    public ResponseDto<List<FormDictVO>> exportDicts(@RequestBody List<String> configTypes) {
+    public List<FormDictVO> exportDicts(@RequestBody List<String> configTypes) {
         if (configTypes == null || configTypes.isEmpty()) {
-            return new ResponseDto<>(Collections.emptyList());
+            return Collections.emptyList();
         }
 
         // 获取字典基本信息
@@ -157,7 +156,7 @@ public class FormDictController {
             result.add(dictVO);
         }
 
-        return new ResponseDto<>(result);
+        return result;
     }
 
     /**
@@ -168,20 +167,20 @@ public class FormDictController {
      */
     @ApiOperation(value = "导入字典数据")
     @PostMapping("/importDicts")
-    public ResponseDto<Map<String, Object>> importDicts(@RequestBody List<FormDictVO> formDictVOs) {
+    public Map<String, Object> importDicts(@RequestBody List<FormDictVO> formDictVOs) {
         Map<String, Object> result = new HashMap<>();
 
         if (formDictVOs == null || formDictVOs.isEmpty()) {
             result.put("success", false);
             result.put("message", "导入数据为空");
-            return new ResponseDto<>(result);
+            return result;
         }
 
         // 收集所有要导入的字典类型
         Set<String> importConfigTypes = formDictVOs.stream()
-                .filter(item -> item != null && item.getCode() != null && item.getName() != null)
-                .map(FormDictVO::getCode)
-                .collect(Collectors.toSet());
+            .filter(item -> item != null && item.getCode() != null && item.getName() != null)
+            .map(FormDictVO::getCode)
+            .collect(Collectors.toSet());
 
         // 检查要导入的字典类型是否已存在
         importConfigTypes = formDictService.getNotExistConfigCode(importConfigTypes);
@@ -220,8 +219,9 @@ public class FormDictController {
         result.put("importedConfigTypes", importedConfigTypes);
         result.put("ignoredConfigTypes", ignoredConfigTypes);
 
-        return new ResponseDto<>(result);
+        return result;
     }
+
 
     /**
      * 导入字典项数据 TODO 导入性能优化

@@ -3,16 +3,15 @@ package com.pcloud.booksflow.form.service;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.pcloud.booksflow.form.api.constant.FormTemplateFieldType;
 import com.pcloud.booksflow.form.api.dto.FormTemplateDTO;
 import com.pcloud.booksflow.form.mybatis.entity.FormTemplateField;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.pcloud.booksflow.form.mybatis.mapper.FormTemplateFieldMapper;
-import com.pcloud.booksflow.form.utils.UserUtils;
-import org.dromara.common.json.utils.JsonUtils;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.dromara.common.json.utils.JsonUtils;
+import org.dromara.common.tenant.helper.LoginHelper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -53,7 +52,7 @@ public class FormTemplateFieldService extends ServiceImpl<FormTemplateFieldMappe
         // 添加新的字段配置
         List<FormTemplateField> fields = new ArrayList<>();
         Date date = new Date();
-        Long userId = UserUtils.getUserId();
+        Long userId = LoginHelper.getUserId();
         for (FormTemplateDTO.FieldDTO item : dtos) {
             if (isGroup(item.getType())) {
                 FormTemplateField fieldGroup = dto2Entity(templateId, item, userId, date);
@@ -138,7 +137,7 @@ public class FormTemplateFieldService extends ServiceImpl<FormTemplateFieldMappe
      */
     public int update(Long id, FormTemplateField formTemplateField) {
         formTemplateField.setId(id);
-        formTemplateField.setUpdatedBy(UserUtils.getUserId());
+        formTemplateField.setUpdatedBy(LoginHelper.getUserId());
         formTemplateField.setUpdateTime(new Date());
         return baseMapper.updateById(formTemplateField);
     }

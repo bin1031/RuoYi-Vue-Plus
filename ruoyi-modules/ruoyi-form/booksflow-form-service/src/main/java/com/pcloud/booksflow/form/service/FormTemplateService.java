@@ -12,10 +12,10 @@ import com.pcloud.booksflow.form.mybatis.entity.Form;
 import com.pcloud.booksflow.form.mybatis.entity.FormTemplate;
 import com.pcloud.booksflow.form.mybatis.entity.FormTemplateField;
 import com.pcloud.booksflow.form.mybatis.mapper.FormTemplateMapper;
-import com.pcloud.booksflow.form.utils.UserUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.json.utils.JsonUtils;
+import org.dromara.common.tenant.helper.LoginHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -146,7 +146,7 @@ public class FormTemplateService extends ServiceImpl<FormTemplateMapper, FormTem
         } else {
             entity.setVersion(maxVersion + 1);
         }
-        entity.setCreatedBy(UserUtils.getUserId());
+        entity.setCreatedBy(LoginHelper.getUserId());
         entity.setId(null);
         // 保存
         baseMapper.insert(entity);
@@ -332,7 +332,7 @@ public class FormTemplateService extends ServiceImpl<FormTemplateMapper, FormTem
      */
     /*private void feignWorkFlowSyncForm(FormTemplateDTO dto, FormTemplate entity) {
         log.info("feignWorkFlowSyncForm 开始同步表单信息：{}", dto.getFormId());
-        Long tenantId = UserUtils.getTenantId();
+        Long tenantId = LoginHelper.getTenantId();
         Form form = formService.getById(dto.getFormId());
         // 转换表单字段、并过滤隐藏字段
         List<SyncFormFieldRequest> list = convertToSyncFormFieldRequests(dto.getTemplateFields());
@@ -402,7 +402,7 @@ public class FormTemplateService extends ServiceImpl<FormTemplateMapper, FormTem
             return;
         }
         log.info("feignUserSyncForm 开始同步表单信息：{}", formId);
-        Long tenantId = UserUtils.getTenantId();
+        Long tenantId = LoginHelper.getTenantId();
         Form form = formService.getById(formId);
         Boolean b = dataPermissionFeignClient.syncUserDataPermissions(form.getCode(), "booksflow", tenantId);
         log.info("feignUserSyncForm 结束同步表单信息：{}，{}", form.getCode(), b);

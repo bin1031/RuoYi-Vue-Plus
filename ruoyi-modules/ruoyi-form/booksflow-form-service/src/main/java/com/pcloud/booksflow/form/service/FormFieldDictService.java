@@ -15,10 +15,10 @@ import com.pcloud.booksflow.form.api.vo.FormFieldDictDifyVo;
 import com.pcloud.booksflow.form.api.vo.FormFieldDictVO;
 import com.pcloud.booksflow.form.mybatis.entity.FormFieldDict;
 import com.pcloud.booksflow.form.mybatis.mapper.FormFieldDictMapper;
-import com.pcloud.booksflow.form.utils.UserUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.json.utils.JsonUtils;
+import org.dromara.common.tenant.helper.LoginHelper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
@@ -61,7 +61,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
             BeanUtil.copyProperties(dto, entity, "otherFields");
             entity.setDeleted(0);
             entity.setCreateTime(new Date());
-            entity.setCreatedBy(UserUtils.getUserId());
+            entity.setCreatedBy(LoginHelper.getUserId());
             if (dto.getOtherFields() != null) {
                 entity.setOtherFields(JsonUtils.toJsonString(dto.getOtherFields()));
             }
@@ -72,7 +72,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
             FormFieldDict entity = new FormFieldDict();
             BeanUtil.copyProperties(dto, entity, "otherFields");
             entity.setUpdateTime(new Date());
-            entity.setUpdatedBy(UserUtils.getUserId());
+            entity.setUpdatedBy(LoginHelper.getUserId());
             if (dto.getOtherFields() != null) {
                 entity.setOtherFields(JsonUtils.toJsonString(dto.getOtherFields()));
             }
@@ -212,7 +212,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         entity.setId(id);
         entity.setDeleted(1);
         entity.setUpdateTime(new Date());
-        entity.setUpdatedBy(UserUtils.getUserId());
+        entity.setUpdatedBy(LoginHelper.getUserId());
         return baseMapper.updateById(entity);
     }
 
@@ -227,7 +227,7 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         FormFieldDict entity = new FormFieldDict();
         entity.setDeleted(1);
         entity.setUpdateTime(new Date());
-        entity.setUpdatedBy(UserUtils.getUserId());
+        entity.setUpdatedBy(LoginHelper.getUserId());
 
         LambdaQueryWrapper<FormFieldDict> queryWrapper = new LambdaQueryWrapper<FormFieldDict>()
             .eq(FormFieldDict::getConfigType, configType)
@@ -248,13 +248,13 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
         entity.setId(id);
         entity.setSortOrder(sortOrder);
         entity.setUpdateTime(new Date());
-        entity.setUpdatedBy(UserUtils.getUserId());
+        entity.setUpdatedBy(LoginHelper.getUserId());
         return baseMapper.updateById(entity);
     }
 
     @Transactional
     public Integer updateStatus(Long id, Integer status) {
-        Long userId = UserUtils.getUserId();
+        Long userId = LoginHelper.getUserId();
         FormFieldDict item = baseMapper.selectById(id);
         if (item == null) {
             return 0;
