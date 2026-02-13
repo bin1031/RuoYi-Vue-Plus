@@ -1,24 +1,20 @@
 package com.pcloud.booksflow.form.service;
 
 import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.pcloud.booksflow.form.api.constant.FormFieldDictType;
+import com.pcloud.booksflow.form.api.dto.DictCodesDTO;
 import com.pcloud.booksflow.form.api.dto.FormFieldDictDTO;
 import com.pcloud.booksflow.form.api.dto.FormFieldDictQ;
 import com.pcloud.booksflow.form.api.vo.FormFieldDictDifyVo;
-import com.pcloud.booksflow.form.api.dto.DictCodesDTO;
 import com.pcloud.booksflow.form.api.vo.FormFieldDictVO;
 import com.pcloud.booksflow.form.mybatis.entity.FormFieldDict;
-import com.pcloud.booksflow.form.mybatis.entity.FormFieldDictExample;
-import com.pcloud.booksflow.form.mybatis.mapper.FormFieldDictMapperExt;
+import com.pcloud.booksflow.form.mybatis.mapper.FormFieldDictMapper;
 import com.pcloud.booksflow.form.utils.UserUtils;
-import com.pcloud.common.exceptions.BizException;
-import com.pcloud.common.page.PageBeanNew;
-import com.pcloud.common.utils.string.StringUtil;
-import com.pcloud.universe.commons.utils.JsonUtils;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.dromara.common.core.exception.ServiceException;
+import org.dromara.common.json.utils.JsonUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
@@ -31,10 +27,7 @@ import java.util.stream.Collectors;
  */
 @Slf4j
 @Service
-public class FormFieldDictService {
-
-    @Autowired
-    private FormFieldDictMapperExt formFieldDictMapperExt;
+public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormFieldDict> {
 
     /**
      * 创建新的表单字段配置
@@ -44,22 +37,19 @@ public class FormFieldDictService {
      */
     public Long createOrUpdate(FormFieldDictDTO dto) {
         if (countByCode(dto.getConfigType(), dto.getCode(), dto.getId()) > 0) {
-            throw new BizException("已存在相同的编码：" + dto.getCode());
+            throw new ServiceException("已存在相同的编码：" + dto.getCode());
         }
         if (countByName(dto.getConfigType(), dto.getName(), dto.getId()) > 0) {
-            throw new BizException("已存在相同的名称：" + dto.getName());
+            throw new ServiceException("已存在相同的名称：" + dto.getName());
         }
         if (dto.getId() != null && dto.getId().equals(dto.getParentId())) {
-            throw new BizException("不能设置自己为父级");
+            throw new ServiceException("不能设置自己为父级");
         }
         if (dto.getParentId() != null) {
-            FormFieldDict parentE = formFieldDictMapperExt.selectByPrimaryKey(dto.getParentId());
+            FormFieldDict parentE = baseMapper.selectById(dto.getParentId());
             Assert.notNull(parentE, "无效的 parentId");
             Assert.isTrue(parentE.getConfigType().equals(dto.getConfigType()), "configType 和 parent字典项的 configType不一样");
         }
-
-        //获取关联的Id，在删除时做校验用
-        Set<Long> ids = getDelCheckIds(dto);
 
         if (dto.getId() == null) {
             //新增
@@ -69,14 +59,9 @@ public class FormFieldDictService {
             entity.setCreateTime(new Date());
             entity.setCreatedBy(UserUtils.getUserId());
             if (dto.getOtherFields() != null) {
-                entity.setOtherFields(JsonUtils.serialize(dto.getOtherFields()));
+                entity.setOtherFields(JsonUtils.toJsonString(dto.getOtherFields()));
             }
-            if (!ids.isEmpty()) {
-                entity.setCheckIds(StrUtil.join(",", ids));
-            } else {
-                entity.setCheckIds("");
-            }
-            formFieldDictMapperExt.insertSelective(entity);
+            baseMapper.insert(entity);
             return entity.getId();
         } else {
             //更新
@@ -85,14 +70,9 @@ public class FormFieldDictService {
             entity.setUpdateTime(new Date());
             entity.setUpdatedBy(UserUtils.getUserId());
             if (dto.getOtherFields() != null) {
-                entity.setOtherFields(JsonUtils.serialize(dto.getOtherFields()));
+                entity.setOtherFields(JsonUtils.toJsonString(dto.getOtherFields()));
             }
-            if (!ids.isEmpty()) {
-                entity.setCheckIds(StrUtil.join(",", ids));
-            } else {
-                entity.setCheckIds("");
-            }
-            formFieldDictMapperExt.updateByPrimaryKeySelective(entity);
+            baseMapper.updateById(entity);
             return entity.getId();
         }
     }
@@ -270,7 +250,7 @@ public class FormFieldDictService {
             return 0;
         }
         if (item.getDeleted() == 1) {
-            throw new BizException("已删除的表单字段配置不能修改状态");
+            throw new ServiceException("已删除的表单字段配置不能修改状态");
         }
         //如果有子节点，也要全部修改状态
         updateStatusChildren(item.getConfigType(), Collections.singletonList(item.getId()), status, 0, userId);
@@ -286,7 +266,7 @@ public class FormFieldDictService {
     private void updateStatusChildren(String configType, List<Long> pids, Integer status, int depth, Long userId) {
         // 限制递归深度，防止死循环
         if (depth >= 10) {
-            throw new BizException("树形层级过深，超过10层，无法继续更新状态");
+            throw new ServiceException("树形层级过深，超过10层，无法继续更新状态");
         }
 
         // 查找所有直接子节点
@@ -568,10 +548,10 @@ public class FormFieldDictService {
         List<DictCodesDTO> list = new ArrayList<>();
         q.forEach((configType, itemCodes) -> {
             if (CollUtil.isEmpty(itemCodes)) {
-                throw new BizException("请指定字典项编码！");
+                throw new ServiceException("请指定字典项编码！");
             }
             if (StrUtil.isBlank(configType)) {
-                throw new BizException("请指定字典编码！");
+                throw new ServiceException("请指定字典编码！");
             }
             list.add(new DictCodesDTO(configType, itemCodes));
         });

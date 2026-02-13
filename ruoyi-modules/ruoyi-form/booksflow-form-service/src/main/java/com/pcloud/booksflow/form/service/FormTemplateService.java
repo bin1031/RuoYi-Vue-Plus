@@ -85,7 +85,7 @@ public class FormTemplateService {
         //***** 检验内容是否和最新版一致
         String md5 = DigestUtil.md5Hex(JsonUtils.serialize(dto));
         if (StrUtil.isBlank(md5)) {
-            throw new BizException("md5生成错误！");
+            throw new ServiceException("md5生成错误！");
         }
         if (checkContentEncoding(maxVersionEntity, md5)) {
             log.info("表单和上次保存的一致，模板不用更新");
@@ -156,7 +156,7 @@ public class FormTemplateService {
 
     private FormTemplate create(Long formId, String md5) {
         if (formId == null) {
-            throw new BizException("表单ID不能为空");
+            throw new ServiceException("表单ID不能为空");
         }
         FormTemplate entity = new FormTemplate();
         entity.setFormId(formId);
@@ -324,11 +324,11 @@ public class FormTemplateService {
         }
         for (FormTemplateDTO.FieldDTO field : templateFields) {
             if (!fieldCodes.add(field.getCode())) {
-                throw new BizException("字段编码不能重复: " + field.getCode());
+                throw new ServiceException("字段编码不能重复: " + field.getCode());
             }
             if (CollUtil.isNotEmpty(field.getChildren())) {
                 if (!formTemplateFieldService.isGroup(field.getType())) {
-                    throw new BizException("字段类型不支持children有值，字段类型错误：" + field.getType());
+                    throw new ServiceException("字段类型不支持children有值，字段类型错误：" + field.getType());
                 }
                 checkDTO(field.getChildren(), fieldCodes);
             }

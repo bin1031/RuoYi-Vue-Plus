@@ -31,10 +31,10 @@ public class FormService {
     public Form create(Form form) {
         // 检查code是否已存在（排除自己）
         if (countByCode(form.getCode(), null) > 0) {
-            throw new BizException("编码已存在: " + form.getCode());
+            throw new ServiceException("编码已存在: " + form.getCode());
         }
         if (countByName(form.getName(), null) > 0) {
-            throw new BizException("名称已存在: " + form.getName());
+            throw new ServiceException("名称已存在: " + form.getName());
         }
         form.setId(null);
         formMapperExt.insertSelective(form);
@@ -61,10 +61,10 @@ public class FormService {
     public Form update(Long id, Form form) {
         // 检查code是否已存在（排除自己）
         if (countByCode(form.getCode(), id) > 0) {
-            throw new BizException("编码已存在: " + form.getCode());
+            throw new ServiceException("编码已存在: " + form.getCode());
         }
         if (countByName(form.getName(), id) > 0) {
-            throw new BizException("名称已存在: " + form.getName());
+            throw new ServiceException("名称已存在: " + form.getName());
         }
         form.setId(id);
         formMapperExt.updateByPrimaryKeySelective(form);
@@ -131,5 +131,5 @@ public class FormService {
         }
         return formMapperExt.countByExample(example);
     }
-    
+
 }

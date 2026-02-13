@@ -2,10 +2,14 @@ package com.pcloud.booksflow.form.service;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.pcloud.booksflow.form.api.dto.FormDictDTO;
 import com.pcloud.booksflow.form.mybatis.entity.FormDict;
 import com.pcloud.booksflow.form.mybatis.entity.FormDictExample;
+import com.pcloud.booksflow.form.mybatis.entity.FormFieldDict;
+import com.pcloud.booksflow.form.mybatis.mapper.FormDictMapper;
 import com.pcloud.booksflow.form.mybatis.mapper.FormDictMapperExt;
+import com.pcloud.booksflow.form.mybatis.mapper.FormFieldDictMapper;
 import com.pcloud.booksflow.form.utils.UserUtils;
 import com.pcloud.common.exceptions.BizException;
 import com.pcloud.common.page.PageBeanNew;
@@ -22,10 +26,7 @@ import java.util.stream.Collectors;
  */
 @Slf4j
 @Service
-public class FormDictService {
-
-    @Autowired
-    private FormDictMapperExt formDictMapperExt;
+public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
 
     @Autowired
     private FormFieldDictService formFieldDictService;
@@ -39,10 +40,10 @@ public class FormDictService {
     public Long createOrUpdate(FormDictDTO dto) {
         // 检查code是否已存在（排除自己）
         if (countByCode(dto.getCode(), dto.getId()) > 0) {
-            throw new BizException("编码已存在: " + dto.getCode());
+            throw new ServiceException("编码已存在: " + dto.getCode());
         }
         if (countByName(dto.getName(), dto.getId()) > 0) {
-            throw new BizException("名称已存在: " + dto.getName());
+            throw new ServiceException("名称已存在: " + dto.getName());
         }
 
         if (dto.getId() == null) {
@@ -52,7 +53,7 @@ public class FormDictService {
             entity.setDeleted(0);
             entity.setCreatedBy(UserUtils.getUserId());
             entity.setCreateTime(new Date());
-            formDictMapperExt.insertSelective(entity);
+            baseMapper.insertSelective(entity);
             return entity.getId();
         } else {
             // 更新现有的表单字典
@@ -61,7 +62,7 @@ public class FormDictService {
             entity.setId(dto.getId());
             entity.setUpdatedBy(UserUtils.getUserId());
             entity.setUpdateTime(new Date());
-            formDictMapperExt.updateByPrimaryKeySelective(entity);
+            baseMapper.updateByPrimaryKeySelective(entity);
             return entity.getId();
         }
     }
@@ -73,7 +74,7 @@ public class FormDictService {
      * @return 表单字典对象
      */
     public FormDict getById(Long id) {
-        return formDictMapperExt.selectByPrimaryKey(id);
+        return baseMapper.selectByPrimaryKey(id);
     }
 
     /**
@@ -97,7 +98,7 @@ public class FormDictService {
         entity.setDeleted(1);
         entity.setUpdatedBy(UserUtils.getUserId());
         entity.setUpdateTime(new Date());
-        return formDictMapperExt.updateByPrimaryKeySelective(entity);
+        return baseMapper.updateByPrimaryKeySelective(entity);
     }
 
     /**
@@ -112,7 +113,7 @@ public class FormDictService {
         if (name != null && !name.isEmpty()) {
             criteria.andNameLike(name + "%");
         }
-        return formDictMapperExt.selectByExample(example);
+        return baseMapper.selectByExample(example);
     }
 
     /**
@@ -137,8 +138,8 @@ public class FormDictService {
         }
 
         example.setOrderByClause("id desc");
-        int count = (int) formDictMapperExt.countByExample(example);
-        List<FormDict> records = formDictMapperExt.selectByExampleWithPaging(example, currentPage * numPerPage, numPerPage);
+        int count = (int) baseMapper.countByExample(example);
+        List<FormDict> records = baseMapper.selectByExampleWithPaging(example, currentPage * numPerPage, numPerPage);
         return new PageBeanNew<>(currentPage, numPerPage, count, records);
     }
 
@@ -157,7 +158,7 @@ public class FormDictService {
         if (notId != null) {
             criteria.andIdNotEqualTo(notId);
         }
-        return formDictMapperExt.countByExample(example);
+        return baseMapper.countByExample(example);
     }
 
     private long countByName(String name, Long notId) {
@@ -168,7 +169,7 @@ public class FormDictService {
         if (notId != null) {
             criteria.andIdNotEqualTo(notId);
         }
-        return formDictMapperExt.countByExample(example);
+        return baseMapper.countByExample(example);
     }
 
     public List<FormDict> list(List<String> configTypes) {
@@ -176,7 +177,7 @@ public class FormDictService {
         example.createCriteria()
                 .andCodeIn(configTypes)
                 .andDeletedEqualTo(0);
-        return formDictMapperExt.selectByExample(example);
+        return baseMapper.selectByExample(example);
     }
 
     @Transactional
@@ -184,7 +185,7 @@ public class FormDictService {
         for (FormDict dict : dicts) {
             dict.setId(null);
         }
-        return formDictMapperExt.batchInsert(dicts);
+        return baseMapper.batchInsert(dicts);
     }
 
     /**
@@ -200,7 +201,7 @@ public class FormDictService {
         example.createCriteria()
                 .andCodeIn(new ArrayList<>(codes))
                 .andDeletedEqualTo(0);
-        List<FormDict> list = formDictMapperExt.selectByExample(example);
+        List<FormDict> list = baseMapper.selectByExample(example);
         if (list.isEmpty()) {
             return codes;
         }

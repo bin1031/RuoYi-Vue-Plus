@@ -10,16 +10,6 @@
 
     <artifactId>booksflow-form-service</artifactId>
 
-    <properties>
-        <maven.deploy.skip>true</maven.deploy.skip>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <org.mapstruct.version>1.5.3.Final</org.mapstruct.version>
-        <javacv.version>1.5.7</javacv.version>
-        <opencv.version>4.5.5-1.5.7</opencv.version>
-        <forest-spring-boot-starter.version>1.5.2-BETA3</forest-spring-boot-starter.version>
-        <xstream.version>1.4.18</xstream.version>
-    </properties>
-
     <dependencies>
         <dependency>
             <groupId>org.dromara</groupId>
@@ -37,14 +27,17 @@
             <version>${revision}</version>
         </dependency>
         <dependency>
-            <groupId>org.mapstruct</groupId>
-            <artifactId>mapstruct</artifactId>
-            <version>${org.mapstruct.version}</version>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+            <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>org.mybatis</groupId>
-            <artifactId>mybatis</artifactId>
-            <version>3.5.7</version>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-common-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-common-json</artifactId>
         </dependency>
     </dependencies>
 

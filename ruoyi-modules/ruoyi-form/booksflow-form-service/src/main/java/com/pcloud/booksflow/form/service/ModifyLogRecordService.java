@@ -37,14 +37,14 @@ public class ModifyLogRecordService {
         }
         // 限制一次最多1000条记录
         if (dtos.size() > 1000) {
-            throw new BizException("批量保存记录数不能超过1000条");
+            throw new ServiceException("批量保存记录数不能超过1000条");
         }
 
         Date date = new Date();
         List<ModifyLogRecord> modifyLogRecords = dtos.stream()
                 .map(dto -> {
                     if (StrUtil.isBlank(dto.getEntityId())) {
-                        throw new BizException("实体ID不能为空");
+                        throw new ServiceException("实体ID不能为空");
                     }
                     ModifyLogRecord record = new ModifyLogRecord();
                     BeanUtils.copyProperties(dto, record);

@@ -48,13 +48,7 @@ import java.util.Map;
 public class FormPrintConfigService {
 
     @Autowired
-    private FormPrintConfigMapperExt formPrintConfigMapperExt;
-    @Autowired
     private FormService formService;
-    @Autowired
-    private WpsWebOfficeService wpsWebOfficeService;
-    @Autowired
-    private DifyClient difyClient;
 
     /**
      * 创建或更新表单打印配置
@@ -189,7 +183,7 @@ public class FormPrintConfigService {
 
     public Integer updateFileWpsId(Long userId, FormPrintConfig entity) {
         if (!"docx".equals(entity.getFileType())) {
-            throw new BizException("请上传docx文件");
+            throw new ServiceException("请上传docx文件");
         }
         CreateFileRequest rq = new CreateFileRequest();
         rq.setFileUrl(entity.getFileUrl());
@@ -257,21 +251,21 @@ public class FormPrintConfigService {
             config = getEntityByFormId(dto.getFormId());
         }
         if (config == null) {
-            throw new BizException("未找到打印配置");
+            throw new ServiceException("未找到打印配置");
         }
         if (StringUtil.isBlank(config.getFileWpsId())) {
-            throw new BizException("未找到wpsId打印文件");
+            throw new ServiceException("未找到wpsId打印文件");
         }
         String fileName = config.getFileName();
         String fileType = config.getFileType();
         if (StringUtil.isBlank(fileName)) {
-            throw new BizException("未找到文件名");
+            throw new ServiceException("未找到文件名");
         }
         if (StringUtil.isBlank(fileType)) {
-            throw new BizException("未找到文件类型");
+            throw new ServiceException("未找到文件类型");
         }
         if (!fileType.trim().equalsIgnoreCase("docx")) {
-            throw new BizException("只支持docx文件");
+            throw new ServiceException("只支持docx文件");
         }
         String exportUrl = wpsWebOfficeService.getExportUrl(config.getFileWpsId());
 

@@ -66,7 +66,7 @@ public class FormTemplateController {
                                                      @ApiParam(value = "tree")
                                                      @RequestParam(required = false) Boolean tree) {
         if (formId == null && formCode == null) {
-            throw new BizException("formId or formCode is required");
+            throw new ServiceException("formId or formCode is required");
         }
         if (formCode != null) {
             return new ResponseDto<>(formTemplateService.getVOMaxVersion(formCode, show, tree));
