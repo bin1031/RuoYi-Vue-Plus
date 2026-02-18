@@ -2,15 +2,17 @@ package com.luban.api.controller;
 
 
 import cn.hutool.json.JSONUtil;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.dromara.md.form.api.constant.BaseConstant;
+import com.dromara.md.form.utils.TenantHelper;
 import com.luban.api.convert.WorkConvert;
 import com.luban.api.dto.WorkCreateDTO;
 import com.luban.api.dto.WorkQueryDTO;
 import com.luban.api.dto.WorkUpdateDTO;
+import com.luban.api.dto.query.H5ProjectQueryDTO;
+import com.luban.api.entity.H5Project;
 import com.luban.api.entity.Work;
+import com.luban.api.service.H5ProjectService;
 import com.luban.api.service.WorkService;
 import com.luban.api.vo.WorkVO;
 import io.swagger.v3.oas.annotations.Operation;
@@ -18,6 +20,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
@@ -42,12 +45,11 @@ import java.util.stream.Collectors;
 @Slf4j
 public class WorkController {
 
+    @Autowired
+    private H5ProjectService h5ProjectService;
 
-    private final WorkService workService;
-
-    public WorkController(WorkService workService) {
-        this.workService = workService;
-    }
+    @Autowired
+    private WorkService workService;
 
 
     @Operation(summary = "根据workId查询")
@@ -62,25 +64,14 @@ public class WorkController {
         return WorkConvert.toVO(workService.getById(id));
     }
 
-    @Operation(summary = "查询所有work")
-    @GetMapping
-    public List<WorkVO> listAllWorks(@Valid WorkQueryDTO dto) {
-        WorkVO vo = new WorkVO();
-        vo.setTemplate(Boolean.parseBoolean(dto.getIs_template()));
-        BeanUtils.copyProperties(dto, vo);
-        return workService.list(new QueryWrapper<>(WorkConvert.toEntity(vo))).stream().map(WorkConvert::toVO).collect(Collectors.toList());
-    }
-
-
     @Operation(summary = "分页查询works")
-    @GetMapping("/pageable")
-    public IPage<WorkVO> listWorks(@Valid WorkQueryDTO dto) {
-        WorkVO vo = new WorkVO();
-        vo.setTemplate(Boolean.parseBoolean(dto.getIs_template()));
-        BeanUtils.copyProperties(dto, vo);
-        IPage<Work> page = workService.page(new Page<>(dto.getCurrent(), dto.getSize()), new LambdaQueryWrapper<>(WorkConvert.toEntity(vo)).orderByDesc(Work::getCreateTime));
-        List<WorkVO> voList = page.getRecords().stream().map(WorkConvert::toVO).collect(Collectors.toList());
-        return new Page<WorkVO>(page.getCurrent(), page.getSize(), page.getTotal()).setPages(page.getPages()).setRecords(voList);
+    @GetMapping("/page")
+    public IPage<H5Project> listWorks(@Valid H5ProjectQueryDTO dto) {
+        if (dto.getIsTemplate()) {
+            return TenantHelper.dynamic(BaseConstant.TplTenantId, () -> h5ProjectService.pageH5Projects(dto));
+        } else {
+            return h5ProjectService.pageH5Projects(dto);
+        }
     }
 
     @Operation(summary = "创建work")

@@ -22,7 +22,7 @@ public class PageDtoBase {
      * 页码
      */
     @Schema(title = "页码")
-    protected Integer current = 1;
+    protected Integer page = 1;
 
 
     public void setSize(Integer size) {
@@ -31,9 +31,9 @@ public class PageDtoBase {
         }
     }
 
-    public void setCurrent(Integer current) {
-        if (current != null) {
-            this.current = current;
+    public void setPage(Integer page) {
+        if (page != null) {
+            this.page = page;
         }
     }
 }

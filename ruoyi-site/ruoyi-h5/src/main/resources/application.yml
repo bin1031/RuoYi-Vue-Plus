@@ -64,7 +64,7 @@ tenant:
 # https://baomidou.com/config/
 mybatis-plus:
   # 多包名使用 例如 org.dromara.**.mapper,org.xxx.**.mapper
-  mapperPackage: com.luban.api.dao
+  mapperPackage: com.luban.api.dao,com.dromara.**.mapper
   #  # 实体扫描，多个package用逗号或者分号分隔
   #  typeAliasesPackage: com.luban.api.entity
   global-config:
@@ -87,3 +87,5 @@ minioplus:
 # 日志配置
 logging:
   config: classpath:logback-plus.xml
+  level:
+    com.baomidou.mybatisplus: debug

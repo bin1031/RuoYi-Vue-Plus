@@ -1,6 +1,7 @@
 package com.luban.api.service.impl;
 
 import cn.hutool.json.JSONUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -65,7 +66,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
         // 更新项目与分组的关联关系
         if (updated && groupIds != null) {
-            h5ProjectGroupDao.delete(new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<H5ProjectGroup>()
+            h5ProjectGroupDao.delete(new LambdaQueryWrapper<H5ProjectGroup>()
                 .eq(H5ProjectGroup::getProjectId, h5Project.getId()));
 
             if (!groupIds.isEmpty()) {
@@ -95,7 +96,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
     public boolean removeH5ProjectWithContent(Long id) {
         H5Project h5Project = this.getById(id);
         if (h5Project != null) {
-            h5ProjectGroupDao.delete(new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<H5ProjectGroup>()
+            h5ProjectGroupDao.delete(new LambdaQueryWrapper<H5ProjectGroup>()
                 .eq(H5ProjectGroup::getProjectId, id));
 
             return this.removeById(id);
@@ -120,7 +121,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
     @Override
     public List<Long> getProjectGroupIds(Long projectId) {
-        return h5ProjectGroupDao.selectList(new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<H5ProjectGroup>()
+        return h5ProjectGroupDao.selectList(new LambdaQueryWrapper<H5ProjectGroup>()
                 .eq(H5ProjectGroup::getProjectId, projectId))
             .stream()
             .map(H5ProjectGroup::getGroupId)
@@ -130,7 +131,7 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
     @Override
     public IPage<H5Project> pageH5Projects(H5ProjectQueryDTO queryDTO) {
         // 创建分页对象
-        IPage<H5Project> page = new Page<>(queryDTO.getCurrent(), queryDTO.getSize());
+        IPage<H5Project> page = new Page<>(queryDTO.getPage(), queryDTO.getSize());
 
         // 执行分页查询
         return baseMapper.selectH5ProjectPage(page, queryDTO);

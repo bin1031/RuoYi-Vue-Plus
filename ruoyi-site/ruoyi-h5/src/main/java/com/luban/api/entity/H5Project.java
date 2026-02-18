@@ -57,7 +57,7 @@ public class H5Project implements Serializable {
     private String description;
 
     /**
-     * 预览图URL
+     * 预览图URL  TODO 后续合并成一个属性
      */
     private String previewUrl;
 

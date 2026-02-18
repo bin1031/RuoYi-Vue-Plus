@@ -1,26 +1,48 @@
 ### 提交表单数据
-POST {{host}}/h5/form/submit
+POST http://localhost:8080/form/submit
 Content-Type: application/json
 
 {
   "projectId": 1,
+  "formId": 461709,
+  "templateFormId": 450055,
   "formData": {
-    "name": "张三",
-    "age": 18,
-    "email": "zhangsan@example.com"
+    "19fef684-b6ef-4bfb-8d68-603c99444ac5": "文本内容",
+    "6cbf9138-a20d-428c-b635-291246da3926": "13255556645",
+    "14154ccc-c2b3-4d27-8eb2-e3e422af294f": "1713322582323@qq.com"
   }
 }
 
-### 根据项目ID分页查询表单提交记录(带过滤条件)
-POST {{host}}/h5/form/page/project/1?pageNum=1&pageSize=10
+### save表单版本+1
+POST http://localhost:8080/form/saveForm
 Content-Type: application/json
 
 {
-  "name": "张三1"
+  "projectId": 1,
+  "formId": 461709,
+  "templateFormId": 450055,
+  "formData": {
+    "19fef684-b6ef-4bfb-8d68-603c99444ac5": "测试版本+1",
+    "6cbf9138-a20d-428c-b635-291246da3926": "12345678901"
+  }
+}
+
+### 根据项目ID分页查询表单提交记录
+POST http://localhost:8080/form/page/project/1?pageNum=1&pageSize=10
+Content-Type: application/json
+
+{
+  "field1": "value1"
 }
 
 ### 根据提交记录ID获取表单数据详情
-GET {{host}}/h5/form/detail/1
+GET http://localhost:8080/form/detail/1
 
 ### 根据项目ID获取所有表单数据
-GET {{host}}/h5/form/list/project/1
+GET http://localhost:8080/form/list/project/1
+
+### 获取所有表单信息
+GET http://localhost:8080/form/editor/forms?templateId=450055&hasDeleted=true
+
+### 获取所有表单相关字段
+GET http://localhost:8080/form/editor/templateForms?templateFormId=450055

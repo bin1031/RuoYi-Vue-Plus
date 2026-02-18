@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.luban.api.dto.H5ProjectContentDTO;
 import com.luban.api.dto.query.H5ProjectQueryDTO;
 import com.luban.api.entity.H5Project;
+import com.luban.api.service.H5FormService;
 import com.luban.api.service.H5ProjectService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -31,6 +32,8 @@ public class H5ProjectController {
 
     @Autowired
     private H5ProjectService h5ProjectService;
+    @Autowired
+    private H5FormService h5FormService;
 
     /**
      * 查询所有H5项目
@@ -119,6 +122,38 @@ public class H5ProjectController {
         h5Project.setPreviewWidth(request.getPreviewWidth());
         h5Project.setPreviewHeight(request.getPreviewHeight());
         h5Project.setStatus(request.getStatus());
+
+        return h5ProjectService.updateH5ProjectWithContent(h5Project, request.getContent(), request.getGroupIds());
+    }
+
+
+    /**
+     * 更新H5项目
+     *
+     * @param id      H5项目ID
+     * @param request 包含H5项目信息和内容的请求
+     * @return 是否更新成功
+     */
+    @Operation(summary = "更新状态")
+    @PutMapping("updateStatus")
+    public Boolean 更新状态H5Project(@RequestParam Long id, @RequestBody CreateH5ProjectRequest request) {
+        H5Project h5Project = h5ProjectService.getById(id);
+        if (h5Project == null) {
+            throw new RuntimeException("项目不存在");
+        }
+
+        h5Project.setType(request.getType());
+        h5Project.setTitle(request.getTitle());
+        h5Project.setContentUpdatedAt(request.getContentUpdatedAt());
+        h5Project.setDescription(request.getDescription());
+        h5Project.setPreviewUrl(request.getPreviewUrl());
+        h5Project.setPreviewUrlWatermark(request.getPreviewUrlWatermark());
+        h5Project.setPreviewWidth(request.getPreviewWidth());
+        h5Project.setPreviewHeight(request.getPreviewHeight());
+        h5Project.setStatus(request.getStatus());//TODO 改成发布状态
+
+        //获取表单并保存
+        h5FormService.saveForm(request.getContent());
 
         return h5ProjectService.updateH5ProjectWithContent(h5Project, request.getContent(), request.getGroupIds());
     }

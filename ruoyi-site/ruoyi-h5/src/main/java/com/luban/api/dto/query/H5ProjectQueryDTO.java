@@ -17,15 +17,16 @@ import java.util.List;
 @Schema(title = "H5项目查询对象")
 public class H5ProjectQueryDTO extends PageDtoBase {
 
-    /**
-     * 分组ID列表
-     */
     @Schema(description = "分组ID列表")
     private List<Long> groupIds;
 
-    /**
-     * 项目标题
-     */
     @Schema(description = "项目标题")
     private String title;
+
+    @Schema(description = "是否发布")
+    private Integer status;
+
+    @Schema(description = "是否模板")
+    private Boolean isTemplate = false;
+
 }

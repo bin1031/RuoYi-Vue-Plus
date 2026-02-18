@@ -1,6 +1,8 @@
 package com.luban.api.convert;
 
 import cn.hutool.json.JSONUtil;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.luban.api.dto.H5FormSubmissionDTO;
 import com.luban.api.entity.FormSubmission;
 import org.springframework.beans.BeanUtils;
@@ -53,6 +55,17 @@ public class FormSubmissionConvert {
             dtoList.add(toDTO(entity));
         }
         return dtoList;
+    }
+
+
+    public static IPage<H5FormSubmissionDTO> toPageDTO(IPage<FormSubmission> page) {
+        IPage<H5FormSubmissionDTO> newPage = new Page<>();
+        newPage.setPages(page.getPages());
+        newPage.setRecords(toDTO(page.getRecords()));
+        newPage.setTotal(page.getTotal());
+        newPage.setSize(page.getSize());
+        newPage.setCurrent(page.getCurrent());
+        return newPage;
     }
 
     /**

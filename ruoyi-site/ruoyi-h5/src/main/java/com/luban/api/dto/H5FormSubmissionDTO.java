@@ -28,7 +28,7 @@ public class H5FormSubmissionDTO {
      * 表单ID
      */
     @Schema(title = "表单ID")
-    private String formId;
+    private Long formId;
 
     /**
      * 表单数据
