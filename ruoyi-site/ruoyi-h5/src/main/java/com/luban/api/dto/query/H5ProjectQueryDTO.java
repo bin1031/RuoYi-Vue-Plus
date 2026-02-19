@@ -23,6 +23,9 @@ public class H5ProjectQueryDTO extends PageDtoBase {
     @Schema(description = "项目标题")
     private String title;
 
+    @Schema(description = "type")
+    private String type;
+
     @Schema(description = "是否发布")
     private Integer status;
 
