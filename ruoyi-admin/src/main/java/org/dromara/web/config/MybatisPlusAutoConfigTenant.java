@@ -9,8 +9,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-@ConditionalOnBean(MybatisPlusConfig.class)
-@AutoConfiguration(after = {MybatisPlusConfig.class})
 public class MybatisPlusAutoConfigTenant {
 
     @Bean

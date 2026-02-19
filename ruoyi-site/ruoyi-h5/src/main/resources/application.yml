@@ -53,6 +53,8 @@ springdoc:
 
 # 多租户配置
 tenant:
+  # 是否开启
+  enable: true
   # 排除表
   excludes:
     - sys_menu
@@ -89,3 +91,4 @@ logging:
   config: classpath:logback-plus.xml
   level:
     com.baomidou.mybatisplus: debug
+    org.mybatis.spring.mapper: debug

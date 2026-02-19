@@ -15,7 +15,7 @@ import org.dromara.common.mybatis.handler.InjectionMetaObjectHandler;
 import org.dromara.common.mybatis.handler.MybatisExceptionHandler;
 import org.dromara.common.mybatis.interceptor.PlusDataPermissionInterceptor;
 import org.mybatis.spring.annotation.MapperScan;
-import org.springframework.beans.BeansException;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
@@ -31,15 +31,18 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @Slf4j
 public class MybatisPlusConfig {
 
+    @Autowired(required = false)
+    private TenantLineInnerInterceptor tenantLineInnerInterceptor;
+
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor() {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
         // 多租户插件 必须放到第一位
-        try {
-            TenantLineInnerInterceptor tenant = SpringUtils.getBean(TenantLineInnerInterceptor.class);
-            interceptor.addInnerInterceptor(tenant);
-        } catch (BeansException ignore) {
+        if(tenantLineInnerInterceptor ==  null){
             log.warn("MybatisPlus 多租户未打开！");
+        }else {
+            log.info("MybatisPlus 多租户打开！");
+            interceptor.addInnerInterceptor(tenantLineInnerInterceptor);
         }
         // 数据权限处理
         interceptor.addInnerInterceptor(dataPermissionInterceptor());

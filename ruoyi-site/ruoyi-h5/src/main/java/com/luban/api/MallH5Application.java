@@ -10,7 +10,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * @author WeiHongBin
  */
 @EnableDubbo
-@SpringBootApplication(scanBasePackages = {"com.luban","com.dromara.md.form"})
+@SpringBootApplication(scanBasePackages = {"com.luban", "com.dromara.md.form", "org.dromara"})
 public class MallH5Application {
 
     public static void main(String[] args) {
