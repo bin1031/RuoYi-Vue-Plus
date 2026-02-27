@@ -57,10 +57,7 @@ tenant:
   enable: true
   # 排除表
   excludes:
-    - sys_menu
-    - sys_tenant
-    - sys_tenant_package
-    - sys_saas_user_role
+    - h5_group
 
 # MyBatisPlus配置
 # https://baomidou.com/config/
