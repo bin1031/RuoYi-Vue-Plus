@@ -10,6 +10,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.dromara.md.form.api.constant.FormFieldDictType;
 import com.dromara.md.form.api.dto.DictCodesDTO;
 import com.dromara.md.form.api.dto.FormFieldDictDTO;
+import com.dromara.md.form.api.dto.FormFieldDictImportDTO;
 import com.dromara.md.form.api.dto.FormFieldDictQ;
 import com.dromara.md.form.api.vo.FormFieldDictDifyVo;
 import com.dromara.md.form.api.vo.FormFieldDictVO;
@@ -79,6 +80,24 @@ public class FormFieldDictService extends ServiceImpl<FormFieldDictMapper, FormF
             baseMapper.updateById(entity);
             return entity.getId();
         }
+    }
+
+    public Long importCreate(FormFieldDictImportDTO dto, Long parentId) {
+        if (countByCode(dto.getConfigType(), dto.getCode(), null) > 0) {
+            throw new ServiceException("已存在相同的编码：" + dto.getCode());
+        }
+        if (countByName(dto.getConfigType(), dto.getName(), null) > 0) {
+            throw new ServiceException("已存在相同的名称：" + dto.getName());
+        }
+        FormFieldDict entity = new FormFieldDict();
+        BeanUtil.copyProperties(dto, entity);
+        //新增
+        entity.setParentId(parentId);
+        entity.setDeleted(0);
+        entity.setCreateTime(new Date());
+        entity.setCreatedBy(LoginHelper.getUserId());
+        baseMapper.insert(entity);
+        return entity.getId();
     }
 
     /**
