@@ -7,6 +7,11 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.dromara.md.form.api.dto.FormDictDTO;
+import com.dromara.md.form.api.dto.FormDictImportDTO;
+import com.dromara.md.form.api.dto.FormFieldDictImportDTO;
+import com.dromara.md.form.api.dto.FormFieldDictQ;
+import com.dromara.md.form.api.vo.FormDictVO;
+import com.dromara.md.form.api.vo.FormFieldDictVO;
 import com.dromara.md.form.mybatis.entity.FormDict;
 import com.dromara.md.form.mybatis.mapper.FormDictMapper;
 import lombok.extern.slf4j.Slf4j;
@@ -208,5 +213,125 @@ public class FormDictService extends ServiceImpl<FormDictMapper, FormDict> {
             }
         }
         return notExistCodes;
+    }
+
+
+    /**
+     * 导出字典数据为JSON
+     *
+     * @param configTypes 字典类型集合
+     * @return 包含字典数据的响应
+     */
+    public List<FormDictVO> exportDicts(List<String> configTypes) {
+        if (configTypes == null || configTypes.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        // 获取字典基本信息
+        List<FormDict> formDicts = list(configTypes);
+        List<FormDictVO> result = new ArrayList<>();
+
+        // 为每个字典类型查询并组装字典项数据
+        for (FormDict formDict : formDicts) {
+            FormDictVO dictVO = new FormDictVO();
+            dictVO.setName(formDict.getName());
+            dictVO.setCode(formDict.getCode());
+            dictVO.setRemarks(formDict.getRemarks());
+            dictVO.setCreatedBy(formDict.getCreatedBy());
+            dictVO.setUpdatedBy(formDict.getUpdatedBy());
+            dictVO.setCreateTime(formDict.getCreateTime());
+            dictVO.setUpdateTime(formDict.getUpdateTime());
+            dictVO.setDeleted(formDict.getDeleted());
+
+            // 查询该字典类型的字典项数据
+            FormFieldDictQ query = new FormFieldDictQ();
+            query.setTree(true); // 返回树形结构
+            query.setAllStatus(true); // 返回全部状态
+            Map<String, FormFieldDictQ> q = new HashMap<>();
+            q.put(formDict.getCode(), query);
+
+            Map<String, List<FormFieldDictVO>> dictData = formFieldDictService.get(q);
+            List<FormFieldDictVO> dictItems = dictData.get(formDict.getCode());
+            dictVO.setItems(dictItems != null ? dictItems : new ArrayList<>());
+
+            result.add(dictVO);
+        }
+        return result;
+    }
+
+    /**
+     * 导入字典数据
+     *
+     * @param formDictImportDTOs 导入的字典数据列表
+     * @return 导入结果，包括忽略的字典信息
+     */
+    @Transactional
+    public Map<String, Object> importDicts(List<FormDictImportDTO> formDictImportDTOs) {
+        Map<String, Object> result = new HashMap<>();
+
+        if (formDictImportDTOs == null || formDictImportDTOs.isEmpty()) {
+            result.put("success", false);
+            result.put("message", "导入数据为空");
+            return result;
+        }
+        // 收集所有要导入的字典类型
+        Set<String> importConfigTypes = formDictImportDTOs.stream()
+            .filter(item -> item != null && item.getCode() != null && item.getName() != null)
+            .map(FormDictImportDTO::getCode)
+            .collect(Collectors.toSet());
+
+        // 检查要导入的字典类型是否已存在
+        importConfigTypes = getNotExistConfigCode(importConfigTypes);
+        // 导入不存在的字典类型
+        List<String> importedConfigTypes = new ArrayList<>();
+        List<String> ignoredConfigTypes = new ArrayList<>();
+        for (FormDictImportDTO dict : formDictImportDTOs) {
+            if (dict == null) {
+                continue;
+            }
+            if (importConfigTypes.contains(dict.getCode())) {
+                importedConfigTypes.add(dict.getCode());
+                // 字典类型不存在，可以创建
+                FormDictDTO dto = new FormDictDTO();
+                dto.setName(dict.getName());
+                dto.setCode(dict.getCode());
+                dto.setRemarks(dict.getRemarks());
+                // 导入字典项
+                createOrUpdate(dto);
+
+                List<FormFieldDictImportDTO> itemsToImport = dict.getItems();
+                if (itemsToImport != null && !itemsToImport.isEmpty()) {
+                    importFormFieldDicts(itemsToImport, dict.getCode(), null);
+                }
+            } else {
+                // 字典类型已存在，跳过
+                ignoredConfigTypes.add(dict.getCode() + " (因字典类型已存在而忽略)");
+            }
+        }
+        // 构建返回结果
+        result.put("success", true);
+        result.put("message", "字典数据导入完成");
+        result.put("importedConfigTypes", importedConfigTypes);
+        result.put("ignoredConfigTypes", ignoredConfigTypes);
+        return result;
+    }
+
+    /**
+     * 导入字典项数据
+     *
+     * @param itemsToImport 要导入的字典项列表
+     * @param configType    字典类型
+     * @param parentId      父节点ID
+     */
+    private void importFormFieldDicts(List<FormFieldDictImportDTO> itemsToImport, String configType, Long parentId) {
+        if (itemsToImport == null || itemsToImport.isEmpty()) return;
+        for (FormFieldDictImportDTO item : itemsToImport) {
+            item.setConfigType(configType);
+            Long newItemId = formFieldDictService.importCreate(item, parentId);
+            // 递归处理子节点
+            if (item.getChildren() != null && !item.getChildren().isEmpty()) {
+                importFormFieldDicts(item.getChildren(), configType, newItemId);
+            }
+        }
     }
 }
