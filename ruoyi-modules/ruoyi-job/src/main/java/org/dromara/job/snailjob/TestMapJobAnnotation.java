@@ -26,7 +26,7 @@ import java.util.stream.IntStream;
 public class TestMapJobAnnotation {
 
     @MapExecutor
-    public ExecuteResult doJobMapExecute(MapArgs mapArgs, MapHandler mapHandler) {
+    public ExecuteResult doJobMapExecute(MapArgs mapArgs, MapHandler<List<Integer>> mapHandler) {
         // 生成1~200数值并分片
         int partitionSize = 50;
         List<List<Integer>> partition = IntStream.rangeClosed(1, 200)
@@ -41,6 +41,7 @@ public class TestMapJobAnnotation {
 
     @MapExecutor(taskName = "doCalc")
     public ExecuteResult doCalc(MapArgs mapArgs) {
+        @SuppressWarnings("unchecked")
         List<Integer> sourceList = (List<Integer>) mapArgs.getMapResult();
         // 遍历sourceList的每一个元素,计算出一个累加值partitionTotal
         int partitionTotal = sourceList.stream().mapToInt(i -> i).sum();
