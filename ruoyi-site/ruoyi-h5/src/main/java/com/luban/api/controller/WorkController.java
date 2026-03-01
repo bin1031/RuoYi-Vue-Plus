@@ -4,6 +4,7 @@ package com.luban.api.controller;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.dromara.md.form.api.constant.BaseConstant;
 import com.dromara.md.form.utils.TenantHelper;
+import com.luban.api.constant.ProjectStatus;
 import com.luban.api.dto.H5ProjectContentDTO;
 import com.luban.api.dto.query.H5ProjectQueryDTO;
 import com.luban.api.entity.H5Project;
@@ -66,7 +67,7 @@ public class WorkController {
         h5Project.setPreviewWidth(request.getPreviewWidth());
         h5Project.setPreviewHeight(request.getPreviewHeight());
         h5Project.setContent("{}");
-        h5Project.setStatus(1);
+        h5Project.setStatus(ProjectStatus.Draft.getValue());
         h5Project.setCreatedBy(LoginHelper.getUserId());
 
         H5ProjectContentDTO contentDTO = new H5ProjectContentDTO();
