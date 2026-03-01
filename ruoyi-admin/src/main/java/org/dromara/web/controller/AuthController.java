@@ -229,9 +229,9 @@ public class AuthController {
         String referer = request.getHeader("referer");
         if (StringUtils.isNotBlank(referer)) {
             // 这里从referer中取值是为了本地使用hosts添加虚拟域名，方便本地环境调试
-            host = referer.split("//")[1].split("/")[0];
+            host = new java.net.URI(referer).getHost();
         } else {
-            host = new URL(request.getRequestURL().toString()).getHost();
+            host = new java.net.URI(request.getRequestURL().toString()).getHost();
         }
         // 根据域名进行筛选
         List<TenantListVo> list = StreamUtils.filter(voList, vo ->

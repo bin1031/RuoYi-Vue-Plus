@@ -28,7 +28,7 @@ import java.util.stream.IntStream;
 public class TestMapReduceAnnotation1 {
 
     @MapExecutor
-    public ExecuteResult rootMapExecute(MapArgs mapArgs, MapHandler mapHandler) {
+    public ExecuteResult rootMapExecute(MapArgs mapArgs, MapHandler<List<Integer>> mapHandler) {
         int partitionSize = 50;
         List<List<Integer>> partition = IntStream.rangeClosed(1, 200)
                 .boxed()
@@ -42,6 +42,7 @@ public class TestMapReduceAnnotation1 {
 
     @MapExecutor(taskName = "doCalc")
     public ExecuteResult doCalc(MapArgs mapArgs) {
+        @SuppressWarnings("unchecked")
         List<Integer> sourceList = (List<Integer>) mapArgs.getMapResult();
         // 遍历sourceList的每一个元素,计算出一个累加值partitionTotal
         int partitionTotal = sourceList.stream().mapToInt(i -> i).sum();
