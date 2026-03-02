@@ -394,7 +394,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
                     log.warn("[根目录路由冲突] 根目录下路由 '{}' 必须唯一，已被菜单 '{}' 占用", path, sysMenu.getMenuName());
                     return false;
                 } else if (StringUtils.equalsAnyIgnoreCase(routeName, dbRouteName)
-                    && sysMenu.getMenuType().equals(menu.getMenuType())) {
+                    && sysMenu.getMenuType().equals(menu.getMenuType()) && parentId.equals(dbParentId)) {
                     log.warn("[路由名称冲突] 路由名称 '{}' 需全局唯一，已被菜单 '{}' 使用", routeName, sysMenu.getMenuName());
                     return false;
                 }
