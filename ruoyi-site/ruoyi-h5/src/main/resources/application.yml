@@ -58,6 +58,7 @@ tenant:
   # 排除表
   excludes:
     - h5_group
+    - h5_project_group
 
 # MyBatisPlus配置
 # https://baomidou.com/config/
