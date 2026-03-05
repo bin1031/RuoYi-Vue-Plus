@@ -646,7 +646,11 @@ public abstract class AbstractOpenApiResource extends SpecFilter {
 //				boolean emptyOverrideDescription = StringUtils.isEmpty(operation.getDescription());
 				boolean emptyOverrideSummary = StringUtils.isEmpty(operation.getSummary());
 				if (!StringUtils.isEmpty(description)) {
-					operation.setDescription(description + operation.getDescription());
+                    if(StringUtils.isEmpty(operation.getDescription())){
+                        operation.setDescription(description);
+                    }else {
+                        operation.setDescription(description + operation.getDescription());
+                    }
 				}
 				// if there is a previously set description
 				// but no summary then it is intentional
