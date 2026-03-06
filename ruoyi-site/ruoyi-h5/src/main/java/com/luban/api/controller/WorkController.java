@@ -9,12 +9,11 @@ import com.luban.api.dto.H5ProjectContentDTO;
 import com.luban.api.dto.query.H5ProjectQueryDTO;
 import com.luban.api.entity.H5Project;
 import com.luban.api.service.H5ProjectService;
-import com.luban.api.service.WorkService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
-import org.dromara.common.satoken.utils.LoginHelper;
+import org.dromara.common.tenant.helper.LoginHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,9 +36,6 @@ public class WorkController {
 
     @Autowired
     private H5ProjectService h5ProjectService;
-
-    @Autowired
-    private WorkService workService;
 
     @Operation(summary = "分页查询works")
     @GetMapping("/page")
