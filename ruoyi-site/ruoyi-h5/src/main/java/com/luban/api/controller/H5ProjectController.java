@@ -105,8 +105,8 @@ public class H5ProjectController {
      * @param request 包含H5项目信息和内容的请求
      * @return 是否更新成功
      */
-    @Operation(summary = "更新H5项目")
-    @PutMapping("/{id}")
+    @Operation(summary = "更新 H5 项目")
+    @PostMapping("/update/{id}")
     public Boolean updateH5Project(@PathVariable Long id, @RequestBody CreateH5ProjectRequest request) {
         H5Project h5Project = h5ProjectService.getById(id);
         if (h5Project == null) {
@@ -135,8 +135,8 @@ public class H5ProjectController {
      * @return 是否更新成功
      */
     @Operation(summary = "更新状态")
-    @PutMapping("updateStatus")
-    public Boolean 更新状态H5Project(@RequestParam Long id, @RequestBody CreateH5ProjectRequest request) {
+    @PostMapping("updateStatus")
+    public Boolean updateStatus(@RequestParam Long id, @RequestBody CreateH5ProjectRequest request) {
         H5Project h5Project = h5ProjectService.getById(id);
         if (h5Project == null) {
             throw new RuntimeException("项目不存在");
@@ -164,8 +164,8 @@ public class H5ProjectController {
      * @param id H5项目ID
      * @return 是否删除成功
      */
-    @Operation(summary = "删除H5项目")
-    @DeleteMapping("/{id}")
+    @Operation(summary = "删除 H5 项目")
+    @PostMapping("/delete/{id}")
     public Boolean deleteH5Project(@PathVariable Long id) {
         return h5ProjectService.removeH5ProjectWithContent(id);
     }

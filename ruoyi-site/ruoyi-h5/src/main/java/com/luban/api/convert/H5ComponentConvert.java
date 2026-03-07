@@ -3,7 +3,6 @@ package com.luban.api.convert;
 import com.luban.api.entity.H5Component;
 import com.luban.api.vo.H5ComponentVO;
 import org.mapstruct.Mapper;
-import org.mapstruct.factory.Mappers;
 
 /**
  * H5 组件转换类
@@ -14,7 +13,7 @@ import org.mapstruct.factory.Mappers;
 @Mapper
 public interface H5ComponentConvert {
 
-    H5ComponentConvert INSTANCE = Mappers.getMapper(H5ComponentConvert.class);
+    H5ComponentConvert INSTANCE = org.mapstruct.factory.Mappers.getMapper(H5ComponentConvert.class);
 
     /**
      * Entity 转 VO

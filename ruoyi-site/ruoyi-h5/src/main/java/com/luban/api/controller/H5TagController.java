@@ -61,7 +61,7 @@ public class H5TagController {
     }
 
     @Operation(summary = "更新标签")
-    @PutMapping("/{id}")
+    @PostMapping("/update/{id}")
     public Result<Void> update(
             @Parameter(description = "标签 ID", required = true) @PathVariable Long id,
             @Parameter(description = "标签信息", required = true) @RequestBody @Validated H5Tag tag) {
@@ -72,7 +72,7 @@ public class H5TagController {
     }
 
     @Operation(summary = "删除标签")
-    @DeleteMapping("/{id}")
+    @PostMapping("/delete/{id}")
     public Result<Void> deleteById(
             @Parameter(description = "标签 ID", required = true) @PathVariable Long id) {
         h5TagService.deleteById(id);

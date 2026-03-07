@@ -35,12 +35,11 @@ public class H5ComponentServiceImpl extends ServiceImpl<H5ComponentDao, H5Compon
 
     private final H5ComponentCategoryRelDao h5ComponentCategoryRelDao;
     private final H5ComponentTagRelDao h5ComponentTagRelDao;
-    private final H5ComponentConvert h5ComponentConvert;
 
     @Override
     public H5ComponentVO getById(Long id) {
         H5Component component = baseMapper.selectById(id);
-        return h5ComponentConvert.toVO(component);
+        return H5ComponentConvert.INSTANCE.toVO(component);
     }
 
     @Override
@@ -82,7 +81,7 @@ public class H5ComponentServiceImpl extends ServiceImpl<H5ComponentDao, H5Compon
         
         Page<H5ComponentVO> voPage = new Page<>(resultPage.getCurrent(), resultPage.getSize(), resultPage.getTotal());
         List<H5ComponentVO> voList = resultPage.getRecords().stream()
-                .map(h5ComponentConvert::toVO)
+                .map(H5ComponentConvert.INSTANCE::toVO)
                 .collect(Collectors.toList());
         voPage.setRecords(voList);
         
@@ -196,7 +195,7 @@ public class H5ComponentServiceImpl extends ServiceImpl<H5ComponentDao, H5Compon
         
         List<H5Component> components = baseMapper.selectList(wrapper);
         return components.stream()
-                .map(h5ComponentConvert::toVO)
+                .map(H5ComponentConvert.INSTANCE::toVO)
                 .collect(Collectors.toList());
     }
 

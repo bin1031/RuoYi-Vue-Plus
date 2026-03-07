@@ -1,3 +1,4 @@
+
 package com.luban.api.controller;
 
 import cn.hutool.core.util.StrUtil;
@@ -63,7 +64,7 @@ public class H5ComponentController {
     }
 
     @Operation(summary = "更新组件")
-    @PutMapping("/{id}")
+    @PostMapping("/update/{id}")
     public Result<Void> update(
             @Parameter(description = "组件 ID", required = true) @PathVariable Long id,
             @Parameter(description = "组件信息", required = true) @RequestBody @Validated H5Component component,
@@ -76,7 +77,7 @@ public class H5ComponentController {
     }
 
     @Operation(summary = "删除组件")
-    @DeleteMapping("/{id}")
+    @PostMapping("/delete/{id}")
     public Result<Void> deleteById(
             @Parameter(description = "组件 ID", required = true) @PathVariable Long id) {
         h5ComponentService.deleteById(id);
@@ -84,7 +85,7 @@ public class H5ComponentController {
     }
 
     @Operation(summary = "批量删除组件")
-    @DeleteMapping("/batch")
+    @PostMapping("/batch")
     public Result<Void> deleteBatch(
             @Parameter(description = "组件 ID 列表", required = true) @RequestBody List<Long> ids) {
         h5ComponentService.deleteBatch(ids);

@@ -68,7 +68,7 @@ public class H5ComponentCategoryController {
     }
 
     @Operation(summary = "更新分类")
-    @PutMapping("/{id}")
+    @PostMapping("/update/{id}")
     public Result<Void> update(
             @Parameter(description = "分类 ID", required = true) @PathVariable Long id,
             @Parameter(description = "分类信息", required = true) @RequestBody @Validated H5ComponentCategory category) {
@@ -79,7 +79,7 @@ public class H5ComponentCategoryController {
     }
 
     @Operation(summary = "删除分类")
-    @DeleteMapping("/{id}")
+    @PostMapping("/delete/{id}")
     public Result<Void> deleteById(
             @Parameter(description = "分类 ID", required = true) @PathVariable Long id) {
         h5ComponentCategoryService.deleteById(id);

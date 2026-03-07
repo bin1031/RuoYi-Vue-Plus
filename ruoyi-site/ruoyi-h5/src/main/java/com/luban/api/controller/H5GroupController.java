@@ -100,8 +100,8 @@ public class H5GroupController {
      * @param h5Group H5分组信息
      * @return 更新结果
      */
-    @Operation(summary = "更新H5分组")
-    @PutMapping("/{id}")
+    @Operation(summary = "更新 H5 分组")
+    @PostMapping("/update/{id}")
     public boolean updateH5Group(@PathVariable Long id, @RequestBody H5Group h5Group) {
         h5Group.setId(id);
         return h5GroupService.updateById(h5Group);
@@ -113,8 +113,8 @@ public class H5GroupController {
      * @param id H5分组ID
      * @return 删除结果
      */
-    @Operation(summary = "删除H5分组")
-    @DeleteMapping("/{id}")
+    @Operation(summary = "删除 H5 分组")
+    @PostMapping("/delete/{id}")
     public boolean deleteH5Group(@PathVariable Long id) {
         return h5GroupService.removeById(id);
     }
