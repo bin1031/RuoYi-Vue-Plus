@@ -4,7 +4,7 @@ public interface BaseConstant {
     /**
      * 微服务上下文路径
      */
-    String CONTEXT_PATH = "/booksflow/form/v1.0/";
+    String CONTEXT_PATH = "/form/";
 
     /**
      * 微服务名称

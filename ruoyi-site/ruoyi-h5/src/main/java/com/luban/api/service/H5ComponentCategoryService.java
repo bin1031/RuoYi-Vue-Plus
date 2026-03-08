@@ -1,6 +1,7 @@
 package com.luban.api.service;
 
 import com.luban.api.entity.H5ComponentCategory;
+import com.luban.api.vo.H5ComponentCategoryTreeVO;
 
 import java.util.List;
 
@@ -62,5 +63,5 @@ public interface H5ComponentCategoryService {
      *
      * @return 树形分类列表
      */
-    List<H5ComponentCategory> getCategoryTree();
+    List<H5ComponentCategoryTreeVO> getCategoryTree();
 }

@@ -2,6 +2,7 @@ package com.luban.api.controller;
 
 import com.luban.api.entity.H5ComponentCategory;
 import com.luban.api.service.H5ComponentCategoryService;
+import com.luban.api.vo.H5ComponentCategoryTreeVO;
 import com.luban.api.vo.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -53,8 +54,8 @@ public class H5ComponentCategoryController {
 
     @Operation(summary = "获取分类树形结构")
     @GetMapping("/tree")
-    public Result<List<H5ComponentCategory>> getCategoryTree() {
-        List<H5ComponentCategory> result = h5ComponentCategoryService.getCategoryTree();
+    public Result<List<H5ComponentCategoryTreeVO>> getCategoryTree() {
+        List<H5ComponentCategoryTreeVO> result = h5ComponentCategoryService.getCategoryTree();
         return new Result<>(result);
     }
 
