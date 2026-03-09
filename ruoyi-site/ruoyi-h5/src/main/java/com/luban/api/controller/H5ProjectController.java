@@ -1,6 +1,8 @@
 package com.luban.api.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.dromara.md.form.api.constant.BaseConstant;
+import com.dromara.md.form.utils.TenantHelper;
 import com.luban.api.dto.H5ProjectContentDTO;
 import com.luban.api.dto.query.H5ProjectQueryDTO;
 import com.luban.api.entity.H5Project;
@@ -55,6 +57,9 @@ public class H5ProjectController {
     @Operation(summary = "分页查询H5项目")
     @GetMapping("/page")
     public IPage<H5Project> listH5ProjectsByPage(H5ProjectQueryDTO queryDTO) {
+        if (queryDTO.getIsTemplate()) {
+            return TenantHelper.dynamic(BaseConstant.TplTenantId, () -> h5ProjectService.pageH5Projects(queryDTO));
+        }
         return h5ProjectService.pageH5Projects(queryDTO);
     }
 
