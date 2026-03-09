@@ -1,10 +1,13 @@
 package com.luban.api.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.luban.api.dao.H5ComponentCategoryDao;
+import com.luban.api.dto.H5ComponentCategoryQueryDTO;
 import com.luban.api.entity.H5ComponentCategory;
 import com.luban.api.service.H5ComponentCategoryService;
+import com.luban.api.vo.H5ComponentCategoryPageVO;
 import com.luban.api.vo.H5ComponentCategoryTreeVO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -151,5 +154,46 @@ public class H5ComponentCategoryServiceImpl extends ServiceImpl<H5ComponentCateg
         H5ComponentCategoryTreeVO vo = new H5ComponentCategoryTreeVO();
         BeanUtils.copyProperties(entity, vo);
         return vo;
+    }
+
+    @Override
+    public H5ComponentCategoryPageVO pageCategories(H5ComponentCategoryQueryDTO queryDTO) {
+        // 构建查询条件
+        LambdaQueryWrapper<H5ComponentCategory> wrapper = new LambdaQueryWrapper<>();
+
+        // 如果 parentId 为 null，默认查询一级分类（parentId = 0）
+        if (queryDTO.getParentId() == null) {
+            wrapper.eq(H5ComponentCategory::getParentId, 0L);
+        } else {
+            // 否则查询指定 parentId 的子分类
+            wrapper.eq(H5ComponentCategory::getParentId, queryDTO.getParentId());
+        }
+
+        // 类型过滤
+        wrapper.eq(queryDTO.getType() != null && !queryDTO.getType().isBlank(),H5ComponentCategory::getType, queryDTO.getType())
+        .like(queryDTO.getName() != null && !queryDTO.getName().isBlank(),H5ComponentCategory::getName, queryDTO.getName());
+
+
+        // 排序
+        wrapper.orderByAsc(H5ComponentCategory::getSort);
+
+        // 分页参数
+        int pageNum = queryDTO.getPage() != null ? queryDTO.getPage() : 1;
+        int pageSize = queryDTO.getSize() != null ? queryDTO.getSize() : 10;
+
+        // 执行分页查询
+        Page<H5ComponentCategory> page = new Page<>(pageNum, pageSize);
+        Page<H5ComponentCategory> resultPage = baseMapper.selectPage(page, wrapper);
+
+        // 构建返回结果
+        H5ComponentCategoryPageVO pageVO = new H5ComponentCategoryPageVO();
+        pageVO.setList(resultPage.getRecords());
+        pageVO.setTotal(resultPage.getTotal());
+        pageVO.setPageNum((int) resultPage.getCurrent());
+        pageVO.setPageSize((int) resultPage.getSize());
+        pageVO.setHasPrevious(resultPage.getCurrent() > 1);
+        pageVO.setHasNext(resultPage.getCurrent() < resultPage.getPages());
+
+        return pageVO;
     }
 }

@@ -1,7 +1,9 @@
 package com.luban.api.controller;
 
+import com.luban.api.dto.H5ComponentCategoryQueryDTO;
 import com.luban.api.entity.H5ComponentCategory;
 import com.luban.api.service.H5ComponentCategoryService;
+import com.luban.api.vo.H5ComponentCategoryPageVO;
 import com.luban.api.vo.H5ComponentCategoryTreeVO;
 import com.luban.api.vo.Result;
 import io.swagger.v3.oas.annotations.Operation;
@@ -27,19 +29,12 @@ public class H5ComponentCategoryController {
 
     private final H5ComponentCategoryService h5ComponentCategoryService;
 
-    @Operation(summary = "查询所有一级分类")
-    @GetMapping("/top-level")
-    public Result<List<H5ComponentCategory>> getTopLevelCategories() {
-        List<H5ComponentCategory> result = h5ComponentCategoryService.getTopLevelCategories();
-        return new Result<>(result);
-    }
-
-    @Operation(summary = "根据父分类 ID 查询子分类")
-    @GetMapping("/children")
-    public Result<List<H5ComponentCategory>> getChildCategories(
-            @Parameter(description = "父分类 ID", required = true) @RequestParam Long parentId) {
+    @Operation(summary = "分页查询分类", description = "支持查询一级分类和子分类。不传 parentId 时查询一级分类，传入 parentId 时查询对应子分类")
+    @GetMapping("/page")
+    public Result<H5ComponentCategoryPageVO> pageCategories(
+            @Parameter(description = "查询参数") @ModelAttribute H5ComponentCategoryQueryDTO queryDTO) {
         
-        List<H5ComponentCategory> result = h5ComponentCategoryService.getChildCategories(parentId);
+        H5ComponentCategoryPageVO result = h5ComponentCategoryService.pageCategories(queryDTO);
         return new Result<>(result);
     }
 

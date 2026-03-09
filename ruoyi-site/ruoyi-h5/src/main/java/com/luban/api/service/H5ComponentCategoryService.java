@@ -1,6 +1,8 @@
 package com.luban.api.service;
 
+import com.luban.api.dto.H5ComponentCategoryQueryDTO;
 import com.luban.api.entity.H5ComponentCategory;
+import com.luban.api.vo.H5ComponentCategoryPageVO;
 import com.luban.api.vo.H5ComponentCategoryTreeVO;
 
 import java.util.List;
@@ -64,4 +66,12 @@ public interface H5ComponentCategoryService {
      * @return 树形分类列表
      */
     List<H5ComponentCategoryTreeVO> getCategoryTree();
+
+    /**
+     * 分页查询分类（支持一级分类和子分类）
+     *
+     * @param queryDTO 查询参数
+     * @return 分页查询结果
+     */
+    H5ComponentCategoryPageVO pageCategories(H5ComponentCategoryQueryDTO queryDTO);
 }
