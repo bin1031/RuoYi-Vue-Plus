@@ -1,8 +1,5 @@
-### H5 组件分类管理接口测试
-
-
 ### 1. 分页查询分类（查询一级分类）
-GET {{baseUrl}}/h5/category/page?pageNum=1&pageSize=10
+GET http://localhost:19200/h5/h5/category/page?pageNum=1&pageSize=10&parentId=1
 Content-Type: application/json
 
 ### 2. 分页查询分类（查询指定父分类的子分类）

@@ -20,7 +20,7 @@ import java.util.List;
  */
 @Tag(name = "H5 组件标签管理")
 @RestController
-@RequestMapping("/h5/tag")
+@RequestMapping("tag")
 @RequiredArgsConstructor
 public class H5TagController {
 
@@ -37,7 +37,7 @@ public class H5TagController {
     @GetMapping("/hot")
     public Result<List<H5Tag>> getHotTags(
             @Parameter(description = "数量限制", required = true) @RequestParam Integer limit) {
-        
+
         List<H5Tag> result = h5TagService.getHotTags(limit);
         return new Result<>(result);
     }
@@ -46,7 +46,7 @@ public class H5TagController {
     @GetMapping("/by-type")
     public Result<List<H5Tag>> getTagsByType(
             @Parameter(description = "组件类型") @RequestParam(required = false) String type) {
-        
+
         List<H5Tag> result = h5TagService.getTagsByType(type);
         return new Result<>(result);
     }
@@ -55,7 +55,7 @@ public class H5TagController {
     @PostMapping
     public Result<Long> create(
             @Parameter(description = "标签信息", required = true) @RequestBody @Validated H5Tag tag) {
-        
+
         Long id = h5TagService.create(tag);
         return new Result<>(id);
     }
@@ -65,7 +65,7 @@ public class H5TagController {
     public Result<Void> update(
             @Parameter(description = "标签 ID", required = true) @PathVariable Long id,
             @Parameter(description = "标签信息", required = true) @RequestBody @Validated H5Tag tag) {
-        
+
         tag.setId(id);
         h5TagService.update(tag);
         return new Result<>();

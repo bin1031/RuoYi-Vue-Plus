@@ -24,7 +24,7 @@ import java.util.List;
  */
 @Tag(name = "H5 组件管理")
 @RestController
-@RequestMapping("/h5/component")
+@RequestMapping("component")
 @RequiredArgsConstructor
 public class H5ComponentController {
 
@@ -47,7 +47,7 @@ public class H5ComponentController {
             @Parameter(description = "搜索关键词") @RequestParam(required = false) String keyword,
             @Parameter(description = "分类 ID") @RequestParam(required = false) Long categoryId,
             @Parameter(description = "标签 ID") @RequestParam(required = false) Long tagId) {
-        
+
         Page<H5ComponentVO> result = h5ComponentService.getPage(page, pageSize, type, keyword, categoryId, tagId);
         return new Result<>(result);
     }
@@ -58,7 +58,7 @@ public class H5ComponentController {
             @Parameter(description = "组件信息", required = true) @RequestBody @Validated H5Component component,
             @Parameter(description = "分类 ID 列表") @RequestBody(required = false) List<Long> categoryIds,
             @Parameter(description = "标签 ID 列表") @RequestBody(required = false) List<Long> tagIds) {
-        
+
         Long id = h5ComponentService.create(component, categoryIds, tagIds);
         return new Result<>(id);
     }
@@ -70,7 +70,7 @@ public class H5ComponentController {
             @Parameter(description = "组件信息", required = true) @RequestBody @Validated H5Component component,
             @Parameter(description = "分类 ID 列表") @RequestBody(required = false) List<Long> categoryIds,
             @Parameter(description = "标签 ID 列表") @RequestBody(required = false) List<Long> tagIds) {
-        
+
         component.setId(id);
         h5ComponentService.update(component, categoryIds, tagIds);
         return new Result<>();
@@ -113,7 +113,7 @@ public class H5ComponentController {
     public Result<List<H5ComponentVO>> getHotComponents(
             @Parameter(description = "组件类型") @RequestParam(required = false) String type,
             @Parameter(description = "数量限制", required = true) @RequestParam Integer limit) {
-        
+
         List<H5ComponentVO> result = h5ComponentService.getHotComponents(type, limit);
         return new Result<>(result);
     }

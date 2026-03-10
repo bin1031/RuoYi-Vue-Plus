@@ -23,7 +23,7 @@ import java.util.List;
  */
 @Tag(name = "H5 组件分类管理")
 @RestController
-@RequestMapping("/h5/category")
+@RequestMapping("category")
 @RequiredArgsConstructor
 public class H5ComponentCategoryController {
 
