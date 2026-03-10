@@ -7,7 +7,6 @@ import com.luban.api.dao.H5ComponentCategoryDao;
 import com.luban.api.dto.H5ComponentCategoryQueryDTO;
 import com.luban.api.entity.H5ComponentCategory;
 import com.luban.api.service.H5ComponentCategoryService;
-import com.luban.api.vo.H5ComponentCategoryPageVO;
 import com.luban.api.vo.H5ComponentCategoryTreeVO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -37,7 +36,7 @@ public class H5ComponentCategoryServiceImpl extends ServiceImpl<H5ComponentCateg
     public List<H5ComponentCategory> getTopLevelCategories() {
         LambdaQueryWrapper<H5ComponentCategory> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(H5ComponentCategory::getParentId, 0L)
-                .orderByAsc(H5ComponentCategory::getSort);
+            .orderByAsc(H5ComponentCategory::getSort);
 
         return baseMapper.selectList(wrapper);
     }
@@ -46,7 +45,7 @@ public class H5ComponentCategoryServiceImpl extends ServiceImpl<H5ComponentCateg
     public List<H5ComponentCategory> getChildCategories(Long parentId) {
         LambdaQueryWrapper<H5ComponentCategory> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(H5ComponentCategory::getParentId, parentId)
-                .orderByAsc(H5ComponentCategory::getSort);
+            .orderByAsc(H5ComponentCategory::getSort);
 
         return baseMapper.selectList(wrapper);
     }
@@ -55,8 +54,8 @@ public class H5ComponentCategoryServiceImpl extends ServiceImpl<H5ComponentCateg
     public List<H5ComponentCategory> getCategoriesByType(String type) {
         LambdaQueryWrapper<H5ComponentCategory> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(H5ComponentCategory::getType, type)
-                .orderByAsc(H5ComponentCategory::getParentId)
-                .orderByAsc(H5ComponentCategory::getSort);
+            .orderByAsc(H5ComponentCategory::getParentId)
+            .orderByAsc(H5ComponentCategory::getSort);
 
         return baseMapper.selectList(wrapper);
     }
@@ -107,8 +106,8 @@ public class H5ComponentCategoryServiceImpl extends ServiceImpl<H5ComponentCateg
 
         // 转换为 VO
         List<H5ComponentCategoryTreeVO> allVOs = allCategories.stream()
-                .map(this::convertToTreeVO)
-                .toList();
+            .map(this::convertToTreeVO)
+            .toList();
 
         // 构建树形结构
         return buildTree(allVOs);
@@ -125,10 +124,10 @@ public class H5ComponentCategoryServiceImpl extends ServiceImpl<H5ComponentCateg
 
         // 使用 Map 提高查找效率
         Map<Long, H5ComponentCategoryTreeVO> nodeMap = allNodes.stream()
-                .collect(Collectors.toMap(
-                        H5ComponentCategoryTreeVO::getId,
-                        vo -> vo
-                ));
+            .collect(Collectors.toMap(
+                H5ComponentCategoryTreeVO::getId,
+                vo -> vo
+            ));
 
         // 遍历所有节点，构建父子关系
         for (H5ComponentCategoryTreeVO node : allNodes) {
@@ -157,7 +156,7 @@ public class H5ComponentCategoryServiceImpl extends ServiceImpl<H5ComponentCateg
     }
 
     @Override
-    public H5ComponentCategoryPageVO pageCategories(H5ComponentCategoryQueryDTO queryDTO) {
+    public Page<H5ComponentCategory> pageCategories(H5ComponentCategoryQueryDTO queryDTO) {
         // 构建查询条件
         LambdaQueryWrapper<H5ComponentCategory> wrapper = new LambdaQueryWrapper<>();
 
@@ -168,32 +167,18 @@ public class H5ComponentCategoryServiceImpl extends ServiceImpl<H5ComponentCateg
             // 否则查询指定 parentId 的子分类
             wrapper.eq(H5ComponentCategory::getParentId, queryDTO.getParentId());
         }
-
         // 类型过滤
-        wrapper.eq(queryDTO.getType() != null && !queryDTO.getType().isBlank(),H5ComponentCategory::getType, queryDTO.getType())
-        .like(queryDTO.getName() != null && !queryDTO.getName().isBlank(),H5ComponentCategory::getName, queryDTO.getName());
-
-
+        if (queryDTO.getType() != null && !queryDTO.getType().isBlank()) {
+            wrapper.eq(H5ComponentCategory::getType, queryDTO.getType());
+        }
+        // 关键词搜索
+        if (queryDTO.getKeyword() != null && !queryDTO.getKeyword().isBlank()) {
+            wrapper.like(H5ComponentCategory::getName, queryDTO.getKeyword());
+        }
         // 排序
         wrapper.orderByAsc(H5ComponentCategory::getSort);
 
-        // 分页参数
-        int pageNum = queryDTO.getPage() != null ? queryDTO.getPage() : 1;
-        int pageSize = queryDTO.getSize() != null ? queryDTO.getSize() : 10;
-
-        // 执行分页查询
-        Page<H5ComponentCategory> page = new Page<>(pageNum, pageSize);
-        Page<H5ComponentCategory> resultPage = baseMapper.selectPage(page, wrapper);
-
-        // 构建返回结果
-        H5ComponentCategoryPageVO pageVO = new H5ComponentCategoryPageVO();
-        pageVO.setList(resultPage.getRecords());
-        pageVO.setTotal(resultPage.getTotal());
-        pageVO.setPageNum((int) resultPage.getCurrent());
-        pageVO.setPageSize((int) resultPage.getSize());
-        pageVO.setHasPrevious(resultPage.getCurrent() > 1);
-        pageVO.setHasNext(resultPage.getCurrent() < resultPage.getPages());
-
-        return pageVO;
+        return baseMapper.selectPage(new Page<>(queryDTO.getPageNum(), queryDTO.getPageSize()), wrapper);
     }
+
 }

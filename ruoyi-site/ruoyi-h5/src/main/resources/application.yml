@@ -57,6 +57,7 @@ tenant:
   enable: true
   # 排除表
   excludes:
+    - h5_font
     - h5_group
     - h5_project_group
     - h5_component_category

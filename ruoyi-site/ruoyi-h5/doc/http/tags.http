@@ -1,0 +1,43 @@
+### H5 标签管理接口测试
+
+
+### 1. 分页查询标签列表（不带筛选条件）
+GET {{baseUrl}}/h5/tag/page?page=1&pageSize=10
+Content-Type: application/json
+
+### 2. 分页查询标签列表（关键词搜索）
+GET {{baseUrl}}/h5/tag/page?page=1&pageSize=10&keyword=热门
+Content-Type: application/json
+
+### 3. 根据 ID 查询标签
+GET {{baseUrl}}/h5/tag/1
+Content-Type: application/json
+
+### 4. 创建标签
+POST {{baseUrl}}/h5/tag
+Content-Type: application/json
+
+{
+  "name": "热门标签",
+  "color": "#FF5722"
+}
+
+### 5. 更新标签
+POST {{baseUrl}}/h5/tag/update/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "更新后的标签名称",
+  "color": "#4CAF50"
+}
+
+### 6. 删除标签
+POST {{baseUrl}}/h5/tag/delete/1
+Content-Type: application/json
+
+### 7. 批量删除标签
+POST {{baseUrl}}/h5/tag/batch
+Content-Type: application/json
+
+[1, 2, 3]

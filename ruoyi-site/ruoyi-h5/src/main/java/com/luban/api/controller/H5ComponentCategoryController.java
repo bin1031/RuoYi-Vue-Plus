@@ -1,9 +1,9 @@
 package com.luban.api.controller;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.luban.api.dto.H5ComponentCategoryQueryDTO;
 import com.luban.api.entity.H5ComponentCategory;
 import com.luban.api.service.H5ComponentCategoryService;
-import com.luban.api.vo.H5ComponentCategoryPageVO;
 import com.luban.api.vo.H5ComponentCategoryTreeVO;
 import com.luban.api.vo.Result;
 import io.swagger.v3.oas.annotations.Operation;
@@ -31,18 +31,17 @@ public class H5ComponentCategoryController {
 
     @Operation(summary = "分页查询分类", description = "支持查询一级分类和子分类。不传 parentId 时查询一级分类，传入 parentId 时查询对应子分类")
     @GetMapping("/page")
-    public Result<H5ComponentCategoryPageVO> pageCategories(
-            @Parameter(description = "查询参数") @ModelAttribute H5ComponentCategoryQueryDTO queryDTO) {
-        
-        H5ComponentCategoryPageVO result = h5ComponentCategoryService.pageCategories(queryDTO);
+    public Result<Page<H5ComponentCategory>> pageCategories(
+        @Parameter(description = "查询参数") @ModelAttribute H5ComponentCategoryQueryDTO queryDTO) {
+        Page<H5ComponentCategory> result = h5ComponentCategoryService.pageCategories(queryDTO);
         return new Result<>(result);
     }
 
     @Operation(summary = "根据类型查询分类")
     @GetMapping("/by-type")
     public Result<List<H5ComponentCategory>> getCategoriesByType(
-            @Parameter(description = "组件类型", required = true) @RequestParam String type) {
-        
+        @Parameter(description = "组件类型", required = true) @RequestParam String type) {
+
         List<H5ComponentCategory> result = h5ComponentCategoryService.getCategoriesByType(type);
         return new Result<>(result);
     }
@@ -57,8 +56,8 @@ public class H5ComponentCategoryController {
     @Operation(summary = "创建分类")
     @PostMapping
     public Result<Long> create(
-            @Parameter(description = "分类信息", required = true) @RequestBody @Validated H5ComponentCategory category) {
-        
+        @Parameter(description = "分类信息", required = true) @RequestBody @Validated H5ComponentCategory category) {
+
         Long id = h5ComponentCategoryService.create(category);
         return new Result<>(id);
     }
@@ -66,9 +65,9 @@ public class H5ComponentCategoryController {
     @Operation(summary = "更新分类")
     @PostMapping("/update/{id}")
     public Result<Void> update(
-            @Parameter(description = "分类 ID", required = true) @PathVariable Long id,
-            @Parameter(description = "分类信息", required = true) @RequestBody @Validated H5ComponentCategory category) {
-        
+        @Parameter(description = "分类 ID", required = true) @PathVariable Long id,
+        @Parameter(description = "分类信息", required = true) @RequestBody @Validated H5ComponentCategory category) {
+
         category.setId(id);
         h5ComponentCategoryService.update(category);
         return new Result<>();
@@ -77,7 +76,7 @@ public class H5ComponentCategoryController {
     @Operation(summary = "删除分类")
     @PostMapping("/delete/{id}")
     public Result<Void> deleteById(
-            @Parameter(description = "分类 ID", required = true) @PathVariable Long id) {
+        @Parameter(description = "分类 ID", required = true) @PathVariable Long id) {
         h5ComponentCategoryService.deleteById(id);
         return new Result<>();
     }

@@ -1,8 +1,8 @@
 package com.luban.api.service;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.luban.api.dto.H5ComponentCategoryQueryDTO;
 import com.luban.api.entity.H5ComponentCategory;
-import com.luban.api.vo.H5ComponentCategoryPageVO;
 import com.luban.api.vo.H5ComponentCategoryTreeVO;
 
 import java.util.List;
@@ -73,5 +73,5 @@ public interface H5ComponentCategoryService {
      * @param queryDTO 查询参数
      * @return 分页查询结果
      */
-    H5ComponentCategoryPageVO pageCategories(H5ComponentCategoryQueryDTO queryDTO);
+    Page<H5ComponentCategory> pageCategories(H5ComponentCategoryQueryDTO queryDTO);
 }

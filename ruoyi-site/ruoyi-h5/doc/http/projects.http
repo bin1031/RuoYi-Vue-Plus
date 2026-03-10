@@ -1,0 +1,49 @@
+### H5 项目管理接口测试
+
+
+### 1. 根据 ID 查询项目
+GET {{baseUrl}}/h5/project/1
+Content-Type: application/json
+
+### 2. 分页查询项目列表（按用户 ID 筛选）
+GET {{baseUrl}}/h5/project/page?page=1&pageSize=10&userId=1
+Content-Type: application/json
+
+### 3. 分页查询项目列表（带关键词搜索）
+GET {{baseUrl}}/h5/project/page?page=1&pageSize=10&keyword=我的作品
+Content-Type: application/json
+
+### 4. 创建项目
+POST {{baseUrl}}/h5/project
+Content-Type: application/json
+
+{
+  "name": "我的 H5 作品",
+  "description": "这是一个 H5 作品描述",
+  "coverUrl": "https://example.com/cover.jpg",
+  "remark": "备注信息"
+}
+
+### 5. 更新项目
+POST {{baseUrl}}/h5/project/update/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "更新后的作品名称",
+  "description": "更新后的作品描述",
+  "coverUrl": "https://example.com/new-cover.jpg",
+  "remark": "更新后的备注信息"
+}
+
+### 6. 更新项目状态
+POST {{baseUrl}}/h5/project/updateStatus?id=1
+Content-Type: application/json
+
+{
+  "status": 2
+}
+
+### 7. 删除项目
+POST {{baseUrl}}/h5/project/delete/1
+Content-Type: application/json
