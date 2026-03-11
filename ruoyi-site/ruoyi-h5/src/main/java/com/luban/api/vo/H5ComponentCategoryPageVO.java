@@ -39,16 +39,4 @@ public class H5ComponentCategoryPageVO {
      */
     private Integer pages;
 
-    /**
-     * 从 MyBatis-Plus Page 构建分页 VO
-     */
-    public static H5ComponentCategoryPageVO from(Page<H5ComponentCategoryTreeVO> page) {
-        H5ComponentCategoryPageVO vo = new H5ComponentCategoryPageVO();
-        vo.setList(page.getRecords());
-        vo.setTotal(page.getTotal());
-        vo.setPageNum((int) page.getCurrent());
-        vo.setPageSize((int) page.getSize());
-        vo.setPages((int) ((page.getTotal() + page.getSize() - 1) / page.getSize()));
-        return vo;
-    }
 }
