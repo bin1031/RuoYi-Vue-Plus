@@ -52,7 +52,7 @@ public class H5Component {
     /**
      * 组件完整配置数据 (JSON 格式)
      */
-    private Map<String, Object> content;
+    private String content;
 
     /**
      * 使用次数统计
