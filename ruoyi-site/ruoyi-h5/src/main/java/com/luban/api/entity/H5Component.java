@@ -8,6 +8,8 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
+import java.util.Map;
+
 /**
  * H5 组件实体
  *
@@ -50,7 +52,7 @@ public class H5Component {
     /**
      * 组件完整配置数据 (JSON 格式)
      */
-    private String content;
+    private Map<String, Object> content;
 
     /**
      * 使用次数统计

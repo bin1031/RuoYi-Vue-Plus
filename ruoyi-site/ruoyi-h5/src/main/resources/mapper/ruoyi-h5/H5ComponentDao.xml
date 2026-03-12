@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.luban.api.dao.H5ComponentDao">
+
+    <!-- 查询指定分类下的热门组件 -->
+    <select id="selectTopComponentsByCategory" resultType="com.luban.api.entity.H5Component">
+        SELECT * FROM h5_component
+        WHERE status = 1
+          AND id IN (
+              SELECT component_id 
+              FROM h5_component_category_rel 
+              WHERE category_id = #{categoryId}
+          )
+        ORDER BY usage_count DESC, create_time DESC
+        LIMIT #{pageSize}
+    </select>
+
+</mapper>

@@ -1,10 +1,12 @@
 package com.luban.api.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.luban.api.dto.H5ComponentDTO;
 import com.luban.api.entity.H5Component;
 import com.luban.api.vo.H5ComponentVO;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * H5 组件服务接口
@@ -38,21 +40,17 @@ public interface H5ComponentService {
     /**
      * 创建组件
      *
-     * @param component 组件信息
-     * @param categoryIds 分类 ID 列表
-     * @param tagIds 标签 ID 列表
+     * @param dto 组件信息 DTO
      * @return 组件 ID
      */
-    Long create(H5Component component, List<Long> categoryIds, List<Long> tagIds);
+    Long create(H5ComponentDTO dto);
 
     /**
      * 更新组件
      *
-     * @param component 组件信息
-     * @param categoryIds 分类 ID 列表
-     * @param tagIds 标签 ID 列表
+     * @param dto 组件信息 DTO
      */
-    void update(H5Component component, List<Long> categoryIds, List<Long> tagIds);
+    void update(H5ComponentDTO dto);
 
     /**
      * 删除组件
@@ -90,4 +88,13 @@ public interface H5ComponentService {
      * @return 组件列表
      */
     List<H5ComponentVO> getHotComponents(String type, Integer limit);
+
+    /**
+     * 查询指定分类下排行前 6 的组件
+     *
+     * @param pageSize 每页大小
+     * @param categoryIds 分类 IDS
+     * @return Map<分类 ID, 组件列表>
+     */
+    Map<Long, List<H5ComponentVO>> getPageByTopComponents(Integer pageSize, List<Long> categoryIds);
 }

@@ -1,5 +1,6 @@
 package com.luban.api.convert;
 
+import com.luban.api.dto.H5ComponentDTO;
 import com.luban.api.entity.H5Component;
 import com.luban.api.vo.H5ComponentVO;
 import org.mapstruct.Mapper;
@@ -22,4 +23,12 @@ public interface H5ComponentConvert {
      * @return VO
      */
     H5ComponentVO toVO(H5Component entity);
+
+    /**
+     * DTO 转 Entity
+     *
+     * @param dto 数据传输对象
+     * @return 实体
+     */
+    H5Component toEntity(H5ComponentDTO dto);
 }

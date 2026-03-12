@@ -2,6 +2,7 @@
 package com.luban.api.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.luban.api.dto.H5ComponentDTO;
 import com.luban.api.entity.H5Component;
 import com.luban.api.service.H5ComponentService;
 import com.luban.api.vo.H5ComponentVO;
@@ -12,7 +13,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
+
 import java.util.List;
+import java.util.Map;
 
 /**
  * H5 组件控制器
@@ -48,26 +52,31 @@ public class H5ComponentController {
         return h5ComponentService.getPage(page, pageSize, type, keyword, categoryId, tagId);
     }
 
+    @Operation(summary = "查询指定分类下排行前 6 的组件")
+    @GetMapping("/top")
+    public Map<Long, List<H5ComponentVO>> getPage2(
+            @Parameter(description = "每页大小", required = true) @RequestParam Integer pageSize,
+            @Parameter(description = "分类 IDS", required = true) @RequestParam List<Long> categoryIds) {
+
+        return h5ComponentService.getPageByTopComponents(pageSize, categoryIds);
+    }
+
     @Operation(summary = "创建组件")
     @PostMapping
     public Long create(
-            @Parameter(description = "组件信息", required = true) @RequestBody @Validated H5Component component,
-            @Parameter(description = "分类 ID 列表") @RequestBody(required = false) List<Long> categoryIds,
-            @Parameter(description = "标签 ID 列表") @RequestBody(required = false) List<Long> tagIds) {
+            @Parameter(description = "组件信息", required = true) @RequestBody @Valid H5ComponentDTO dto) {
 
-        return h5ComponentService.create(component, categoryIds, tagIds);
+        return h5ComponentService.create(dto);
     }
 
     @Operation(summary = "更新组件")
     @PostMapping("/update/{id}")
     public void update(
             @Parameter(description = "组件 ID", required = true) @PathVariable Long id,
-            @Parameter(description = "组件信息", required = true) @RequestBody @Validated H5Component component,
-            @Parameter(description = "分类 ID 列表") @RequestBody(required = false) List<Long> categoryIds,
-            @Parameter(description = "标签 ID 列表") @RequestBody(required = false) List<Long> tagIds) {
+            @Parameter(description = "组件信息", required = true) @RequestBody @Valid H5ComponentDTO dto) {
 
-        component.setId(id);
-        h5ComponentService.update(component, categoryIds, tagIds);
+        dto.setId(id);
+        h5ComponentService.update(dto);
     }
 
     @Operation(summary = "删除组件")
