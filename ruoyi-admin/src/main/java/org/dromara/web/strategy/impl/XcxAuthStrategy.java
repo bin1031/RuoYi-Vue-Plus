@@ -1,4 +1,4 @@
-package org.dromara.web.service.impl;
+package org.dromara.web.strategy.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.stp.parameter.SaLoginParameter;
@@ -15,6 +15,7 @@ import me.zhyd.oauth.request.AuthWechatMiniProgramRequest;
 import org.dromara.common.core.constant.SystemConstants;
 import org.dromara.common.core.domain.model.XcxLoginBody;
 import org.dromara.common.core.domain.model.XcxLoginUser;
+import org.dromara.common.core.enums.LoginType;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.ValidatorUtils;
 import org.dromara.common.json.utils.JsonUtils;
@@ -22,9 +23,11 @@ import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.system.domain.vo.SysClientVo;
 import org.dromara.system.domain.vo.SysUserVo;
 import org.dromara.web.domain.vo.LoginVo;
-import org.dromara.web.service.IAuthStrategy;
 import org.dromara.web.service.SysLoginService;
+import org.dromara.web.strategy.AbstractAuthStrategy;
 import org.springframework.stereotype.Service;
+
+import static org.dromara.common.core.enums.LoginType.XCX;
 
 /**
  * 小程序认证策略
@@ -32,9 +35,9 @@ import org.springframework.stereotype.Service;
  * @author Michelle.Chung
  */
 @Slf4j
-@Service("xcx" + IAuthStrategy.BASE_NAME)
+@Service("xcxAuthStrategy")
 @RequiredArgsConstructor
-public class XcxAuthStrategy implements IAuthStrategy {
+public class XcxAuthStrategy extends AbstractAuthStrategy {
 
     private final SysLoginService loginService;
 
@@ -92,6 +95,11 @@ public class XcxAuthStrategy implements IAuthStrategy {
         loginVo.setClientId(client.getClientId());
         loginVo.setOpenid(openid);
         return loginVo;
+    }
+
+    @Override
+    public LoginType loginType() {
+        return XCX;
     }
 
     private SysUserVo loadUserByOpenid(String openid) {

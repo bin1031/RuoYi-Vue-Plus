@@ -18,6 +18,7 @@ import org.dromara.common.core.domain.R;
 import org.dromara.common.core.domain.model.LoginBody;
 import org.dromara.common.core.domain.model.RegisterBody;
 import org.dromara.common.core.domain.model.SocialLoginBody;
+import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.*;
 import org.dromara.common.encrypt.annotation.ApiEncrypt;
 import org.dromara.common.json.utils.JsonUtils;
@@ -40,9 +41,10 @@ import org.dromara.system.service.ISysTenantService;
 import org.dromara.web.domain.vo.LoginTenantVo;
 import org.dromara.web.domain.vo.LoginVo;
 import org.dromara.web.domain.vo.TenantListVo;
-import org.dromara.web.service.IAuthStrategy;
+import org.dromara.web.strategy.IAuthStrategy;
 import org.dromara.web.service.SysLoginService;
 import org.dromara.web.service.SysRegisterService;
+import org.dromara.web.strategy.AuthFactory;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -75,7 +77,7 @@ public class AuthController {
     private final ISysSocialService socialUserService;
     private final ISysClientService clientService;
     private final ScheduledExecutorService scheduledExecutorService;
-
+    private final AuthFactory authFactory;
 
     /**
      * 登录方法
@@ -101,8 +103,13 @@ public class AuthController {
         }
         // 校验租户
         loginService.checkTenant(loginBody.getTenantId());
+
+        IAuthStrategy authStrategy = authFactory.getLoginStrategy(grantType);
+        if (authStrategy == null) {
+            throw new ServiceException("授权类型不正确!");
+        }
         // 登录
-        LoginVo loginVo = IAuthStrategy.login(body, client, grantType);
+        LoginVo loginVo = authStrategy.login(body, client);
 
         Long userId = LoginHelper.getUserId();
         scheduledExecutorService.schedule(() -> {
