@@ -15,20 +15,20 @@ import java.util.List;
  */
 public interface H5ComponentCategoryService {
 
-    /**
-     * 查询所有一级分类
-     *
-     * @return 一级分类列表
-     */
-    List<H5ComponentCategory> getTopLevelCategories();
-
-    /**
-     * 根据父分类 ID 查询子分类
-     *
-     * @param parentId 父分类 ID
-     * @return 子分类列表
-     */
-    List<H5ComponentCategory> getChildCategories(Long parentId);
+//    /**
+//     * 查询所有一级分类
+//     *
+//     * @return 一级分类列表
+//     */
+//    List<H5ComponentCategory> getTopLevelCategories();
+//
+//    /**
+//     * 根据父分类 ID 查询子分类
+//     *
+//     * @param parentId 父分类 ID
+//     * @return 子分类列表
+//     */
+//    List<H5ComponentCategory> getChildCategories(Long parentId);
 
     /**
      * 根据类型查询分类
