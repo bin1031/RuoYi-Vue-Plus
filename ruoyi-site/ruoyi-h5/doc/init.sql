@@ -48,8 +48,8 @@ create table h5_project
     create_time           datetime   default CURRENT_TIMESTAMP not null comment '创建时间戳',
     update_time           datetime                             null on update CURRENT_TIMESTAMP comment '更新时间戳',
     deleted               tinyint(1) default 0                 not null comment '是否删除',
-    created_by            bigint     default 0                 not null comment '创建人',
-    td                    bigint     default -1                null comment '租户id，-1表示无租户的概念'
+    created_by            bigint                               not null comment '创建人',
+    td                    bigint                               not null comment '租户id，-1表示无租户的概念'
 )
     comment 'H5项目表' charset = utf8mb4;
 

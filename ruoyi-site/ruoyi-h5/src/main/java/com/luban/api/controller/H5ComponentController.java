@@ -52,12 +52,11 @@ public class H5ComponentController {
         return h5ComponentService.getPage(page, pageSize, type, keyword, categoryId, tagId);
     }
 
-    @Operation(summary = "查询指定分类下排行前 6 的组件")
+    @Operation(summary = "查询指定分类下排行前几的组件")
     @GetMapping("/top")
-    public Map<Long, List<H5ComponentVO>> getPage2(
+    public Map<Long, List<H5ComponentVO>> getPageByTopComponents(
             @Parameter(description = "每页大小", required = true) @RequestParam Integer pageSize,
             @Parameter(description = "分类 IDS", required = true) @RequestParam List<Long> categoryIds) {
-
         return h5ComponentService.getPageByTopComponents(pageSize, categoryIds);
     }
 
