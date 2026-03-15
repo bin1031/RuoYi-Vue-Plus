@@ -6,6 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * H5 组件 Mapper 接口
@@ -23,4 +24,13 @@ public interface H5ComponentDao extends BaseMapper<H5Component> {
      * @return 组件列表
      */
     List<H5Component> selectTopComponentsByCategory(@Param("categoryId") Long categoryId, @Param("pageSize") Integer pageSize);
+    
+    /**
+     * 分页查询组件列表
+     * @param page 分页对象
+     * @param params 查询参数
+     * @return 组件列表
+     */
+    List<H5Component> selectPageList(@Param("page") com.baomidou.mybatisplus.extension.plugins.pagination.Page<H5Component> page, 
+                                    @Param("params") Map<String, Object> params);
 }

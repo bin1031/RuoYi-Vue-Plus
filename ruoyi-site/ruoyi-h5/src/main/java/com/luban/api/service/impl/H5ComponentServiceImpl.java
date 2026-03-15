@@ -4,6 +4,7 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.luban.api.dao.H5ComponentCategoryDao;
 import com.luban.api.dao.H5ComponentCategoryRelDao;
 import com.luban.api.dao.H5ComponentDao;
 import com.luban.api.dao.H5ComponentTagRelDao;
@@ -36,6 +37,7 @@ import java.util.stream.Collectors;
 public class H5ComponentServiceImpl extends ServiceImpl<H5ComponentDao, H5Component> implements H5ComponentService {
 
     private final H5ComponentDao h5ComponentDao;
+    private final H5ComponentCategoryDao h5ComponentCategoryDao;
     private final H5ComponentCategoryRelDao h5ComponentCategoryRelDao;
     private final H5ComponentTagRelDao h5ComponentTagRelDao;
 
@@ -47,40 +49,26 @@ public class H5ComponentServiceImpl extends ServiceImpl<H5ComponentDao, H5Compon
 
     @Override
     public Page<H5ComponentVO> getPage(Integer page, Integer pageSize, String type, String keyword, Long categoryId, Long tagId) {
-        Page<H5Component> mpPage = new Page<>(page, pageSize);
-
-        LambdaQueryWrapper<H5Component> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(H5Component::getStatus, 1); // 只查询启用的组件
-
-        wrapper.eq(StrUtil.isNotBlank(type), H5Component::getType, type);
-
-        if (StrUtil.isNotBlank(keyword)) {
-            wrapper.and(w -> w.like(H5Component::getName, keyword)
-                    .or().like(H5Component::getRemark, keyword));
-        }
-
-        // 按分类筛选
+        //将参数封装成对象，方便后续加参数
+        Map<String, Object> params = new HashMap<>();
+        params.put("type", type);
+        params.put("keyword", keyword);
+        params.put("tagId", tagId);
+        
+        //categoryId 查询出所有子集一起查询
+        List<Long> categoryIds = new ArrayList<>();
         if (categoryId != null) {
-            List<Long> componentIds = getComponentIdsByCategory(categoryId);
-            if (componentIds.isEmpty()) {
-                return new Page<H5ComponentVO>(page, pageSize).setRecords(List.of());
-            }
-            wrapper.in(H5Component::getId, componentIds);
+            categoryIds.add(categoryId);
+            // 查询所有子分类ID
+            List<Long> childCategoryIds = getChildCategoryIds(categoryId);
+            categoryIds.addAll(childCategoryIds);
         }
-
-        // 按标签筛选
-        if (tagId != null) {
-            List<Long> componentIds = getComponentIdsByTag(tagId);
-            if (componentIds.isEmpty()) {
-                return new Page<H5ComponentVO>(page, pageSize).setRecords(List.of());
-            }
-            wrapper.in(H5Component::getId, componentIds);
-        }
-
-        wrapper.orderByDesc(H5Component::getUsageCount)
-                .orderByDesc(H5Component::getCreateTime);
-
-        Page<H5Component> resultPage = baseMapper.selectPage(mpPage, wrapper);
+        params.put("categoryIds", categoryIds);
+        
+        //使用xml sql 分页查询
+        Page<H5Component> resultPage = new Page<>(page, pageSize);
+        List<H5Component> componentList = h5ComponentDao.selectPageList(resultPage, params);
+        resultPage.setRecords(componentList);
 
         Page<H5ComponentVO> voPage = new Page<>(resultPage.getCurrent(), resultPage.getSize(), resultPage.getTotal());
         List<H5ComponentVO> voList = resultPage.getRecords().stream()
@@ -89,6 +77,48 @@ public class H5ComponentServiceImpl extends ServiceImpl<H5ComponentDao, H5Compon
         voPage.setRecords(voList);
 
         return voPage;
+    }
+    
+    /**
+     * 获取指定分类的所有子分类ID（优化版本-无缓存）
+     * @param parentId 父分类ID
+     * @return 子分类ID列表
+     */
+    private List<Long> getChildCategoryIds(Long parentId) {
+        //TODO 还有优化的空间
+        // 一次性查询所有分类，只获取需要的字段（id和parentId）
+        List<H5ComponentCategory> allCategories = h5ComponentCategoryDao.selectList(
+            new LambdaQueryWrapper<H5ComponentCategory>()
+                .select(H5ComponentCategory::getId, H5ComponentCategory::getParentId)
+        );
+        
+        // 构建父分类到子分类的映射
+        Map<Long, List<Long>> parentChildMap = allCategories.stream()
+            .collect(Collectors.groupingBy(
+                H5ComponentCategory::getParentId,
+                Collectors.mapping(H5ComponentCategory::getId, Collectors.toList())
+            ));
+        
+        // 收集所有子分类ID
+        Set<Long> allChildIds = new HashSet<>();
+        collectChildIds(parentId, parentChildMap, allChildIds);
+        
+        return new ArrayList<>(allChildIds);
+    }
+    
+    /**
+     * 递归收集子分类ID
+     * @param parentId 父分类ID
+     * @param parentChildMap 父子关系映射
+     * @param result 结果集合
+     */
+    private void collectChildIds(Long parentId, Map<Long, List<Long>> parentChildMap, Set<Long> result) {
+        List<Long> childIds = parentChildMap.getOrDefault(parentId, Collections.emptyList());
+        for (Long childId : childIds) {
+            result.add(childId);
+            // 递归收集子分类的子分类
+            collectChildIds(childId, parentChildMap, result);
+        }
     }
 
     @Override
@@ -131,7 +161,7 @@ public class H5ComponentServiceImpl extends ServiceImpl<H5ComponentDao, H5Compon
         // 转换为实体对象
         H5Component component = H5ComponentConvert.INSTANCE.toEntity(dto);
         component.setUpdateTime(now);
-        
+
         baseMapper.updateById(component);
 
         // 更新分类关联
@@ -217,7 +247,7 @@ public class H5ComponentServiceImpl extends ServiceImpl<H5ComponentDao, H5Compon
         if (categoryIds == null || categoryIds.isEmpty()) {
             return new HashMap<>();
         }
-            
+
         Map<Long, List<H5ComponentVO>> resultMap = new HashMap<>();
         for (Long categoryId : categoryIds) {
             List<H5Component> components = h5ComponentDao.selectTopComponentsByCategory(categoryId, pageSize);
@@ -226,7 +256,7 @@ public class H5ComponentServiceImpl extends ServiceImpl<H5ComponentDao, H5Compon
                     .toList();
             resultMap.put(categoryId, vos);
         }
-            
+
         return resultMap;
     }
 

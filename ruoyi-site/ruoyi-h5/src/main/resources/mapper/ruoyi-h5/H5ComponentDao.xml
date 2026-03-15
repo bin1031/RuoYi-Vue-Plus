@@ -14,5 +14,40 @@
         ORDER BY usage_count DESC, create_time DESC
         LIMIT #{pageSize}
     </select>
+    
+    <!-- 分页查询组件列表 -->
+    <select id="selectPageList" resultType="com.luban.api.entity.H5Component">
+        SELECT hc.* 
+        FROM h5_component hc
+        WHERE hc.status = 1
+        <if test="params.type != null and params.type != ''">
+            AND hc.type = #{params.type}
+        </if>
+        <if test="params.keyword != null and params.keyword != ''">
+            AND (
+                hc.name LIKE CONCAT('%', #{params.keyword}, '%')
+            )
+        </if>
+        <if test="params.categoryIds != null and params.categoryIds.size() > 0">
+            AND EXISTS (
+                SELECT 1 
+                FROM h5_component_category_rel hccr 
+                WHERE hccr.component_id = hc.id 
+                AND hccr.category_id IN
+                <foreach collection="params.categoryIds" item="categoryId" open="(" separator="," close=")">
+                    #{categoryId}
+                </foreach>
+            )
+        </if>
+        <if test="params.tagId != null">
+            AND EXISTS (
+                SELECT 1 
+                FROM h5_component_tag_rel hctr 
+                WHERE hctr.component_id = hc.id 
+                AND hctr.tag_id = #{params.tagId}
+            )
+        </if>
+        ORDER BY hc.create_time DESC
+    </select>
 
 </mapper>
