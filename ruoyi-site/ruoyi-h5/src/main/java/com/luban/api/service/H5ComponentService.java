@@ -2,7 +2,7 @@ package com.luban.api.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.luban.api.dto.H5ComponentDTO;
-import com.luban.api.entity.H5Component;
+import com.luban.api.dto.query.H5ComponentPageQueryDTO;
 import com.luban.api.vo.H5ComponentVO;
 
 import java.util.List;
@@ -26,16 +26,8 @@ public interface H5ComponentService {
 
     /**
      * 分页查询组件列表
-     *
-     * @param page 页码
-     * @param pageSize 每页大小
-     * @param type 组件类型 (可选)
-     * @param keyword 搜索关键词 (可选)
-     * @param categoryId 分类 ID(可选)
-     * @param tagId 标签 ID(可选)
-     * @return 分页数据
      */
-    Page<H5ComponentVO> getPage(Integer page, Integer pageSize, String type, String keyword, Long categoryId, Long tagId);
+    Page<H5ComponentVO> getPage(H5ComponentPageQueryDTO queryDTO);
 
     /**
      * 创建组件

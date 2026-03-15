@@ -3,17 +3,15 @@ package com.luban.api.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.luban.api.dto.H5ComponentDTO;
-import com.luban.api.entity.H5Component;
+import com.luban.api.dto.query.H5ComponentPageQueryDTO;
 import com.luban.api.service.H5ComponentService;
 import com.luban.api.vo.H5ComponentVO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
-
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -41,15 +39,8 @@ public class H5ComponentController {
 
     @Operation(summary = "分页查询组件列表")
     @GetMapping("/page")
-    public Page<H5ComponentVO> getPage(
-            @Parameter(description = "页码", required = true) @RequestParam Integer page,
-            @Parameter(description = "每页大小", required = true) @RequestParam Integer pageSize,
-            @Parameter(description = "组件类型") @RequestParam(required = false) String type,
-            @Parameter(description = "搜索关键词") @RequestParam(required = false) String keyword,
-            @Parameter(description = "分类 ID") @RequestParam(required = false) Long categoryId,
-            @Parameter(description = "标签 ID") @RequestParam(required = false) Long tagId) {
-
-        return h5ComponentService.getPage(page, pageSize, type, keyword, categoryId, tagId);
+    public Page<H5ComponentVO> getPage(@Valid H5ComponentPageQueryDTO queryDTO) {
+        return h5ComponentService.getPage(queryDTO);
     }
 
     @Operation(summary = "查询指定分类下排行前几的组件")

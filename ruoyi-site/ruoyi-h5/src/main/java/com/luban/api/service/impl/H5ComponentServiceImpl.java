@@ -9,6 +9,7 @@ import com.luban.api.dao.H5ComponentCategoryRelDao;
 import com.luban.api.dao.H5ComponentDao;
 import com.luban.api.dao.H5ComponentTagRelDao;
 import com.luban.api.dto.H5ComponentDTO;
+import com.luban.api.dto.query.H5ComponentPageQueryDTO;
 import com.luban.api.entity.H5Component;
 import com.luban.api.entity.H5ComponentCategory;
 import com.luban.api.entity.H5ComponentCategoryRel;
@@ -48,25 +49,25 @@ public class H5ComponentServiceImpl extends ServiceImpl<H5ComponentDao, H5Compon
     }
 
     @Override
-    public Page<H5ComponentVO> getPage(Integer page, Integer pageSize, String type, String keyword, Long categoryId, Long tagId) {
+    public Page<H5ComponentVO> getPage(H5ComponentPageQueryDTO queryDTO) {
         //将参数封装成对象，方便后续加参数
         Map<String, Object> params = new HashMap<>();
-        params.put("type", type);
-        params.put("keyword", keyword);
-        params.put("tagId", tagId);
-        
+        params.put("type", queryDTO.getType());
+        params.put("keyword", queryDTO.getKeyword());
+        params.put("tagId", queryDTO.getTagId());
+
         //categoryId 查询出所有子集一起查询
         List<Long> categoryIds = new ArrayList<>();
-        if (categoryId != null) {
-            categoryIds.add(categoryId);
+        if (queryDTO.getCategoryId() != null) {
+            categoryIds.add(queryDTO.getCategoryId());
             // 查询所有子分类ID
-            List<Long> childCategoryIds = getChildCategoryIds(categoryId);
+            List<Long> childCategoryIds = getChildCategoryIds(queryDTO.getCategoryId());
             categoryIds.addAll(childCategoryIds);
         }
         params.put("categoryIds", categoryIds);
-        
+
         //使用xml sql 分页查询
-        Page<H5Component> resultPage = new Page<>(page, pageSize);
+        Page<H5Component> resultPage = new Page<>(queryDTO.getPage(), queryDTO.getPageSize());
         List<H5Component> componentList = h5ComponentDao.selectPageList(resultPage, params);
         resultPage.setRecords(componentList);
 
