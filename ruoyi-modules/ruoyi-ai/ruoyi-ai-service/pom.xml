@@ -20,6 +20,7 @@
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>ruoyi-ai-api</artifactId>
+            <version>${revision}</version>
         </dependency>
 
         <!-- 通用工具-->
