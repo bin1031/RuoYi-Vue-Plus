@@ -18,6 +18,7 @@
         <module>ruoyi-system-saas</module>
         <module>ruoyi-workflow</module>
         <module>ruoyi-md-form</module>
+        <module>ruoyi-ai</module>
     </modules>
 
     <artifactId>ruoyi-modules</artifactId>
