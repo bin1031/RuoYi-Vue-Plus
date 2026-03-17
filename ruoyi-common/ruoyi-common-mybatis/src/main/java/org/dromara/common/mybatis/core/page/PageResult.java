@@ -1,7 +1,6 @@
 package org.dromara.common.mybatis.core.page;
 
 import cn.hutool.core.collection.CollUtil;
-import cn.hutool.http.HttpStatus;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,7 +16,7 @@ import java.util.List;
  */
 @Data
 @NoArgsConstructor
-public class TableDataInfo<T> implements Serializable {
+public class PageResult<T> implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -38,7 +37,7 @@ public class TableDataInfo<T> implements Serializable {
      * @param list  列表数据
      * @param total 总记录数
      */
-    public TableDataInfo(List<T> list, long total) {
+    public PageResult(List<T> list, long total) {
         this.rows = list;
         this.total = total;
     }
@@ -46,8 +45,8 @@ public class TableDataInfo<T> implements Serializable {
     /**
      * 根据分页对象构建表格分页数据对象
      */
-    public static <T> TableDataInfo<T> build(IPage<T> page) {
-        TableDataInfo<T> rspData = new TableDataInfo<>();
+    public static <T> PageResult<T> build(IPage<T> page) {
+        PageResult<T> rspData = new PageResult<>();
         rspData.setRows(page.getRecords());
         rspData.setTotal(page.getTotal());
         return rspData;
@@ -56,8 +55,8 @@ public class TableDataInfo<T> implements Serializable {
     /**
      * 根据数据列表构建表格分页数据对象
      */
-    public static <T> TableDataInfo<T> build(List<T> list) {
-        TableDataInfo<T> rspData = new TableDataInfo<>();
+    public static <T> PageResult<T> build(List<T> list) {
+        PageResult<T> rspData = new PageResult<>();
         rspData.setRows(list);
         rspData.setTotal(list.size());
         return rspData;
@@ -66,8 +65,8 @@ public class TableDataInfo<T> implements Serializable {
     /**
      * 构建表格分页数据对象
      */
-    public static <T> TableDataInfo<T> build() {
-        TableDataInfo<T> rspData = new TableDataInfo<>();
+    public static <T> PageResult<T> build() {
+        PageResult<T> rspData = new PageResult<>();
         return rspData;
     }
 
@@ -76,14 +75,14 @@ public class TableDataInfo<T> implements Serializable {
      *
      * @param list 原始数据列表（全部数据）
      * @param page 分页参数对象（包含当前页码、每页大小等）
-     * @return 构造好的分页结果 TableDataInfo<T>
+     * @return 构造好的分页结果 PageResult<T>
      */
-    public static <T> TableDataInfo<T> build(List<T> list, IPage<T> page) {
+    public static <T> PageResult<T> build(List<T> list, IPage<T> page) {
         if (CollUtil.isEmpty(list)) {
-            return TableDataInfo.build();
+            return PageResult.build();
         }
         List<T> pageList = CollUtil.page((int) page.getCurrent() - 1, (int) page.getSize(), list);
-        return new TableDataInfo<>(pageList, list.size());
+        return new PageResult<>(pageList, list.size());
     }
 
 }

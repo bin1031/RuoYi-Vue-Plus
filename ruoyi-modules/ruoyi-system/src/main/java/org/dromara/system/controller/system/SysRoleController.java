@@ -10,7 +10,7 @@ import org.dromara.common.redis.annotation.RepeatSubmit;
 import org.dromara.common.log.annotation.Log;
 import org.dromara.common.log.enums.BusinessType;
 import org.dromara.common.mybatis.core.page.PageQuery;
-import org.dromara.common.mybatis.core.page.TableDataInfo;
+import org.dromara.common.mybatis.core.page.PageResult;
 import org.dromara.common.web.core.BaseController;
 import org.dromara.system.domain.SysUserRole;
 import org.dromara.system.domain.bo.SysDeptBo;
@@ -50,7 +50,7 @@ public class SysRoleController extends BaseController {
      */
     @SaCheckPermission("system:role:list")
     @GetMapping("/list")
-    public R<TableDataInfo<SysRoleVo>> list(SysRoleBo role, PageQuery pageQuery) {
+    public R<PageResult<SysRoleVo>> list(SysRoleBo role, PageQuery pageQuery) {
         return R.ok(roleService.selectPageRoleList(role, pageQuery));
     }
 
@@ -202,7 +202,7 @@ public class SysRoleController extends BaseController {
      */
     @SaCheckPermission("system:role:list")
     @GetMapping("/authUser/allocatedList")
-    public R<TableDataInfo<SysUserVo>> allocatedList(SysUserBo user, PageQuery pageQuery) {
+    public R<PageResult<SysUserVo>> allocatedList(SysUserBo user, PageQuery pageQuery) {
         return R.ok(userService.selectAllocatedList(user, pageQuery));
     }
 
@@ -215,7 +215,7 @@ public class SysRoleController extends BaseController {
      */
     @SaCheckPermission("system:role:list")
     @GetMapping("/authUser/unallocatedList")
-    public R<TableDataInfo<SysUserVo>> unallocatedList(SysUserBo user, PageQuery pageQuery) {
+    public R<PageResult<SysUserVo>> unallocatedList(SysUserBo user, PageQuery pageQuery) {
         return R.ok(userService.selectUnallocatedList(user, pageQuery));
     }
 
