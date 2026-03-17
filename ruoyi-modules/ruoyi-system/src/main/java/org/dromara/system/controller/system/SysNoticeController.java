@@ -40,8 +40,8 @@ public class SysNoticeController extends BaseController {
      */
     @SaCheckPermission("system:notice:list")
     @GetMapping("/list")
-    public TableDataInfo<SysNoticeVo> list(SysNoticeBo notice, PageQuery pageQuery) {
-        return noticeService.selectPageNoticeList(notice, pageQuery);
+    public R<TableDataInfo<SysNoticeVo>> list(SysNoticeBo notice, PageQuery pageQuery) {
+        return R.ok(noticeService.selectPageNoticeList(notice, pageQuery));
     }
 
     /**

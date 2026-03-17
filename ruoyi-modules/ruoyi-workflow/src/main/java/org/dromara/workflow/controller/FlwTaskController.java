@@ -72,8 +72,8 @@ public class FlwTaskController extends BaseController {
      * @return 待办任务分页数据
      */
     @GetMapping("/pageByTaskWait")
-    public TableDataInfo<FlowTaskVo> pageByTaskWait(FlowTaskBo flowTaskBo, PageQuery pageQuery) {
-        return flwTaskService.pageByTaskWait(flowTaskBo, pageQuery);
+    public R<TableDataInfo<FlowTaskVo>> pageByTaskWait(FlowTaskBo flowTaskBo, PageQuery pageQuery) {
+        return R.ok(flwTaskService.pageByTaskWait(flowTaskBo, pageQuery));
     }
 
     /**
@@ -84,8 +84,8 @@ public class FlwTaskController extends BaseController {
      * @return 已办任务分页数据
      */
     @GetMapping("/pageByTaskFinish")
-    public TableDataInfo<FlowHisTaskVo> pageByTaskFinish(FlowTaskBo flowTaskBo, PageQuery pageQuery) {
-        return flwTaskService.pageByTaskFinish(flowTaskBo, pageQuery);
+    public R<TableDataInfo<FlowHisTaskVo>> pageByTaskFinish(FlowTaskBo flowTaskBo, PageQuery pageQuery) {
+        return R.ok(flwTaskService.pageByTaskFinish(flowTaskBo, pageQuery));
     }
 
     /**
@@ -97,8 +97,8 @@ public class FlwTaskController extends BaseController {
      * @return 待办任务分页数据
      */
     @GetMapping("/pageByAllTaskWait")
-    public TableDataInfo<FlowTaskVo> pageByAllTaskWait(FlowTaskBo flowTaskBo, PageQuery pageQuery) {
-        return flwTaskService.pageByAllTaskWait(flowTaskBo, pageQuery);
+    public R<TableDataInfo<FlowTaskVo>> pageByAllTaskWait(FlowTaskBo flowTaskBo, PageQuery pageQuery) {
+        return R.ok(flwTaskService.pageByAllTaskWait(flowTaskBo, pageQuery));
     }
 
     /**
@@ -109,8 +109,8 @@ public class FlwTaskController extends BaseController {
      * @return 已办任务分页数据
      */
     @GetMapping("/pageByAllTaskFinish")
-    public TableDataInfo<FlowHisTaskVo> pageByAllTaskFinish(FlowTaskBo flowTaskBo, PageQuery pageQuery) {
-        return flwTaskService.pageByAllTaskFinish(flowTaskBo, pageQuery);
+    public R<TableDataInfo<FlowHisTaskVo>> pageByAllTaskFinish(FlowTaskBo flowTaskBo, PageQuery pageQuery) {
+        return R.ok(flwTaskService.pageByAllTaskFinish(flowTaskBo, pageQuery));
     }
 
     /**
@@ -121,8 +121,8 @@ public class FlwTaskController extends BaseController {
      * @return 抄送任务分页数据
      */
     @GetMapping("/pageByTaskCopy")
-    public TableDataInfo<FlowTaskVo> pageByTaskCopy(FlowTaskBo flowTaskBo, PageQuery pageQuery) {
-        return flwTaskService.pageByTaskCopy(flowTaskBo, pageQuery);
+    public R<TableDataInfo<FlowTaskVo>> pageByTaskCopy(FlowTaskBo flowTaskBo, PageQuery pageQuery) {
+        return R.ok(flwTaskService.pageByTaskCopy(flowTaskBo, pageQuery));
     }
 
     /**

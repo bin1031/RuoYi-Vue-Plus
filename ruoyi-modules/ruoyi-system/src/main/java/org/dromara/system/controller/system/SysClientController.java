@@ -46,8 +46,8 @@ public class SysClientController extends BaseController {
      */
     @SaCheckPermission("system:client:list")
     @GetMapping("/list")
-    public TableDataInfo<SysClientVo> list(SysClientBo bo, PageQuery pageQuery) {
-        return sysClientService.queryPageList(bo, pageQuery);
+    public R<TableDataInfo<SysClientVo>> list(SysClientBo bo, PageQuery pageQuery) {
+        return R.ok(sysClientService.queryPageList(bo, pageQuery));
     }
 
     /**

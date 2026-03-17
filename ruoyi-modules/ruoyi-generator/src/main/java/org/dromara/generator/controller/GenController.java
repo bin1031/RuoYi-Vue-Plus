@@ -47,8 +47,8 @@ public class GenController extends BaseController {
      */
     @SaCheckPermission("tool:gen:list")
     @GetMapping("/list")
-    public TableDataInfo<GenTable> genList(GenTable genTable, PageQuery pageQuery) {
-        return genTableService.selectPageGenTableList(genTable, pageQuery);
+    public R<TableDataInfo<GenTable>> genList(GenTable genTable, PageQuery pageQuery) {
+        return R.ok(genTableService.selectPageGenTableList(genTable, pageQuery));
     }
 
     /**
@@ -80,8 +80,8 @@ public class GenController extends BaseController {
      */
     @SaCheckPermission("tool:gen:list")
     @GetMapping("/db/list")
-    public TableDataInfo<GenTable> dataList(GenTable genTable, PageQuery pageQuery) {
-        return genTableService.selectPageDbTableList(genTable, pageQuery);
+    public R<TableDataInfo<GenTable>> dataList(GenTable genTable, PageQuery pageQuery) {
+        return R.ok(genTableService.selectPageDbTableList(genTable, pageQuery));
     }
 
     /**
@@ -92,9 +92,9 @@ public class GenController extends BaseController {
      */
     @SaCheckPermission("tool:gen:list")
     @GetMapping(value = "/column/{tableId}")
-    public TableDataInfo<GenTableColumn> columnList(@PathVariable("tableId") Long tableId) {
+    public R<TableDataInfo<GenTableColumn>> columnList(@PathVariable("tableId") Long tableId) {
         List<GenTableColumn> list = genTableService.selectGenTableColumnListByTableId(tableId);
-        return TableDataInfo.build(list);
+        return R.ok(TableDataInfo.build(list));
     }
 
     /**

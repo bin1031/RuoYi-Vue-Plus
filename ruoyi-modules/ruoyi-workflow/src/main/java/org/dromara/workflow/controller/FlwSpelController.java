@@ -46,8 +46,8 @@ public class FlwSpelController extends BaseController {
      */
     @SaCheckPermission("workflow:spel:list")
     @GetMapping("/list")
-    public TableDataInfo<FlowSpelVo> list(FlowSpelBo bo, PageQuery pageQuery) {
-        return flwSpelService.queryPageList(bo, pageQuery);
+    public R<TableDataInfo<FlowSpelVo>> list(FlowSpelBo bo, PageQuery pageQuery) {
+        return R.ok(flwSpelService.queryPageList(bo, pageQuery));
     }
 
     /**

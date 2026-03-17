@@ -49,8 +49,8 @@ public class SysPostController extends BaseController {
      */
     @SaCheckPermission("system:post:list")
     @GetMapping("/list")
-    public TableDataInfo<SysPostVo> list(SysPostBo post, PageQuery pageQuery) {
-        return postService.selectPagePostList(post, pageQuery);
+    public R<TableDataInfo<SysPostVo>> list(SysPostBo post, PageQuery pageQuery) {
+        return R.ok(postService.selectPagePostList(post, pageQuery));
     }
 
     /**

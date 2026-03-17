@@ -46,8 +46,8 @@ public class SysDictDataController extends BaseController {
      */
     @SaCheckPermission("system:dict:list")
     @GetMapping("/list")
-    public TableDataInfo<SysDictDataVo> list(SysDictDataBo dictData, PageQuery pageQuery) {
-        return dictDataService.selectPageDictDataList(dictData, pageQuery);
+    public R<TableDataInfo<SysDictDataVo>> list(SysDictDataBo dictData, PageQuery pageQuery) {
+        return R.ok(dictDataService.selectPageDictDataList(dictData, pageQuery));
     }
 
     /**

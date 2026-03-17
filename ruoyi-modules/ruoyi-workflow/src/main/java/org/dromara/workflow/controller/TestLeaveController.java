@@ -48,8 +48,8 @@ public class TestLeaveController extends BaseController {
      */
     @SaCheckPermission("workflow:leave:list")
     @GetMapping("/list")
-    public TableDataInfo<TestLeaveVo> list(TestLeaveBo bo, PageQuery pageQuery) {
-        return testLeaveService.queryPageList(bo, pageQuery);
+    public R<TableDataInfo<TestLeaveVo>> list(TestLeaveBo bo, PageQuery pageQuery) {
+        return R.ok(testLeaveService.queryPageList(bo, pageQuery));
     }
 
     /**

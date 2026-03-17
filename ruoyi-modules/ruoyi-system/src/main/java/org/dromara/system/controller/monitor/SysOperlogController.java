@@ -41,8 +41,8 @@ public class SysOperlogController extends BaseController {
      */
     @SaCheckPermission("monitor:operlog:list")
     @GetMapping("/list")
-    public TableDataInfo<SysOperLogVo> list(SysOperLogBo operLog, PageQuery pageQuery) {
-        return operLogService.selectPageOperLogList(operLog, pageQuery);
+    public R<TableDataInfo<SysOperLogVo>> list(SysOperLogBo operLog, PageQuery pageQuery) {
+        return R.ok(operLogService.selectPageOperLogList(operLog, pageQuery));
     }
 
     /**

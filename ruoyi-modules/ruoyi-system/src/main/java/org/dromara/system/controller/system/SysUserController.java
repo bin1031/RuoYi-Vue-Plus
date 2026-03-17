@@ -67,8 +67,8 @@ public class SysUserController extends BaseController {
      */
     @SaCheckPermission("system:user:list")
     @GetMapping("/list")
-    public TableDataInfo<SysUserVo> list(SysUserBo user, PageQuery pageQuery) {
-        return userService.selectPageUserList(user, pageQuery);
+    public R<TableDataInfo<SysUserVo>> list(SysUserBo user, PageQuery pageQuery) {
+        return R.ok(userService.selectPageUserList(user, pageQuery));
     }
 
     /**

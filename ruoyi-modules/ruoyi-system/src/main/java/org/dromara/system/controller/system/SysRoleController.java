@@ -50,8 +50,8 @@ public class SysRoleController extends BaseController {
      */
     @SaCheckPermission("system:role:list")
     @GetMapping("/list")
-    public TableDataInfo<SysRoleVo> list(SysRoleBo role, PageQuery pageQuery) {
-        return roleService.selectPageRoleList(role, pageQuery);
+    public R<TableDataInfo<SysRoleVo>> list(SysRoleBo role, PageQuery pageQuery) {
+        return R.ok(roleService.selectPageRoleList(role, pageQuery));
     }
 
     /**
@@ -202,8 +202,8 @@ public class SysRoleController extends BaseController {
      */
     @SaCheckPermission("system:role:list")
     @GetMapping("/authUser/allocatedList")
-    public TableDataInfo<SysUserVo> allocatedList(SysUserBo user, PageQuery pageQuery) {
-        return userService.selectAllocatedList(user, pageQuery);
+    public R<TableDataInfo<SysUserVo>> allocatedList(SysUserBo user, PageQuery pageQuery) {
+        return R.ok(userService.selectAllocatedList(user, pageQuery));
     }
 
     /**
@@ -215,8 +215,8 @@ public class SysRoleController extends BaseController {
      */
     @SaCheckPermission("system:role:list")
     @GetMapping("/authUser/unallocatedList")
-    public TableDataInfo<SysUserVo> unallocatedList(SysUserBo user, PageQuery pageQuery) {
-        return userService.selectUnallocatedList(user, pageQuery);
+    public R<TableDataInfo<SysUserVo>> unallocatedList(SysUserBo user, PageQuery pageQuery) {
+        return R.ok(userService.selectUnallocatedList(user, pageQuery));
     }
 
     /**

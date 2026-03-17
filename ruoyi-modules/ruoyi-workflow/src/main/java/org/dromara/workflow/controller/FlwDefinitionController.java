@@ -46,8 +46,8 @@ public class FlwDefinitionController extends BaseController {
      * @return 流程定义分页数据
      */
     @GetMapping("/list")
-    public TableDataInfo<FlowDefinitionVo> list(FlowDefinition flowDefinition, PageQuery pageQuery) {
-        return flwDefinitionService.queryList(flowDefinition, pageQuery);
+    public R<TableDataInfo<FlowDefinitionVo>> list(FlowDefinition flowDefinition, PageQuery pageQuery) {
+        return R.ok(flwDefinitionService.queryList(flowDefinition, pageQuery));
     }
 
     /**
@@ -58,8 +58,8 @@ public class FlwDefinitionController extends BaseController {
      * @return 未发布流程定义分页数据
      */
     @GetMapping("/unPublishList")
-    public TableDataInfo<FlowDefinitionVo> unPublishList(FlowDefinition flowDefinition, PageQuery pageQuery) {
-        return flwDefinitionService.unPublishList(flowDefinition, pageQuery);
+    public R<TableDataInfo<FlowDefinitionVo>> unPublishList(FlowDefinition flowDefinition, PageQuery pageQuery) {
+        return R.ok(flwDefinitionService.unPublishList(flowDefinition, pageQuery));
     }
 
     /**

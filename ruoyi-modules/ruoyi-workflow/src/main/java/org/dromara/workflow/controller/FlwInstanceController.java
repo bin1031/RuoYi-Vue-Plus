@@ -47,8 +47,8 @@ public class FlwInstanceController extends BaseController {
      * @return 正在运行的流程实例分页数据
      */
     @GetMapping("/pageByRunning")
-    public TableDataInfo<FlowInstanceVo> selectRunningInstanceList(FlowInstanceBo flowInstanceBo, PageQuery pageQuery) {
-        return flwInstanceService.selectRunningInstanceList(flowInstanceBo, pageQuery);
+    public R<TableDataInfo<FlowInstanceVo>> selectRunningInstanceList(FlowInstanceBo flowInstanceBo, PageQuery pageQuery) {
+        return R.ok(flwInstanceService.selectRunningInstanceList(flowInstanceBo, pageQuery));
     }
 
     /**
@@ -59,8 +59,8 @@ public class FlwInstanceController extends BaseController {
      * @return 已结束的流程实例分页数据
      */
     @GetMapping("/pageByFinish")
-    public TableDataInfo<FlowInstanceVo> selectFinishInstanceList(FlowInstanceBo flowInstanceBo, PageQuery pageQuery) {
-        return flwInstanceService.selectFinishInstanceList(flowInstanceBo, pageQuery);
+    public R<TableDataInfo<FlowInstanceVo>> selectFinishInstanceList(FlowInstanceBo flowInstanceBo, PageQuery pageQuery) {
+        return R.ok(flwInstanceService.selectFinishInstanceList(flowInstanceBo, pageQuery));
     }
 
     /**
@@ -145,8 +145,8 @@ public class FlwInstanceController extends BaseController {
      * @return 当前用户发起的流程实例分页数据
      */
     @GetMapping("/pageByCurrent")
-    public TableDataInfo<FlowInstanceVo> selectCurrentInstanceList(FlowInstanceBo flowInstanceBo, PageQuery pageQuery) {
-        return flwInstanceService.selectCurrentInstanceList(flowInstanceBo, pageQuery);
+    public R<TableDataInfo<FlowInstanceVo>> selectCurrentInstanceList(FlowInstanceBo flowInstanceBo, PageQuery pageQuery) {
+        return R.ok(flwInstanceService.selectCurrentInstanceList(flowInstanceBo, pageQuery));
     }
 
     /**
