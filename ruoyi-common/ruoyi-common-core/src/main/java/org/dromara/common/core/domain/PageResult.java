@@ -1,7 +1,5 @@
-package org.dromara.common.mybatis.core.page;
+package org.dromara.common.core.domain;
 
-import cn.hutool.core.collection.CollUtil;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -45,10 +43,10 @@ public class PageResult<T> implements Serializable {
     /**
      * 根据分页对象构建表格分页数据对象
      */
-    public static <T> PageResult<T> build(IPage<T> page) {
+    public static <T> PageResult<T> build(List<T> list, long total) {
         PageResult<T> rspData = new PageResult<>();
-        rspData.setRows(page.getRecords());
-        rspData.setTotal(page.getTotal());
+        rspData.setRows(list);
+        rspData.setTotal(total);
         return rspData;
     }
 
@@ -66,23 +64,7 @@ public class PageResult<T> implements Serializable {
      * 构建表格分页数据对象
      */
     public static <T> PageResult<T> build() {
-        PageResult<T> rspData = new PageResult<>();
-        return rspData;
-    }
-
-    /**
-     * 根据原始数据列表和分页参数，构建表格分页数据对象（用于假分页）
-     *
-     * @param list 原始数据列表（全部数据）
-     * @param page 分页参数对象（包含当前页码、每页大小等）
-     * @return 构造好的分页结果 PageResult<T>
-     */
-    public static <T> PageResult<T> build(List<T> list, IPage<T> page) {
-        if (CollUtil.isEmpty(list)) {
-            return PageResult.build();
-        }
-        List<T> pageList = CollUtil.page((int) page.getCurrent() - 1, (int) page.getSize(), list);
-        return new PageResult<>(pageList, list.size());
+        return new PageResult<>();
     }
 
 }
