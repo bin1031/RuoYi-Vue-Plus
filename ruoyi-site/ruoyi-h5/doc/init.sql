@@ -86,19 +86,46 @@ create index idx_name
 
 create table h5_form_submission
 (
-    id          bigint auto_increment comment '主键ID'
+    id              bigint auto_increment comment '主键ID'
         primary key,
-    project_id  bigint                             not null comment 'H5Project的ID',
-    ip_address  bigint unsigned                    null comment '提交者IP地址',
-    user_agent  varchar(512)                       null comment '用户代理信息',
-    form_data   json                               not null comment '表单数据（JSON格式存储）',
-    create_time datetime default CURRENT_TIMESTAMP not null comment '创建时间戳',
-    update_time datetime                           null on update CURRENT_TIMESTAMP comment '更新时间戳'
+    project_id      bigint                             null comment 'H5Project的ID',
+    templet_form_id bigint                             null comment '模板表单ID',
+    form_id         bigint                        null comment '表单ID',
+    ip_address      varchar(50)                        null comment '提交者IP地址',
+    user_agent      varchar(512)                       null comment '用户代理信息',
+    form_data       json                               not null comment '表单数据（JSON格式存储）',
+    create_time     datetime   default CURRENT_TIMESTAMP not null comment '创建时间戳',
+    update_time     datetime                             null on update CURRENT_TIMESTAMP comment '更新时间戳',
+    created_by      bigint                             null comment '创建人'
 )
     comment '表单提交记录表' charset = utf8mb4;
 
 create index idx_project_id
     on h5_form_submission (project_id);
+
+create index idx_templet_form_id
+    on h5_form_submission (templet_form_id);
+
+create table h5_form
+(
+    id               bigint auto_increment comment '主键ID'
+        primary key,
+    name             varchar(255)                        null comment '表单名称',
+    templet_id       bigint                              null comment '模板ID',
+    content_form_id  varchar(50)                         null comment '内容表单ID',
+    form_id          varchar(50)                         null comment '表单ID',
+    auth             json                                null comment '认证信息',
+    extends          json                                null comment '扩展信息',
+    fields           json                                null comment '字段信息',
+    deleted          tinyint(1) default 0                not null comment '是否删除',
+    create_time      datetime   default CURRENT_TIMESTAMP not null comment '创建时间戳',
+    update_time      datetime                             null on update CURRENT_TIMESTAMP comment '更新时间戳',
+    created_by       bigint                              null comment '创建人'
+)
+    comment 'H5表单定义表' charset = utf8mb4;
+
+create index idx_templet_id
+    on h5_form (templet_id);
 
 create table h5_group
 (
@@ -163,4 +190,3 @@ create index idx_group_id
 
 create index idx_project_id
     on h5_project_group (project_id);
-

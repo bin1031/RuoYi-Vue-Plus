@@ -1,0 +1,13 @@
+package com.luban.api.service;
+
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.luban.api.entity.H5Form;
+
+import java.util.List;
+
+public interface H5FormDefinitionService extends IService<H5Form> {
+
+    List<H5Form> listByTempletId(Long templetId, Boolean hasDeleted);
+
+    H5Form getByTempletFormId(Long templetFormId);
+}

@@ -3,7 +3,6 @@ package com.luban.api.controller;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.luban.api.dto.H5FormSubmissionDTO;
 import com.luban.api.service.H5FormService;
-import com.luban.api.util.JSON;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -20,13 +19,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * <p>
- * 表单控制器
- * </p>
- *
- * @author your-name
- */
 @RestController
 @RequestMapping("/form")
 @Tag(name = "表单管理", description = "表单提交与查询")
@@ -36,35 +28,22 @@ public class H5FormController {
     @Autowired
     private H5FormService formService;
 
-    @Autowired
-    private JSON json;
-
-
-    /**
-     * save表单版本+1
-     */
-    @Operation(summary = "save表单版本+1")
+    @Operation(summary = "保存表单版本")
     @PostMapping("/saveForm")
     public Boolean saveForm(@RequestBody SubmitFormRequest request, HttpServletRequest httpRequest) {
-        // 获取客户端IP地址
         String ipAddress = ServletUtils.getClientIP();
-        // 获取User-Agent
         String userAgent = httpRequest.getHeader("User-Agent");
 
         H5FormSubmissionDTO dto = new H5FormSubmissionDTO();
-        // 从请求中获取formId和templetFormId
         dto.setFormId(request.getFormId());
         dto.setTempletFormId(request.getTemplateFormId());
 
-        // 如果formData为空，初始化为Map
         Map<String, Object> formData = request.getFormData();
         if (formData == null) {
             formData = new HashMap<>();
         }
 
-        // 添加版本信息到formData
-        // 版本号可以基于当前时间戳或自增计数器
-        long version = System.currentTimeMillis() / 1000; // 使用时间戳作为版本号
+        long version = System.currentTimeMillis() / 1000;
         formData.put("version", version);
         formData.put("saveTime", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
 
@@ -75,19 +54,10 @@ public class H5FormController {
         return formService.submitFormData(dto);
     }
 
-
-    /**
-     * 提交表单数据
-     *
-     * @param request 请求体包含表单数据
-     * @return 是否提交成功
-     */
     @Operation(summary = "提交表单数据")
     @PostMapping("/submit")
     public Boolean submitForm(@RequestBody SubmitFormRequest request, HttpServletRequest httpRequest) {
-        // 获取客户端IP地址
         String ipAddress = ServletUtils.getClientIP();
-        // 获取User-Agent
         String userAgent = httpRequest.getHeader("User-Agent");
 
         H5FormSubmissionDTO dto = new H5FormSubmissionDTO();
@@ -111,12 +81,6 @@ public class H5FormController {
         return formService.submitFormData(dto);
     }
 
-    /**
-     * 根据templateFormId获取所有表单数据
-     *
-     * @param templateFormId templateFormId
-     * @return 表单数据列表
-     */
     @Operation(summary = "分页查询提交数据")
     @GetMapping("/list/detail/page")
     public IPage<H5FormSubmissionDTO> listDetailPage(@RequestParam Long templateFormId,
@@ -153,10 +117,7 @@ public class H5FormController {
             ]
         }
             """;
-        return formService.listDetailPage(templateFormId,
-            orderBy,
-            pageNum,
-            pageSize);
+        return formService.listDetailPage(templateFormId, orderBy, pageNum, pageSize);
     }
 
     @Operation(summary = "获取所有表单")
