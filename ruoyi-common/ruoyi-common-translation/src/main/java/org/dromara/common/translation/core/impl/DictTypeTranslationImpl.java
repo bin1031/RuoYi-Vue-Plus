@@ -7,6 +7,9 @@ import org.dromara.common.translation.constant.TransConstant;
 import org.dromara.common.translation.core.TranslationInterface;
 import lombok.AllArgsConstructor;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 /**
  * 字典翻译实现
  *
@@ -31,5 +34,9 @@ public class DictTypeTranslationImpl implements TranslationInterface<String> {
             return dictService.getDictLabel(other, dictValue);
         }
         return null;
+    }
+    @Override
+    public List<String> translation(List<Object> key, String other) {
+        return key.stream().map(k -> translation(k, other)).collect(Collectors.toList());
     }
 }

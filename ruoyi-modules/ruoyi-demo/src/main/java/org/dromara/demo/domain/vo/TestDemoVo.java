@@ -6,6 +6,7 @@ import org.apache.fesod.sheet.annotation.format.DateTimeFormat;
 import org.dromara.common.excel.annotation.ExcelNotation;
 import org.dromara.common.excel.annotation.ExcelRequired;
 import org.dromara.common.translation.annotation.Translation;
+import org.dromara.common.translation.collection.TranslationCollection;
 import org.dromara.common.translation.constant.TransConstant;
 import org.dromara.demo.domain.TestDemo;
 import io.github.linpeilie.annotations.AutoMapper;
@@ -24,6 +25,7 @@ import java.util.Date;
  */
 @Data
 @ExcelIgnoreUnannotated
+@TranslationCollection
 @AutoMapper(target = TestDemo.class)
 public class TestDemoVo implements Serializable {
 
