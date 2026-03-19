@@ -10,6 +10,9 @@ import org.dromara.workflow.common.constant.FlowConstant;
 import org.dromara.workflow.service.IFlwCategoryService;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 /**
  * 流程分类名称翻译实现
  *
@@ -34,5 +37,10 @@ public class CategoryNameTranslationImpl implements TranslationInterface<String>
     @Override
     public String translation(Object key, String other) {
         return flwCategoryService.selectCategoryNameById(Convert.toLong(key));
+    }
+
+    @Override
+    public List<String> translation(List<Object> key, String other) {
+        return key.stream().map(k -> translation(k, other)).collect(Collectors.toList());
     }
 }

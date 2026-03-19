@@ -1,10 +1,14 @@
 package org.dromara.common.translation.core.impl;
 
+import cn.hutool.core.convert.Convert;
 import lombok.AllArgsConstructor;
 import org.dromara.common.core.service.UserService;
 import org.dromara.common.translation.annotation.TranslationType;
 import org.dromara.common.translation.constant.TransConstant;
 import org.dromara.common.translation.core.TranslationInterface;
+
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 用户昵称翻译实现
@@ -32,5 +36,10 @@ public class NicknameTranslationImpl implements TranslationInterface<String> {
             return userService.selectNicknameByIds(ids);
         }
         return null;
+    }
+
+    @Override
+    public List<String> translation(List<Object> key, String other) {
+        return key.stream().map(k -> translation(k, other)).collect(Collectors.toList());
     }
 }
