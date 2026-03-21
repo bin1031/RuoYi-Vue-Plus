@@ -139,8 +139,29 @@ public class H5ProjectController {
         }
 
         h5Project.setStatus(status);
-        return h5ProjectService.updateById(h5Project);
+        return h5ProjectService.updateStatus(id, status);
     }
+
+    /**
+     * 更新H5项目状态
+     *
+     * @param id H5项目ID
+     * @return 是否更新成功
+     */
+    @Operation(summary = "更新H5项目状态")
+    @PostMapping("/updateContent")
+    public Boolean updateContent(@RequestParam Long id, @RequestBody H5ProjectContentDTO contentDTO) {
+        H5Project h5Project = h5ProjectService.getById(id);
+        if (h5Project == null) {
+            throw new ServiceException("项目不存在");
+        }
+        Long currentUserId = LoginHelper.getUserId();
+        if (!currentUserId.equals(h5Project.getCreatedBy())) {
+            throw new ServiceException("无权限操作此项目");
+        }
+        return h5ProjectService.updateContent(id, contentDTO);
+    }
+
 
     /**
      * 删除H5项目

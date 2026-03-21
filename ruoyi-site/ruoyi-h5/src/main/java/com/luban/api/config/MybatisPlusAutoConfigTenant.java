@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-@ConditionalOnProperty(prefix = "tenant", value = "enabled", havingValue = "true")
+@ConditionalOnProperty(prefix = "tenant", value = "enable", havingValue = "true")
 public class MybatisPlusAutoConfigTenant {
 
     @Bean

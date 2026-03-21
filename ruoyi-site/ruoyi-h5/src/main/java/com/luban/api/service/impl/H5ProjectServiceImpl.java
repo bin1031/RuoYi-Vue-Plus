@@ -2,6 +2,7 @@ package com.luban.api.service.impl;
 
 import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -12,6 +13,7 @@ import com.luban.api.entity.H5ProjectGroup;
 import com.luban.api.dto.H5ProjectContentDTO;
 import com.luban.api.dto.query.H5ProjectQueryDTO;
 import com.luban.api.service.H5ProjectService;
+import com.luban.api.util.JSON;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,6 +33,9 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
 
     @Autowired
     private H5ProjectGroupDao h5ProjectGroupDao;
+
+    @Autowired
+    private JSON json;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -80,6 +85,26 @@ public class H5ProjectServiceImpl extends ServiceImpl<H5ProjectDao, H5Project> i
     @Override
     public H5Project getH5ProjectWithContent(Long id) {
         return this.getById(id);
+    }
+
+    @Override
+    public boolean updateContent(Long projectId, H5ProjectContentDTO content) {
+        if (projectId == null || content == null) {
+            return false;
+        }
+        return this.update(new LambdaUpdateWrapper<H5Project>()
+                .eq(H5Project::getId, projectId)
+                .set(H5Project::getContent, json.toJSON(content)));
+    }
+
+    @Override
+    public boolean updateStatus(Long projectId, Integer status) {
+        if (projectId == null || status == null) {
+            return false;
+        }
+        return this.update(new LambdaUpdateWrapper<H5Project>()
+                .eq(H5Project::getId, projectId)
+                .set(H5Project::getStatus, status));
     }
 
     @Override

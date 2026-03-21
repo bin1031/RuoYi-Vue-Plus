@@ -69,6 +69,10 @@ public interface H5ProjectService extends IService<H5Project> {
      */
     List<Long> getProjectGroupIds(Long projectId);
 
+    boolean updateContent(Long projectId, H5ProjectContentDTO content);
+
+    boolean updateStatus(Long projectId, Integer status);
+
     /**
      * 获取项目内容
      *
