@@ -47,7 +47,7 @@ public class ExceptionHandle {
         } else {
             log.warn(e.getMessage(), e);
         }
-        return new ResponseEntity<>(result, HttpStatus.OK);
+        return new ResponseEntity<>(result, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
 
