@@ -2,6 +2,9 @@ package org.dromara.common.mybatis.helper;
 
 import cn.hutool.core.convert.Convert;
 import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
+import com.baomidou.mybatisplus.core.toolkit.LambdaUtils;
+import com.baomidou.mybatisplus.core.toolkit.support.LambdaMeta;
+import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import org.dromara.common.core.exception.ServiceException;
@@ -80,5 +83,85 @@ public class DataBaseHelper {
      */
     public static List<String> getDataSourceNameList() {
         return new ArrayList<>(DS.getDataSources().keySet());
+    }
+
+
+    /**
+     * 获取findInSet所需的sql片段(使用MPJ的applyFunc来实现)
+     * @author LukewarmMe
+     */
+    public static String findInSet() {
+        return switch (getDataBaseType()) {
+            case ORACLE -> "instr(','||%s||',', ',{0},') <> 0";
+            case POSTGRE_SQL -> "strpos(','||%s||',', ',{0},') <> 0";
+            case SQL_SERVER -> "charindex(',{0},', ','+%s+',') <> 0";
+            default -> "find_in_set({0}, %s) > 0";
+        };
+    }
+
+    /**
+     * 构建不同数据库的JSON等值查询SQL模板(使用MPJ的applyFunc来实现)
+     * @author LukewarmMe
+     */
+    public static <E> String buildJsonEqSql(SFunction<E, ?> jsonProperty) {
+        String jsonPath = lambdaToJsonPath(jsonProperty);
+        return switch (DataBaseHelper.getDataBaseType()) {
+            case ORACLE -> "json_value(%s, '$" + jsonPath + "') = {0}";
+            case POSTGRE_SQL -> "%s->>'" + jsonPath.replaceFirst("\\.", "") + "' = {0}";
+            case SQL_SERVER -> "JSON_VALUE(%s, '$" + jsonPath + "') = {0}";
+            default -> "%s->>'$" + jsonPath + "' = {0}";
+        };
+    }
+
+    /**
+     * 构建不同数据库的JSON模糊查询SQL模板(使用MPJ的applyFunc来实现)
+     * @author LukewarmMe
+     */
+    public static <E> String buildJsonLikeSql(SFunction<E, ?> jsonProperty) {
+        String jsonPath = lambdaToJsonPath(jsonProperty);
+        return switch (DataBaseHelper.getDataBaseType()) {
+            case ORACLE -> "json_value(%s, '$" + jsonPath + "') LIKE {0}";
+            case POSTGRE_SQL -> "%s->>'" + jsonPath.replaceFirst("\\.", "") + "' LIKE {0}";
+            case SQL_SERVER -> "JSON_VALUE(%s, '$" + jsonPath + "') LIKE {0}";
+            default -> "%s->>'$" + jsonPath + "' LIKE {0}";
+        };
+    }
+
+    /**
+     * 构建不同数据库的JSON非空判断SQL模板(使用MPJ的applyFunc来实现)
+     * @author LukewarmMe
+     */
+    public static <E> String buildJsonIsNotNullSql(SFunction<E, ?> jsonProperty) {
+        String jsonPath = lambdaToJsonPath(jsonProperty);
+        return switch (DataBaseHelper.getDataBaseType()) {
+            case ORACLE -> "json_value(%s, '$" + jsonPath + "') IS NOT NULL";
+            case POSTGRE_SQL -> "%s->>'" + jsonPath.replaceFirst("\\.", "") + "' IS NOT NULL";
+            case SQL_SERVER -> "JSON_VALUE(%s, '$" + jsonPath + "') IS NOT NULL";
+            default -> "%s->>'$" + jsonPath + "' IS NOT NULL";
+        };
+    }
+
+    /**
+     * 核心：Lambda 解析为 JSON 路径（复用原有逻辑，增加空值校验）
+     * 示例：SysUser中UserExtInfo::getWorkNumber → .workNumber
+     * @author LukewarmMe
+     */
+    public static <E> String lambdaToJsonPath(SFunction<E, ?> jsonProperty) {
+        LambdaMeta lambdaMeta = LambdaUtils.extract(jsonProperty);
+        String methodName = lambdaMeta.getImplMethodName();
+        String propertyName;
+        if (methodName.startsWith("get")) {
+            propertyName = methodName.substring(3);
+        } else if (methodName.startsWith("is")) {
+            propertyName = methodName.substring(2);
+        } else if (methodName.startsWith("set")) {
+            propertyName = methodName.substring(3);
+        } else {
+            throw new ServiceException("不支持的Lambda方法类型，仅支持get/is/set开头：" + methodName);
+        }
+        if (!propertyName.isEmpty()) {
+            propertyName = Character.toLowerCase(propertyName.charAt(0)) + propertyName.substring(1);
+        }
+        return "." + propertyName;
     }
 }

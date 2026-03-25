@@ -9,6 +9,7 @@ import com.baomidou.mybatisplus.core.toolkit.reflect.GenericTypeUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.toolkit.Db;
 import com.github.yulichang.base.MPJBaseMapper;
+import com.github.yulichang.wrapper.MPJLambdaWrapper;
 import org.apache.ibatis.logging.Log;
 import org.apache.ibatis.logging.LogFactory;
 import org.dromara.common.core.utils.MapstructUtils;
@@ -329,6 +330,44 @@ public interface BaseMapperPlus<T, V> extends MPJBaseMapper<T> {
      */
     default <C> List<C> selectObjs(Wrapper<T> wrapper, Function<? super Object, C> mapper) {
         return StreamUtils.toList(this.selectObjs(wrapper), mapper);
+    }
+
+    /**
+     * 根据条件查询单个VO对象(MPJ版本可减少非VO字段查询)
+     *
+     * @param wrapper MPJ查询条件Wrapper
+     * @return 查询到的单个VO对象
+     * @author LukewarmMe
+     */
+    default V selectVoOne(MPJLambdaWrapper<T> wrapper) {
+        // 查询两个类的交集字段
+        wrapper.selectAsClass(this.currentModelClass(), this.currentVoClass());
+        return selectJoinOne(this.currentVoClass(), wrapper);
+    }
+
+    /**
+     * 根据条件查询VO对象列表(MPJ版本可减少非VO字段查询)
+     *
+     * @param wrapper MPJ查询条件Wrapper
+     * @return 查询到的VO对象列表
+     * @author LukewarmMe
+     */
+    default List<V> selectVoList(MPJLambdaWrapper<T> wrapper) {
+        wrapper.selectAsClass(this.currentModelClass(), this.currentVoClass());
+        return this.selectJoinList(this.currentVoClass(), wrapper);
+    }
+
+    /**
+     * 根据条件分页查询VO对象列表(MPJ版本可减少非VO字段查询)
+     *
+     * @param page    分页信息
+     * @param wrapper MPJ查询条件Wrapper
+     * @return 查询到的VO对象分页列表
+     * @author LukewarmMe
+     */
+    default <P extends IPage<V>> P selectVoPage(P page, MPJLambdaWrapper<T> wrapper) {
+        wrapper.selectAsClass(this.currentModelClass(), this.currentVoClass());
+        return this.selectJoinPage(page, this.currentVoClass(), wrapper);
     }
 
 }
