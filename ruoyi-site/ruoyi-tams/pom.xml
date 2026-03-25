@@ -42,7 +42,7 @@
 <!--        &lt;!&ndash; 远程调用模块 TODO rename &ndash;&gt;-->
 <!--        <dependency>-->
 <!--            <groupId>org.dromara</groupId>-->
-<!--            <artifactId>ruoyi-api-system</artifactId>-->
+<!--            <artifactId>ruoyi-md-system-api</artifactId>-->
 <!--        </dependency>-->
 
         <dependency>

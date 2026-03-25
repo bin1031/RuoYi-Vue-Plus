@@ -10,7 +10,6 @@
 
     <modules>
         <module>ruoyi-api-bom</module>
-        <module>ruoyi-api-system</module>
     </modules>
 
     <artifactId>ruoyi-api</artifactId>

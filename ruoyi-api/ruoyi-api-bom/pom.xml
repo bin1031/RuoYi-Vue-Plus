@@ -23,7 +23,7 @@
             <!-- 系统接口 -->
             <dependency>
                 <groupId>org.dromara</groupId>
-                <artifactId>ruoyi-api-system</artifactId>
+                <artifactId>ruoyi-md-system-api</artifactId>
                 <version>${revision}</version>
             </dependency>
 
