@@ -16,7 +16,7 @@ import org.springframework.context.annotation.PropertySource;
  * @author Lion Li
  */
 @Configuration
-@PropertySource(value = "classpath:common-satoken.yml", factory = YmlPropertySourceFactory.class)
+@PropertySource(value = "common-satoken.yml", factory = YmlPropertySourceFactory.class)
 public class SaTokenConfig {
 
     @Bean
