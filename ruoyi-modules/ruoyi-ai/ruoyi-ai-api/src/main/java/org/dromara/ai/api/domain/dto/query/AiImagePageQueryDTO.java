@@ -3,7 +3,7 @@ package org.dromara.ai.api.domain.dto.query;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import org.dromara.common.mybatis.core.domain.PageQuery;
+import org.dromara.common.mybatis.core.page.PageQuery;
 
 import java.time.LocalDateTime;
 

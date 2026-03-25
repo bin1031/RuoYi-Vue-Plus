@@ -6,6 +6,7 @@
         <artifactId>ruoyi-modules</artifactId>
         <groupId>org.dromara</groupId>
         <version>${revision}</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -17,9 +18,9 @@
     </description>
 
     <modules>
-        <module>ruoyi-ai-api</module>
-        <module>ruoyi-ai-service</module>
-        <module>ruoyi-ai-starter</module>
+<!--        <module>ruoyi-ai-api</module>-->
+<!--        <module>ruoyi-ai-service</module>-->
+<!--        <module>ruoyi-ai-starter</module>-->
     </modules>
 
 </project>
