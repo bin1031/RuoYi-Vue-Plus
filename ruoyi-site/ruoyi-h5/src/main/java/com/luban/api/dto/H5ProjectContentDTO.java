@@ -587,7 +587,7 @@ public class H5ProjectContentDTO {
     public static class Animation {
         private String type;
         private Integer order;
-        private Map<String, Object> keyframes;
+        private Object keyframes;
         private Integer delay;
         private Integer duration;
         private String fill;

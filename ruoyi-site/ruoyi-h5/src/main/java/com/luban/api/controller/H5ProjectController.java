@@ -74,7 +74,7 @@ public class H5ProjectController {
     @Operation(summary = "根据ID查询H5项目")
     @GetMapping("/{id}")
     public H5Project getH5ProjectById(@PathVariable Long id) {
-        return h5ProjectService.getH5ProjectWithContent(id);
+        return TenantHelper.ignore(() -> h5ProjectService.getById(id));
     }
 
     /**

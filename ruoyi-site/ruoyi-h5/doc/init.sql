@@ -90,13 +90,14 @@ create table h5_form_submission
         primary key,
     project_id      bigint                             null comment 'H5Project的ID',
     templet_form_id bigint                             null comment '模板表单ID',
-    form_id         bigint                        null comment '表单ID',
+    form_id         bigint                             null comment '表单ID',
     ip_address      varchar(50)                        null comment '提交者IP地址',
     user_agent      varchar(512)                       null comment '用户代理信息',
     form_data       json                               not null comment '表单数据（JSON格式存储）',
-    create_time     datetime   default CURRENT_TIMESTAMP not null comment '创建时间戳',
-    update_time     datetime                             null on update CURRENT_TIMESTAMP comment '更新时间戳',
-    created_by      bigint                             null comment '创建人'
+    create_time     datetime default CURRENT_TIMESTAMP not null comment '创建时间戳',
+    update_time     datetime                           null on update CURRENT_TIMESTAMP comment '更新时间戳',
+    created_by      bigint                             null comment '创建人',
+    td              bigint                             not null comment '租户id'
 )
     comment '表单提交记录表' charset = utf8mb4;
 
