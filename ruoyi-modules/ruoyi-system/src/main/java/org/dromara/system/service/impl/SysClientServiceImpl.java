@@ -5,8 +5,8 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.crypto.SecureUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.yulichang.wrapper.MPJLambdaWrapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.constant.CacheNames;
@@ -61,7 +61,7 @@ public class SysClientServiceImpl implements ISysClientService {
     @Cacheable(cacheNames = CacheNames.SYS_CLIENT, key = "#clientId")
     @Override
     public SysClientVo queryByClientId(String clientId) {
-        return baseMapper.selectVoOne(new LambdaQueryWrapper<SysClient>().eq(SysClient::getClientId, clientId));
+        return baseMapper.selectVoOne(new MPJLambdaWrapper<SysClient>().eq(SysClient::getClientId, clientId));
     }
 
     /**
@@ -73,8 +73,8 @@ public class SysClientServiceImpl implements ISysClientService {
      */
     @Override
     public PageResult<SysClientVo> queryPageList(SysClientBo bo, PageQuery pageQuery) {
-        LambdaQueryWrapper<SysClient> lqw = buildQueryWrapper(bo);
-        Page<SysClientVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+        MPJLambdaWrapper<SysClient> wrapper = buildQueryWrapper(bo);
+        Page<SysClientVo> result = baseMapper.selectVoPage(pageQuery.build(), wrapper);
         result.getRecords().forEach(r -> r.setGrantTypeList(StringUtils.splitList(r.getGrantType())));
         return PageResult.build(result.getRecords(), result.getTotal());
     }
@@ -87,8 +87,8 @@ public class SysClientServiceImpl implements ISysClientService {
      */
     @Override
     public List<SysClientVo> queryList(SysClientBo bo) {
-        LambdaQueryWrapper<SysClient> lqw = buildQueryWrapper(bo);
-        return baseMapper.selectVoList(lqw);
+        MPJLambdaWrapper<SysClient> wrapper = buildQueryWrapper(bo);
+        return baseMapper.selectVoList(wrapper);
     }
 
     /**
@@ -97,14 +97,14 @@ public class SysClientServiceImpl implements ISysClientService {
      * @param bo 客户端筛选条件
      * @return 包含 clientId、clientKey、状态等条件的查询包装器
      */
-    private LambdaQueryWrapper<SysClient> buildQueryWrapper(SysClientBo bo) {
-        LambdaQueryWrapper<SysClient> lqw = Wrappers.lambdaQuery();
-        lqw.eq(StringUtils.isNotBlank(bo.getClientId()), SysClient::getClientId, bo.getClientId());
-        lqw.eq(StringUtils.isNotBlank(bo.getClientKey()), SysClient::getClientKey, bo.getClientKey());
-        lqw.eq(StringUtils.isNotBlank(bo.getClientSecret()), SysClient::getClientSecret, bo.getClientSecret());
-        lqw.eq(StringUtils.isNotBlank(bo.getStatus()), SysClient::getStatus, bo.getStatus());
-        lqw.orderByAsc(SysClient::getId);
-        return lqw;
+    private MPJLambdaWrapper<SysClient> buildQueryWrapper(SysClientBo bo) {
+        MPJLambdaWrapper<SysClient> wrapper = new MPJLambdaWrapper<SysClient>();
+        wrapper.eqIfExists(SysClient::getClientId, bo.getClientId());
+        wrapper.eqIfExists(SysClient::getClientKey, bo.getClientKey());
+        wrapper.eqIfExists(SysClient::getClientSecret, bo.getClientSecret());
+        wrapper.eqIfExists(SysClient::getStatus, bo.getStatus());
+        wrapper.orderByAsc(SysClient::getId);
+        return wrapper;
     }
 
     /**

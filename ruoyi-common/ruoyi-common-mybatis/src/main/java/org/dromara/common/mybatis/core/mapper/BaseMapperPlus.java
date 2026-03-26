@@ -1,25 +1,21 @@
 package org.dromara.common.mybatis.core.mapper;
 
 import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.util.ObjectUtil;
-import com.baomidou.mybatisplus.core.conditions.Wrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.metadata.TableInfo;
+import com.baomidou.mybatisplus.core.metadata.TableInfoHelper;
 import com.baomidou.mybatisplus.core.toolkit.reflect.GenericTypeUtils;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.toolkit.Db;
 import com.github.yulichang.base.MPJBaseMapper;
 import com.github.yulichang.wrapper.MPJLambdaWrapper;
 import org.apache.ibatis.logging.Log;
 import org.apache.ibatis.logging.LogFactory;
 import org.dromara.common.core.utils.MapstructUtils;
-import org.dromara.common.core.utils.StreamUtils;
 
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 
 /**
  * 自定义 Mapper 接口, 实现 自定义扩展
@@ -58,7 +54,7 @@ public interface BaseMapperPlus<T, V> extends MPJBaseMapper<T> {
      * @return 返回查询结果的列表
      */
     default List<T> selectList() {
-        return this.selectList(new QueryWrapper<>());
+        return this.selectList(new MPJLambdaWrapper<>());
     }
 
     /**
@@ -143,11 +139,11 @@ public interface BaseMapperPlus<T, V> extends MPJBaseMapper<T> {
      * @return 查询到的单个VO对象，经过转换为指定的VO类后返回
      */
     default <C> C selectVoById(Serializable id, Class<C> voClass) {
-        T obj = this.selectById(id);
-        if (ObjectUtil.isNull(obj)) {
-            return null;
-        }
-        return MapstructUtils.convert(obj, voClass);
+        TableInfo tableInfo = TableInfoHelper.getTableInfo(currentModelClass());
+        return selectJoinOne(voClass, new MPJLambdaWrapper<>(this.currentModelClass())
+            .selectAsClass(this.currentModelClass(), voClass)
+            .eq(tableInfo.getKeyColumn(), id)
+        );
     }
 
     /**
@@ -169,11 +165,11 @@ public interface BaseMapperPlus<T, V> extends MPJBaseMapper<T> {
      * @return 查询到的VO对象列表，经过转换为指定的VO类后返回
      */
     default <C> List<C> selectVoByIds(Collection<? extends Serializable> idList, Class<C> voClass) {
-        List<T> list = this.selectByIds(idList);
-        if (CollUtil.isEmpty(list)) {
-            return CollUtil.newArrayList();
-        }
-        return MapstructUtils.convert(list, voClass);
+        TableInfo tableInfo = TableInfoHelper.getTableInfo(currentModelClass());
+        return selectJoinList(voClass, new MPJLambdaWrapper<>(this.currentModelClass())
+            .selectAsClass(this.currentModelClass(), voClass)
+            .in(tableInfo.getKeyColumn(), idList)
+        );
     }
 
     /**
@@ -208,48 +204,9 @@ public interface BaseMapperPlus<T, V> extends MPJBaseMapper<T> {
      * @param wrapper 查询条件Wrapper
      * @return 查询到的单个VO对象
      */
-    default V selectVoOne(Wrapper<T> wrapper) {
-        return selectVoOne(wrapper, this.currentVoClass());
-    }
-
-    /**
-     * 根据条件查询单个VO对象，并根据需要决定是否抛出异常
-     *
-     * @param wrapper 查询条件Wrapper
-     * @param throwEx 是否抛出异常的标志
-     * @return 查询到的单个VO对象
-     */
-    default V selectVoOne(Wrapper<T> wrapper, boolean throwEx) {
-        return selectVoOne(wrapper, this.currentVoClass(), throwEx);
-    }
-
-    /**
-     * 根据条件查询单个VO对象，并指定返回的VO对象的类型
-     *
-     * @param wrapper 查询条件Wrapper
-     * @param voClass 返回的VO对象的Class对象
-     * @param <C>     返回的VO对象的类型
-     * @return 查询到的单个VO对象，经过类型转换为指定的VO类后返回
-     */
-    default <C> C selectVoOne(Wrapper<T> wrapper, Class<C> voClass) {
-        return selectVoOne(wrapper, voClass, true);
-    }
-
-    /**
-     * 根据条件查询单个实体对象，并将其转换为指定的VO对象
-     *
-     * @param wrapper 查询条件Wrapper
-     * @param voClass 要转换的VO类的Class对象
-     * @param throwEx 是否抛出异常的标志
-     * @param <C>     VO类的类型
-     * @return 查询到的单个VO对象，经过转换为指定的VO类后返回
-     */
-    default <C> C selectVoOne(Wrapper<T> wrapper, Class<C> voClass, boolean throwEx) {
-        T obj = this.selectOne(wrapper, throwEx);
-        if (ObjectUtil.isNull(obj)) {
-            return null;
-        }
-        return MapstructUtils.convert(obj, voClass);
+    default V selectVoOne(MPJLambdaWrapper<T> wrapper) {
+        wrapper.selectAsClass(this.currentModelClass(), this.currentVoClass());
+        return selectJoinOne(this.currentVoClass(), wrapper);
     }
 
     /**
@@ -258,7 +215,7 @@ public interface BaseMapperPlus<T, V> extends MPJBaseMapper<T> {
      * @return 查询到的VO对象列表
      */
     default List<V> selectVoList() {
-        return selectVoList(new QueryWrapper<>(), this.currentVoClass());
+        return this.selectJoinList(this.currentVoClass(), new MPJLambdaWrapper<>());
     }
 
     /**
@@ -267,24 +224,14 @@ public interface BaseMapperPlus<T, V> extends MPJBaseMapper<T> {
      * @param wrapper 查询条件Wrapper
      * @return 查询到的VO对象列表
      */
-    default List<V> selectVoList(Wrapper<T> wrapper) {
-        return selectVoList(wrapper, this.currentVoClass());
+    default List<V> selectVoList(MPJLambdaWrapper<T> wrapper) {
+        wrapper.selectAsClass(this.currentModelClass(), this.currentVoClass());
+        return this.selectJoinList(this.currentVoClass(), wrapper);
     }
 
-    /**
-     * 根据条件查询实体对象列表，并将其转换为指定的VO对象列表
-     *
-     * @param wrapper 查询条件Wrapper
-     * @param voClass 要转换的VO类的Class对象
-     * @param <C>     VO类的类型
-     * @return 查询到的VO对象列表，经过转换为指定的VO类后返回
-     */
-    default <C> List<C> selectVoList(Wrapper<T> wrapper, Class<C> voClass) {
-        List<T> list = this.selectList(wrapper);
-        if (CollUtil.isEmpty(list)) {
-            return CollUtil.newArrayList();
-        }
-        return MapstructUtils.convert(list, voClass);
+    default List<V> selectVoList(MPJLambdaWrapper<T> wrapper,Class<V> voClass) {
+        wrapper.selectAsClass(this.currentModelClass(), voClass);
+        return this.selectJoinList(voClass, wrapper);
     }
 
     /**
@@ -294,80 +241,14 @@ public interface BaseMapperPlus<T, V> extends MPJBaseMapper<T> {
      * @param wrapper 查询条件Wrapper
      * @return 查询到的VO对象分页列表
      */
-    default <P extends IPage<V>> P selectVoPage(IPage<T> page, Wrapper<T> wrapper) {
-        return selectVoPage(page, wrapper, this.currentVoClass());
-    }
-
-    /**
-     * 根据条件分页查询实体对象列表，并将其转换为指定的VO对象分页列表
-     *
-     * @param page    分页信息
-     * @param wrapper 查询条件Wrapper
-     * @param voClass 要转换的VO类的Class对象
-     * @param <C>     VO类的类型
-     * @param <P>     VO对象分页列表的类型
-     * @return 查询到的VO对象分页列表，经过转换为指定的VO类后返回
-     */
-    default <C, P extends IPage<C>> P selectVoPage(IPage<T> page, Wrapper<T> wrapper, Class<C> voClass) {
-        // 根据条件分页查询实体对象列表
-        List<T> list = this.selectList(page, wrapper);
-        // 创建一个新的VO对象分页列表，并设置分页信息
-        IPage<C> voPage = new Page<>(page.getCurrent(), page.getSize(), page.getTotal());
-        if (CollUtil.isEmpty(list)) {
-            return (P) voPage;
-        }
-        voPage.setRecords(MapstructUtils.convert(list, voClass));
-        return (P) voPage;
-    }
-
-    /**
-     * 根据条件查询符合条件的对象，并将其转换为指定类型的对象列表
-     *
-     * @param wrapper 查询条件Wrapper
-     * @param mapper  转换函数，用于将查询到的对象转换为指定类型的对象
-     * @param <C>     要转换的对象的类型
-     * @return 查询到的符合条件的对象列表，经过转换为指定类型的对象后返回
-     */
-    default <C> List<C> selectObjs(Wrapper<T> wrapper, Function<? super Object, C> mapper) {
-        return StreamUtils.toList(this.selectObjs(wrapper), mapper);
-    }
-
-    /**
-     * 根据条件查询单个VO对象(MPJ版本可减少非VO字段查询)
-     *
-     * @param wrapper MPJ查询条件Wrapper
-     * @return 查询到的单个VO对象
-     * @author LukewarmMe
-     */
-    default V selectVoOne(MPJLambdaWrapper<T> wrapper) {
-        // 查询两个类的交集字段
-        wrapper.selectAsClass(this.currentModelClass(), this.currentVoClass());
-        return selectJoinOne(this.currentVoClass(), wrapper);
-    }
-
-    /**
-     * 根据条件查询VO对象列表(MPJ版本可减少非VO字段查询)
-     *
-     * @param wrapper MPJ查询条件Wrapper
-     * @return 查询到的VO对象列表
-     * @author LukewarmMe
-     */
-    default List<V> selectVoList(MPJLambdaWrapper<T> wrapper) {
-        wrapper.selectAsClass(this.currentModelClass(), this.currentVoClass());
-        return this.selectJoinList(this.currentVoClass(), wrapper);
-    }
-
-    /**
-     * 根据条件分页查询VO对象列表(MPJ版本可减少非VO字段查询)
-     *
-     * @param page    分页信息
-     * @param wrapper MPJ查询条件Wrapper
-     * @return 查询到的VO对象分页列表
-     * @author LukewarmMe
-     */
     default <P extends IPage<V>> P selectVoPage(P page, MPJLambdaWrapper<T> wrapper) {
         wrapper.selectAsClass(this.currentModelClass(), this.currentVoClass());
         return this.selectJoinPage(page, this.currentVoClass(), wrapper);
+    }
+
+    default <P extends IPage<V>> P selectVoPage(P page, MPJLambdaWrapper<T> wrapper, Class<V> voClass) {
+        wrapper.selectAsClass(this.currentModelClass(), voClass);
+        return this.selectJoinPage(page, voClass, wrapper);
     }
 
 }

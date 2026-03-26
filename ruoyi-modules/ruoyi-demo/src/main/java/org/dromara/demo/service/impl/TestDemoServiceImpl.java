@@ -1,13 +1,11 @@
 package org.dromara.demo.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.yulichang.wrapper.MPJLambdaWrapper;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.domain.PageResult;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
-import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.demo.domain.TestDemo;
 import org.dromara.demo.domain.bo.TestDemoBo;
@@ -45,28 +43,28 @@ public class TestDemoServiceImpl implements ITestDemoService {
     /**
      * 分页查询测试单表列表。
      *
-     * @param bo 查询条件
+     * @param bo        查询条件
      * @param pageQuery 分页参数
      * @return 分页结果
      */
     @Override
     public PageResult<TestDemoVo> queryPageList(TestDemoBo bo, PageQuery pageQuery) {
-        LambdaQueryWrapper<TestDemo> lqw = buildQueryWrapper(bo);
-        Page<TestDemoVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+        MPJLambdaWrapper<TestDemo> wrapper = buildQueryWrapper(bo);
+        Page<TestDemoVo> result = baseMapper.selectVoPage(pageQuery.build(), wrapper);
         return PageResult.build(result.getRecords(), result.getTotal());
     }
 
     /**
      * 通过自定义 SQL 分页查询测试单表列表。
      *
-     * @param bo 查询条件
+     * @param bo        查询条件
      * @param pageQuery 分页参数
      * @return 分页结果
      */
     @Override
     public PageResult<TestDemoVo> customPageList(TestDemoBo bo, PageQuery pageQuery) {
-        LambdaQueryWrapper<TestDemo> lqw = buildQueryWrapper(bo);
-        Page<TestDemoVo> result = baseMapper.customPageList(pageQuery.build(), lqw);
+        MPJLambdaWrapper<TestDemo> wrapper = buildQueryWrapper(bo);
+        Page<TestDemoVo> result = baseMapper.customPageList(pageQuery.build(), wrapper);
         return PageResult.build(result.getRecords(), result.getTotal());
     }
 
@@ -87,14 +85,14 @@ public class TestDemoServiceImpl implements ITestDemoService {
      * @param bo 查询条件
      * @return 查询条件包装器
      */
-    private LambdaQueryWrapper<TestDemo> buildQueryWrapper(TestDemoBo bo) {
-        LambdaQueryWrapper<TestDemo> lqw = Wrappers.lambdaQuery();
-        lqw.eq(bo.getDeptId() != null, TestDemo::getDeptId, bo.getDeptId());
-        lqw.eq(bo.getUserId() != null, TestDemo::getUserId, bo.getUserId());
-        lqw.like(StringUtils.isNotBlank(bo.getTestKey()), TestDemo::getTestKey, bo.getTestKey());
-        lqw.eq(StringUtils.isNotBlank(bo.getValue()), TestDemo::getValue, bo.getValue());
-        lqw.orderByAsc(TestDemo::getId);
-        return lqw;
+    private MPJLambdaWrapper<TestDemo> buildQueryWrapper(TestDemoBo bo) {
+        MPJLambdaWrapper<TestDemo> wrapper = new MPJLambdaWrapper<>();
+        wrapper.eqIfExists(TestDemo::getDeptId, bo.getDeptId());
+        wrapper.eqIfExists(TestDemo::getUserId, bo.getUserId());
+        wrapper.likeIfExists(TestDemo::getTestKey, bo.getTestKey());
+        wrapper.eqIfExists(TestDemo::getValue, bo.getValue());
+        wrapper.orderByAsc(TestDemo::getId);
+        return wrapper;
     }
 
     /**
@@ -139,7 +137,7 @@ public class TestDemoServiceImpl implements ITestDemoService {
     /**
      * 按主键集合删除测试单表数据，并按需执行删除前校验。
      *
-     * @param ids 主键集合
+     * @param ids     主键集合
      * @param isValid 是否执行删除校验
      * @return 是否删除成功
      */

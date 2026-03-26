@@ -5,9 +5,8 @@ import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.yulichang.wrapper.MPJLambdaWrapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.domain.PageResult;
@@ -86,8 +85,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService {
      */
     @Override
     public PageResult<TestLeaveVo> queryPageList(TestLeaveBo bo, PageQuery pageQuery) {
-        LambdaQueryWrapper<TestLeave> lqw = buildQueryWrapper(bo);
-        Page<TestLeaveVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+        MPJLambdaWrapper<TestLeave> wrapper = buildQueryWrapper(bo);
+        Page<TestLeaveVo> result = baseMapper.selectVoPage(pageQuery.build(), wrapper);
         return PageResult.build(result.getRecords(), result.getTotal());
     }
 
@@ -99,8 +98,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService {
      */
     @Override
     public List<TestLeaveVo> queryList(TestLeaveBo bo) {
-        LambdaQueryWrapper<TestLeave> lqw = buildQueryWrapper(bo);
-        return baseMapper.selectVoList(lqw);
+        MPJLambdaWrapper<TestLeave> wrapper = buildQueryWrapper(bo);
+        return baseMapper.selectVoList(wrapper);
     }
 
     /**
@@ -109,13 +108,13 @@ public class TestLeaveServiceImpl implements ITestLeaveService {
      * @param bo 查询参数
      * @return 包含请假类型、天数区间和排序条件的查询包装器
      */
-    private LambdaQueryWrapper<TestLeave> buildQueryWrapper(TestLeaveBo bo) {
-        LambdaQueryWrapper<TestLeave> lqw = Wrappers.lambdaQuery();
-        lqw.eq(StringUtils.isNotBlank(bo.getLeaveType()), TestLeave::getLeaveType, bo.getLeaveType());
-        lqw.ge(bo.getStartLeaveDays() != null, TestLeave::getLeaveDays, bo.getStartLeaveDays());
-        lqw.le(bo.getEndLeaveDays() != null, TestLeave::getLeaveDays, bo.getEndLeaveDays());
-        lqw.orderByDesc(BaseEntity::getCreateTime);
-        return lqw;
+    private MPJLambdaWrapper<TestLeave> buildQueryWrapper(TestLeaveBo bo) {
+        MPJLambdaWrapper<TestLeave> wrapper = new MPJLambdaWrapper<>();
+        wrapper.eqIfExists(TestLeave::getLeaveType, bo.getLeaveType());
+        wrapper.geIfExists(TestLeave::getLeaveDays, bo.getStartLeaveDays());
+        wrapper.leIfExists(TestLeave::getLeaveDays, bo.getEndLeaveDays());
+        wrapper.orderByDesc(BaseEntity::getCreateTime);
+        return wrapper;
     }
 
     /**
