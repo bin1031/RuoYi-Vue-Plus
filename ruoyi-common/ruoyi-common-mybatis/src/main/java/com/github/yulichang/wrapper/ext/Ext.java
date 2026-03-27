@@ -4,7 +4,6 @@ import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.github.yulichang.wrapper.MPJLambdaWrapper;
 import com.github.yulichang.wrapper.interfaces.IExt;
-import org.apache.commons.lang3.ArrayUtils;
 import org.dromara.common.mybatis.helper.DataBaseHelper;
 
 import java.util.Collection;
@@ -87,7 +86,6 @@ public interface Ext<Children extends MPJLambdaWrapper<?>> extends IExt<Children
         );
         return getChildren();
     }
-
 
     /**
      * 根据给定的列名和祖先值查找集合中是否存在匹配的记录

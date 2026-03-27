@@ -97,7 +97,7 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
      */
     private MPJLambdaWrapper<SysDept> buildQueryWrapper(SysDeptBo bo) {
         Map<String, Object> params = bo.getParams();
-        MPJLambdaWrapper<SysDept> wrapper = new MPJLambdaWrapper<SysDept>();
+        MPJLambdaWrapper<SysDept> wrapper = new MPJLambdaWrapper<>();
         wrapper.eqIfExists(SysDept::getDeptId, bo.getDeptId());
         wrapper.eqIfExists(SysDept::getParentId, bo.getParentId());
         wrapper.likeIfExists(SysDept::getDeptName, bo.getDeptName());
