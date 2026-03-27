@@ -114,19 +114,7 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
                 List<Long> deptIds = baseMapper.selectDeptAndChildById(bo.getBelongDeptId());
                 x.in(SysDept::getDeptId, deptIds);
             });
-
-//            //部门树搜索
-//            wrapper.in(SysUser::getDeptId, SysDept.class,
-//                in -> in
-//                    .select(SysDept::getDeptId)
-//                    .and(q -> q
-//                        .eq(SysDept::getDeptId, bo.getBelongDeptId())
-//                        .or()
-//                        .findInSetIfExists(SysDept::getAncestors, bo.getDeptId())
-//                    )
-//            );
         }
-
 
         return wrapper;
     }

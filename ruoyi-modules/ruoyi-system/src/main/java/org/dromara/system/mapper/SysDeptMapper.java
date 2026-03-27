@@ -75,7 +75,6 @@ public interface SysDeptMapper extends BaseMapperPlus<SysDept, SysDeptVo> {
         return this.selectList(new MPJLambdaWrapper<SysDept>()
             .select(SysDept::getDeptId)
             .findInSet(SysDept::getAncestors, parentId));
-
     }
 
 

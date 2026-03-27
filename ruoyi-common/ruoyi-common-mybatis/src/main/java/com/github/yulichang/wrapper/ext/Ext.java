@@ -135,42 +135,6 @@ public interface Ext<Children extends MPJLambdaWrapper<?>> extends IExt<Children
         return getChildren();
     }
 
-
-    /**
-     * 如果值存在才进行的时间范围查询
-     *
-     * @param timeFunc 时间查询字段
-     * @param start    开始时间
-     * @param end      结束时间
-     */
-    default <T> Children betweenIfExists(SFunction<T, ?> timeFunc, Object start, Object end) {
-        if (ObjectUtil.isNotNull(start) && ObjectUtil.isNotNull(end)) {
-            getChildren().between(timeFunc, start, end);
-            return getChildren();
-        }
-        if (ObjectUtil.isNotNull(start)) {
-            getChildren().ge(timeFunc, start);
-            return getChildren();
-        }
-        if (ObjectUtil.isNotNull(end)) {
-            getChildren().le(timeFunc, end);
-            return getChildren();
-        }
-        return getChildren();
-    }
-
-    /**
-     * 时间范围查询
-     *
-     * @param column 时间查询字段
-     * @param values 时间范围
-     */
-    default <T> Children betweenIfExists(SFunction<T, ?> column, Object[] values) {
-        Object val1 = ArrayUtils.get(values, 0);
-        Object val2 = ArrayUtils.get(values, 1);
-        return betweenIfExists(column, val1, val2);
-    }
-
     /**
      * 当传入的集合不为空时才进行in查询
      *
