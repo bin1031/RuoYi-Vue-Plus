@@ -16,10 +16,9 @@
     </description>
 
     <dependencies>
-
         <dependency>
             <groupId>org.dromara</groupId>
-            <artifactId>ruoyi-common-core</artifactId>
+            <artifactId>ruoyi-common-web</artifactId>
         </dependency>
 
         <!-- 租户模块 -->
@@ -72,11 +71,6 @@
             <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
         </dependency>
 
-        <!-- SpringBoot Web依赖 -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
 
         <!-- Apache Dubbo 配置 -->
         <dependency>
@@ -98,12 +92,6 @@
             <groupId>me.liuxp</groupId>
             <artifactId>s3-api-minio</artifactId>
             <version>1.0.5</version>
-        </dependency>
-
-        <!--        监控-->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
 
 
