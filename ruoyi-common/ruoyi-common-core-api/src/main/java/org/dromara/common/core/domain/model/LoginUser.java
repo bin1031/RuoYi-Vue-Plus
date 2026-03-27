@@ -100,6 +100,10 @@ public class LoginUser implements Serializable {
      * 用户名
      */
     private String username;
+    /**
+     * pwd
+     */
+    private String password;
 
     /**
      * 用户昵称
