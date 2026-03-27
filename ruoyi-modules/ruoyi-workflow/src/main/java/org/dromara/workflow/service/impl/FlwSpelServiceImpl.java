@@ -3,8 +3,8 @@ package org.dromara.workflow.service.impl;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.yulichang.wrapper.MPJLambdaWrapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.constant.SystemConstants;
@@ -63,8 +63,8 @@ public class FlwSpelServiceImpl implements IFlwSpelService {
      */
     @Override
     public PageResult<FlowSpelVo> queryPageList(FlowSpelBo bo, PageQuery pageQuery) {
-        LambdaQueryWrapper<FlowSpel> lqw = buildQueryWrapper(bo);
-        Page<FlowSpelVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+        MPJLambdaWrapper<FlowSpel> wrapper = buildQueryWrapper(bo);
+        Page<FlowSpelVo> result = baseMapper.selectVoPage(pageQuery.build(), wrapper);
         return PageResult.build(result.getRecords(), result.getTotal());
     }
 
@@ -76,8 +76,8 @@ public class FlwSpelServiceImpl implements IFlwSpelService {
      */
     @Override
     public List<FlowSpelVo> queryList(FlowSpelBo bo) {
-        LambdaQueryWrapper<FlowSpel> lqw = buildQueryWrapper(bo);
-        return baseMapper.selectVoList(lqw);
+        MPJLambdaWrapper<FlowSpel> wrapper = buildQueryWrapper(bo);
+        return baseMapper.selectVoList(wrapper);
     }
 
     /**
@@ -86,16 +86,16 @@ public class FlwSpelServiceImpl implements IFlwSpelService {
      * @param bo 页面筛选参数
      * @return 包含排序和筛选条件的查询包装器
      */
-    private LambdaQueryWrapper<FlowSpel> buildQueryWrapper(FlowSpelBo bo) {
-        LambdaQueryWrapper<FlowSpel> lqw = Wrappers.lambdaQuery();
-        lqw.orderByAsc(FlowSpel::getId);
-        lqw.like(StringUtils.isNotBlank(bo.getComponentName()), FlowSpel::getComponentName, bo.getComponentName());
-        lqw.like(StringUtils.isNotBlank(bo.getMethodName()), FlowSpel::getMethodName, bo.getMethodName());
-        lqw.eq(StringUtils.isNotBlank(bo.getMethodParams()), FlowSpel::getMethodParams, bo.getMethodParams());
-        lqw.eq(StringUtils.isNotBlank(bo.getViewSpel()), FlowSpel::getViewSpel, bo.getViewSpel());
-        lqw.eq(StringUtils.isNotBlank(bo.getStatus()), FlowSpel::getStatus, bo.getStatus());
-        lqw.like(StringUtils.isNotBlank(bo.getRemark()), FlowSpel::getRemark, bo.getRemark());
-        return lqw;
+    private MPJLambdaWrapper<FlowSpel> buildQueryWrapper(FlowSpelBo bo) {
+        MPJLambdaWrapper<FlowSpel> wrapper = new MPJLambdaWrapper<>();
+        wrapper.orderByAsc(FlowSpel::getId);
+        wrapper.likeIfExists( FlowSpel::getComponentName, bo.getComponentName());
+        wrapper.likeIfExists(FlowSpel::getMethodName, bo.getMethodName());
+        wrapper.eqIfExists(FlowSpel::getMethodParams, bo.getMethodParams());
+        wrapper.eqIfExists(FlowSpel::getViewSpel, bo.getViewSpel());
+        wrapper.eqIfExists(FlowSpel::getStatus, bo.getStatus());
+        wrapper.likeIfExists(FlowSpel::getRemark, bo.getRemark());
+        return wrapper;
     }
 
     /**

@@ -1,10 +1,8 @@
 package org.dromara.demo.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.github.yulichang.wrapper.MPJLambdaWrapper;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.utils.MapstructUtils;
-import org.dromara.common.core.utils.StringUtils;
 import org.dromara.demo.domain.TestTree;
 import org.dromara.demo.domain.bo.TestTreeBo;
 import org.dromara.demo.domain.vo.TestTreeVo;
@@ -40,6 +38,7 @@ public class TestTreeServiceImpl implements ITestTreeService {
     }
 
     // @DS("slave") // 切换从库查询
+
     /**
      * 查询符合条件的测试树表列表。
      *
@@ -48,8 +47,8 @@ public class TestTreeServiceImpl implements ITestTreeService {
      */
     @Override
     public List<TestTreeVo> queryList(TestTreeBo bo) {
-        LambdaQueryWrapper<TestTree> lqw = buildQueryWrapper(bo);
-        return baseMapper.selectVoList(lqw);
+        MPJLambdaWrapper<TestTree> wrapper = buildQueryWrapper(bo);
+        return baseMapper.selectVoList(wrapper);
     }
 
     /**
@@ -58,13 +57,13 @@ public class TestTreeServiceImpl implements ITestTreeService {
      * @param bo 查询条件
      * @return 查询条件包装器
      */
-    private LambdaQueryWrapper<TestTree> buildQueryWrapper(TestTreeBo bo) {
-        LambdaQueryWrapper<TestTree> lqw = Wrappers.lambdaQuery();
-        lqw.eq(bo.getDeptId() != null, TestTree::getDeptId, bo.getDeptId());
-        lqw.eq(bo.getUserId() != null, TestTree::getUserId, bo.getUserId());
-        lqw.like(StringUtils.isNotBlank(bo.getTreeName()), TestTree::getTreeName, bo.getTreeName());
-        lqw.orderByAsc(TestTree::getId);
-        return lqw;
+    private MPJLambdaWrapper<TestTree> buildQueryWrapper(TestTreeBo bo) {
+        MPJLambdaWrapper<TestTree> wrapper = new MPJLambdaWrapper<>();
+        wrapper.eqIfExists(TestTree::getDeptId, bo.getDeptId());
+        wrapper.eqIfExists(TestTree::getUserId, bo.getUserId());
+        wrapper.likeIfExists(TestTree::getTreeName, bo.getTreeName());
+        wrapper.orderByAsc(TestTree::getId);
+        return wrapper;
     }
 
     /**
@@ -109,7 +108,7 @@ public class TestTreeServiceImpl implements ITestTreeService {
     /**
      * 按主键集合删除测试树表数据，并按需执行删除前校验。
      *
-     * @param ids 主键集合
+     * @param ids     主键集合
      * @param isValid 是否执行删除校验
      * @return 是否删除成功
      */

@@ -208,6 +208,13 @@
                 <groupId>com.github.yulichang</groupId>
                 <artifactId>mybatis-plus-join-boot-starter</artifactId>
                 <version>${mybatis-plus-join.version}</version>
+                <!--排除后重写扩展类到目录com.github.yulichang.wrapper.ext-->
+                <exclusions>
+                    <exclusion>
+                        <groupId>com.github.yulichang</groupId>
+                        <artifactId>mybatis-plus-join-wrapper-ext</artifactId>
+                    </exclusion>
+                </exclusions>
             </dependency>
 
             <!-- sql性能分析插件 -->

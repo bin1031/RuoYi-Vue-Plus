@@ -5,7 +5,7 @@ import cn.hutool.core.convert.Convert;
 import cn.hutool.core.lang.tree.Tree;
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.github.yulichang.wrapper.MPJLambdaWrapper;
 import lombok.RequiredArgsConstructor;
 import org.dromara.common.core.constant.SystemConstants;
 import org.dromara.common.core.exception.ServiceException;
@@ -78,8 +78,8 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
      */
     @Override
     public List<FlowCategoryVo> queryList(FlowCategoryBo bo) {
-        LambdaQueryWrapper<FlowCategory> lqw = buildQueryWrapper(bo);
-        return baseMapper.selectVoList(lqw);
+        MPJLambdaWrapper<FlowCategory> wrapper = buildQueryWrapper(bo);
+        return baseMapper.selectVoList(wrapper);
     }
 
     /**
@@ -167,17 +167,17 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
      * @param bo 查询条件
      * @return 查询条件包装器
      */
-    private LambdaQueryWrapper<FlowCategory> buildQueryWrapper(FlowCategoryBo bo) {
-        LambdaQueryWrapper<FlowCategory> lqw = Wrappers.lambdaQuery();
-        lqw.eq(FlowCategory::getDelFlag, SystemConstants.NORMAL);
-        lqw.eq(ObjectUtil.isNotNull(bo.getCategoryId()), FlowCategory::getCategoryId, bo.getCategoryId());
-        lqw.eq(ObjectUtil.isNotNull(bo.getParentId()), FlowCategory::getParentId, bo.getParentId());
-        lqw.like(StringUtils.isNotBlank(bo.getCategoryName()), FlowCategory::getCategoryName, bo.getCategoryName());
-        lqw.orderByAsc(FlowCategory::getAncestors);
-        lqw.orderByAsc(FlowCategory::getParentId);
-        lqw.orderByAsc(FlowCategory::getOrderNum);
-        lqw.orderByAsc(FlowCategory::getCategoryId);
-        return lqw;
+    private MPJLambdaWrapper<FlowCategory> buildQueryWrapper(FlowCategoryBo bo) {
+        MPJLambdaWrapper<FlowCategory> wrapper = new MPJLambdaWrapper<>();
+        wrapper.eq(FlowCategory::getDelFlag, SystemConstants.NORMAL);
+        wrapper.eqIfExists(FlowCategory::getCategoryId, bo.getCategoryId());
+        wrapper.eqIfExists(FlowCategory::getParentId, bo.getParentId());
+        wrapper.likeIfExists(FlowCategory::getCategoryName, bo.getCategoryName());
+        wrapper.orderByAsc(FlowCategory::getAncestors);
+        wrapper.orderByAsc(FlowCategory::getParentId);
+        wrapper.orderByAsc(FlowCategory::getOrderNum);
+        wrapper.orderByAsc(FlowCategory::getCategoryId);
+        return wrapper;
     }
 
     /**
