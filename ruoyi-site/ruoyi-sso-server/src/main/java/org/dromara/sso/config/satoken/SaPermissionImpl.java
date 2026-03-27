@@ -2,7 +2,7 @@ package org.dromara.sso.config.satoken;
 
 import cn.dev33.satoken.stp.StpInterface;
 import org.dromara.common.core.enums.UserType;
-import org.dromara.system.api.model.LoginUser;
+import org.dromara.common.core.domain.model.LoginUser;
 
 import java.util.ArrayList;
 import java.util.List;

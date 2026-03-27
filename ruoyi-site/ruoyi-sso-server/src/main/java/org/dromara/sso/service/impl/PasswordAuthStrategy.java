@@ -25,7 +25,7 @@ import org.dromara.common.redis.utils.RedisUtils;
 import org.dromara.common.tenant.helper.TenantHelper;
 import org.dromara.system.api.RemoteUserService;
 import org.dromara.system.api.domain.vo.RemoteClientVo;
-import org.dromara.system.api.model.LoginUser;
+import org.dromara.common.core.domain.model.LoginUser;
 import org.springframework.stereotype.Service;
 
 /**

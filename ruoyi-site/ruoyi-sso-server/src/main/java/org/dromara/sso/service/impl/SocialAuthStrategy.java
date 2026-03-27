@@ -26,7 +26,7 @@ import org.dromara.system.api.RemoteSocialService;
 import org.dromara.system.api.RemoteUserService;
 import org.dromara.system.api.domain.vo.RemoteClientVo;
 import org.dromara.system.api.domain.vo.RemoteSocialVo;
-import org.dromara.system.api.model.LoginUser;
+import org.dromara.common.core.domain.model.LoginUser;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

@@ -14,7 +14,7 @@ import org.dromara.common.core.utils.ValidatorUtils;
 import org.dromara.common.json.utils.JsonUtils;
 import org.dromara.system.api.RemoteUserService;
 import org.dromara.system.api.domain.vo.RemoteClientVo;
-import org.dromara.system.api.model.XcxLoginUser;
+import org.dromara.common.core.domain.model.XcxLoginUser;
 import org.springframework.stereotype.Service;
 
 /**

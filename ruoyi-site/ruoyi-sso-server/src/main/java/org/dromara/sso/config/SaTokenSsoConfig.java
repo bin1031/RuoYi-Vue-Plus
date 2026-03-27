@@ -6,7 +6,7 @@ import cn.dev33.satoken.stp.StpLogic;
 import org.dromara.common.log.aspect.CommonLogTenantIntercept;
 import org.dromara.sso.config.satoken.LoginSaasHelper;
 import org.dromara.sso.config.satoken.SaPermissionImpl;
-import org.dromara.system.api.model.LoginUser;
+import org.dromara.common.core.domain.model.LoginUser;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
