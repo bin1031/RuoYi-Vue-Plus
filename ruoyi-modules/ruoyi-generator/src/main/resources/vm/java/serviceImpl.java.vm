@@ -2,11 +2,11 @@ package ${packageName}.service.impl;
 
 import com.github.yulichang.wrapper.MPJLambdaWrapper;
 import org.dromara.common.core.utils.MapstructUtils;
-    #if($table.crud)
-    import org.dromara.common.core.domain.PageResult;
-    import org.dromara.common.mybatis.core.page.PageQuery;
-    import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-    #end
+#if($table.crud)
+import org.dromara.common.core.domain.PageResult;
+import org.dromara.common.mybatis.core.page.PageQuery;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+#end
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -44,21 +44,21 @@ public class ${ClassName}ServiceImpl implements I${ClassName}Service {
         return baseMapper.selectVoById(${pkColumn.javaField});
     }
 
-    #if($table.crud)
-        /**
-         * 分页查询${functionName}列表
-         *
-         * @param bo        查询条件
-         * @param pageQuery 分页参数
-         * @return ${functionName}分页列表
-         */
-        @Override
-        public PageResult<${ClassName}Vo> queryPageList(${ClassName}Bo bo, PageQuery pageQuery) {
-            MPJLambdaWrapper<${ClassName}> wrapper = buildQueryWrapper(bo);
-            Page<${ClassName}Vo> result = baseMapper.selectVoPage(pageQuery.build(), wrapper);
-            return PageResult.build(result.getRecords(), result.getTotal());
-        }
-    #end
+#if($table.crud)
+    /**
+     * 分页查询${functionName}列表
+     *
+     * @param bo        查询条件
+     * @param pageQuery 分页参数
+     * @return ${functionName}分页列表
+     */
+    @Override
+    public PageResult<${ClassName}Vo> queryPageList(${ClassName}Bo bo, PageQuery pageQuery) {
+        MPJLambdaWrapper<${ClassName}> wrapper = buildQueryWrapper(bo);
+        Page<${ClassName}Vo> result = baseMapper.selectVoPage(pageQuery.build(), wrapper);
+        return PageResult.build(result.getRecords(), result.getTotal());
+    }
+#end
 
     /**
      * 查询符合条件的${functionName}列表
