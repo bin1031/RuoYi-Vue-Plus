@@ -134,6 +134,6 @@
 	<logger name="org.springframework.cloud.openfeign.FeignClientFactoryBean" level="ERROR"/>
 	<logger name="com.netflix.discovery.shared.resolver.aws.ConfigClusterResolver" level="WARN"/>
 
-	<logger name="com.dromara.md.form.mybatis.mapper" level="DEBUG"/>
+	<logger name="org.dromara.md.form.mybatis.mapper" level="DEBUG"/>
 
 </configuration>
