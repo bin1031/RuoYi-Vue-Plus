@@ -2,7 +2,7 @@
 //
 //
 //import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-//import com.luban.api.entity.Scripts;
+//import org.dromara.md.h5.mapper.entity.Scripts;
 //import com.luban.api.convert.ScriptsConvert;
 //import com.luban.api.service.ScriptsService;
 //import com.luban.api.vo.ScriptsVO;

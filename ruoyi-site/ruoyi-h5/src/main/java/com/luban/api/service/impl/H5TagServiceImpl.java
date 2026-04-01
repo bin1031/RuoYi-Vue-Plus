@@ -3,8 +3,8 @@ package com.luban.api.service.impl;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.luban.api.dao.H5TagDao;
-import com.luban.api.entity.H5Tag;
+import org.dromara.md.h5.mapper.mapper.H5TagDao;
+import org.dromara.md.h5.mapper.entity.H5Tag;
 import com.luban.api.service.H5TagService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -30,7 +30,7 @@ public class H5TagServiceImpl extends ServiceImpl<H5TagDao, H5Tag> implements H5
     public List<H5Tag> getAllTags() {
         LambdaQueryWrapper<H5Tag> wrapper = new LambdaQueryWrapper<>();
         wrapper.orderByAsc(H5Tag::getSort, H5Tag::getId);
-        
+
         return baseMapper.selectList(wrapper);
     }
 
@@ -40,7 +40,7 @@ public class H5TagServiceImpl extends ServiceImpl<H5TagDao, H5Tag> implements H5
         wrapper.eq(H5Tag::getIsHot, 1)
                 .orderByDesc(H5Tag::getUseCount)
                 .last("LIMIT " + limit);
-        
+
         return baseMapper.selectList(wrapper);
     }
 
@@ -49,20 +49,20 @@ public class H5TagServiceImpl extends ServiceImpl<H5TagDao, H5Tag> implements H5
         LambdaQueryWrapper<H5Tag> wrapper = new LambdaQueryWrapper<>();
         wrapper.and(StrUtil.isNotBlank(type), w -> w.eq(H5Tag::getType, type).isNull(H5Tag::getType));
         wrapper.orderByAsc(H5Tag::getSort, H5Tag::getId);
-        
+
         return baseMapper.selectList(wrapper);
     }
 
     @Override
     public Long create(H5Tag tag) {
         long now = Instant.now().getEpochSecond();
-        
+
         tag.setCreateTime(now);
         tag.setUpdateTime(now);
         tag.setUseCount(0L);
-        
+
         baseMapper.insert(tag);
-        
+
         return tag.getId();
     }
 

@@ -1,6 +1,6 @@
 package com.luban.api.service;
 
-import com.luban.api.entity.H5Tag;
+import org.dromara.md.h5.mapper.entity.H5Tag;
 
 import java.util.List;
 

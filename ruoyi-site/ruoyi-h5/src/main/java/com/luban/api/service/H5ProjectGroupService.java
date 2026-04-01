@@ -1,7 +1,7 @@
 package com.luban.api.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.luban.api.entity.H5ProjectGroup;
+import org.dromara.md.h5.mapper.entity.H5ProjectGroup;
 
 /**
  * <p>

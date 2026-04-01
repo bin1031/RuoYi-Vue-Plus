@@ -1,7 +1,7 @@
 package com.luban.api.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.luban.api.dto.H5FormSubmissionDTO;
+import org.dromara.md.h5.api.dto.H5FormSubmissionDTO;
 import com.luban.api.service.H5FormService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

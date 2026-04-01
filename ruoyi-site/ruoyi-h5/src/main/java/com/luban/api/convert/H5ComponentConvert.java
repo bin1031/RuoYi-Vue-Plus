@@ -1,9 +1,9 @@
 package com.luban.api.convert;
 
 import cn.hutool.json.JSONUtil;
-import com.luban.api.dto.H5ComponentDTO;
-import com.luban.api.entity.H5Component;
-import com.luban.api.vo.H5ComponentVO;
+import org.dromara.md.h5.api.dto.H5ComponentDTO;
+import org.dromara.md.h5.mapper.entity.H5Component;
+import org.dromara.md.h5.api.vo.H5ComponentVO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

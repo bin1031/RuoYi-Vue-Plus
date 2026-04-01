@@ -3,7 +3,7 @@ package com.luban.api.controller;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.luban.api.entity.H5Group;
+import org.dromara.md.h5.mapper.entity.H5Group;
 import com.luban.api.service.H5GroupService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

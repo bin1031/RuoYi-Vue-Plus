@@ -4,19 +4,19 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.luban.api.dao.H5ComponentCategoryDao;
-import com.luban.api.dao.H5ComponentCategoryRelDao;
-import com.luban.api.dao.H5ComponentDao;
-import com.luban.api.dao.H5ComponentTagRelDao;
-import com.luban.api.dto.H5ComponentDTO;
-import com.luban.api.dto.query.H5ComponentPageQueryDTO;
-import com.luban.api.entity.H5Component;
-import com.luban.api.entity.H5ComponentCategory;
-import com.luban.api.entity.H5ComponentCategoryRel;
-import com.luban.api.entity.H5ComponentTagRel;
+import org.dromara.md.h5.mapper.mapper.H5ComponentCategoryDao;
+import org.dromara.md.h5.mapper.mapper.H5ComponentCategoryRelDao;
+import org.dromara.md.h5.mapper.mapper.H5ComponentDao;
+import org.dromara.md.h5.mapper.mapper.H5ComponentTagRelDao;
+import org.dromara.md.h5.api.dto.H5ComponentDTO;
+import org.dromara.md.h5.api.dto.query.H5ComponentPageQueryDTO;
+import org.dromara.md.h5.mapper.entity.H5Component;
+import org.dromara.md.h5.mapper.entity.H5ComponentCategory;
+import org.dromara.md.h5.mapper.entity.H5ComponentCategoryRel;
+import org.dromara.md.h5.mapper.entity.H5ComponentTagRel;
 import com.luban.api.service.H5ComponentService;
 import com.luban.api.convert.H5ComponentConvert;
-import com.luban.api.vo.H5ComponentVO;
+import org.dromara.md.h5.api.vo.H5ComponentVO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -79,7 +79,7 @@ public class H5ComponentServiceImpl extends ServiceImpl<H5ComponentDao, H5Compon
 
         return voPage;
     }
-    
+
     /**
      * 获取指定分类的所有子分类ID（优化版本-无缓存）
      * @param parentId 父分类ID
@@ -92,21 +92,21 @@ public class H5ComponentServiceImpl extends ServiceImpl<H5ComponentDao, H5Compon
             new LambdaQueryWrapper<H5ComponentCategory>()
                 .select(H5ComponentCategory::getId, H5ComponentCategory::getParentId)
         );
-        
+
         // 构建父分类到子分类的映射
         Map<Long, List<Long>> parentChildMap = allCategories.stream()
             .collect(Collectors.groupingBy(
                 H5ComponentCategory::getParentId,
                 Collectors.mapping(H5ComponentCategory::getId, Collectors.toList())
             ));
-        
+
         // 收集所有子分类ID
         Set<Long> allChildIds = new HashSet<>();
         collectChildIds(parentId, parentChildMap, allChildIds);
-        
+
         return new ArrayList<>(allChildIds);
     }
-    
+
     /**
      * 递归收集子分类ID
      * @param parentId 父分类ID

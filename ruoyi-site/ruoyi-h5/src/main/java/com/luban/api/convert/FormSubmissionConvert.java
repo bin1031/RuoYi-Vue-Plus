@@ -3,8 +3,8 @@ package com.luban.api.convert;
 import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.luban.api.dto.H5FormSubmissionDTO;
-import com.luban.api.entity.FormSubmission;
+import org.dromara.md.h5.api.dto.H5FormSubmissionDTO;
+import org.dromara.md.h5.mapper.entity.FormSubmission;
 import org.springframework.beans.BeanUtils;
 
 import java.util.ArrayList;

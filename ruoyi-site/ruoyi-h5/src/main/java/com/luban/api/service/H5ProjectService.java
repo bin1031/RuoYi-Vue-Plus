@@ -2,9 +2,9 @@ package com.luban.api.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.luban.api.entity.H5Project;
-import com.luban.api.dto.H5ProjectContentDTO;
-import com.luban.api.dto.query.H5ProjectQueryDTO;
+import org.dromara.md.h5.mapper.entity.H5Project;
+import org.dromara.md.h5.api.dto.H5ProjectContentDTO;
+import org.dromara.md.h5.api.dto.query.H5ProjectQueryDTO;
 
 import java.util.List;
 

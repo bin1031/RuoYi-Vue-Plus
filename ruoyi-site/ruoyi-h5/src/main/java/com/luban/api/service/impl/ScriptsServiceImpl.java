@@ -1,7 +1,7 @@
 package com.luban.api.service.impl;
 
-import com.luban.api.dao.ScriptsDao;
-import com.luban.api.entity.Scripts;
+import org.dromara.md.h5.mapper.mapper.ScriptsDao;
+import org.dromara.md.h5.mapper.entity.Scripts;
 import com.luban.api.service.ScriptsService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;

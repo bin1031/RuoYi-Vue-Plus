@@ -2,8 +2,8 @@ package com.luban.api.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.luban.api.dao.H5FormDao;
-import com.luban.api.entity.H5Form;
+import org.dromara.md.h5.mapper.mapper.H5FormDao;
+import org.dromara.md.h5.mapper.entity.H5Form;
 import com.luban.api.service.H5FormDefinitionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

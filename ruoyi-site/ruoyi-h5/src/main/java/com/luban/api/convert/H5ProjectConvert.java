@@ -1,7 +1,7 @@
 package com.luban.api.convert;
 
-import com.luban.api.entity.H5Project;
-import com.luban.api.vo.H5ProjectVO;
+import org.dromara.md.h5.mapper.entity.H5Project;
+import org.dromara.md.h5.api.vo.H5ProjectVO;
 import org.springframework.beans.BeanUtils;
 
 import java.util.ArrayList;

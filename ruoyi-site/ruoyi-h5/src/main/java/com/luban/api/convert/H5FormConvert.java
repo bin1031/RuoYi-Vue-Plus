@@ -1,10 +1,9 @@
 package com.luban.api.convert;
 
-import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.json.JSONUtil;
-import com.luban.api.dto.H5FormSubmissionDTO;
-import com.luban.api.entity.FormSubmission;
-import com.luban.api.entity.H5Form;
+import org.dromara.md.h5.api.dto.H5FormSubmissionDTO;
+import org.dromara.md.h5.mapper.entity.FormSubmission;
+import org.dromara.md.h5.mapper.entity.H5Form;
 
 import java.util.List;
 import java.util.Map;

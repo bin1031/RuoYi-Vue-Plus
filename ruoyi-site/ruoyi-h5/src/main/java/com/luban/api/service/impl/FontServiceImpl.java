@@ -6,10 +6,10 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.luban.api.dao.FontDao;
-import com.luban.api.entity.Font;
+import org.dromara.md.h5.mapper.mapper.FontDao;
+import org.dromara.md.h5.mapper.entity.Font;
 // Removed MongoDB imports
-import com.luban.api.dto.FontDTO;
+import org.dromara.md.h5.api.dto.FontDTO;
 import com.luban.api.service.FontService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

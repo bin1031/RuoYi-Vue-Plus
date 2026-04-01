@@ -2,9 +2,9 @@ package com.luban.api.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.luban.api.dto.H5FormSubmissionDTO;
-import com.luban.api.dto.H5ProjectContentDTO;
-import com.luban.api.entity.FormSubmission;
+import org.dromara.md.h5.api.dto.H5FormSubmissionDTO;
+import org.dromara.md.h5.api.dto.H5ProjectContentDTO;
+import org.dromara.md.h5.mapper.entity.FormSubmission;
 
 import java.util.List;
 

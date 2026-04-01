@@ -1,8 +1,8 @@
 package com.luban.api.controller;
 
-import com.luban.api.entity.H5Tag;
+import org.dromara.md.h5.mapper.entity.H5Tag;
 import com.luban.api.service.H5TagService;
-import com.luban.api.vo.Result;
+import org.dromara.md.h5.api.vo.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;

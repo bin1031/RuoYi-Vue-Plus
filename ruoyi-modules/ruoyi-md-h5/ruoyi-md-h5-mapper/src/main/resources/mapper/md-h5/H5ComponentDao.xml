@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.md.h5.mapper.mapper.H5ComponentDao">
+
+    <!-- 查询指定分类下的热门组件 -->
+    <select id="selectTopComponentsByCategory" resultType="org.dromara.md.h5.mapper.entity.H5Component">
+        SELECT * FROM h5_component
+        WHERE status = 1
+          AND id IN (
+              SELECT component_id
+              FROM h5_component_category_rel
+              WHERE category_id = #{categoryId}
+          )
+        ORDER BY usage_count DESC, create_time DESC
+        LIMIT #{pageSize}
+    </select>
+
+    <!-- 分页查询组件列表 -->
+    <select id="selectPageList" resultType="org.dromara.md.h5.mapper.entity.H5Component">
+        SELECT hc.*
+        FROM h5_component hc
+        WHERE hc.status = 1
+        <if test="params.type != null and params.type != ''">
+            AND hc.type = #{params.type}
+        </if>
+        <if test="params.keyword != null and params.keyword != ''">
+            AND (
+                hc.name LIKE CONCAT('%', #{params.keyword}, '%')
+            )
+        </if>
+        <if test="params.categoryIds != null and params.categoryIds.size() > 0">
+            AND EXISTS (
+                SELECT 1
+                FROM h5_component_category_rel hccr
+                WHERE hccr.component_id = hc.id
+                AND hccr.category_id IN
+                <foreach collection="params.categoryIds" item="categoryId" open="(" separator="," close=")">
+                    #{categoryId}
+                </foreach>
+            )
+        </if>
+        <if test="params.tagId != null">
+            AND EXISTS (
+                SELECT 1
+                FROM h5_component_tag_rel hctr
+                WHERE hctr.component_id = hc.id
+                AND hctr.tag_id = #{params.tagId}
+            )
+        </if>
+        ORDER BY hc.create_time DESC
+    </select>
+
+</mapper>

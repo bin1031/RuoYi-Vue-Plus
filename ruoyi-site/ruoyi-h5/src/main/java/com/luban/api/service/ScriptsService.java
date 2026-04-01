@@ -1,6 +1,6 @@
 package com.luban.api.service;
 
-import com.luban.api.entity.Scripts;
+import org.dromara.md.h5.mapper.entity.Scripts;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 /**

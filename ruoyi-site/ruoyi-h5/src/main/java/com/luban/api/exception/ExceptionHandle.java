@@ -2,7 +2,7 @@ package com.luban.api.exception;
 
 
 import com.luban.api.util.JSON;
-import com.luban.api.vo.Result;
+import org.dromara.md.h5.api.vo.Result;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

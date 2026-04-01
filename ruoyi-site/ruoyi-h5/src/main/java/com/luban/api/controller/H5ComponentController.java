@@ -2,10 +2,10 @@
 package com.luban.api.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.luban.api.dto.H5ComponentDTO;
-import com.luban.api.dto.query.H5ComponentPageQueryDTO;
+import org.dromara.md.h5.api.dto.H5ComponentDTO;
+import org.dromara.md.h5.api.dto.query.H5ComponentPageQueryDTO;
 import com.luban.api.service.H5ComponentService;
-import com.luban.api.vo.H5ComponentVO;
+import org.dromara.md.h5.api.vo.H5ComponentVO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;

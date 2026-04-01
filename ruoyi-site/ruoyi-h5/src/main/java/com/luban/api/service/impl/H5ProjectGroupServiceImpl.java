@@ -1,8 +1,8 @@
 package com.luban.api.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.luban.api.dao.H5ProjectGroupDao;
-import com.luban.api.entity.H5ProjectGroup;
+import org.dromara.md.h5.mapper.mapper.H5ProjectGroupDao;
+import org.dromara.md.h5.mapper.entity.H5ProjectGroup;
 import com.luban.api.service.H5ProjectGroupService;
 import org.springframework.stereotype.Service;
 

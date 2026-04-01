@@ -2,8 +2,8 @@ package com.luban.api.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.luban.api.entity.Font;
-import com.luban.api.dto.FontDTO;
+import org.dromara.md.h5.mapper.entity.Font;
+import org.dromara.md.h5.api.dto.FontDTO;
 // Removed MongoDB import
 
 import java.util.List;
