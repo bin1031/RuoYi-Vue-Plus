@@ -18,9 +18,9 @@
     </description>
 
     <modules>
-<!--        <module>ruoyi-ai-api</module>-->
-<!--        <module>ruoyi-ai-service</module>-->
-<!--        <module>ruoyi-ai-starter</module>-->
+        <module>ruoyi-ai-api</module>
+        <module>ruoyi-ai-service</module>
+        <module>ruoyi-ai-starter</module>
     </modules>
 
 </project>

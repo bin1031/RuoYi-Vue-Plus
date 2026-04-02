@@ -20,7 +20,7 @@
         <module>ruoyi-workflow</module>
         <module>ruoyi-md-form</module>
         <module>ruoyi-md-h5</module>
-        <module>ruoyi-ai</module>
+<!--        <module>ruoyi-ai</module>-->
     </modules>
 
     <artifactId>ruoyi-modules</artifactId>
