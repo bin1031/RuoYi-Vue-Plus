@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 import jakarta.validation.constraints.*;
 
 /**
- * 租户和应用关联业务对象 sys2_tenant_application
+ * 租户和应用关联业务对象 sys_saas_tenant_application
  *
  * @author Lion Li
  * @date 2024-09-22

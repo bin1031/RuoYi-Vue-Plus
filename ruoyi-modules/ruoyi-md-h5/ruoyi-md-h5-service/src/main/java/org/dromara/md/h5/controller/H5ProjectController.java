@@ -3,7 +3,7 @@ package org.dromara.md.h5.controller;
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.dromara.md.form.api.constant.BaseConstant;
-import org.dromara.md.form.utils.TenantHelper;
+import org.dromara.common.tenant.helper.TenantHelper;
 import org.dromara.md.h5.api.constant.ProjectStatus;
 import org.dromara.md.h5.api.dto.H5ProjectContentDTO;
 import org.dromara.md.h5.api.dto.query.H5ProjectQueryDTO;

@@ -4,7 +4,7 @@ import org.dromara.md.form.api.constant.BaseConstant;
 import org.dromara.md.form.api.dto.ModifyLogRecordDTO;
 import org.dromara.md.form.feign.ModifyLogRecordFeignClient;
 import org.dromara.md.form.service.ModifyLogRecordService;
-import org.dromara.md.form.utils.TenantHelper;
+import org.dromara.common.tenant.helper.TenantHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

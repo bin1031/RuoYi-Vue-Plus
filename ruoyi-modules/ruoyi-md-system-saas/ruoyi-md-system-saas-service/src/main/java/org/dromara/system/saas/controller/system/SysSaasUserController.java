@@ -106,11 +106,16 @@ public class SysSaasUserController extends BaseController {
     public R<TwoUserInfoVo> getInfo() {
         TwoUserInfoVo twoUserInfoVo = new TwoUserInfoVo();
         LoginUser loginUser = LoginHelper.getLoginUser();
+        if (ObjectUtil.isNull(loginUser)) {
+            return R.fail("登录用户不存在!");
+        }
+        SysSaasUserVo user;
         if (TenantHelper.isEnable() && LoginHelper.isSuperAdmin()) {
             // 超级管理员 如果重新加载用户信息需清除动态租户
-            TenantHelper.clearDynamic();
+            user = TenantHelper.ignore(() -> userService.selectUserById(loginUser.getUserId()));
+        } else {
+            user = userService.selectUserById(loginUser.getUserId());
         }
-        SysSaasUserVo user = userService.selectUserById(loginUser.getUserId());
         if (ObjectUtil.isNull(user)) {
             return R.fail("没有权限访问用户数据!");
         }
@@ -165,7 +170,7 @@ public class SysSaasUserController extends BaseController {
             return R.fail("新增用户'" + user.getUserName() + "'失败，邮箱账号已存在");
         }
         if (TenantHelper.isEnable()) {
-            if (!tenantService.checkAccountBalance(TenantHelper.getTenantId())) {
+            if (!tenantService.checkAccountBalance(LoginHelper.getTenantId())) {
                 return R.fail("当前租户下用户名额不足，请联系管理员");
             }
         }

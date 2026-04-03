@@ -6,7 +6,7 @@ import org.dromara.md.form.mybatis.entity.Form;
 import org.dromara.md.form.mybatis.entity.FormDict;
 import org.dromara.md.form.mybatis.entity.FormTemplate;
 import org.dromara.md.form.mybatis.entity.FormTemplateField;
-import org.dromara.md.form.utils.TenantHelper;
+import org.dromara.common.tenant.helper.TenantHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.redis.utils.RedisUtils;
 import org.springframework.beans.factory.annotation.Autowired;

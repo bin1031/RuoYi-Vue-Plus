@@ -2,6 +2,7 @@ package org.dromara.workflow.flowable.config;
 
 import cn.hutool.core.collection.CollUtil;
 import org.dromara.common.core.utils.StringUtils;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.common.tenant.helper.TenantHelper;
 import org.dromara.workflow.common.enums.TaskStatusEnum;
 import org.dromara.workflow.flowable.handler.TaskTimeoutJobHandler;
@@ -78,7 +79,7 @@ public class GlobalFlowableListener implements FlowableEventListener {
                         }
                         //创建job对象
                         TimerJobEntity timer = timerJobService.createTimerJob();
-                        timer.setTenantId(TenantHelper.getTenantId());
+                        timer.setTenantId(LoginHelper.getTenantId());
                         //设置job类型
                         timer.setJobType(JobEntity.JOB_TYPE_TIMER);
                         timer.setJobHandlerType(TaskTimeoutJobHandler.TYPE);

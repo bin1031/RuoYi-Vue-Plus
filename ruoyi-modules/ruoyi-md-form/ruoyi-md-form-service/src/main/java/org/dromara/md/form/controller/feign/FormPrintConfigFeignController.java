@@ -4,7 +4,7 @@ import org.dromara.md.form.api.constant.BaseConstant;
 import org.dromara.md.form.api.vo.FormPrintConfigVO;
 import org.dromara.md.form.feign.FormPrintConfigFeignClient;
 import org.dromara.md.form.service.FormPrintConfigService;
-import org.dromara.md.form.utils.TenantHelper;
+import org.dromara.common.tenant.helper.TenantHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

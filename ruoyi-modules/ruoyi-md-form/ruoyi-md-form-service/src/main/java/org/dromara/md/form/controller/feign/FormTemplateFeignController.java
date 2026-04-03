@@ -3,7 +3,7 @@ package org.dromara.md.form.controller.feign;
 import org.dromara.md.form.api.constant.BaseConstant;
 import org.dromara.md.form.api.vo.FormTemplateVO;
 import org.dromara.md.form.feign.FormTemplateFeignClient;
-import org.dromara.md.form.utils.TenantHelper;
+import org.dromara.common.tenant.helper.TenantHelper;
 import org.dromara.md.form.service.FormTemplateService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;

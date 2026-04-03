@@ -146,19 +146,19 @@ public class SysSaasTenantController extends BaseController {
     @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
     @GetMapping("/dynamic/{tenantId}")
     public R<Void> dynamicTenant(@NotBlank(message = "租户ID不能为空") @PathVariable String tenantId) {
-        TenantHelper.setDynamic(tenantId, true);
+//        TenantHelper.setDynamic(tenantId, true);
         return R.ok();
     }
 
-    /**
-     * 清除动态租户
-     */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @GetMapping("/dynamic/clear")
-    public R<Void> dynamicClear() {
-        TenantHelper.clearDynamic();
-        return R.ok();
-    }
+//    /**
+//     * 清除动态租户
+//     */
+//    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
+//    @GetMapping("/dynamic/clear")
+//    public R<Void> dynamicClear() {
+//        TenantHelper.clearDynamic();
+//        return R.ok();
+//    }
 
 
     /**

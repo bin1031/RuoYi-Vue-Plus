@@ -5,7 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.constant.GlobalConstants;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.redis.manager.PlusSpringCacheManager;
-import org.dromara.common.tenant.helper.TenantHelper;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.springframework.cache.Cache;
 
 /**
@@ -27,7 +27,7 @@ public class TenantSpringCacheManager extends PlusSpringCacheManager {
         if (StringUtils.contains(name, GlobalConstants.GLOBAL_REDIS_KEY)) {
             return super.getCache(name);
         }
-        String tenantId = TenantHelper.getTenantId();
+        String tenantId = LoginHelper.getTenantId();
         if (StringUtils.isBlank(tenantId)) {
             log.error("无法获取有效的租户id -> Null");
         }

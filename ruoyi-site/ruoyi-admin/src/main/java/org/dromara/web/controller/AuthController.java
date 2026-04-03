@@ -12,6 +12,7 @@ import me.zhyd.oauth.model.AuthResponse;
 import me.zhyd.oauth.model.AuthUser;
 import me.zhyd.oauth.request.AuthRequest;
 import me.zhyd.oauth.utils.AuthStateUtils;
+import org.dromara.common.core.constant.Constants;
 import org.dromara.common.core.constant.UserConstants;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.domain.model.LoginBody;
@@ -171,7 +172,12 @@ public class AuthController {
      */
     @PostMapping("/logout")
     public R<Void> logout() {
-        loginService.logout();
+        if (TenantHelper.isEnable() && LoginHelper.isSuperAdmin()) {
+            // 超级管理员 登出清除动态租户
+            TenantHelper.ignore(loginService::logout);
+        } else {
+            loginService.logout();
+        }
         return R.ok("退出成功");
     }
 

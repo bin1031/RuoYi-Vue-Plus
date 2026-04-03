@@ -27,17 +27,19 @@
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>ruoyi-common-redis</artifactId>
-            <version>${revision}</version>
         </dependency>
 
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-common-satoken</artifactId>
+        </dependency>
         <!-- 租户模块 -->
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>ruoyi-common-tenant</artifactId>
-            <version>${revision}</version>
         </dependency>
 
-        <!-- 远程调用模块 TODO rename -->
+        <!-- 远程调用模块 -->
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>ruoyi-md-system-saas-api</artifactId>
@@ -87,20 +89,7 @@
         </dependency>
 
         <!-- Sa-Token 整合 jwt -->
-        <dependency>
-            <groupId>cn.dev33</groupId>
-            <artifactId>sa-token-jwt</artifactId>
-        </dependency>
 
-        <!-- Sa-Token 整合 Redis （使用 jackson 序列化方式） -->
-        <dependency>
-            <groupId>cn.dev33</groupId>
-            <artifactId>sa-token-redis-jackson</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-pool2</artifactId>
-        </dependency>
 
         <!-- Sa-Token 插件：整合SSO -->
         <dependency>

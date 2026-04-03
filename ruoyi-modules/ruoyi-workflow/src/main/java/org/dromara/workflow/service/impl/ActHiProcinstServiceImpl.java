@@ -3,6 +3,7 @@ package org.dromara.workflow.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import lombok.RequiredArgsConstructor;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.common.tenant.helper.TenantHelper;
 import org.dromara.workflow.domain.ActHiProcinst;
 import org.dromara.workflow.mapper.ActHiProcinstMapper;
@@ -33,7 +34,7 @@ public class ActHiProcinstServiceImpl implements IActHiProcinstService {
     public List<ActHiProcinst> selectByBusinessKeyIn(List<String> businessKeys) {
         return baseMapper.selectList(new LambdaQueryWrapper<ActHiProcinst>()
             .in(ActHiProcinst::getBusinessKey, businessKeys)
-            .eq(TenantHelper.isEnable(), ActHiProcinst::getTenantId, TenantHelper.getTenantId()));
+            .eq(TenantHelper.isEnable(), ActHiProcinst::getTenantId, LoginHelper.getTenantId()));
     }
 
     /**
@@ -45,7 +46,7 @@ public class ActHiProcinstServiceImpl implements IActHiProcinstService {
     public ActHiProcinst selectByBusinessKey(String businessKey) {
         return baseMapper.selectOne(new LambdaQueryWrapper<ActHiProcinst>()
             .eq(ActHiProcinst::getBusinessKey, businessKey)
-            .eq(TenantHelper.isEnable(), ActHiProcinst::getTenantId, TenantHelper.getTenantId()));
+            .eq(TenantHelper.isEnable(), ActHiProcinst::getTenantId, LoginHelper.getTenantId()));
 
     }
 }

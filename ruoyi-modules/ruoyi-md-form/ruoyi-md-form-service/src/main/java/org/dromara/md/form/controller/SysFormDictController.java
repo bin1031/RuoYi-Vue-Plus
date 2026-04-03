@@ -5,7 +5,7 @@ import org.dromara.md.form.api.constant.BaseConstant;
 import org.dromara.md.form.api.dto.FormDictDTO;
 import org.dromara.md.form.mybatis.entity.FormDict;
 import org.dromara.md.form.service.FormDictService;
-import org.dromara.md.form.utils.TenantHelper;
+import org.dromara.common.tenant.helper.TenantHelper;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;

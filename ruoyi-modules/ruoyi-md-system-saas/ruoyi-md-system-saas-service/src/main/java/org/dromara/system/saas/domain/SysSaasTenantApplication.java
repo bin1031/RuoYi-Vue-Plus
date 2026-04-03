@@ -7,13 +7,13 @@ import java.io.Serial;
 import java.io.Serializable;
 
 /**
- * 租户和应用关联对象 sys2_tenant_application
+ * 租户和应用关联对象 sys_saas_tenant_application
  *
  * @author Lion Li
  * @date 2024-09-22
  */
 @Data
-@TableName("sys2_tenant_application")
+@TableName("sys_saas_tenant_application")
 public class SysSaasTenantApplication implements Serializable {
 
     @Serial

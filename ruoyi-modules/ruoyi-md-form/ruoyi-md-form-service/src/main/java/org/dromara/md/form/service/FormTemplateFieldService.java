@@ -5,13 +5,13 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.md.form.api.constant.FormTemplateFieldType;
 import org.dromara.md.form.api.dto.FormTemplateDTO;
 import org.dromara.md.form.mybatis.entity.FormTemplateField;
 import org.dromara.md.form.mybatis.mapper.FormTemplateFieldMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.json.utils.JsonUtils;
-import org.dromara.common.tenant.helper.LoginHelper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

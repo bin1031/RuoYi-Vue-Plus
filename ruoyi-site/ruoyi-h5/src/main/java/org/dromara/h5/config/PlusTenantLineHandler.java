@@ -2,7 +2,9 @@ package org.dromara.h5.config;
 
 import cn.hutool.core.collection.ListUtil;
 import com.baomidou.mybatisplus.extension.plugins.handler.TenantLineHandler;
-import org.dromara.md.form.utils.TenantHelper;
+import net.sf.jsqlparser.expression.LongValue;
+import org.dromara.common.satoken.utils.LoginHelper;
+import org.dromara.common.tenant.helper.TenantHelper;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jsqlparser.expression.Expression;
@@ -31,18 +33,18 @@ public class PlusTenantLineHandler implements TenantLineHandler {
 
     @Override
     public Expression getTenantId() {
-        String tenantId = TenantHelper.getTenantId() + "";
+        String tenantId = TenantHelper.getDynamicTenantId(LoginHelper.getTenantId());
         if (StringUtils.isBlank(tenantId)) {
             log.error("无法获取有效的租户id -> Null");
             return new NullValue();
         }
         // 返回固定租户
-        return new StringValue(tenantId);
+        return new LongValue(tenantId);
     }
 
     @Override
     public boolean ignoreTable(String tableName) {
-        String tenantId = TenantHelper.getTenantId() + "";
+        String tenantId = TenantHelper.getDynamicTenantId(LoginHelper.getTenantId());
         // 判断是否有租户
         if (StringUtils.isNotBlank(tenantId)) {
             // 不需要过滤租户的表

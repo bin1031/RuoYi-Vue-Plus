@@ -11,7 +11,7 @@ import java.io.Serializable;
 
 
 /**
- * 租户和应用关联视图对象 sys2_tenant_application
+ * 租户和应用关联视图对象 sys_saas_tenant_application
  *
  * @author Lion Li
  * @date 2024-09-22

@@ -8,7 +8,7 @@ import org.dromara.md.form.api.vo.FormFieldDictVO;
 import org.dromara.md.form.feign.FormFieldDictFeignClient;
 import org.dromara.md.form.service.FormDictService;
 import org.dromara.md.form.service.FormFieldDictService;
-import org.dromara.md.form.utils.TenantHelper;
+import org.dromara.common.tenant.helper.TenantHelper;
 import jodd.util.StringUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;

@@ -3,6 +3,7 @@ package org.dromara.md.form.service;
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.md.form.api.dto.FormPrintConfigDTO;
 import org.dromara.md.form.api.dto.FormPrintConfigModeDTO;
 import org.dromara.md.form.api.dto.FormPrintConfigUploadDTO;
@@ -17,7 +18,6 @@ import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.oss.core.OssClient;
 import org.dromara.common.oss.entity.UploadResult;
 import org.dromara.common.oss.factory.OssFactory;
-import org.dromara.common.tenant.helper.LoginHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

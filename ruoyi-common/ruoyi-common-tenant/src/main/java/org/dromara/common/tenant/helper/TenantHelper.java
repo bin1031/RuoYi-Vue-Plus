@@ -1,19 +1,13 @@
 package org.dromara.common.tenant.helper;
 
-import cn.dev33.satoken.stp.StpUtil;
-import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.convert.Convert;
-import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.plugins.IgnoreStrategy;
 import com.baomidou.mybatisplus.core.plugins.InterceptorIgnoreHelper;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.dromara.common.core.constant.GlobalConstants;
 import org.dromara.common.core.utils.SpringUtils;
-import org.dromara.common.core.utils.StringUtils;
-import org.dromara.common.core.utils.reflect.ReflectUtils;
-import org.dromara.common.redis.utils.RedisUtils;
 
 import java.util.Stack;
 import java.util.function.Supplier;
@@ -26,67 +20,42 @@ import java.util.function.Supplier;
 @Slf4j
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class TenantHelper {
-
-    private static final String DYNAMIC_TENANT_KEY = GlobalConstants.GLOBAL_REDIS_KEY + "dynamicTenant";
-
     private static final ThreadLocal<String> TEMP_DYNAMIC_TENANT = new ThreadLocal<>();
-
     private static final ThreadLocal<Stack<Integer>> REENTRANT_IGNORE = ThreadLocal.withInitial(Stack::new);
 
-    /**
-     * 租户功能是否启用
-     */
-    public static boolean isEnable() {
-        return Convert.toBool(SpringUtils.getProperty("tenant.enable"), false);
-    }
-
-    private static IgnoreStrategy getIgnoreStrategy() {
-        Object ignoreStrategyLocal = ReflectUtils.getStaticFieldValue(ReflectUtils.getField(InterceptorIgnoreHelper.class, "IGNORE_STRATEGY_LOCAL"));
-        if (ignoreStrategyLocal instanceof ThreadLocal<?> IGNORE_STRATEGY_LOCAL) {
-            if (IGNORE_STRATEGY_LOCAL.get() instanceof IgnoreStrategy ignoreStrategy) {
-                return ignoreStrategy;
-            }
-        }
-        return null;
-    }
 
     /**
      * 开启忽略租户(开启后需手动调用 {@link #disableIgnore()} 关闭)
      */
-    public static void enableIgnore() {
-        IgnoreStrategy ignoreStrategy = getIgnoreStrategy();
-        if (ObjectUtil.isNull(ignoreStrategy)) {
-            InterceptorIgnoreHelper.handle(IgnoreStrategy.builder().tenantLine(true).build());
-        } else {
-            ignoreStrategy.setTenantLine(true);
-        }
+    private static void enableIgnore() {
         Stack<Integer> reentrantStack = REENTRANT_IGNORE.get();
+        if (reentrantStack.isEmpty()) {
+            // 只有当栈为空时才真正开启忽略
+            InterceptorIgnoreHelper.handle(IgnoreStrategy.builder().tenantLine(true).build());
+        }
         reentrantStack.push(reentrantStack.size() + 1);
     }
 
     /**
      * 关闭忽略租户
      */
-    public static void disableIgnore() {
-        IgnoreStrategy ignoreStrategy = getIgnoreStrategy();
-        if (ObjectUtil.isNotNull(ignoreStrategy)) {
-            boolean noOtherIgnoreStrategy = !Boolean.TRUE.equals(ignoreStrategy.getDynamicTableName())
-                && !Boolean.TRUE.equals(ignoreStrategy.getBlockAttack())
-                && !Boolean.TRUE.equals(ignoreStrategy.getIllegalSql())
-                && !Boolean.TRUE.equals(ignoreStrategy.getDataPermission())
-                && CollectionUtil.isEmpty(ignoreStrategy.getOthers());
-            Stack<Integer> reentrantStack = REENTRANT_IGNORE.get();
-            boolean empty = reentrantStack.isEmpty() || reentrantStack.pop() == 1;
-            if (noOtherIgnoreStrategy && empty) {
+    private static void disableIgnore() {
+        Stack<Integer> reentrantStack = REENTRANT_IGNORE.get();
+        if (!reentrantStack.isEmpty()) {
+            reentrantStack.pop(); // 出栈操作
+            if (reentrantStack.isEmpty()) {
+                // 当栈为空时才真正关闭忽略
                 InterceptorIgnoreHelper.clearIgnoreStrategy();
-            } else if (empty) {
-                ignoreStrategy.setTenantLine(false);
+            } else {
+                log.info("重入忽略租户");
             }
+        } else {
+            log.error("关闭忽略租户失败，当前方法栈： {}", Thread.getAllStackTraces());
         }
     }
 
     /**
-     * 在忽略租户中执行
+     * 在忽略租户中执行，可重入
      *
      * @param handle 处理执行方法
      */
@@ -100,7 +69,7 @@ public class TenantHelper {
     }
 
     /**
-     * 在忽略租户中执行
+     * 在忽略租户中执行，可重入
      *
      * @param handle 处理执行方法
      */
@@ -113,8 +82,11 @@ public class TenantHelper {
         }
     }
 
-    public static void setDynamic(String tenantId) {
-        setDynamic(tenantId, false);
+    /**
+     * 租户功能是否启用
+     */
+    public static boolean isEnable() {
+        return Convert.toBool(SpringUtils.getProperty("tenant.enable"), false);
     }
 
     /**
@@ -123,18 +95,12 @@ public class TenantHelper {
      * 如果为未登录状态下 那么只在当前线程内生效
      *
      * @param tenantId 租户id
-     * @param global   是否全局生效
      */
-    public static void setDynamic(String tenantId, boolean global) {
+    private static void setDynamic(String tenantId) {
         if (!isEnable()) {
             return;
         }
-        if (!isLogin() || !global) {
-            TEMP_DYNAMIC_TENANT.set(tenantId);
-            return;
-        }
-        String cacheKey = DYNAMIC_TENANT_KEY + ":" + LoginHelper.getUserId();
-        RedisUtils.setCacheObject(cacheKey, tenantId);
+        TEMP_DYNAMIC_TENANT.set(tenantId);
     }
 
     /**
@@ -142,41 +108,25 @@ public class TenantHelper {
      * <p>
      * 如果为未登录状态下 那么只在当前线程内生效
      */
-    public static String getDynamic() {
+    private static String getDynamic() {
         if (!isEnable()) {
             return null;
         }
-        if (!isLogin()) {
-            return TEMP_DYNAMIC_TENANT.get();
-        }
-        // 如果线程内有值 优先返回
-        String tenantId = TEMP_DYNAMIC_TENANT.get();
-        if (StringUtils.isNotBlank(tenantId)) {
-            return tenantId;
-        }
-        String cacheKey = DYNAMIC_TENANT_KEY + ":" + LoginHelper.getUserId();
-        tenantId = RedisUtils.getCacheObject(cacheKey);
-        return tenantId;
+        return TEMP_DYNAMIC_TENANT.get();
     }
 
     /**
      * 清除动态租户
      */
-    public static void clearDynamic() {
+    private static void clearDynamic() {
         if (!isEnable()) {
             return;
         }
-        if (!isLogin()) {
-            TEMP_DYNAMIC_TENANT.remove();
-            return;
-        }
         TEMP_DYNAMIC_TENANT.remove();
-        String cacheKey = DYNAMIC_TENANT_KEY + ":" + LoginHelper.getUserId();
-        RedisUtils.deleteObject(cacheKey);
     }
 
     /**
-     * 在动态租户中执行
+     * 在动态租户中执行，不支持嵌套使用
      *
      * @param handle 处理执行方法
      */
@@ -190,7 +140,7 @@ public class TenantHelper {
     }
 
     /**
-     * 在动态租户中执行
+     * 在动态租户中执行,不支持嵌套使用，推荐在controller中使用
      *
      * @param handle 处理执行方法
      */
@@ -204,26 +154,31 @@ public class TenantHelper {
     }
 
     /**
-     * 获取当前租户id(动态租户优先)
+     * 获取id写到satoken里面
+     * @return
      */
-    public static String getTenantId() {
-        if (!isEnable()) {
-            return null;
-        }
-        String tenantId = TenantHelper.getDynamic();
-        if (StringUtils.isBlank(tenantId)) {
-            tenantId = LoginHelper.getTenantId();
-        }
-        return tenantId;
-    }
-
-    private static boolean isLogin() {
-        try {
-            StpUtil.checkLogin();
-            return true;
-        } catch (Exception e) {
-            return false;
+    public static Long getDynamicTenantId(Long loginTenantId) {
+        String dynamic = getDynamic();
+        if (StrUtil.isBlank(dynamic)) {
+            log.info("获取 token 租户id: {}", loginTenantId);
+            return loginTenantId;
+        } else {
+            log.info("获取 dynamic 租户id: {}", dynamic);
+            return Long.parseLong(dynamic);
         }
     }
-
+    /**
+     * 获取id写到satoken里面
+     * @return
+     */
+    public static String getDynamicTenantId(String loginTenantId) {
+        String dynamic = getDynamic();
+        if (StrUtil.isBlank(dynamic)) {
+            log.info("获取 token 租户id: {}", loginTenantId);
+            return loginTenantId;
+        } else {
+            log.info("获取 dynamic 租户id: {}", dynamic);
+            return dynamic;
+        }
+    }
 }

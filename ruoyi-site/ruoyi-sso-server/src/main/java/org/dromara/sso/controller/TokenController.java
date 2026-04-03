@@ -4,6 +4,7 @@ import cn.dev33.satoken.exception.NotLoginException;
 import cn.hutool.core.codec.Base64;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.sso.form.RegisterBody;
 import org.dromara.sso.form.SocialLoginBody;
 import org.dromara.sso.service.IAuthStrategy;
@@ -161,7 +162,12 @@ public class TokenController {
      */
     @PostMapping("logout")
     public R<Void> logout() {
-        sysLoginService.logout();
+        if (TenantHelper.isEnable() && LoginHelper.isSuperAdmin()) {
+            // 超级管理员 登出清除动态租户
+            TenantHelper.ignore(sysLoginService::logout);
+        } else {
+            sysLoginService.logout();
+        }
         return R.ok();
     }
 

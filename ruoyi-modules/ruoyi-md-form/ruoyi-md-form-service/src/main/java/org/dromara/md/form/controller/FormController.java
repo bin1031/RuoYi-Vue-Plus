@@ -1,5 +1,7 @@
 package org.dromara.md.form.controller;
 
+import org.dromara.common.satoken.utils.LoginHelper;
+import org.dromara.common.tenant.helper.TenantHelper;
 import org.dromara.md.form.api.constant.BaseConstant;
 import org.dromara.md.form.mybatis.entity.Form;
 import org.dromara.md.form.mybatis.entity.FormTemplate;
@@ -8,11 +10,9 @@ import org.dromara.md.form.service.FormService;
 import org.dromara.md.form.service.FormTemplateFieldService;
 import org.dromara.md.form.service.FormTemplateService;
 import org.dromara.md.form.service.TenantInitializationService;
-import org.dromara.md.form.utils.TenantHelper;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
-import org.dromara.common.tenant.helper.LoginHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

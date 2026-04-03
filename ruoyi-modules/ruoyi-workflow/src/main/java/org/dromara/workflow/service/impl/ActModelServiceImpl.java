@@ -17,6 +17,7 @@ import org.apache.batik.transcoder.image.PNGTranscoder;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.common.tenant.helper.TenantHelper;
 import org.dromara.workflow.common.constant.FlowConstant;
 import org.dromara.workflow.domain.WfNodeConfig;
@@ -129,7 +130,7 @@ public class ActModelServiceImpl implements IActModelService {
             model.setVersion(version);
             model.setCategory(categoryCode);
             model.setMetaInfo(description);
-            model.setTenantId(TenantHelper.getTenantId());
+            model.setTenantId(LoginHelper.getTenantId());
             //保存初始化的模型基本信息数据
             repositoryService.saveModel(model);
             repositoryService.addModelEditorSource(model.getId(), StrUtil.utf8Bytes(xml));
@@ -286,7 +287,7 @@ public class ActModelServiceImpl implements IActModelService {
                 // bpmn20.xml资源
                 .addBytes(processName, xmlBytes)
                 // 租户id
-                .tenantId(TenantHelper.getTenantId())
+                .tenantId(LoginHelper.getTenantId())
                 .deploy();
 
             // 更新 部署id 到流程定义模型数据表中
@@ -411,7 +412,7 @@ public class ActModelServiceImpl implements IActModelService {
                     newModel.setCategory(modelBo.getCategoryCode());
                     newModel.setVersion(1);
                     newModel.setMetaInfo(modelBo.getDescription());
-                    newModel.setTenantId(TenantHelper.getTenantId());
+                    newModel.setTenantId(LoginHelper.getTenantId());
                     String xml = StrUtil.utf8Str(modelEditorSource);
                     BpmnModel bpmnModel = ModelUtils.xmlToBpmnModel(xml);
                     Process mainProcess = bpmnModel.getMainProcess();
