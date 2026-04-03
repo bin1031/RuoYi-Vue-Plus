@@ -108,7 +108,7 @@
         <!-- dubbo 远程调用接口 -->
         <dependency>
             <groupId>org.dromara</groupId>
-            <artifactId>ruoyi-md-system-api</artifactId>
+            <artifactId>ruoyi-md-system-saas-api</artifactId>
         </dependency>
 
     </dependencies>

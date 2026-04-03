@@ -1,7 +1,7 @@
 package org.dromara.system.saas.domain.convert;
 
 import io.github.linpeilie.BaseMapper;
-import org.dromara.system.api.domain.bo.RemoteSocialBo;
+import org.dromara.system.saas.api.domain.bo.RemoteSocialBo;
 import org.dromara.system.saas.domain.bo.SysSaasSocialBo;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;

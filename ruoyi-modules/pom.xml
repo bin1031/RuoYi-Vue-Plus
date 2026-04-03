@@ -16,7 +16,7 @@
         <module>ruoyi-generator</module>
         <module>ruoyi-job</module>
         <module>ruoyi-md-system</module>
-<!--        <module>ruoyi-md-system-saas</module>-->
+        <module>ruoyi-md-system-saas</module>
         <module>ruoyi-workflow</module>
         <module>ruoyi-md-form</module>
         <module>ruoyi-md-h5</module>

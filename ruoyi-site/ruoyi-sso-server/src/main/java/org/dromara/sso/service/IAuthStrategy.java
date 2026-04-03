@@ -3,7 +3,7 @@ package org.dromara.sso.service;
 import org.dromara.sso.domain.vo.LoginVo;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.SpringUtils;
-import org.dromara.system.api.domain.vo.RemoteClientVo;
+import org.dromara.system.saas.api.domain.vo.RemoteClientVo;
 
 /**
  * 授权策略

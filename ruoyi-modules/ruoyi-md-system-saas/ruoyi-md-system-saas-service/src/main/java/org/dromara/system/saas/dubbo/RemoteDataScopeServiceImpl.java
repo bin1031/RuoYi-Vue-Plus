@@ -8,7 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.apache.dubbo.config.annotation.DubboService;
 import org.dromara.common.core.utils.StreamUtils;
 import org.dromara.common.mybatis.helper.DataBaseHelper;
-import org.dromara.system.api.RemoteDataScopeService;
+import org.dromara.system.saas.api.RemoteDataScopeService;
 import org.dromara.system.saas.domain.SysSaasDept;
 import org.dromara.system.saas.domain.SysSaasRoleDept;
 import org.dromara.system.saas.mapper.SysSaasDeptMapper;

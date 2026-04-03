@@ -1,7 +1,7 @@
 package org.dromara.system.saas.domain.convert;
 
 import io.github.linpeilie.BaseMapper;
-import org.dromara.system.api.domain.vo.RemoteDictDataVo;
+import org.dromara.system.saas.api.domain.vo.RemoteDictDataVo;
 import org.dromara.system.saas.domain.vo.SysSaasDictDataVo;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;

@@ -42,7 +42,12 @@
             </dependency>
             <dependency>
                 <groupId>org.dromara</groupId>
-                <artifactId>ruoyi-md-system-saas</artifactId>
+                <artifactId>ruoyi-md-system-saas-api</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.dromara</groupId>
+                <artifactId>ruoyi-md-system-saas-service</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>

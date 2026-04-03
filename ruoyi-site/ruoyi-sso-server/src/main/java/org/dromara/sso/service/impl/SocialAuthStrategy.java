@@ -22,10 +22,10 @@ import org.dromara.common.json.utils.JsonUtils;
 import org.dromara.common.social.config.properties.SocialProperties;
 import org.dromara.common.social.utils.SocialUtils;
 import org.dromara.common.tenant.helper.TenantHelper;
-import org.dromara.system.api.RemoteSocialService;
-import org.dromara.system.api.RemoteUserService;
-import org.dromara.system.api.domain.vo.RemoteClientVo;
-import org.dromara.system.api.domain.vo.RemoteSocialVo;
+import org.dromara.system.saas.api.RemoteSocialService;
+import org.dromara.system.saas.api.RemoteUserService;
+import org.dromara.system.saas.api.domain.vo.RemoteClientVo;
+import org.dromara.system.saas.api.domain.vo.RemoteSocialVo;
 import org.dromara.common.core.domain.model.LoginUser;
 import org.springframework.stereotype.Service;
 

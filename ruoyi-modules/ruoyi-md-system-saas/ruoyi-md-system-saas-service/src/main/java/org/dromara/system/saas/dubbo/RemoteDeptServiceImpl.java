@@ -3,7 +3,7 @@ package org.dromara.system.saas.dubbo;
 import lombok.RequiredArgsConstructor;
 import org.apache.dubbo.config.annotation.DubboService;
 import org.dromara.common.core.service.SaasDeptService;
-import org.dromara.system.api.RemoteDeptService;
+import org.dromara.system.saas.api.RemoteDeptService;
 import org.springframework.stereotype.Service;
 
 /**

@@ -7,7 +7,7 @@ import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.convert.Convert;
 import cn.hutool.http.useragent.UserAgent;
 import cn.hutool.http.useragent.UserAgentUtil;
-import org.dromara.system.api.model.SysSaasUserOnlineDTO;
+import org.dromara.system.saas.api.model.SysSaasUserOnlineDTO;
 import org.dromara.sso.config.satoken.LoginSaasHelper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,7 +21,7 @@ import org.dromara.common.core.utils.ip.AddressUtils;
 import org.dromara.common.log.event.LogininforEvent;
 import org.dromara.common.redis.utils.RedisUtils;
 import org.dromara.common.tenant.helper.TenantHelper;
-import org.dromara.system.api.RemoteUserService;
+import org.dromara.system.saas.api.RemoteUserService;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;

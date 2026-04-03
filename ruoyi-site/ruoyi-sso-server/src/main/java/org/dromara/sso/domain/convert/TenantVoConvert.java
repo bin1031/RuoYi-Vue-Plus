@@ -2,7 +2,7 @@ package org.dromara.sso.domain.convert;
 
 import io.github.linpeilie.BaseMapper;
 import org.dromara.sso.domain.vo.TenantListVo;
-import org.dromara.system.api.domain.vo.RemoteTenantVo;
+import org.dromara.system.saas.api.domain.vo.RemoteTenantVo;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
 

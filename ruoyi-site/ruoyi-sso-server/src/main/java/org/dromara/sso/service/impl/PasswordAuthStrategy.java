@@ -23,8 +23,8 @@ import org.dromara.common.core.utils.ValidatorUtils;
 import org.dromara.common.json.utils.JsonUtils;
 import org.dromara.common.redis.utils.RedisUtils;
 import org.dromara.common.tenant.helper.TenantHelper;
-import org.dromara.system.api.RemoteUserService;
-import org.dromara.system.api.domain.vo.RemoteClientVo;
+import org.dromara.system.saas.api.RemoteUserService;
+import org.dromara.system.saas.api.domain.vo.RemoteClientVo;
 import org.dromara.common.core.domain.model.LoginUser;
 import org.springframework.stereotype.Service;
 

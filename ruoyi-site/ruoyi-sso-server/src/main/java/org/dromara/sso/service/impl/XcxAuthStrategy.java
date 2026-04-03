@@ -12,8 +12,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.dromara.common.core.utils.ValidatorUtils;
 import org.dromara.common.json.utils.JsonUtils;
-import org.dromara.system.api.RemoteUserService;
-import org.dromara.system.api.domain.vo.RemoteClientVo;
+import org.dromara.system.saas.api.RemoteUserService;
+import org.dromara.system.saas.api.domain.vo.RemoteClientVo;
 import org.dromara.common.core.domain.model.XcxLoginUser;
 import org.springframework.stereotype.Service;
 

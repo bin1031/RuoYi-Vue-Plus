@@ -30,12 +30,12 @@ import org.dromara.common.social.config.properties.SocialLoginConfigProperties;
 import org.dromara.common.social.config.properties.SocialProperties;
 import org.dromara.common.social.utils.SocialUtils;
 import org.dromara.common.tenant.helper.TenantHelper;
-import org.dromara.system.api.RemoteClientService;
-import org.dromara.system.api.RemoteConfigService;
-import org.dromara.system.api.RemoteSocialService;
-import org.dromara.system.api.RemoteTenantService;
-import org.dromara.system.api.domain.vo.RemoteClientVo;
-import org.dromara.system.api.domain.vo.RemoteTenantVo;
+import org.dromara.system.saas.api.RemoteClientService;
+import org.dromara.system.saas.api.RemoteConfigService;
+import org.dromara.system.saas.api.RemoteSocialService;
+import org.dromara.system.saas.api.RemoteTenantService;
+import org.dromara.system.saas.api.domain.vo.RemoteClientVo;
+import org.dromara.system.saas.api.domain.vo.RemoteTenantVo;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URL;
