@@ -9,7 +9,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  *
  * @author WeiHongBin
  */
-@EnableDubbo
+@EnableDubbo(scanBasePackages = {"org.dromara.system.saas.dubbo"})
 @SpringBootApplication(scanBasePackages = {"org.dromara"})
 public class MallH5Application {
 
