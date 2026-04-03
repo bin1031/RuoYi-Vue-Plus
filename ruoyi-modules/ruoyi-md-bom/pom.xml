@@ -6,12 +6,12 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.dromara</groupId>
-    <artifactId>ruoyi-modules-bom</artifactId>
+    <artifactId>ruoyi-md-bom</artifactId>
     <packaging>pom</packaging>
     <version>${revision}</version>
 
     <description>
-        ruoyi-modules-bom api依赖项
+        ruoyi-md-bom api依赖项
     </description>
 
     <properties>
@@ -42,7 +42,7 @@
             </dependency>
             <dependency>
                 <groupId>org.dromara</groupId>
-                <artifactId>ruoyi-system-saas</artifactId>
+                <artifactId>ruoyi-md-system-saas</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>

@@ -77,7 +77,7 @@
 
         <dependency>
             <groupId>org.dromara</groupId>
-            <artifactId>ruoyi-system-saas</artifactId>
+            <artifactId>ruoyi-md-system-saas</artifactId>
         </dependency>
 
         <dependency>

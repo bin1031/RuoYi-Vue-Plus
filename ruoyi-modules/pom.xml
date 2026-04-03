@@ -11,12 +11,12 @@
     <modelVersion>4.0.0</modelVersion>
 
     <modules>
-        <module>ruoyi-modules-bom</module>
+        <module>ruoyi-md-bom</module>
 <!--        <module>ruoyi-demo</module>-->
         <module>ruoyi-generator</module>
         <module>ruoyi-job</module>
         <module>ruoyi-md-system</module>
-        <module>ruoyi-system-saas</module>
+        <module>ruoyi-md-system-saas</module>
         <module>ruoyi-workflow</module>
         <module>ruoyi-md-form</module>
         <module>ruoyi-md-h5</module>
