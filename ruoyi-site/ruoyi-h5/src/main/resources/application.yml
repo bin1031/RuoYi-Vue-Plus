@@ -96,6 +96,7 @@ tenant:
     - sys_saas_user_post
     - sys_saas_user_role
     - sys_saas_oss_config
+    - sys_saas_client
 
 # MyBatisPlus配置
 # https://baomidou.com/config/
