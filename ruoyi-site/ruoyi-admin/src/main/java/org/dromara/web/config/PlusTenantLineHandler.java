@@ -26,6 +26,11 @@ public class PlusTenantLineHandler implements TenantLineHandler {
     private final TenantProperties tenantProperties;
 
     @Override
+    public String getTenantIdColumn() {
+        return "td";
+    }
+
+    @Override
     public Expression getTenantId() {
         String tenantId = TenantHelper.getDynamicTenantId(LoginHelper.getTenantId());
         if (StringUtils.isBlank(tenantId)) {

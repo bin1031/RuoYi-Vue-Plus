@@ -22,8 +22,8 @@ public class SysTenantApplication implements Serializable {
     /**
      * 租户id
      */
-    @TableId(value = "tenant_id")
-    private Long tenantId;
+    @TableId(value = "td")
+    private Long td;
 
     /**
      * 应用ID

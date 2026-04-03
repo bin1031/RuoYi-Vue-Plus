@@ -85,7 +85,7 @@ public class SysSaasTenantApplicationServiceImpl implements ISysSaasTenantApplic
         validEntityBeforeSave(add);
         boolean flag = baseMapper.insert(add) > 0;
         if (flag) {
-            bo.setTenantId(add.getTenantId());
+            bo.setTenantId(add.getTd());
         }
         return flag;
     }

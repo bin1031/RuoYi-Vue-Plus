@@ -25,8 +25,8 @@ public class SysSaasTenantApplicationVo implements Serializable {
     private static final long serialVersionUID = 1L;
 
 
-    @ExcelProperty(value = "应用ID")
-    private Long tenantId;
+    @ExcelProperty(value = "租户id")
+    private Long td;
 
     /**
      * 应用ID

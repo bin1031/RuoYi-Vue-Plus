@@ -90,8 +90,8 @@ tenant:
 # dubbo
 dubbo:
   protocol:
-    name: tri
-    port: 20880
+    name: dubbo
+    port: 20882
   application:
     qos-enable: false
     logger: slf4j

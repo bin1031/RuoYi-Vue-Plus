@@ -1,7 +1,6 @@
 package org.dromara.system.service.impl;
 
 import org.dromara.common.core.utils.MapstructUtils;
-import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -86,7 +85,7 @@ public class SysTenantApplicationServiceImpl implements ISysTenantApplicationSer
         validEntityBeforeSave(add);
         boolean flag = baseMapper.insert(add) > 0;
         if (flag) {
-            bo.setTenantId(add.getTenantId());
+            bo.setTenantId(add.getTd());
         }
         return flag;
     }

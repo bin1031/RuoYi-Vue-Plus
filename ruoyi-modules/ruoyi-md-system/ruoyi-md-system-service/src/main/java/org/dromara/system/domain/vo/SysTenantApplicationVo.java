@@ -3,15 +3,11 @@ package org.dromara.system.domain.vo;
 import org.dromara.system.domain.SysTenantApplication;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
-import org.dromara.common.excel.annotation.ExcelDictFormat;
-import org.dromara.common.excel.convert.ExcelDictConvert;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.Date;
-
 
 
 /**
@@ -29,8 +25,8 @@ public class SysTenantApplicationVo implements Serializable {
     private static final long serialVersionUID = 1L;
 
 
-    @ExcelProperty(value = "应用ID")
-    private Long tenantId;
+    @ExcelProperty(value = "租户id")
+    private Long td;
 
     /**
      * 应用ID
