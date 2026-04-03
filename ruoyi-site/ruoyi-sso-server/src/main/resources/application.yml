@@ -8,6 +8,10 @@ spring:
   application:
     # 应用名称
     name: ruoyi-sso-server
+  # 资源信息
+  messages:
+    # 国际化资源文件路径
+    basename: i18n/messages
   profiles:
     # 环境配置
     active: @profiles.active@
