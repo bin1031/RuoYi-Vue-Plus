@@ -377,14 +377,14 @@
                 <scope>import</scope>
             </dependency>
 
-            <!-- system dubbo api 的依赖配置 -->
-            <dependency>
-                <groupId>org.dromara</groupId>
-                <artifactId>ruoyi-api-bom</artifactId>
-                <version>${revision}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
+<!--            &lt;!&ndash; system dubbo api 的依赖配置 &ndash;&gt;-->
+<!--            <dependency>-->
+<!--                <groupId>org.dromara</groupId>-->
+<!--                <artifactId>ruoyi-api-bom</artifactId>-->
+<!--                <version>${revision}</version>-->
+<!--                <type>pom</type>-->
+<!--                <scope>import</scope>-->
+<!--            </dependency>-->
 
             <!-- Apache Dubbo 配置 -->
             <dependency>
@@ -430,7 +430,7 @@
         <module>ruoyi-common</module>
         <module>ruoyi-extend</module>
         <module>ruoyi-modules</module>
-        <module>ruoyi-api</module>
+<!--        <module>ruoyi-api</module>-->
         <module>ruoyi-site</module>
     </modules>
     <packaging>pom</packaging>

@@ -20,12 +20,12 @@
 
     <dependencyManagement>
         <dependencies>
-            <!-- 系统接口 -->
-            <dependency>
-                <groupId>org.dromara</groupId>
-                <artifactId>ruoyi-md-system-api</artifactId>
-                <version>${revision}</version>
-            </dependency>
+<!--            &lt;!&ndash; 系统接口 &ndash;&gt;-->
+<!--            <dependency>-->
+<!--                <groupId>org.dromara</groupId>-->
+<!--                <artifactId>ruoyi-md-system-api</artifactId>-->
+<!--                <version>${revision}</version>-->
+<!--            </dependency>-->
 
         </dependencies>
     </dependencyManagement>

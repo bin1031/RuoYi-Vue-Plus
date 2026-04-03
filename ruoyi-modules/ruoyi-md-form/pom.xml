@@ -21,7 +21,6 @@
         <module>ruoyi-md-form-api</module>
         <module>ruoyi-md-form-mapper</module>
         <module>ruoyi-md-form-service</module>
-        <module>ruoyi-md-form-starter</module>
         <module>ruoyi-md-form-feign</module>
     </modules>
 </project>
