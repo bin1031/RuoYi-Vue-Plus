@@ -57,6 +57,10 @@
 <!--        直接引入模块，不远程调用了-->
         <dependency>
             <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-md-system-service</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.dromara</groupId>
             <artifactId>ruoyi-system-saas</artifactId>
         </dependency>
         <dependency>
