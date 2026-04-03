@@ -32,16 +32,8 @@ dubbo:
     retries: 0
     # 初始化检查
     check: false
-spring:
-  cloud:
-    nacos:
-      # nacos 服务地址
-      server-addr: http://127.0.0.1:8848
-      discovery:
-        # 注册组
-        group: DUBBO_GROUP
-        namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
 
+spring:
   # Redis配置 （SSO模式一和模式二使用Redis来同步会话）
   data:
     redis:
