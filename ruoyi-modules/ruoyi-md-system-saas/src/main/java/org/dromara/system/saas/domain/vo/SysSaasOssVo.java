@@ -11,7 +11,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 /**
- * OSS对象存储视图对象 sys2_oss
+ * OSS对象存储视图对象 sys_saas_oss
  *
  * @author Lion Li
  */

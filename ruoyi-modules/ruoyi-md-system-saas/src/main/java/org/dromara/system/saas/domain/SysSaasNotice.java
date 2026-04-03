@@ -8,13 +8,13 @@ import lombok.EqualsAndHashCode;
 
 
 /**
- * 通知公告表 sys2_notice
+ * 通知公告表 sys_saas_notice
  *
  * @author Lion Li
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys2_notice")
+@TableName("sys_saas_notice")
 public class SysSaasNotice extends TenantEntity {
 
     /**

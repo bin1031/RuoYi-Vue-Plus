@@ -10,7 +10,7 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.system.saas.domain.SysSaasNotice;
 
 /**
- * 通知公告业务对象 sys2_notice
+ * 通知公告业务对象 sys_saas_notice
  *
  * @author Michelle.Chung
  */

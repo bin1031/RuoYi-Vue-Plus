@@ -9,13 +9,13 @@ import java.io.Serializable;
 import java.util.Date;
 
 /**
- * 系统访问记录表 sys2_logininfor
+ * 系统访问记录表 sys_saas_logininfor
  *
  * @author Lion Li
  */
 
 @Data
-@TableName("sys2_logininfor")
+@TableName("sys_saas_logininfor")
 public class SysSaasLogininfor implements Serializable {
 
     @Serial

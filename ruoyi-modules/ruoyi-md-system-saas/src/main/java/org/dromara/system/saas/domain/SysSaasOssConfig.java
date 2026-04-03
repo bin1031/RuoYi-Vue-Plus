@@ -7,13 +7,13 @@ import lombok.EqualsAndHashCode;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 
 /**
- * 对象存储配置对象 sys2_oss_config
+ * 对象存储配置对象 sys_saas_oss_config
  *
  * @author Lion Li
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys2_oss_config")
+@TableName("sys_saas_oss_config")
 public class SysSaasOssConfig extends BaseEntity {
 
     /**

@@ -12,7 +12,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 对象存储配置业务对象 sys2_oss_config
+ * 对象存储配置业务对象 sys_saas_oss_config
  *
  * @author Lion Li
  * @author 孤舟烟雨

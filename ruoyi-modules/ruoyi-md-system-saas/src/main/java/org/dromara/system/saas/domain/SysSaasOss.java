@@ -13,7 +13,7 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys2_oss")
+@TableName("sys_saas_oss")
 public class SysSaasOss extends TenantEntity {
 
     /**

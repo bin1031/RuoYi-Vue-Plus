@@ -7,7 +7,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * OSS对象存储分页查询对象 sys2_oss
+ * OSS对象存储分页查询对象 sys_saas_oss
  *
  * @author Lion Li
  */

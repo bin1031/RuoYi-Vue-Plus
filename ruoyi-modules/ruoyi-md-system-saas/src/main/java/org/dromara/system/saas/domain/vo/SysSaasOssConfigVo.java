@@ -10,7 +10,7 @@ import java.io.Serializable;
 
 
 /**
- * 对象存储配置视图对象 sys2_oss_config
+ * 对象存储配置视图对象 sys_saas_oss_config
  *
  * @author Lion Li
  * @author 孤舟烟雨

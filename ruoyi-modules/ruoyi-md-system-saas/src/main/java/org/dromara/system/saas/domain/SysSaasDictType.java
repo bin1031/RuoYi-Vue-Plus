@@ -7,7 +7,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 字典类型表 sys2_dict_type
+ * 字典类型表 sys_saas_dict_type
  *
  * @author Lion Li
  */

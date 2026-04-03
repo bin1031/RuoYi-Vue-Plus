@@ -1,4 +1,47 @@
+# dubbo
+dubbo:
+  config:
+  protocol:
+    name: tri
+    port: 20880
+  application:
+    qos-enable: false
+    logger: slf4j
+    name: ${spring.application.name}
+  # 注册中心配置
+  registry:
+    address: nacos://127.0.0.1:8848
+    group: DUBBO_GROUP
+    parameters:
+      namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
+  #  metadata-report:
+  #    address: redis://${spring.data.redis.host}:${spring.data.redis.port}
+  #    # 集群开关，目前单机
+  #    cluster: false
+  #    parameters:
+  #      database: 6
+  #      timeout: ${spring.data.redis.timeout}
+  # 消费者相关配置
+  consumer:
+    # 结果缓存(LRU算法)
+    # 会有数据不一致问题 建议在注解局部开启
+    cache: false
+    # 支持校验注解
+    validation: jvalidationNew
+    # 调用重试 不包括第一次 0为不需要重试
+    retries: 0
+    # 初始化检查
+    check: false
 spring:
+  cloud:
+    nacos:
+      # nacos 服务地址
+      server-addr: http://127.0.0.1:8848
+      discovery:
+        # 注册组
+        group: DUBBO_GROUP
+        namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
+
   # Redis配置 （SSO模式一和模式二使用Redis来同步会话）
   data:
     redis:
@@ -100,40 +143,6 @@ security:
     - /*/api-docs/**
     - /sso/signout
 
-# dubbo
-dubbo:
-  config:
-  protocol:
-    name: tri
-    port: 20880
-  application:
-    qos-enable: false
-    logger: slf4j
-    name: ${spring.application.name}
-  # 注册中心配置
-  registry:
-    address: nacos://127.0.0.1:8848
-    group: DUBBO_GROUP
-    parameters:
-      namespace: c5c00044-93e6-4e66-8060-3f39aa7ab82b
-  #  metadata-report:
-  #    address: redis://${spring.data.redis.host}:${spring.data.redis.port}
-  #    # 集群开关，目前单机
-  #    cluster: false
-  #    parameters:
-  #      database: 6
-  #      timeout: ${spring.data.redis.timeout}
-  # 消费者相关配置
-  consumer:
-    # 结果缓存(LRU算法)
-    # 会有数据不一致问题 建议在注解局部开启
-    cache: false
-    # 支持校验注解
-    validation: jvalidationNew
-    # 调用重试 不包括第一次 0为不需要重试
-    retries: 0
-    # 初始化检查
-    check: false
 
 --- # 三方授权
 justauth:
