@@ -14,7 +14,7 @@ import java.util.Date;
 
 
 /**
- * 参数配置视图对象 sys2_config
+ * 参数配置视图对象 sys_saas_config
  *
  * @author Michelle.Chung
  */
@@ -54,7 +54,7 @@ public class SysSaasConfigVo implements Serializable {
      * 系统内置（Y是 N否）
      */
     @ExcelProperty(value = "系统内置", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "sys2_yes_no")
+    @ExcelDictFormat(dictType = "sys_saas_yes_no")
     private String configType;
 
     /**

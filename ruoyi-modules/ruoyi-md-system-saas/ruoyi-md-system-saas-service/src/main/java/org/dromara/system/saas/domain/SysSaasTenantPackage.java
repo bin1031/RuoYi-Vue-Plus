@@ -8,13 +8,13 @@ import java.io.Serial;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 
 /**
- * 租户套餐对象 sys2_tenant_package
+ * 租户套餐对象 sys_saas_tenant_package
  *
  * @author Michelle.Chung
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys2_tenant_package")
+@TableName("sys_saas_tenant_package")
 public class SysSaasTenantPackage extends BaseEntity {
 
     @Serial

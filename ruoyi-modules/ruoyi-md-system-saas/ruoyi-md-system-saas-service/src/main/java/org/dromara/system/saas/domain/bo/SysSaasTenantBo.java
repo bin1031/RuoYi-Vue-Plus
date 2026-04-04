@@ -13,7 +13,7 @@ import java.util.Date;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 
 /**
- * 租户业务对象 sys2_tenant
+ * 租户业务对象 sys_saas_tenant
  *
  * @author Michelle.Chung
  */

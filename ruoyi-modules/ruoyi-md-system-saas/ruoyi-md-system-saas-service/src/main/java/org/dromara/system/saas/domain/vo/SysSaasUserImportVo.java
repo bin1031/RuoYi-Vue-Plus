@@ -70,7 +70,7 @@ public class SysSaasUserImportVo implements Serializable {
      * 帐号状态（0正常 1停用）
      */
     @ExcelProperty(value = "帐号状态", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "sys2_normal_disable")
+    @ExcelDictFormat(dictType = "sys_saas_normal_disable")
     private String status;
 
 }

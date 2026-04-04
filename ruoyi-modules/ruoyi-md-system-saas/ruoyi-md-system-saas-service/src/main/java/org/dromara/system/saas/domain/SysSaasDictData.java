@@ -8,14 +8,14 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 字典数据表 sys2_dict_data
+ * 字典数据表 sys_saas_dict_data
  *
  * @author Lion Li
  */
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys2_dict_data")
+@TableName("sys_saas_dict_data")
 public class SysSaasDictData extends TenantEntity {
 
     /**

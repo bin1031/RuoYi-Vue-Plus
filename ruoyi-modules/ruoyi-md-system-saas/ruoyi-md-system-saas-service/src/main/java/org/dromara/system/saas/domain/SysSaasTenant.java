@@ -11,13 +11,13 @@ import java.io.Serial;
 import java.util.Date;
 
 /**
- * 租户对象 sys2_tenant
+ * 租户对象 sys_saas_tenant
  *
  * @author Michelle.Chung
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys2_tenant")
+@TableName("sys_saas_tenant")
 public class SysSaasTenant extends BaseEntity {
 
     @Serial

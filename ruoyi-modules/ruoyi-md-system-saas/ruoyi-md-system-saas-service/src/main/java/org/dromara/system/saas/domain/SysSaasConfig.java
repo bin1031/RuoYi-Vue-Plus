@@ -7,14 +7,14 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 参数配置表 sys2_config
+ * 参数配置表 sys_saas_config
  *
  * @author Lion Li
  */
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys2_config")
+@TableName("sys_saas_config")
 public class SysSaasConfig extends TenantEntity {
 
     /**

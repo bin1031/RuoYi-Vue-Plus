@@ -9,13 +9,13 @@ import org.dromara.common.tenant.core.TenantEntity;
 import java.io.Serial;
 
 /**
- * 社会化关系对象 sys2_social
+ * 社会化关系对象 sys_saas_social
  *
  * @author thiszhc
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys2_social")
+@TableName("sys_saas_social")
 public class SysSaasSocial extends TenantEntity {
 
     @Serial

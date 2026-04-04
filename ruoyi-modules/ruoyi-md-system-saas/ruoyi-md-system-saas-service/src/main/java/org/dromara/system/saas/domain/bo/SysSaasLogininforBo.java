@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 系统访问记录业务对象 sys2_logininfor
+ * 系统访问记录业务对象 sys_saas_logininfor
  *
  * @author Michelle.Chung
  */

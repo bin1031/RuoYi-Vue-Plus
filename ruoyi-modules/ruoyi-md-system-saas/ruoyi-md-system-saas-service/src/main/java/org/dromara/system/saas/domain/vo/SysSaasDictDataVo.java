@@ -14,7 +14,7 @@ import java.util.Date;
 
 
 /**
- * 字典数据视图对象 sys2_dict_data
+ * 字典数据视图对象 sys_saas_dict_data
  *
  * @author Michelle.Chung
  */
@@ -70,7 +70,7 @@ public class SysSaasDictDataVo implements Serializable {
      * 是否默认（Y是 N否）
      */
     @ExcelProperty(value = "是否默认", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "sys2_yes_no")
+    @ExcelDictFormat(dictType = "sys_saas_yes_no")
     private String isDefault;
 
     /**

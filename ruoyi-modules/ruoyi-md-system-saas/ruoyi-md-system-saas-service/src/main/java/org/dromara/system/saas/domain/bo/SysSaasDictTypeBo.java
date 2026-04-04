@@ -11,7 +11,7 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.system.saas.domain.SysSaasDictType;
 
 /**
- * 字典类型业务对象 sys2_dict_type
+ * 字典类型业务对象 sys_saas_dict_type
  *
  * @author Michelle.Chung
  */

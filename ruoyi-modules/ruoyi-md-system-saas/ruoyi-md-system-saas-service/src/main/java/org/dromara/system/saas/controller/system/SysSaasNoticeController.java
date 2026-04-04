@@ -61,7 +61,7 @@ public class SysSaasNoticeController extends BaseController {
         if (rows <= 0) {
             return R.fail();
         }
-        String type = dictService.getDictLabel("sys2_notice_type", notice.getNoticeType());
+        String type = dictService.getDictLabel("sys_saas_notice_type", notice.getNoticeType());
         SseMessageUtils.publishAll("[" + type + "] " + notice.getNoticeTitle());
         return R.ok();
     }

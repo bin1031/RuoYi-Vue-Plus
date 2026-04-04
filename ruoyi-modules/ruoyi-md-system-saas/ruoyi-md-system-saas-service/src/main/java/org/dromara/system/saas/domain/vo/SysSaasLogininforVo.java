@@ -15,7 +15,7 @@ import java.io.Serializable;
 
 
 /**
- * 系统访问记录视图对象 sys2_logininfor
+ * 系统访问记录视图对象 sys_saas_logininfor
  *
  * @author Michelle.Chung
  * @date 2023-02-07
@@ -55,14 +55,14 @@ public class SysSaasLogininforVo implements Serializable {
      * 设备类型
      */
     @ExcelProperty(value = "设备类型", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "sys2_device_type")
+    @ExcelDictFormat(dictType = "sys_saas_device_type")
     private String deviceType;
 
     /**
      * 登录状态（0成功 1失败）
      */
     @ExcelProperty(value = "登录状态", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "sys2_common_status")
+    @ExcelDictFormat(dictType = "sys_saas_common_status")
     private String status;
 
     /**

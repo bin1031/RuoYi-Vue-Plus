@@ -27,7 +27,7 @@ public class PlusTenantLineHandler implements TenantLineHandler {
 
     @Override
     public String getTenantIdColumn() {
-        return "td";
+        return "tenant_id";
     }
 
     @Override

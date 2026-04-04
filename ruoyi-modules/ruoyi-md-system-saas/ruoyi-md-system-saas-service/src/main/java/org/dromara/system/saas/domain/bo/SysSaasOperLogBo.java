@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 操作日志记录业务对象 sys2_oper_log
+ * 操作日志记录业务对象 sys_saas_oper_log
  *
  * @author Michelle.Chung
  * @date 2023-02-07

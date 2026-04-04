@@ -9,7 +9,7 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.system.saas.domain.SysSaasDictData;
 
 /**
- * 字典数据业务对象 sys2_dict_data
+ * 字典数据业务对象 sys_saas_dict_data
  *
  * @author Michelle.Chung
  */

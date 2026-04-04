@@ -12,7 +12,7 @@ import java.util.Date;
 
 
 /**
- * 字典类型视图对象 sys2_dict_type
+ * 字典类型视图对象 sys_saas_dict_type
  *
  * @author Michelle.Chung
  */

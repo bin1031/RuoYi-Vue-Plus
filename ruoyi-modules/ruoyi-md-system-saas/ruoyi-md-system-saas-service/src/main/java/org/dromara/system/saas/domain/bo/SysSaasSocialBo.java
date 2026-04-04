@@ -12,7 +12,7 @@ import org.dromara.common.tenant.core.TenantEntity;
 import org.dromara.system.saas.domain.SysSaasSocial;
 
 /**
- * 社会化关系业务对象 sys2_social
+ * 社会化关系业务对象 sys_saas_social
  *
  * @author Lion Li
  */

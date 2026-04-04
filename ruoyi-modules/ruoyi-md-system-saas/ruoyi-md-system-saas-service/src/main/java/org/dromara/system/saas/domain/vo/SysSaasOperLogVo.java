@@ -14,7 +14,7 @@ import java.util.Date;
 
 
 /**
- * 操作日志记录视图对象 sys2_oper_log
+ * 操作日志记录视图对象 sys_saas_oper_log
  *
  * @author Michelle.Chung
  * @date 2023-02-07
@@ -48,7 +48,7 @@ public class SysSaasOperLogVo implements Serializable {
      * 业务类型（0其它 1新增 2修改 3删除）
      */
     @ExcelProperty(value = "业务类型", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "sys2_oper_type")
+    @ExcelDictFormat(dictType = "sys_saas_oper_type")
     private Integer businessType;
 
     /**
@@ -121,7 +121,7 @@ public class SysSaasOperLogVo implements Serializable {
      * 操作状态（0正常 1异常）
      */
     @ExcelProperty(value = "状态", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "sys2_common_status")
+    @ExcelDictFormat(dictType = "sys_saas_common_status")
     private Integer status;
 
     /**

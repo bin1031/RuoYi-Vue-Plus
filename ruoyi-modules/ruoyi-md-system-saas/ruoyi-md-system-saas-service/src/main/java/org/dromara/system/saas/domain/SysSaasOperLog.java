@@ -15,7 +15,7 @@ import java.util.Date;
  */
 
 @Data
-@TableName("sys2_oper_log")
+@TableName("sys_saas_oper_log")
 public class SysSaasOperLog implements Serializable {
 
     @Serial

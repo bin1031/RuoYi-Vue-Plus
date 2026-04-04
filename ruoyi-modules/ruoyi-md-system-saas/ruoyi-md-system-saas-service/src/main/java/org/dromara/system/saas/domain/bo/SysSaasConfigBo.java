@@ -9,7 +9,7 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.system.saas.domain.SysSaasConfig;
 
 /**
- * 参数配置业务对象 sys2_config
+ * 参数配置业务对象 sys_saas_config
  *
  * @author Michelle.Chung
  */

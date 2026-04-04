@@ -13,7 +13,7 @@ import java.io.Serializable;
 
 
 /**
- * 租户套餐视图对象 sys2_tenant_package
+ * 租户套餐视图对象 sys_saas_tenant_package
  *
  * @author Michelle.Chung
  */

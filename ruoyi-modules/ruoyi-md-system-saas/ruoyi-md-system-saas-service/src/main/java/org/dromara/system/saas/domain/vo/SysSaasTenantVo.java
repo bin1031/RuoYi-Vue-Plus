@@ -14,7 +14,7 @@ import java.io.Serializable;
 
 
 /**
- * 租户视图对象 sys2_tenant
+ * 租户视图对象 sys_saas_tenant
  *
  * @author Michelle.Chung
  */

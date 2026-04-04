@@ -10,7 +10,7 @@ import java.util.Date;
 
 
 /**
- * 社会化关系视图对象 sys2_social
+ * 社会化关系视图对象 sys_saas_social
  *
  * @author thiszhc
  */

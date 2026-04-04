@@ -67,7 +67,7 @@ public class SysSaasPostVo implements Serializable {
      * 状态（0正常 1停用）
      */
     @ExcelProperty(value = "状态", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "sys2_normal_disable")
+    @ExcelDictFormat(dictType = "sys_saas_normal_disable")
     private String status;
 
     /**
