@@ -23,47 +23,14 @@ spring:
           lowerCaseServiceId: true
           enabled: true
       routes:
-        # 认证中心
-        - id: ruoyi-auth
-          uri: lb://ruoyi-auth
+        # 系统模块：用户、租户、菜单、机构、字典
+        - id: ruoyi-admin
+          uri: lb://ruoyi-admin
           predicates:
-            - Path=/auth/**
+            - Path=/ruoyi-admin/**
           filters:
             - StripPrefix=1
-        # 代码生成
-        - id: ruoyi-gen
-          uri: lb://ruoyi-gen
-          predicates:
-            - Path=/tool/**
-          filters:
-            - StripPrefix=1
-        # 系统模块
-        - id: ruoyi-system
-          uri: lb://ruoyi-system
-          predicates:
-            - Path=/system/**,/monitor/**
-          filters:
-            - StripPrefix=1
-        # 资源服务
-        - id: ruoyi-resource
-          uri: lb://ruoyi-resource
-          predicates:
-            - Path=/resource/**
-          filters:
-            - StripPrefix=1
-        # workflow服务
-        - id: ruoyi-workflow
-          uri: lb://ruoyi-workflow
-          predicates:
-            - Path=/workflow/**
-        # 演示服务
-        - id: ruoyi-demo
-          uri: lb://ruoyi-demo
-          predicates:
-            - Path=/demo/**
-          filters:
-            - StripPrefix=1
-        # MQ演示服务
+        # 在线h5
         - id: ruoyi-h5
           uri: lb://ruoyi-h5
           predicates:

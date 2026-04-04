@@ -35,7 +35,8 @@ public class AuthFilter {
             // 拦截地址
             .addInclude("/**")
             .addExclude("/actuator", "/actuator/**")
-            .addExclude("/favicon.ico", "/sso/getSsoAuthUrl", "/sso/isLogin", "/sso/doLoginByTicket")
+            .addExclude("/favicon.ico")
+//            .addExclude("/sso/getSsoAuthUrl", "/sso/isLogin", "/sso/doLoginByTicket")
             .addExclude(ignoreWhite.getWhites().toArray(new String[0]))
             // 鉴权方法：每次访问进入
             .setAuth(obj -> {
