@@ -28,6 +28,7 @@ import org.dromara.system.saas.domain.vo.SysSaasRoleVo;
 import org.dromara.system.saas.domain.vo.SysSaasUserVo;
 import org.dromara.system.saas.mapper.SysSaasUserMapper;
 import org.dromara.system.saas.service.*;
+import org.dromara.system.service.ISysConfigService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -45,10 +46,10 @@ public class RemoteUserServiceImpl implements RemoteUserService {
     private final ISysSaasUserService userService;
     private final SaasUserService saasUserService;
     private final ISysSaasPermissionService permissionService;
-    private final ISysSaasConfigService configService;
     private final ISysSaasRoleService roleService;
     private final ISysSaasDeptService deptService;
     private final SysSaasUserMapper userMapper;
+    private final ISysConfigService configService;
 
     /**
      * 通过用户名查询用户信息

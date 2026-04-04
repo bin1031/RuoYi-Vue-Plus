@@ -14,9 +14,9 @@ import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.system.saas.domain.bo.SysSaasUserBo;
 import org.dromara.system.saas.domain.vo.SysSaasUserImportVo;
 import org.dromara.system.saas.domain.vo.SysSaasUserVo;
-import org.dromara.system.saas.service.ISysSaasConfigService;
 import org.dromara.system.saas.service.ISysSaasUserService;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.system.service.ISysConfigService;
 
 import java.util.List;
 
@@ -42,7 +42,7 @@ public class SysUserImportListener extends AnalysisEventListener<SysSaasUserImpo
     private final StringBuilder failureMsg = new StringBuilder();
 
     public SysUserImportListener(Boolean isUpdateSupport) {
-        String initPassword = SpringUtils.getBean(ISysSaasConfigService.class).selectConfigByKey("sys.user.initPassword");
+        String initPassword = SpringUtils.getBean(ISysConfigService.class).selectConfigByKey("sys.user.initPassword");
         this.userService = SpringUtils.getBean(ISysSaasUserService.class);
         this.password = BCrypt.hashpw(initPassword);
         this.isUpdateSupport = isUpdateSupport;

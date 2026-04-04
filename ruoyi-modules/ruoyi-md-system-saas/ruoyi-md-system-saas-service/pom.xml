@@ -105,10 +105,13 @@
             <groupId>org.apache.dubbo</groupId>
             <artifactId>dubbo-nacos-spring-boot-starter</artifactId>
         </dependency>
-        <!-- dubbo 远程调用接口 -->
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>ruoyi-md-system-saas-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-md-system-service</artifactId>
         </dependency>
 
     </dependencies>

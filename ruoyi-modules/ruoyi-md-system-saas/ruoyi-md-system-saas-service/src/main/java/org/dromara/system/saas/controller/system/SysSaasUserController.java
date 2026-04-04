@@ -53,7 +53,7 @@ public class SysSaasUserController extends BaseController {
     private final ISysSaasRoleService roleService;
     private final ISysSaasPostService postService;
     private final ISysSaasDeptService deptService;
-    private final ISysSaasTenantService tenantService;
+//    private final ISysSaasTenantService tenantService;
 
     /**
      * 获取用户列表
@@ -170,9 +170,10 @@ public class SysSaasUserController extends BaseController {
             return R.fail("新增用户'" + user.getUserName() + "'失败，邮箱账号已存在");
         }
         if (TenantHelper.isEnable()) {
-            if (!tenantService.checkAccountBalance(LoginHelper.getTenantId())) {
-                return R.fail("当前租户下用户名额不足，请联系管理员");
-            }
+            //TODO 应该查询系统的
+//            if (!tenantService.checkAccountBalance(LoginHelper.getTenantId())) {
+//                return R.fail("当前租户下用户名额不足，请联系管理员");
+//            }
         }
         user.setPassword(BCrypt.hashpw(user.getPassword()));
         return toAjax(userService.insertUser(user));

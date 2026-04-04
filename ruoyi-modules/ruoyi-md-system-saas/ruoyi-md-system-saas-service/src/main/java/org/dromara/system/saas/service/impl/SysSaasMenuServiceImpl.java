@@ -14,13 +14,19 @@ import org.dromara.common.core.utils.StreamUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.core.utils.TreeBuildUtils;
 import org.dromara.common.satoken.utils.LoginHelper;
-import org.dromara.system.saas.domain.*;
+import org.dromara.system.domain.vo.SysTenantPackageVo;
+import org.dromara.system.saas.domain.SysSaasMenu;
+import org.dromara.system.saas.domain.SysSaasRole;
+import org.dromara.system.saas.domain.SysSaasRoleMenu;
 import org.dromara.system.saas.domain.bo.SysSaasMenuBo;
+import org.dromara.system.saas.domain.vo.SysSaasMenuVo;
 import org.dromara.system.saas.domain.vo.TwoMetaVo;
 import org.dromara.system.saas.domain.vo.TwoRouterVo;
-import org.dromara.system.saas.domain.vo.SysSaasMenuVo;
-import org.dromara.system.saas.mapper.*;
+import org.dromara.system.saas.mapper.SysSaasMenuMapper;
+import org.dromara.system.saas.mapper.SysSaasRoleMapper;
+import org.dromara.system.saas.mapper.SysSaasRoleMenuMapper;
 import org.dromara.system.saas.service.ISysSaasMenuService;
+import org.dromara.system.service.ISysTenantPackageService;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -37,7 +43,7 @@ public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
     private final SysSaasMenuMapper baseMapper;
     private final SysSaasRoleMapper roleMapper;
     private final SysSaasRoleMenuMapper roleMenuMapper;
-    private final SysSaasTenantPackageMapper tenantPackageMapper;
+    private final ISysTenantPackageService sysTenantPackageService;
 
     /**
      * 根据用户查询系统菜单列表
@@ -71,11 +77,11 @@ public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
         } else {
             QueryWrapper<SysSaasMenu> wrapper = Wrappers.query();
             wrapper.inSql("r.role_id", "select role_id from sys_saas_user_role where user_id = " + userId)
-                .like(StringUtils.isNotBlank(menu.getMenuName()), "m.menu_name", menu.getMenuName())
-                .eq(StringUtils.isNotBlank(menu.getVisible()), "m.visible", menu.getVisible())
-                .eq(StringUtils.isNotBlank(menu.getStatus()), "m.status", menu.getStatus())
-                .orderByAsc("m.parent_id")
-                .orderByAsc("m.order_num");
+                    .like(StringUtils.isNotBlank(menu.getMenuName()), "m.menu_name", menu.getMenuName())
+                    .eq(StringUtils.isNotBlank(menu.getVisible()), "m.visible", menu.getVisible())
+                    .eq(StringUtils.isNotBlank(menu.getStatus()), "m.status", menu.getStatus())
+                    .orderByAsc("m.parent_id")
+                    .orderByAsc("m.order_num");
             List<SysSaasMenu> list = baseMapper.selectMenuListByUserId(wrapper);
             menuList = MapstructUtils.convert(list, SysSaasMenuVo.class);
         }
@@ -155,7 +161,7 @@ public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
      */
     @Override
     public List<Long> selectMenuListByPackageId(Long packageId) {
-        SysSaasTenantPackage tenantPackage = tenantPackageMapper.selectById(packageId);
+        SysTenantPackageVo tenantPackage = sysTenantPackageService.queryById(packageId);
         List<Long> menuIds = StringUtils.splitTo(tenantPackage.getMenuIds(), Convert::toLong);
         if (CollUtil.isEmpty(menuIds)) {
             return List.of();
@@ -163,12 +169,16 @@ public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
         List<Long> parentIds = null;
         if (tenantPackage.getMenuCheckStrictly()) {
             parentIds = baseMapper.selectObjs(new LambdaQueryWrapper<SysSaasMenu>()
-                .select(SysSaasMenu::getParentId)
-                .in(SysSaasMenu::getMenuId, menuIds), x -> {return Convert.toLong(x);});
+                    .select(SysSaasMenu::getParentId)
+                    .in(SysSaasMenu::getMenuId, menuIds), x -> {
+                return Convert.toLong(x);
+            });
         }
         return baseMapper.selectObjs(new LambdaQueryWrapper<SysSaasMenu>()
-            .in(SysSaasMenu::getMenuId, menuIds)
-            .notIn(CollUtil.isNotEmpty(parentIds), SysSaasMenu::getMenuId, parentIds), x -> {return Convert.toLong(x);});
+                .in(SysSaasMenu::getMenuId, menuIds)
+                .notIn(CollUtil.isNotEmpty(parentIds), SysSaasMenu::getMenuId, parentIds), x -> {
+            return Convert.toLong(x);
+        });
     }
 
     /**
@@ -238,10 +248,10 @@ public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
             return CollUtil.newArrayList();
         }
         return TreeBuildUtils.build(menus, (menu, tree) ->
-            tree.setId(menu.getMenuId())
-                .setParentId(menu.getParentId())
-                .setName(menu.getMenuName())
-                .setWeight(menu.getOrderNum()));
+                tree.setId(menu.getMenuId())
+                        .setParentId(menu.getParentId())
+                        .setName(menu.getMenuName())
+                        .setWeight(menu.getOrderNum()));
     }
 
     /**
@@ -321,9 +331,9 @@ public class SysSaasMenuServiceImpl implements ISysSaasMenuService {
     @Override
     public boolean checkMenuNameUnique(SysSaasMenuBo menu) {
         boolean exist = baseMapper.exists(new LambdaQueryWrapper<SysSaasMenu>()
-            .eq(SysSaasMenu::getMenuName, menu.getMenuName())
-            .eq(SysSaasMenu::getParentId, menu.getParentId())
-            .ne(ObjectUtil.isNotNull(menu.getMenuId()), SysSaasMenu::getMenuId, menu.getMenuId()));
+                .eq(SysSaasMenu::getMenuName, menu.getMenuName())
+                .eq(SysSaasMenu::getParentId, menu.getParentId())
+                .ne(ObjectUtil.isNotNull(menu.getMenuId()), SysSaasMenu::getMenuId, menu.getMenuId()));
         return !exist;
     }
 
