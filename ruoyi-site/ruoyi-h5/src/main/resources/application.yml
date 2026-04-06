@@ -88,9 +88,6 @@ tenant:
     - sys_client
     - sys_oss_config
     - sys_saas_menu
-    - sys_saas_tenant
-    - sys_saas_tenant_package
-    - sys_saas_application
     - sys_saas_role_dept
     - sys_saas_role_menu
     - sys_saas_user_post

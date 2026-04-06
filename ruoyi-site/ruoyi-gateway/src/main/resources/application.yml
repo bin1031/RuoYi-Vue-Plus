@@ -34,9 +34,7 @@ spring:
         - id: ruoyi-h5
           uri: lb://ruoyi-h5
           predicates:
-            - Path=/ruoyi-h5/**
-          filters:
-            - StripPrefix=1
+            - Path=/h5/**
 
 # 安全配置
 security:
@@ -63,4 +61,3 @@ security:
 tenant:
   # 是否开启
   enable: true
-

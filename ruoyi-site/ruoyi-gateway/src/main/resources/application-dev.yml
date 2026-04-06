@@ -38,6 +38,7 @@ sa-token:
   sso-client:
     # SSO-Server 端主机地址
     server-url: http://sa-sso-server.com:19000
+    # SSO-client 前端地址
     auth-url: http://sa-sso-server.com:8701/?mode=ticket#/sso-login
     # SSO-Server 端校验ticket地址
     check-ticket-url: http://ruoyi-sso-server:19000
