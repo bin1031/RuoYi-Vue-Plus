@@ -13,6 +13,11 @@ public interface CacheConstants {
     String ONLINE_TOKEN_KEY = "online_tokens:";
 
     /**
+     * 在线用户 satoken redis key
+     */
+    String UserOnline = "UserOnline";
+
+    /**
      * 参数管理 cache key
      */
     String SYS_CONFIG_KEY = "sys_config:";
