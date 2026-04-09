@@ -17,7 +17,6 @@ import org.dromara.common.core.exception.user.UserException;
 import org.dromara.common.core.utils.MessageUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.core.utils.ValidatorUtils;
-import org.dromara.common.json.utils.JsonUtils;
 import org.dromara.common.redis.utils.RedisUtils;
 import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.common.tenant.helper.TenantHelper;
@@ -38,14 +37,13 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @Service("sms" + IAuthStrategy.BASE_NAME)
 @RequiredArgsConstructor
-public class SmsAuthStrategy implements IAuthStrategy {
+public class SmsAuthStrategy implements IAuthStrategy<SmsLoginBody> {
 
     private final SysLoginService loginService;
     private final SysUserMapper userMapper;
 
     @Override
-    public LoginVo login(String body, SysClientVo client) {
-        SmsLoginBody loginBody = JsonUtils.parseObject(body, SmsLoginBody.class);
+    public LoginVo login(SmsLoginBody loginBody, SysClientVo client) {
         ValidatorUtils.validate(loginBody);
         String tenantId = loginBody.getTenantId();
         String phonenumber = loginBody.getPhonenumber();

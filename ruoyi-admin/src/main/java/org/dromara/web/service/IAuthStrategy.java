@@ -1,9 +1,8 @@
 package org.dromara.web.service;
 
-
+import org.dromara.common.core.domain.model.LoginBody;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.SpringUtils;
-import org.dromara.system.domain.SysClient;
 import org.dromara.system.domain.vo.SysClientVo;
 import org.dromara.web.domain.vo.LoginVo;
 
@@ -12,7 +11,7 @@ import org.dromara.web.domain.vo.LoginVo;
  *
  * @author Michelle.Chung
  */
-public interface IAuthStrategy {
+public interface IAuthStrategy<T extends LoginBody> {
 
     String BASE_NAME = "AuthStrategy";
 
@@ -24,13 +23,13 @@ public interface IAuthStrategy {
      * @param grantType 授权类型
      * @return 登录验证信息
      */
-    static LoginVo login(String body, SysClientVo client, String grantType) {
+    static LoginVo login(LoginBody body, SysClientVo client, String grantType) {
         // 授权类型和客户端id
         String beanName = grantType + BASE_NAME;
         if (!SpringUtils.containsBean(beanName)) {
             throw new ServiceException("授权类型不正确!");
         }
-        IAuthStrategy instance = SpringUtils.getBean(beanName);
+        IAuthStrategy<LoginBody> instance = SpringUtils.getBean(beanName);
         return instance.login(body, client);
     }
 
@@ -41,6 +40,6 @@ public interface IAuthStrategy {
      * @param client 授权管理视图对象
      * @return 登录验证信息
      */
-    LoginVo login(String body, SysClientVo client);
+    LoginVo login(T body, SysClientVo client);
 
 }
