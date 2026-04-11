@@ -12,3 +12,9 @@
 #  rustfs_data_volume:
 #  minio_data_volume:
 #  minio_config_volume:
+"registry-mirrors": [
+  "https://docker.m.daocloud.io",
+  "https://dockerproxy.com",
+  "https://docker.mirrors.ustc.edu.cn",
+  "https://docker.nju.edu.cn"
+]
