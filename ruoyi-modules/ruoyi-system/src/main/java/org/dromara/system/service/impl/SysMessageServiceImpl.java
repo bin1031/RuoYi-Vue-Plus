@@ -66,7 +66,7 @@ public class SysMessageServiceImpl implements ISysMessageService, MessageService
      */
     private static final long BOX_DAYS = 30L;
 
-    private final SysMessageMapper baseMapper;
+    private final SysMessageMapper sysMessageMapper;
 
     /**
      * 查询当前用户消息盒子数据
@@ -193,7 +193,7 @@ public class SysMessageServiceImpl implements ISysMessageService, MessageService
             return payload;
         }
         SysMessage message = buildMessage(userIds, payload);
-        baseMapper.insert(message);
+        sysMessageMapper.insert(message);
         payload.setMessageId(message.getMessageId());
         return payload;
     }
@@ -219,7 +219,7 @@ public class SysMessageServiceImpl implements ISysMessageService, MessageService
         // 按创建时间+消息ID倒序
         lqw.orderByDesc(SysMessage::getCreateTime, SysMessage::getMessageId);
         // 分页查询（只查第一页，最多100条）
-        List<SysMessage> list = baseMapper.selectList(new Page<>(1, BOX_LIMIT, false), lqw);
+        List<SysMessage> list = sysMessageMapper.selectList(new Page<>(1, BOX_LIMIT, false), lqw);
         // 转换为VO并返回
         return list.stream().map(this::buildVo).toList();
     }
