@@ -39,7 +39,7 @@ import java.util.*;
 public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryService {
 
     private final DefService defService;
-    private final FlwCategoryMapper baseMapper;
+    private final FlwCategoryMapper flwCategoryMapper;
 
     /**
      * 查询流程分类
@@ -49,7 +49,7 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
      */
     @Override
     public FlowCategoryVo queryById(Long categoryId) {
-        return baseMapper.selectVoById(categoryId);
+        return flwCategoryMapper.selectVoById(categoryId);
     }
 
     /**
@@ -64,7 +64,7 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
         if (ObjectUtil.isNull(categoryId)) {
             return null;
         }
-        FlowCategory category = baseMapper.selectOne(new LambdaQueryWrapper<FlowCategory>()
+        FlowCategory category = flwCategoryMapper.selectOne(new LambdaQueryWrapper<FlowCategory>()
             .select(FlowCategory::getCategoryName).eq(FlowCategory::getCategoryId, categoryId));
         return ObjectUtils.notNullGetter(category, FlowCategory::getCategoryName);
     }
@@ -80,7 +80,7 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
         if (CollUtil.isEmpty(categoryIds)) {
             return Collections.emptyMap();
         }
-        List<FlowCategory> list = baseMapper.selectList(new LambdaQueryWrapper<FlowCategory>()
+        List<FlowCategory> list = flwCategoryMapper.selectList(new LambdaQueryWrapper<FlowCategory>()
             .select(FlowCategory::getCategoryId, FlowCategory::getCategoryName)
             .in(FlowCategory::getCategoryId, categoryIds));
         return StreamUtils.toMap(list, FlowCategory::getCategoryId, FlowCategory::getCategoryName);
@@ -95,7 +95,7 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
     @Override
     public List<FlowCategoryVo> queryList(FlowCategoryBo bo) {
         LambdaQueryWrapper<FlowCategory> lqw = buildQueryWrapper(bo);
-        return baseMapper.selectVoList(lqw);
+        return flwCategoryMapper.selectVoList(lqw);
     }
 
     /**
@@ -145,7 +145,7 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
      */
     @Override
     public boolean checkCategoryNameUnique(FlowCategoryBo category) {
-        boolean exist = baseMapper.exists(new LambdaQueryWrapper<FlowCategory>()
+        boolean exist = flwCategoryMapper.exists(new LambdaQueryWrapper<FlowCategory>()
             .eq(FlowCategory::getCategoryName, category.getCategoryName())
             .eq(FlowCategory::getParentId, category.getParentId())
             .ne(ObjectUtil.isNotNull(category.getCategoryId()), FlowCategory::getCategoryId, category.getCategoryId()));
@@ -173,7 +173,7 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
      */
     @Override
     public boolean hasChildByCategoryId(Long categoryId) {
-        return baseMapper.exists(new LambdaQueryWrapper<FlowCategory>()
+        return flwCategoryMapper.exists(new LambdaQueryWrapper<FlowCategory>()
             .eq(FlowCategory::getParentId, categoryId));
     }
 
@@ -204,13 +204,13 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
      */
     @Override
     public int insertByBo(FlowCategoryBo bo) {
-        FlowCategory info = baseMapper.selectById(bo.getParentId());
+        FlowCategory info = flwCategoryMapper.selectById(bo.getParentId());
         if (ObjectUtil.isNull(info)) {
             throw new ServiceException("父级流程分类不存在!");
         }
         FlowCategory category = MapstructUtils.convert(bo, FlowCategory.class);
         category.setAncestors(info.getAncestors() + StringUtils.SEPARATOR + category.getParentId());
-        return baseMapper.insert(category);
+        return flwCategoryMapper.insert(category);
     }
 
     /**
@@ -224,7 +224,7 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
     @Transactional(rollbackFor = Exception.class)
     public int updateByBo(FlowCategoryBo bo) {
         FlowCategory category = MapstructUtils.convert(bo, FlowCategory.class);
-        FlowCategory oldCategory = baseMapper.selectById(category.getCategoryId());
+        FlowCategory oldCategory = flwCategoryMapper.selectById(category.getCategoryId());
         if (ObjectUtil.isNull(oldCategory)) {
             throw new ServiceException("流程分类不存在，无法修改");
         }
@@ -232,7 +232,7 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
             throw new ServiceException("不允许修改顶级分类的父级节点");
         }
         if (!oldCategory.getParentId().equals(category.getParentId())) {
-            FlowCategory newParentCategory = baseMapper.selectById(category.getParentId());
+            FlowCategory newParentCategory = flwCategoryMapper.selectById(category.getParentId());
             if (ObjectUtil.isNotNull(newParentCategory)) {
                 String newAncestors = newParentCategory.getAncestors() + StringUtils.SEPARATOR + newParentCategory.getCategoryId();
                 String oldAncestors = oldCategory.getAncestors();
@@ -244,7 +244,7 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
         } else {
             category.setAncestors(oldCategory.getAncestors());
         }
-        return baseMapper.updateById(category);
+        return flwCategoryMapper.updateById(category);
     }
 
     /**
@@ -255,7 +255,7 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
      * @param oldAncestors 旧的父ID集合
      */
     private void updateCategoryChildren(Long categoryId, String newAncestors, String oldAncestors) {
-        List<FlowCategory> children = baseMapper.selectList(new LambdaQueryWrapper<FlowCategory>()
+        List<FlowCategory> children = flwCategoryMapper.selectList(new LambdaQueryWrapper<FlowCategory>()
             .apply(DataBaseHelper.findInSet(categoryId, "ancestors")));
         List<FlowCategory> list = new ArrayList<>();
         for (FlowCategory child : children) {
@@ -265,7 +265,7 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
             list.add(category);
         }
         if (CollUtil.isNotEmpty(list)) {
-            baseMapper.updateBatchById(list);
+            flwCategoryMapper.updateBatchById(list);
         }
     }
 
@@ -278,6 +278,6 @@ public class FlwCategoryServiceImpl implements IFlwCategoryService, CategoryServ
     @CacheEvict(cacheNames = FlowConstant.FLOW_CATEGORY_NAME, key = "#categoryId")
     @Override
     public int deleteWithValidById(Long categoryId) {
-        return baseMapper.deleteById(categoryId);
+        return flwCategoryMapper.deleteById(categoryId);
     }
 }

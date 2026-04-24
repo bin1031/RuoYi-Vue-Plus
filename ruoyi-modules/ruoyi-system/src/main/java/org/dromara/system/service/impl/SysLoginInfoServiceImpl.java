@@ -43,7 +43,7 @@ import java.util.Map;
 @Service
 public class SysLoginInfoServiceImpl implements ISysLoginInfoService {
 
-    private final SysLoginInfoMapper baseMapper;
+    private final SysLoginInfoMapper sysLoginInfoMapper;
 
     private final ISysClientService clientService;
 
@@ -132,7 +132,7 @@ public class SysLoginInfoServiceImpl implements ISysLoginInfoService {
         if (StringUtils.isBlank(pageQuery.getOrderByColumn())) {
             lqw.orderByDesc(SysLoginInfo::getInfoId);
         }
-        Page<SysLoginInfoVo> page = baseMapper.selectVoPage(pageQuery.build(), lqw);
+        Page<SysLoginInfoVo> page = sysLoginInfoMapper.selectVoPage(pageQuery.build(), lqw);
         return PageResult.build(page.getRecords(), page.getTotal());
     }
 
@@ -145,7 +145,7 @@ public class SysLoginInfoServiceImpl implements ISysLoginInfoService {
     public void insertLoginInfo(SysLoginInfoBo bo) {
         SysLoginInfo loginInfo = MapstructUtils.convert(bo, SysLoginInfo.class);
         loginInfo.setLoginTime(LocalDateTime.now());
-        baseMapper.insert(loginInfo);
+        sysLoginInfoMapper.insert(loginInfo);
     }
 
     /**
@@ -157,7 +157,7 @@ public class SysLoginInfoServiceImpl implements ISysLoginInfoService {
     @Override
     public List<SysLoginInfoVo> selectLoginInfoList(SysLoginInfoBo loginInfo) {
         Map<String, Object> params = loginInfo.getParams();
-        return baseMapper.selectVoList(new LambdaQueryWrapper<SysLoginInfo>()
+        return sysLoginInfoMapper.selectVoList(new LambdaQueryWrapper<SysLoginInfo>()
             .like(StringUtils.isNotBlank(loginInfo.getIpaddr()), SysLoginInfo::getIpaddr, loginInfo.getIpaddr())
             .eq(StringUtils.isNotBlank(loginInfo.getStatus()), SysLoginInfo::getStatus, loginInfo.getStatus())
             .like(StringUtils.isNotBlank(loginInfo.getUserName()), SysLoginInfo::getUserName, loginInfo.getUserName())
@@ -174,7 +174,7 @@ public class SysLoginInfoServiceImpl implements ISysLoginInfoService {
      */
     @Override
     public int deleteLoginInfoByIds(Long[] infoIds) {
-        return baseMapper.deleteByIds(Arrays.asList(infoIds));
+        return sysLoginInfoMapper.deleteByIds(Arrays.asList(infoIds));
     }
 
     /**
@@ -182,6 +182,6 @@ public class SysLoginInfoServiceImpl implements ISysLoginInfoService {
      */
     @Override
     public void cleanLoginInfo() {
-        baseMapper.delete(new LambdaQueryWrapper<>());
+        sysLoginInfoMapper.delete(new LambdaQueryWrapper<>());
     }
 }

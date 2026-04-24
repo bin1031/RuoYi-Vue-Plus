@@ -20,7 +20,7 @@ import java.util.List;
  * 数据权限 实现
  * <p>
  * 注意: 此Service内不允许调用标注`数据权限`注解的方法
- * 例如: deptMapper.selectList 此 selectList 方法标注了`数据权限`注解 会出现循环解析的问题
+ * 例如: sysDeptMapper.selectList 此 selectList 方法标注了`数据权限`注解 会出现循环解析的问题
  * 当前实现仅负责返回角色自定义部门范围以及部门树展开后的 id 串，供数据权限插件拼装 SQL 时使用。
  *
  * @author Lion Li
@@ -29,8 +29,8 @@ import java.util.List;
 @Service("sdss")
 public class SysDataScopeServiceImpl implements ISysDataScopeService {
 
-    private final SysRoleDeptMapper roleDeptMapper;
-    private final SysDeptMapper deptMapper;
+    private final SysRoleDeptMapper sysRoleDeptMapper;
+    private final SysDeptMapper sysDeptMapper;
 
     /**
      * 获取角色自定义权限
@@ -44,7 +44,7 @@ public class SysDataScopeServiceImpl implements ISysDataScopeService {
         if (ObjectUtil.isNull(roleId)) {
             return "-1";
         }
-        List<SysRoleDept> list = roleDeptMapper.selectList(
+        List<SysRoleDept> list = sysRoleDeptMapper.selectList(
             new LambdaQueryWrapper<SysRoleDept>()
                 .select(SysRoleDept::getDeptId)
                 .eq(SysRoleDept::getRoleId, roleId));
@@ -66,7 +66,7 @@ public class SysDataScopeServiceImpl implements ISysDataScopeService {
         if (ObjectUtil.isNull(deptId)) {
             return "-1";
         }
-        List<Long> deptIds = deptMapper.selectDeptAndChildById(deptId);
+        List<Long> deptIds = sysDeptMapper.selectDeptAndChildById(deptId);
         return CollUtil.isNotEmpty(deptIds) ? StreamUtils.join(deptIds, Convert::toStr) : "-1";
     }
 

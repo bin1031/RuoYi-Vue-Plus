@@ -25,7 +25,7 @@ import java.util.Map;
 public class TestEncryptController {
 
     @Autowired
-    private TestDemoEncryptMapper mapper;
+    private TestDemoEncryptMapper testDemoEncryptMapper;
     @Value("${mybatis-encryptor.enable}")
     private Boolean encryptEnable;
 
@@ -44,9 +44,9 @@ public class TestEncryptController {
         TestDemoEncrypt demo = new TestDemoEncrypt();
         demo.setTestKey(key);
         demo.setValue(value);
-        mapper.insert(demo);
+        testDemoEncryptMapper.insert(demo);
         map.put("加密", demo);
-        TestDemoEncrypt testDemo = mapper.selectById(demo.getId());
+        TestDemoEncrypt testDemo = testDemoEncryptMapper.selectById(demo.getId());
         map.put("解密", testDemo);
         return R.ok(map);
     }

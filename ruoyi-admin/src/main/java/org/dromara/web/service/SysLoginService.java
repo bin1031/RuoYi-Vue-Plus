@@ -57,7 +57,7 @@ public class SysLoginService {
     private final ISysRoleService roleService;
     private final ISysDeptService deptService;
     private final ISysPostService postService;
-    private final SysUserMapper userMapper;
+    private final SysUserMapper sysUserMapper;
 
 
     /**
@@ -181,7 +181,7 @@ public class SysLoginService {
         sysUser.setLoginIp(ip);
         sysUser.setLoginDate(LocalDateTime.now());
         sysUser.setUpdateBy(userId);
-        DataPermissionHelper.ignore(() -> userMapper.updateById(sysUser));
+        DataPermissionHelper.ignore(() -> sysUserMapper.updateById(sysUser));
     }
 
     /**

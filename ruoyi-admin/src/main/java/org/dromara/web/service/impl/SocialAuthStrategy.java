@@ -42,7 +42,7 @@ public class SocialAuthStrategy implements IAuthStrategy {
 
     private final SocialProperties socialProperties;
     private final ISysSocialService sysSocialService;
-    private final SysUserMapper userMapper;
+    private final SysUserMapper sysUserMapper;
     private final SysLoginService loginService;
 
     /**
@@ -91,7 +91,7 @@ public class SocialAuthStrategy implements IAuthStrategy {
      * @return 用户信息
      */
     private SysUserVo loadUser(Long userId) {
-        SysUserVo user = userMapper.selectVoById(userId);
+        SysUserVo user = sysUserMapper.selectVoById(userId);
         if (ObjectUtil.isNull(user)) {
             log.info("登录用户：{} 不存在.", "");
             throw new UserException("user.not.exists", "");
